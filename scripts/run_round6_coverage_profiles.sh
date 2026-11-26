@@ -8,6 +8,8 @@ source scripts/env.sh
 round6_run_dir=${1:-reports/coherence/r6_final}
 round6_binary=reports/coherence/obj_dir/VCoherentCacheSubsystem_tb
 mkdir -p "$round6_run_dir"
+# Never mix profiles from an earlier build or naming into this dataset.
+rm -f "$round6_run_dir"/*.dat "$round6_run_dir"/*.log
 
 run_profile() {
   local profile_name=$1
@@ -28,12 +30,15 @@ run_profile seed_5EEDC0DE +seed=5EEDC0DE
 run_profile seed_DEADBEEF +seed=DEADBEEF
 run_profile seed_2468ACE0 +seed=2468ACE0
 run_profile legal_branch_closure +r6_legal_branch_closure
+# External reset is a legal input; the reset sweeps belong to the legal set
+# (see dv/blocks/coherent_cache_subsystem/testplan.md, reset transition audit).
+run_profile legal_reset_directory +r6_reset_directory
+run_profile legal_reset_miss +r6_reset_miss
+run_profile legal_reset_snoop +r6_reset_snoop
 
-# Keep protocol and reset fault datasets separate from normal legal traffic.
+# Keep protocol fault datasets separate from normal legal traffic. Faults are
+# injected only at child module input payload ports, never Ready or state.
 run_profile fault_error_matrix +r6_error_matrix
-run_profile fault_reset_directory +r6_reset_directory
-run_profile fault_reset_miss +r6_reset_miss
-run_profile fault_reset_snoop +r6_reset_snoop
 run_profile fault_engine_protocol +r6_engine_protocol_faults
 run_profile fault_directory_protocol +r6_directory_protocol_faults
 run_profile fault_engine_guard +r6_engine_guard_faults

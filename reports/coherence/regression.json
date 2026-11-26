@@ -1,9 +1,9 @@
 {
   "code_coverage": {
     "lcov": "reports/coherence/coverage.info",
-    "line_hit": 1759,
-    "line_total": 1899,
-    "percent": 92.62769878883623
+    "line_hit": 2203,
+    "line_total": 2919,
+    "percent": 75.47105173004454
   },
   "coverage_event_errors": [],
   "functional_coverage": {
@@ -384,9 +384,9 @@
         "hits": 6,
         "id": "backpressure.mem_refill",
         "status": "hit",
-        "stimulus": "refill MSHR absorbs the memory line while the L2 fill port is stalled",
+        "stimulus": "external memory request/data backpressure while the CPU response is blocked",
         "test": "CoherentCacheSubsystem_tb (integrated directed plus seeded random)",
-        "testpoint": "PASS: refill MSHR absorbs the memory line while the L2 fill port is stalled"
+        "testpoint": "PASS: refill MSHR retains its request while backing-memory data is delayed"
       },
       {
         "checker": "subsystem_reference_scoreboard_and_protocol_invariants",
@@ -747,23 +747,23 @@
   "missing_stall_bins": [],
   "performance_proxy": {
     "cpu_req_ready_stall_cycles": 0,
-    "l1_cold_miss_avg_cycles": 30,
-    "l1_cold_miss_count": 1655,
+    "l1_cold_miss_avg_cycles": 32,
+    "l1_cold_miss_count": 2667,
     "l1_hit_avg_cycles": 3,
-    "l1_hit_count": 69,
-    "l1_miss_avg_cycles": 21,
-    "l1_miss_count": 3009,
-    "l1_miss_penalty_cycles": 18,
+    "l1_hit_count": 256,
+    "l1_miss_avg_cycles": 24,
+    "l1_miss_count": 4025,
+    "l1_miss_penalty_cycles": 21,
     "read_hit_avg_cycles": 3,
-    "read_hit_count": 52,
+    "read_hit_count": 85,
     "snoop_avg_cycles": 15,
-    "snoop_count": 2756,
+    "snoop_count": 2817,
     "storage_capacity_bytes": 327680,
     "storage_capacity_kib": 320,
     "upgrade_avg_cycles": 10,
-    "upgrade_count": 1354,
-    "write_hit_avg_cycles": 4,
-    "write_hit_count": 17
+    "upgrade_count": 1358,
+    "write_hit_avg_cycles": 3,
+    "write_hit_count": 171
   },
   "regression": "dual_l1_shared_l2_mesi",
   "schema_version": 2,
@@ -778,17 +778,17 @@
     "reports/coherence/seed_2468ACE0.log"
   ],
   "stall_counts": {
-    "cpu_resp": 458,
-    "dir_req": 501,
-    "l2_fill": 2,
-    "mem_rd_req": 31,
-    "mem_wr_data": 1064,
+    "cpu_resp": 944,
+    "dir_req": 559,
+    "mem_rd_data_delay": 46,
+    "mem_rd_req": 1242,
+    "mem_wr_data": 1065,
     "mem_wr_req": 22,
-    "mmio_req": 4,
+    "mmio_req": 5,
     "mmio_resp": 5
   },
   "status": "PASS",
-  "test_pass_markers": 225,
+  "test_pass_markers": 303,
   "waivers": {
     "count": 0,
     "file": "dv/coverage/coherence_waivers.json"

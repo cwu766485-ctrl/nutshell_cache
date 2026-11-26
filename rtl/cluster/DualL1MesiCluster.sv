@@ -365,15 +365,21 @@ module DualL1MesiCluster #(
     // A hit or cold miss with a free way skips CHECK but is replayed one cycle
     // later, shortening the path without forming a ready/valid loop.
     assign ctrl_cpu_req_valid = (replace_state_q == REPLACE_REPLAY);
-    // While a different miss waits for its Directory grant, permit a resident
-    // read hit to bypass the blocking miss FSM. One response slot preserves
-    // payload under backpressure; writes, misses, snoops and refill cycles
-    // remain on the existing serialized path.
+    // While a different *read* miss waits for its Directory grant, permit a
+    // resident read hit to bypass the blocking miss FSM. One response slot
+    // preserves payload under backpressure; writes, misses, snoops and refill
+    // cycles remain on the existing serialized path.
+    //
+    // The pending miss must be a read: only R->R reordering is allowed by the
+    // LSU contract. A pending store (GetM, or an S-state Upgrade that counts
+    // as a miss) must not be overtaken: on the same line the bypass returned
+    // the pre-store value (CoWR violation), and on another line it exposed
+    // W->R reordering. Found by the two-thread litmus suite (CoWR, pipelined).
     assign hit_under_miss_ready =
       ((controller_cpu_state == CPU_SEND_REQ_STATE) ||
        (controller_cpu_state == CPU_WAIT_GRANT_STATE)) &&
       (l1_mshr_occupancy == 1) && l1_mshr_valid_q[0] &&
-      !l1_mshr_valid_q[1] &&
+      !l1_mshr_write_q[0] && !l1_mshr_valid_q[1] &&
       (replace_state_q == REPLACE_IDLE) && !snoop_active_q &&
       !snoop_valid[core] && lookup_hit && !cpu_req_write[core] &&
       (!hit_resp_valid_q || cpu_resp_ready[core]);

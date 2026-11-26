@@ -26,7 +26,7 @@ gen_dut:
 		--sim $(SIM) \
 		-e -c
 
-.PHONY: wave test test_slow mega_random benchmark coverage rtl_coverage functional_coverage formal fault_injection report gen_dut doctor coherence_build coherence_smoke coherence_random coherence_regression coherence_formal coherence_l1_array coherence_l2_array coherence_l1_controller coherence_l1_miss_context coherence_l1_miss_response_order coherence_directory coherence_directory_mshr_bank coherence_request_arbiter coherence_snoop_arbiter coherence_cluster coherence_bus_blocks coherence_axi_lint coherence_axi_build coherence_axi_e2e coherence_axi_backpressure coherence_multisnoop coherence_modules coherence_verify coherence_python_build coherence_python_test coherence_python_litmus coherence_benchmark_v2 coherence_benchmark_v3 coherence_benchmark_v4 coherence_hit_under_miss coherence_python_verify coherence_stress coherence_dense_set_stress coherence_rtl_mutation coherence_axi_python_build coherence_axi_python_test coherence_full_system_build coherence_full_system_smoke coherence_full_system_random coherence_full_system_mixed coherence_full_system_stress coherence_full_system_replay coherence_full_system_replay_trace coherence_full_system_replay_closure coherence_full_system_coverage coherence_full_system_checker_tests coherence_full_system_verify coherence_full_system_cross_closure coherence_full_system_evidence_gate coherence_nonblocking_l1_mshr coherence_mum_contract coherence_python_coverage_close coherence_coverage_audit coherence_release_regression coherence_release_gate coherence_shared_line_engine clean
+.PHONY: wave test test_slow mega_random benchmark coverage rtl_coverage functional_coverage formal fault_injection report gen_dut doctor coherence_build coherence_smoke coherence_random coherence_regression coherence_formal coherence_l1_array coherence_l2_array coherence_l1_controller coherence_l1_miss_context coherence_l1_miss_response_order coherence_directory coherence_directory_mshr_bank coherence_request_arbiter coherence_snoop_arbiter coherence_cluster coherence_bus_blocks coherence_axi_lint coherence_axi_build coherence_axi_e2e coherence_axi_backpressure coherence_multisnoop coherence_modules coherence_verify coherence_python_build coherence_python_test coherence_python_litmus coherence_benchmark_v2 coherence_benchmark_v3 coherence_benchmark_v4 coherence_hit_under_miss coherence_python_verify coherence_stress coherence_dense_set_stress coherence_rtl_mutation coherence_axi_python_build coherence_axi_python_test coherence_full_system_build coherence_full_system_smoke coherence_full_system_random coherence_full_system_mixed coherence_full_system_stress coherence_full_system_replay coherence_full_system_replay_trace coherence_full_system_replay_closure coherence_full_system_coverage coherence_full_system_checker_tests coherence_full_system_verify coherence_full_system_cross_closure coherence_full_system_evidence_gate coherence_nonblocking_l1_mshr coherence_mum_contract coherence_python_coverage_close coherence_coverage_audit coherence_release_regression coherence_release_gate coherence_shared_line_engine coherence_python_code_coverage coherence_axi_python_code_coverage coherence_full_system_code_coverage coherence_python_code_coverage_all clean
 
 wave:
 	@source $(ENV_SCRIPT); $(GTKWAVE) -r .gtkwaverc $(NAME_L).$(WAVE_FORMAT)
@@ -527,6 +527,41 @@ coherence_full_system_verify:
 
 coherence_python_coverage_close:
 	@PYTHONPATH=.:./dv python3 -m dv.coverage.python_closure
+
+# Verilator code coverage from the Picker/Toffee Python tests. Picker already
+# builds the wrappers with -c; RTL_CODE_COV_DIR makes every DUT instance write
+# its own raw .dat (see dv/coverage/code_coverage_capture.py). Each wrapper top
+# is an independent dataset and is never merged with the SV testbench datasets.
+# Functional-coverage/trace side outputs are redirected under PY_CODE_COV_DIR
+# so these runs never overwrite the official functional evidence files.
+# The report is generated even when a test fails; the target still exits nonzero.
+PY_CODE_COV_DIR := reports/python_code_coverage
+
+define py_code_cov_run
+	@rm -rf $(PY_CODE_COV_DIR)/raw/$(1) $(PY_CODE_COV_DIR)/$(1)
+	@mkdir -p $(PY_CODE_COV_DIR)/$(1)/side_outputs
+	@source $(ENV_SCRIPT); rc=0; \
+	 RTL_CODE_COV_DIR=$(PY_CODE_COV_DIR)/raw \
+	 COHERENCE_COVERAGE_PATH=$(PY_CODE_COV_DIR)/$(1)/side_outputs/coherence_python_functional_coverage.json \
+	 FULL_SYSTEM_COVERAGE_OUTPUT=$(PY_CODE_COV_DIR)/$(1)/side_outputs/full_system_coverage.json \
+	 FULL_SYSTEM_TRACE_OUTPUT=$(PY_CODE_COV_DIR)/$(1)/side_outputs/full_system_trace.jsonl \
+	 PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -q $(2) \
+	   2>&1 | tee $(PY_CODE_COV_DIR)/$(1)/pytest.log; rc=$${PIPESTATUS[0]}; \
+	 PYTHONPATH=.:./dv python3 -m dv.coverage.python_code_coverage --dataset $(1) \
+	   --raw-dir $(PY_CODE_COV_DIR)/raw/$(1) --out-dir $(PY_CODE_COV_DIR)/$(1) || rc=$$?; \
+	 exit $$rc
+endef
+
+coherence_python_code_coverage: coherence_python_build
+	$(call py_code_cov_run,coherent_python,-m "not benchmark" tests/coherence)
+
+coherence_axi_python_code_coverage: coherence_axi_python_build
+	$(call py_code_cov_run,line_axi_python,tests/axi/test_axi4_adapter_python.py)
+
+coherence_full_system_code_coverage: coherence_full_system_build
+	$(call py_code_cov_run,coherent_axi_python,tests/full_system)
+
+coherence_python_code_coverage_all: coherence_python_code_coverage coherence_axi_python_code_coverage coherence_full_system_code_coverage
 
 # Collect isolated native coverage for the AXI subsystem and key blocks. Each
 # dataset stays separate because these tops elaborate different hierarchy and

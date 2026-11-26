@@ -1,0 +1,16 @@
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc z3
+
+[script]
+plugin -i slang
+read_slang -D FORMAL -G EXTERNAL_TXN_ID=0 CoherenceProtocol.sv MesiL1MissContext.sv mesi_l1_miss_context_p0_props.sv --top MesiL1MissContext
+prep -top MesiL1MissContext
+
+[files]
+../../rtl/common/CoherenceProtocol.sv
+../../rtl/l1/MesiL1MissContext.sv
+mesi_l1_miss_context_p0_props.sv

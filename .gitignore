@@ -127,3 +127,6 @@ reports/closure/release_runs/*
 !docs/coverage_closure_v13_round6_20261125/**/*.txt
 !docs/coverage_closure_v13_round6_20261125/**/*.gz
 !docs/coverage_closure_v13_round6_20261125/**/SHA256SUMS
+
+# Closure100 SymbiYosys run directories (regenerated).
+formal/closure100/*/

@@ -1,9 +1,9 @@
 # Dual-L1 MESI Regression Report
 
 - **Status:** PASS
-- **PASS markers:** 225
+- **PASS markers:** 303
 - **Functional coverage:** 38/38 (100.0%)
-- **Code line coverage:** 1759/1899 (92.6%)
+- **Code line coverage:** 2203/2919 (75.5%)
 - **Documented waivers:** 0
 
 Functional bins close only from structured `COV_EVENT` records emitted after the corresponding checker completes; PASS text is informational.
@@ -29,7 +29,7 @@ Functional bins close only from structured `COV_EVENT` records emitted after the
 | L2 shared victim multi-snoop | `l2.shared_multisnoop` | DIR_S L2 victim invalidates both sharers and writes back dirty L2 data / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=S, requester=both, opcode=L2_Evict, snoop_target=both, new_state=I, data_source=L2_dirty, beats=8` | 6 | hit |
 | MMIO isolation | `mmio.bypass` | MMIO read/write bypasses L1, L2, and backing memory / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=na, requester=both, opcode=MMIO, snoop_target=none, new_state=na, data_source=MMIO, beats=0` | 6 | hit |
 | MMIO address decode | `mmio.address_boundaries` | cacheable/MMIO address-domain boundary cases / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=na, requester=both, opcode=MMIO_boundary, snoop_target=none, new_state=na, data_source=MMIO, beats=0` | 6 | hit |
-| Backpressure | `backpressure.mem_refill` | refill MSHR absorbs the memory line while the L2 fill port is stalled / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=I, requester=0, opcode=GetS, snoop_target=none, new_state=E, data_source=memory, beats=8` | 6 | hit |
+| Backpressure | `backpressure.mem_refill` | external memory request/data backpressure while the CPU response is blocked / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=I, requester=0, opcode=GetS, snoop_target=none, new_state=E, data_source=memory, beats=8` | 6 | hit |
 | Backpressure | `backpressure.independent_channels` | memory request/refill and CPU response survive independent stalls / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=mixed, requester=both, opcode=GetS+GetM, snoop_target=none, new_state=mixed, data_source=memory, beats=8` | 6 | hit |
 | Backpressure | `backpressure.mmio` | MMIO request and response payloads remain stable under backpressure / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=na, requester=0, opcode=MMIO, snoop_target=none, new_state=na, data_source=MMIO, beats=0` | 6 | hit |
 | Reset cancellation | `reset.refill` | reset cancels an active refill without a stale response / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=I, requester=0, opcode=GetS+Reset, snoop_target=none, new_state=I, data_source=memory, beats=0` | 6 | hit |
@@ -53,14 +53,14 @@ Functional bins close only from structured `COV_EVENT` records emitted after the
 
 | Channel | Stalled cycles | Status |
 |---|---:|---|
-| `cpu_resp` | 458 | hit |
-| `mmio_req` | 4 | hit |
+| `cpu_resp` | 944 | hit |
+| `mmio_req` | 5 | hit |
 | `mmio_resp` | 5 | hit |
-| `mem_rd_req` | 31 | hit |
-| `l2_fill` | 2 | hit |
+| `mem_rd_req` | 1242 | hit |
+| `mem_rd_data_delay` | 46 | hit |
 | `mem_wr_req` | 22 | hit |
-| `mem_wr_data` | 1064 | hit |
-| `dir_req` | 501 | hit |
+| `mem_wr_data` | 1065 | hit |
+| `dir_req` | 559 | hit |
 
 Logs:
 
@@ -76,13 +76,13 @@ Logs:
 
 ## Performance and storage baseline
 
-- L1 hit: 3 average cycles (69 samples)
-- L1 miss: 21 average cycles (3009 samples; 18 cycle penalty vs. hit)
-- Read hit: 3 average cycles (52 samples)
-- Write hit (E/M): 4 average cycles (17 samples)
-- S-to-M upgrade: 10 average cycles (1354 samples)
-- Cold L1 miss: 30 average cycles (1655 samples)
+- L1 hit: 3 average cycles (256 samples)
+- L1 miss: 24 average cycles (4025 samples; 21 cycle penalty vs. hit)
+- Read hit: 3 average cycles (85 samples)
+- Write hit (E/M): 3 average cycles (171 samples)
+- S-to-M upgrade: 10 average cycles (1358 samples)
+- Cold L1 miss: 32 average cycles (2667 samples)
 - CPU request-ready stalled cycles: 0
-- Remote snoop: 15 average cycles (2756 samples)
+- Remote snoop: 15 average cycles (2817 samples)
 - Configured data capacity: 320 KiB (two 32 KiB L1s plus 256 KiB shared L2)
 - These are RTL simulation cycle counts and configured capacity. No target standard-cell library, SRAM compiler model, clock constraint, or physical-design flow is configured, so this report does not claim silicon area or static timing closure.
