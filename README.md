@@ -1,6 +1,9 @@
 # NutShell MESI Cache Subsystem
 
-[![Cache CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml/badge.svg?branch=cache_coherence)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml)
+[![Cache CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml/badge.svg?branch=nutshell_v1.0_mesi_baseline)](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml?query=branch%3Anutshell_v1.0_mesi_baseline)
+
+> **版本分支 `nutshell_v1.0_mesi_baseline`**：v1.0（v1.0.1 冻结：双核 MESI、共享 L2/Directory、AXI4、APB CSR）。仓库按版本分支组织，每个 `nutshell_v*` 分支对应一个版本。本项目从 [open_verif_learning](https://github.com/cwu766485-ctrl/open_verif_learning) 的 `workspace/nutshell_cache` 独立出来，保留了原提交历史。
+
 
 这是一个面向开源数字 IC 验证学习的双核 MESI Cache 项目。它保留原有的 NutShell 单 L1 DCache 回归，并增加一套独立的双 L1、一致性 Directory、共享 L2、AXI4 内存接口和 APB 性能 CSR 子系统。v1.0.1 为冻结候选；正式固定发布版本的验收条件是当前候选分支上的 Legacy 与 Coherence 两个 CI Job 均通过。PPA、物理 SRAM 映射和芯片级时序不在交付范围内。
 

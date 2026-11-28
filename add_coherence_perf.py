@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add an isolated performance mode to the existing CoherentCacheSubsystem_tb.sv.
 
-Usage from workspace/nutshell_cache:
+Usage from the repository root:
     python3 /path/to/add_coherence_perf.py
     make coherence_build
     reports/coherence/obj_dir/VCoherentCacheSubsystem_tb +perf_only
