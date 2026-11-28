@@ -212,5 +212,106 @@
   "disposition": "unreachable_formal",
   "evidence": "formal/closure100/dual_l1_cluster.sby: k-induction on DualL1MesiCluster with all inputs free and MesiL1Array cut: an MSHR entry marked as a hit is always an S-state store, because only l1_mshr_needs_coherence = !hit || (write && S) requests are captured. The secondary context takes MSHR entry 1 as its request, so its read-hit, M-write-hit and E-write-hit arms are unreachable in that instance (the primary instance does reach them).",
   "offset": -1
+ },
+ {
+  "id": "W-CLU-REPLACE-CHECK",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/cluster/DualL1MesiCluster.sv",
+  "anchor": "if (l1_mshr_valid_q[0] && l1_mshr_active_q[0])",
+  "outcome_regex": "^else$",
+  "disposition": "unreachable_formal",
+  "evidence": "formal/closure100/cluster_replace_check.sby: k-induction on DualL1MesiCluster, all inputs free, MesiL1Array cut: in REPLACE_CHECK the primary MSHR entry is valid and active for both cores (a replacement is only started for a coherence miss, which allocates entry 0 at the same accept)."
+ },
+ {
+  "id": "W-CLU-REPLACE-NEEDED",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/cluster/DualL1MesiCluster.sv",
+  "anchor": "l1_mshr_way_q[0] <= replace_way_int;",
+  "offset": 1,
+  "outcome_regex": "^else$",
+  "disposition": "unreachable_structural",
+  "evidence": "REPLACE_CHECK is entered for exactly one cycle after a direct accept whose request_needs_replace (= !lookup_hit && replace_valid) was true. In that cycle the lookup still addresses the same line (ctrl_cpu_req_addr = pending_cpu_addr_q; the higher-priority snapshot/commit/secondary lookup arms are idle because the MSHRs were empty at the accept) and the set cannot change: the accept required no Snoop accepted or active and REPLACE_CHECK is not a Snoop-available state, the primary context is the request being replaced, no secondary miss exists, hit-under-miss responses never fill, and no refill is outstanding. So request_needs_replace is still true and the else arm cannot run."
+ },
+ {
+  "id": "W-CLU-COMMIT-SNAPSHOT",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/cluster/DualL1MesiCluster.sv",
+  "anchor": "(ctrl_mshr_store_commit_pending ? ctrl_resp_addr :",
+  "outcome_regex": "^cond_then$",
+  "disposition": "unreachable_structural",
+  "evidence": "ctrl_mshr_store_commit_pending implies array_cpu_store_valid, and MesiL1Array drives cpu_store_ready = 1'b1, so a pending primary store commits in the cycle it becomes pending (l1_mshr_store_committed_q[0] is set). It becomes pending when the primary context enters CPU_RESP (grant_commit_valid = CPU_RESP && grant_commit_pending_q), which is also the first cycle of ctrl_resp_valid, when ctrl_resp_data_valid_q is still 0 (snapshot needed). Hence the commit arm is never selected over the snapshot arm. Bounded evidence: formal/closure100/cluster_bmc_evidence.sby (BMC 25, array cut)."
+ },
+ {
+  "id": "W-CLU-SEC-COMMIT-SNAPSHOT",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/cluster/DualL1MesiCluster.sv",
+  "anchor": "(ctrl_mshr_store_commit_pending ? ctrl_resp_addr :",
+  "offset": 2,
+  "outcome_regex": "^cond_then$",
+  "disposition": "unreachable_structural",
+  "evidence": "Selecting this arm needs a pending secondary store commit with no primary snapshot/commit and no secondary snapshot. The secondary commit becomes pending in the secondary context's first CPU_RESP cycle, when its own snapshot is needed; it commits that cycle unless the primary snapshot is needed in the same cycle (array_cpu_store_valid term). Both contexts reach CPU_RESP through the single array CPU-metadata write port, so they cannot enter CPU_RESP in the same cycle and the primary snapshot cannot coincide; the commit therefore always completes while the secondary snapshot is still needed."
+ },
+ {
+  "id": "W-CLU-HIT-ID",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/cluster/DualL1MesiCluster.sv",
+  "anchor": "hit_alloc_txn_id + TXN_ID_WIDTH'(1) : hit_alloc_txn_id;",
+  "outcome_regex": "^cond_then$",
+  "disposition": "unreachable_structural",
+  "evidence": "hit_alloc_txn_id is ctrl_resp_txn_id + 1 before a bypass stream and hit_next_txn_id_q afterwards, which was computed to skip ctrl_resp_txn_id. ctrl_resp_txn_id (the primary context's cpu_txn_q) only changes when that context accepts a new request, which is a direct accept that also clears hit_bypass_started_q, so the skipped ID stays the active one: the collision guard never fires. Bounded evidence: formal/closure100/cluster_bmc_evidence.sby (BMC 25, array cut); the R5-MSHR-07 stream of 16 bypass hits under one miss wraps the 4-bit ID space without hitting it."
+ },
+ {
+  "id": "W-SLE-INVALIDATE-READY",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/coherence/SharedLineEngine.sv",
+  "anchor": "if (l2_entry_invalidate_valid && l2_entry_invalidate_ready)",
+  "outcome_regex": "^else$",
+  "disposition": "unreachable_structural",
+  "evidence": "L2 victim presence (argument): victim_addr_q is captured from l2_alloc_victim_addr, a resident way of a full set, when the shared line engine accepts the refill. Until the engine's own VICTIM_INVALIDATE, nothing removes that entry: valid_array is cleared only through the entry_invalidate port, which only the engine drives (l2_entry_invalidate_valid = engine_state_q == ENGINE_VICTIM_INVALIDATE); L2 line writes allocate only on a hit or into a free way (line_wr_ready = hit || free) and never displace a valid way; Directory writes only update a hit or free way; mark_clean only clears dirty. The engine is the only refill/eviction agent, so no second eviction can race it. In VICTIM_INVALIDATE the invalidate port addresses victim_addr_q, so entry_invalidate_ready (= invalidate_hit) is 1 and the not-accepted else arm cannot run."
+ },
+ {
+  "id": "W-SLE-CLEARDIR-READY",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/coherence/SharedLineEngine.sv",
+  "anchor": "if (l2_dir_write_ready) begin",
+  "outcome_regex": "^else$",
+  "disposition": "unreachable_structural",
+  "evidence": "L2 victim presence (argument): victim_addr_q is captured from l2_alloc_victim_addr, a resident way of a full set, when the shared line engine accepts the refill. Until the engine's own VICTIM_INVALIDATE, nothing removes that entry: valid_array is cleared only through the entry_invalidate port, which only the engine drives (l2_entry_invalidate_valid = engine_state_q == ENGINE_VICTIM_INVALIDATE); L2 line writes allocate only on a hit or into a free way (line_wr_ready = hit || free) and never displace a valid way; Directory writes only update a hit or free way; mark_clean only clears dirty. The engine is the only refill/eviction agent, so no second eviction can race it. In VICTIM_CLEAR_DIR the Directory write port addresses victim_addr_q (CoherentCacheSubsystem l2_dir_write_addr mux), so dir_write_ready (= write_hit || write_free_found) is 1 and the stall arm cannot run."
+ },
+ {
+  "id": "W-SLE-CLEAN-VICTIM",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/coherence/SharedLineEngine.sv",
+  "anchor": "if (victim_dirty_q)",
+  "outcome_regex": "^else$",
+  "disposition": "unreachable_structural",
+  "evidence": "VICTIM_CLEAR_DIR is reached only through the victim Snoop path, entered for a DIR_U victim (victim_dirty_q forced to 1) or a DIR_S victim (victim_dirty_q = the L2 dirty bit). A DIR_S entry is always dirty: S is produced only by a GetS on DIR_U whose owner returns data, and L2LineWriteArbiter writes owner Snoop data with line_wr_dirty = 1 (as for PutM and victim Snoop data); a refill from memory is the only clean write and it is only for L2-absent lines, which become DIR_U; GetS on DIR_S and PutS keep the dirty bit; dirty is cleared only by VICTIM_MARK_CLEAN, immediately followed by invalidation of that entry. A directed attempt to build a clean shared victim confirmed the victim was written back as dirty."
+ },
+ {
+  "id": "W-SLE-XFERDONE-READY",
+  "kinds": [
+   "branch"
+  ],
+  "source": "rtl/coherence/SharedLineEngine.sv",
+  "anchor": "if (dir_xfer_done_valid && dir_xfer_done_ready)",
+  "outcome_regex": "^else$",
+  "disposition": "unreachable_structural",
+  "evidence": "In ENGINE_XFER_DONE, dir_xfer_done_valid is driven by the engine with context engine_context_q, and dir_xfer_done_ready = that context's line_xfer_done_ready = (state_q == DIR_WAIT_XFER) && (txn match), where DirectoryMshrBank passes the context's own txn_id_q (always a match). The context entered DIR_WAIT_XFER on the same transfer-start handshake that moved the engine out of IDLE and leaves it only on a done handshake; the memory-refill done path serves only contexts whose transfer went through ENGINE_MEM_REQ, never one the engine completes itself; reset clears both. So the context is waiting and ready, and the stall arm cannot run."
  }
 ]

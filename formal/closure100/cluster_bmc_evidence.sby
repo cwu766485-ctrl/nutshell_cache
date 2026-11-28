@@ -1,0 +1,27 @@
+[options]
+mode bmc
+depth 25
+
+[engines]
+smtbmc yices
+
+[script]
+plugin -i slang
+read_slang -D FORMAL --blackboxed-module MesiL1Array CoherenceProtocol.sv MesiL1SnoopArbiter.sv MesiL1SnoopEngine.sv MesiL1MissContext.sv MesiL1MissResponseOrder.sv MesiL1Controller.sv MesiL1Array.sv CoherenceRequestArbiterCore.sv CoherenceRequestArbiter.sv DualL1MesiCluster.sv cluster_bmc_evidence_props.sv --top DualL1MesiCluster
+hierarchy -top DualL1MesiCluster
+cutpoint -blackbox
+prep -top DualL1MesiCluster
+setundef -undriven -anyseq
+
+[files]
+../../rtl/common/CoherenceProtocol.sv
+../../rtl/l1/MesiL1SnoopArbiter.sv
+../../rtl/l1/MesiL1SnoopEngine.sv
+../../rtl/l1/MesiL1MissContext.sv
+../../rtl/l1/MesiL1MissResponseOrder.sv
+../../rtl/l1/MesiL1Controller.sv
+../../rtl/l1/MesiL1Array.sv
+../../rtl/interconnect/CoherenceRequestArbiterCore.sv
+../../rtl/interconnect/CoherenceRequestArbiter.sv
+../../rtl/cluster/DualL1MesiCluster.sv
+cluster_bmc_evidence_props.sv

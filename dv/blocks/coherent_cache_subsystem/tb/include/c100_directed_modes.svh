@@ -263,6 +263,67 @@
       $display("PASS: C100 mid-burst L2 line-write address change is rejected");
 
 
+      // DirectoryController: a PutM accepted while DIR_I is recorded is a
+      // stale Put (its line already left through an L2-victim Snoop). The
+      // lookup result seen by the accepting context is forced to DIR_I, which
+      // is timing-equivalent to the PutM arriving after the eviction; the
+      // context must acknowledge it without any Directory write.
+      begin : c100_stale_putm_at_accept
+        logic c100_forced;
+        logic c100_accepted;
+        logic c100_commit_seen;
+        logic c100_ack_seen;
+        r6_reset_for_boundary_injection();
+        for (c100_idx = 0; c100_idx <= 4; c100_idx++)
+          c100_line[c100_idx] = 32'h0660_0000 + 32'(c100_idx) * 32'h0000_2000;
+        cpu_access(0, c100_line[0], 1'b1, 8'hFF, 64'hC100_57A1_E000_0001, c100_ignored);
+        for (c100_idx = 1; c100_idx <= 3; c100_idx++)
+          cpu_access(0, c100_line[c100_idx], 1'b0, 8'h00, 64'b0, c100_ignored);
+        c100_forced = 1'b0;
+        c100_accepted = 1'b0;
+        c100_commit_seen = 1'b0;
+        c100_ack_seen = 1'b0;
+        fork
+          cpu_issue_only(0, c100_line[4], 1'b0, 8'h00, 64'b0);
+          begin
+            for (c100_cycles = 0; c100_cycles < 3000 && !c100_ack_seen; c100_cycles++) begin
+              // Handshake monitors are combinational: sample them mid-cycle.
+              @(negedge clock);
+              if (!c100_accepted && !c100_forced && dut.cluster_dir_req_valid &&
+                  (dut.cluster_dir_req_opcode == REQ_PUTM)) begin
+                force dut.directory_controller.lookup_dir_state = DIR_I;
+                force dut.directory_controller.lookup_sharers = 2'b00;
+                force dut.directory_controller.lookup_owner_id = 1'b0;
+                c100_forced = 1'b1;
+              end
+              #1;
+              if (c100_forced && !c100_accepted && dut.monitor_dir_req_accept_valid &&
+                  (dut.monitor_dir_req_accept_opcode == REQ_PUTM)) begin
+                @(posedge clock);
+                #1;
+                c100_accepted = 1'b1;
+                release dut.directory_controller.lookup_dir_state;
+                release dut.directory_controller.lookup_sharers;
+                release dut.directory_controller.lookup_owner_id;
+              end else if (c100_accepted) begin
+                if (dut.monitor_dir_commit_valid &&
+                    (dut.monitor_dir_commit_addr == c100_line[0]))
+                  c100_commit_seen = 1'b1;
+                if (dut.monitor_dir_grant_accept_valid &&
+                    (dut.monitor_dir_grant_accept_opcode == GRANT_PUT_ACK) &&
+                    (dut.monitor_dir_grant_accept_dst == 1'b0))
+                  c100_ack_seen = 1'b1;
+              end
+            end
+          end
+        join
+        if (!c100_accepted)
+          $fatal(1, "C100 PutM never reached the Directory");
+        if (!c100_ack_seen || c100_commit_seen)
+          $fatal(1, "C100 stale PutM at accept: ack=%0b commit=%0b", c100_ack_seen, c100_commit_seen);
+        $display("PASS: C100 PutM accepted at DIR_I is acknowledged without a Directory write");
+      end
+
       r6_reset_for_boundary_injection();
       $display("PASS: C100 fault closure profile completed");
       $finish;
