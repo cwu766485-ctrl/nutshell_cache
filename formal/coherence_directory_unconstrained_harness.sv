@@ -18,6 +18,7 @@ module CoherenceDirectoryFormal(
   input logic line_xfer_start_ready,
   input logic line_xfer_done_valid,
   input logic [3:0] line_xfer_done_txn_id,
+  input logic line_xfer_done_stale,
   input logic grant_ready,
   input logic grant_commit_valid,
   input logic [3:0] grant_commit_txn_id
@@ -102,6 +103,8 @@ module CoherenceDirectoryFormal(
     .snoop_valid(snoop_req_valid), .xfer_valid(line_xfer_start_valid),
     .grant_valid, .snoop_ready(snoop_rsp_ready),
     .xfer_done_ready(line_xfer_done_ready), .commit_ready(grant_commit_ready),
+    .req_stale((req_opcode == REQ_PUTM) && (lookup_dir_state == DIR_I)),
+    .stale_done_fire(line_xfer_done_valid && line_xfer_done_ready && line_xfer_done_stale),
     .error(protocol_error)
   );
 `endif

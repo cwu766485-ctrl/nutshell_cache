@@ -52,6 +52,7 @@ module DirectoryController #(
   input  logic line_xfer_done_valid,
   output logic line_xfer_done_ready,
   input  logic [TXN_ID_WIDTH-1:0] line_xfer_done_txn_id,
+  input  logic line_xfer_done_stale,
 
   // The Directory remains busy until the requester has accepted all refill
   // beats (if any) and committed its local MESI metadata.
@@ -424,6 +425,12 @@ module DirectoryController #(
                     next_owner_q <= 1'b0;
                     line_xfer_kind_q <= XFER_PUTM_TO_L2;
                     state_q <= DIR_START_XFER;
+                  end else if (lookup_dir_state == DIR_I) begin
+                    // Stale PutM: the owner's data already left through an
+                    // L2-victim Snoop before this Put was accepted. Nothing
+                    // to write; acknowledge only. A PutM from a non-owner
+                    // while S/U is still recorded remains a protocol error.
+                    state_q <= DIR_SEND_GRANT;
                   end else begin
                     protocol_error <= 1'b1;
                     protocol_error_code <= 4'd7;
@@ -447,8 +454,12 @@ module DirectoryController #(
         end
 
         DIR_WAIT_XFER: begin
+          // A stale PutM moved no data and its line is no longer in L2: the
+          // L2-victim eviction already cleared the entry to DIR_I. Skip the
+          // Directory write (the line has no L2 entry to update) and only
+          // acknowledge the Put.
           if (line_xfer_done_valid && line_xfer_done_ready)
-            state_q <= DIR_COMMIT;
+            state_q <= line_xfer_done_stale ? DIR_SEND_GRANT : DIR_COMMIT;
         end
 
         DIR_SEND_SNOOP: begin

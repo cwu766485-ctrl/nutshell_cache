@@ -37,6 +37,7 @@ module SharedLineEngine_tb;
   logic [31:0] dir_grant_addr;
   logic [TXN_ID_WIDTH-1:0] dir_grant_txn_id;
   logic l2_lookup_hit, l2_alloc_victim_valid, l2_alloc_victim_dirty;
+  logic engine_putm_stale_q;
   logic [31:0] l2_alloc_victim_addr;
   directory_state_t l2_alloc_victim_state;
   logic [1:0] l2_alloc_victim_sharers;
@@ -90,7 +91,7 @@ module SharedLineEngine_tb;
     .dir_xfer_done_valid, .dir_xfer_done_ready,
     .dir_grant_valid, .dir_grant_ready, .dir_grant_dst,
     .dir_grant_has_data, .dir_grant_addr, .dir_grant_txn_id,
-    .l2_lookup_hit, .l2_alloc_victim_valid, .l2_alloc_victim_addr,
+    .l2_lookup_hit, .engine_putm_stale_q, .l2_alloc_victim_valid, .l2_alloc_victim_addr,
     .l2_alloc_victim_dirty, .l2_alloc_victim_state,
     .l2_alloc_victim_sharers, .l2_alloc_victim_owner,
     .l2_line_rd_valid, .l2_line_rd_ready, .l2_line_rd_hit,
@@ -136,6 +137,8 @@ module SharedLineEngine_tb;
     test_refill_hit_and_cold_miss();
     reset_dut();
     test_putm_stream();
+    reset_dut();
+    test_putm_stale();
     reset_dut();
     test_putm_malformed_beat();
     reset_dut();

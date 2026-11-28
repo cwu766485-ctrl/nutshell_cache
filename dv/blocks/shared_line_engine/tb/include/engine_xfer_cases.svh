@@ -74,9 +74,11 @@
       dir_xfer_addr = 32'h0000_7207;
       dir_xfer_src = 1'b1;
       dir_xfer_txn_id = TXN_ID_WIDTH'(4);
+      l2_lookup_hit = 1'b1;  // inclusive L2: the PutM line is resident
       @(posedge clock);
       #1;
-      if (engine_state_q !== ENGINE_PUTM_STREAM || !engine_src_q)
+      if (engine_state_q !== ENGINE_PUTM_STREAM || !engine_src_q ||
+          engine_putm_stale_q)
         $fatal(1, "PutM did not enter stream with the source core latched");
       @(negedge clock);
       dir_xfer_start_valid = 1'b0;
@@ -110,6 +112,42 @@
     end
   endtask
 
+  // A PutM whose line was already evicted from L2 by an L2-victim Snoop is
+  // stale: the engine streams nothing and reports done with the stale flag.
+  task automatic test_putm_stale;
+    begin
+      @(negedge clock);
+      dir_xfer_start_valid = 1'b1;
+      dir_xfer_start_ready = 1'b1;
+      dir_xfer_kind = XFER_PUTM_TO_L2;
+      dir_xfer_addr = 32'h0000_9a40;
+      dir_xfer_src = 1'b0;
+      dir_xfer_txn_id = TXN_ID_WIDTH'(5);
+      l2_lookup_hit = 1'b0;
+      @(posedge clock);
+      #1;
+      if (engine_state_q !== ENGINE_XFER_DONE || !engine_putm_stale_q ||
+          memory_adapter_protocol_error)
+        $fatal(1, "stale PutM did not complete without a data stream");
+      @(negedge clock);
+      dir_xfer_start_valid = 1'b0;
+      complete_xfer();
+      // The next transfer starts with the flag cleared.
+      @(negedge clock);
+      dir_xfer_start_valid = 1'b1;
+      dir_xfer_kind = XFER_L2_REFILL;
+      l2_lookup_hit = 1'b1;
+      @(posedge clock);
+      #1;
+      if (engine_state_q !== ENGINE_XFER_DONE || engine_putm_stale_q)
+        $fatal(1, "stale flag leaked into the next transfer");
+      @(negedge clock);
+      dir_xfer_start_valid = 1'b0;
+      complete_xfer();
+      $display("PASS: stale PutM (line already evicted) completes without streaming");
+    end
+  endtask
+
   task automatic test_putm_malformed_beat;
     begin
       @(negedge clock);
@@ -117,6 +155,7 @@
       dir_xfer_start_ready = 1'b1;
       dir_xfer_kind = XFER_PUTM_TO_L2;
       dir_xfer_txn_id = TXN_ID_WIDTH'(7);
+      l2_lookup_hit = 1'b1;
       @(posedge clock);
       #1;
       @(negedge clock);

@@ -37,6 +37,9 @@ module DualL1MesiCluster #(
 
   // PutM data starts when the Directory grants the line-transfer slot.
   input  logic put_xfer_start [0:1],
+  // The Snoop channel currently carries an L2-victim invalidation from the
+  // shared line engine (not a Directory-context Snoop).
+  input  logic snoop_from_l2_victim [0:1],
   input  logic [31:0] put_xfer_addr [0:1],
   input  logic [TXN_ID_WIDTH-1:0] put_xfer_txn_id [0:1],
   output logic put_data_valid [0:1],
@@ -323,6 +326,9 @@ module DualL1MesiCluster #(
     logic [TXN_ID_WIDTH-1:0] replace_txn_q;
     logic [TXN_ID_WIDTH-1:0] replace_txn_counter_q;
     logic replace_protocol_error_q;
+    // The current PutM was acknowledged as stale: its line was already
+    // invalidated by an L2-victim Snoop, so there is nothing to invalidate.
+    logic replace_put_stale_q;
     logic snoop_active_q;
     logic replacement_snoop_available;
     assign monitor_replace_state[core*4 +: 4] = replace_state_q;
@@ -531,7 +537,10 @@ module DualL1MesiCluster #(
        (array_cpu_store_valid && array_store_ready));
     assign evict_grant_ready = (grant_txn_id[core] == replace_txn_q) &&
                                (grant_opcode[core] == GRANT_PUT_ACK);
-    assign grant_ready[core] = (replace_state_q == REPLACE_WAIT_ACK) ?
+    // A stale PutM is acknowledged while still waiting for its transfer.
+    assign grant_ready[core] = ((replace_state_q == REPLACE_WAIT_ACK) ||
+                                ((replace_state_q == REPLACE_WAIT_XFER) &&
+                                 evict_grant_ready)) ?
       evict_grant_ready :
       (ctrl_grant_valid ? ctrl_grant_ready :
        (secondary_grant_valid ? secondary_ctx_grant_ready : 1'b0));
@@ -606,8 +615,17 @@ module DualL1MesiCluster #(
       replacement_snoop_available = 1'b0;
       case (replace_state_q)
         REPLACE_IDLE: replacement_snoop_available = 1'b1;
+        // A PutM that has not started streaming must yield to an L2-victim
+        // invalidation of its own line. The shared line engine is busy
+        // evicting that line and is also the only engine that can run the
+        // PutM transfer, so blocking the Snoop deadlocks the subsystem. The
+        // L1 hands its data to the victim Snoop instead; its PutM becomes
+        // stale and is answered with a PutAck and no data transfer.
         REPLACE_SEND_PUT,
-        REPLACE_WAIT_XFER,
+        REPLACE_WAIT_XFER:
+          replacement_snoop_available =
+            (line_align(snoop_line_addr[core]) != replace_line_addr_q) ||
+            (snoop_from_l2_victim[core] && (replace_opcode_q == REQ_PUTM));
         REPLACE_WAIT_ACK,
         REPLACE_WAIT_COMMIT:
           replacement_snoop_available =
@@ -708,6 +726,7 @@ module DualL1MesiCluster #(
         replace_txn_q <= '0;
         replace_txn_counter_q <= '0;
         replace_protocol_error_q <= 1'b0;
+        replace_put_stale_q <= 1'b0;
         array_rd_active_q <= 1'b0;
         array_rd_owner_evict_q <= 1'b0;
         snoop_active_q <= 1'b0;
@@ -895,6 +914,12 @@ module DualL1MesiCluster #(
                 (put_xfer_addr[core] == replace_line_addr_q) &&
                 (put_xfer_txn_id[core] == replace_txn_q))
               replace_state_q <= REPLACE_READ_REQ;
+            else if (grant_valid[core] && grant_ready[core] &&
+                     evict_grant_ready) begin
+              // Stale PutM: an L2-victim Snoop already took the data.
+              replace_put_stale_q <= 1'b1;
+              replace_state_q <= REPLACE_WAIT_COMMIT;
+            end
           end
           REPLACE_READ_REQ: begin
             if (evict_line_rd_valid && evict_line_rd_ready)
@@ -916,8 +941,14 @@ module DualL1MesiCluster #(
             end
           end
           REPLACE_WAIT_COMMIT: begin
-            if (grant_commit_valid[core] && grant_commit_ready[core])
-              replace_state_q <= REPLACE_INVALIDATE;
+            if (grant_commit_valid[core] && grant_commit_ready[core]) begin
+              // A stale PutM's line is already invalid (the victim Snoop's
+              // metadata write removed it); MesiL1Array rejects a CPU
+              // metadata write to an absent line, so skip INVALIDATE.
+              replace_put_stale_q <= 1'b0;
+              replace_state_q <= replace_put_stale_q ? REPLACE_REPLAY :
+                                                       REPLACE_INVALIDATE;
+            end
           end
           REPLACE_INVALIDATE: begin
             if (array_cpu_meta_write_valid && array_cpu_meta_write_ready)

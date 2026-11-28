@@ -132,4 +132,8 @@
     grant_data_last[1] = grant_data_last_drive[1];
   end
 
+  // Block test drives no L2-victim Snoops.
+  logic snoop_from_l2_victim [0:1];
+  assign snoop_from_l2_victim[0] = 1'b0;
+  assign snoop_from_l2_victim[1] = 1'b0;
   DualL1MesiCluster dut (.*);

@@ -110,6 +110,9 @@ module CoherenceDirectoryFormal(
   always @(posedge formal_timestep)
     clock <= ~clock;
 
+  // No stale-PutM transfers in this environment (engine not modelled).
+  logic line_xfer_done_stale;
+  assign line_xfer_done_stale = 1'b0;
   DirectoryController dut (.*);
 
   always @(posedge clock) begin

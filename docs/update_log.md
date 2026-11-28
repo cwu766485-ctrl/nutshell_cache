@@ -2,6 +2,14 @@
 
 所有记录按时间倒序，简要说明变更、发现的问题和修复思路。
 
+## 2026-11-28（v1.3 覆盖率收敛中发现并修复 3 个 RTL bug）
+
+- **仓库独立。** 项目从 `open_verif_learning/workspace/nutshell_cache` 抽取为独立仓库 `nutshell_cache`（保留提交历史），按版本分支组织：`nutshell_v1.0_mesi_baseline`、`nutshell_v1.1_integration`、`nutshell_v1.3_coverage_closure`；v1.1 基线上的性能优化快照为 tag `perf-on-v1.1-snapshot-20261128`，后续移植到 v1.3 之上形成 v1.4。evidence gate 去掉了旧路径前缀（否则 `git diff` 永远为空，检查失效）。
+- **Bug 1：hit-under-miss 读越过未完成的写（CoWR 违例）。** 旁路条件只要求有一个 miss 在等 grant，没有区分读写。同一行时读到写之前的值；不同行时出现 LSU 契约禁止的 W→R 重排。现在只允许越过读 miss。由两线程 litmus 套件发现（CoWR pipelined 120 次中 14 次违例）。代价：false-sharing 分离行吞吐 0.246 → 0.198 ops/cycle。
+- **Bug 2：命中写的 refill 写错 way 导致挂死。** S 态写命中发 Upgrade 时，分配 way 取的是替换策略的 way，而不是命中 way。两核竞争 Upgrade 同一行时，输的一方先被失效，Directory 回带数据的 `GRANT_DATA_M`；L1 set 已满时，refill 目标 way 里是另一条有效行，`refill_ready` 永远为 0。改为命中请求使用命中 way。新增定向回归 `tests/coherence/test_upgrade_race_refill_way.py`（修复前挂死，修复后通过）；litmus 600 次迭代 20/20。
+- **Bug 3：L2 victim 驱逐与同一行的 L1 PutM 互相等待（死锁）。** engine 为 refill 驱逐 L2 行 X，要 snoop X 的 owner L1；该 L1 恰好正在 PutM X，替换期间拒收同一行 snoop；PutM 的传输又只能由正在等 snoop 的 engine 执行。按教科书的 Put/Inv 竞争处理（MI^A → II^A）修复：PutM 尚未开始传输（`SEND_PUT`/`WAIT_XFER`）时，L1 接收 L2-victim snoop，交出数据并失效该行；engine 发现 PutM 的行已不在 L2 时判定为过期，不发 `put_xfer_start`、不读数据，done 带 `stale` 标志；Directory 跳过 COMMIT 只回 PutAck，PutM 被接收时目录已为 I 也按过期处理（S/U 下非 owner 的 PutM 仍报错码 7）；L1 在 `WAIT_XFER` 收到 PutAck 后跳过 `INVALIDATE`。dense-set 压力（9 行同一 L2 set）50 seed × 400 次操作：修复前 4 个 seed 挂死，修复后 50/50；`coherence_dense_set_stress` 提高到该规模。
+- 三个 bug 在 codex Round 6 快照 `2184711` 上同样存在，原有回归规模（20 seed × 200 次操作、litmus 120 次）抓不到。
+
 ## 2026-11-19
 
 - **完成当前快照的 AXI 与两入口 MSHR 收尾回归。** 完整 AXI Wrapper 两个目标均构建到 100%，导入检查通过；`coherence_nonblocking_l1_mshr` 7/7、`coherence_hit_under_miss` 子系统 2/2 与 AXI Top 3/3、`tests/full_system` 77 passed/1 skipped。首个系统验收中，同核两条不同 Set 请求在 cycle 3/7 到达 Directory，Txn ID 为 0/1，首个 CPU response cycle 221 才有效。双核四 Miss 的分层峰值分别为 L1 context 4（每核 2）、Directory 4、Refill MSHR 4、AXI R outstanding 4，48/48 R/refill beat 关联检查通过。补充 Owner Snoop 与两笔活动 Miss 并行用例并通过。Replacement PutM 与活动 Miss 同时发生仍被 admission gate 串行化，留待为 replacement 建立事务上下文后处理。MSHR RTL/DV/文档范围已提交为 `25d2350`；回归是在提交前的同一代码快照、其余工作仍有未提交修改时本地运行，未有远端 CI 签核。详细范围见 `docs/dv/v1.3_nonblocking_l1_validation.md`。

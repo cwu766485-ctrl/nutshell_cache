@@ -72,6 +72,10 @@ module SharedLineEngine #(
   input logic [1:0] victim_targets_after_current,
   input logic victim_owner_retired_before_snoop,
   output logic [4:0] engine_state_q,
+  // A PutM transfer is stale when the line has already been evicted from
+  // L2 (the owner gave its data to an L2-victim snoop first). Valid with
+  // ENGINE_XFER_DONE; see DirectoryController DIR_WAIT_XFER.
+  output logic engine_putm_stale_q,
   output logic [31:0] engine_addr_q,
   output logic [TXN_ID_WIDTH-1:0] engine_txn_q,
   output logic [MSHR_ID_WIDTH-1:0] engine_context_q,
@@ -112,6 +116,7 @@ module SharedLineEngine #(
   always_ff @(posedge clock) begin
     if (reset) begin
       engine_state_q <= ENGINE_IDLE;
+      engine_putm_stale_q <= 1'b0;
       engine_addr_q <= '0;
       engine_txn_q <= '0;
       engine_context_q <= '0;
@@ -148,6 +153,7 @@ module SharedLineEngine #(
             engine_txn_q <= dir_xfer_txn_id;
             engine_context_q <= dir_xfer_context_id;
             mem_expected_beat_q <= '0;
+            engine_putm_stale_q <= 1'b0;
             if (dir_xfer_kind == XFER_L2_REFILL) begin
               if (l2_lookup_hit)
                 engine_state_q <= ENGINE_XFER_DONE;
@@ -187,7 +193,17 @@ module SharedLineEngine #(
                 engine_state_q <= ENGINE_MEM_REQ;
             end else if (dir_xfer_kind == XFER_PUTM_TO_L2) begin
               engine_src_q <= dir_xfer_src;
-              engine_state_q <= ENGINE_PUTM_STREAM;
+              // Inclusive L2: an accepted PutM line is resident unless an
+              // L2-victim eviction already took the owner's data. While the
+              // Put context is active no other context can re-insert the
+              // line (same-line requests are serialized), so a miss here
+              // means the PutM is stale: no data is streamed.
+              if (l2_lookup_hit) begin
+                engine_state_q <= ENGINE_PUTM_STREAM;
+              end else begin
+                engine_putm_stale_q <= 1'b1;
+                engine_state_q <= ENGINE_XFER_DONE;
+              end
             end else begin
               memory_adapter_protocol_error <= 1'b1;
               engine_state_q <= ENGINE_ERROR;

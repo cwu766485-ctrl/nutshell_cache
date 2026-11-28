@@ -81,7 +81,7 @@ module CoherenceDirectoryProgressFormal;
     .line_xfer_txn_id(line_xfer_txn_id),
     .line_xfer_done_valid(line_xfer_done_valid),
     .line_xfer_done_ready(line_xfer_done_ready),
-    .line_xfer_done_txn_id(4'd3),
+    .line_xfer_done_txn_id(4'd3), .line_xfer_done_stale(1'b0),
     .grant_valid(grant_valid), .grant_ready(1'b1),
     .grant_dst_id(grant_dst_id), .grant_opcode(grant_opcode),
     .grant_has_data(grant_has_data), .grant_line_addr(grant_line_addr),

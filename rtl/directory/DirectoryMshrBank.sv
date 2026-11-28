@@ -49,6 +49,8 @@ module DirectoryMshrBank #(
   input logic line_xfer_done_valid,
   output logic line_xfer_done_ready,
   input logic [MSHR_ID_WIDTH-1:0] line_xfer_done_context_id,
+  // With the done handshake: the PutM was stale (line already evicted).
+  input logic line_xfer_done_stale,
 
   output logic grant_valid,
   input logic grant_ready,
@@ -406,6 +408,7 @@ module DirectoryMshrBank #(
       .line_xfer_done_valid(done_valid_ctx[c]),
       .line_xfer_done_ready(xfer_done_ready_ctx[c]),
       .line_xfer_done_txn_id(txn_id_q[c]),
+      .line_xfer_done_stale(line_xfer_done_stale),
       .grant_valid(grant_valid_ctx[c]), .grant_ready(grant_ready_ctx[c]),
       .grant_dst_id(grant_dst_ctx[c]), .grant_opcode(grant_opcode_ctx[c]),
       .grant_has_data(grant_has_data_ctx[c]), .grant_line_addr(grant_addr_ctx[c]),

@@ -360,8 +360,8 @@ coherence_dense_set_stress:
 	  $(MAKE) coherence_python_build; \
 	fi
 	@mkdir -p reports/coherence/dense_l2_stress
-	@python3 -c 'import json; json.dump({"seed_count":20,"operations_per_seed":200,"seeds":[0x5eed]+[0xa0000000+i*0x9e3779b9 for i in range(19)],"address_pool":"nine random read/write lines in one 8-way L2 set; dual-core pairs and memory backpressure enabled","expected_behavior":"at most one active Directory context per L2 set; four contexts remain available across distinct sets"}, open("reports/coherence/dense_l2_stress/config.json", "w"), indent=2)'
-	@source $(ENV_SCRIPT); COHERENCE_STRESS_SEED_COUNT=20 COHERENCE_STRESS_OPERATIONS=200 \
+	@python3 -c 'import json; json.dump({"seed_count":50,"operations_per_seed":400,"seeds":[0x5eed]+[0xa0000000+i*0x9e3779b9 for i in range(49)],"address_pool":"nine random read/write lines in one 8-way L2 set; dual-core pairs and memory backpressure enabled","expected_behavior":"at most one active Directory context per L2 set; four contexts remain available across distinct sets; an L2-victim eviction racing the owner L1 PutM of the same line completes (stale PutM) instead of deadlocking (seeds 7993226098, 26574276481, 106207349551, 127442835703 hung before the fix)"}, open("reports/coherence/dense_l2_stress/config.json", "w"), indent=2)'
+	@source $(ENV_SCRIPT); COHERENCE_STRESS_SEED_COUNT=50 COHERENCE_STRESS_OPERATIONS=400 \
 	 COHERENCE_DENSE_L2_SET_STRESS=1 \
 	 COHERENCE_COVERAGE_PATH=benchmarks/results/coherence_python_dense_l2_set_coverage.json \
 	 PYTHONPATH=.tooling:.:./dv:./tests python3 -m pytest -sv \

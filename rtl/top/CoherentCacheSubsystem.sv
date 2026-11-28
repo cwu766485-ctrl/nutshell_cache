@@ -308,6 +308,9 @@ module CoherentCacheSubsystem #(
   logic victim_snoop_target_q, victim_snoop_data_expected_q;
   logic victim_snoop_data_complete_q, victim_dirty_q;
   logic victim_owner_retired_before_snoop;
+  logic engine_putm_stale_q;
+  logic dir_xfer_done_stale;
+  logic snoop_from_l2_victim_core [0:1];
 
   logic [31:0] l2_lookup_addr;
   logic l2_lookup_hit;
@@ -446,6 +449,12 @@ module CoherentCacheSubsystem #(
   assign victim_snoop_active =
     (engine_state_q == ENGINE_VICTIM_SNOOP_SEND) ||
     (engine_state_q == ENGINE_VICTIM_SNOOP_WAIT);
+  // Tell each L1 when its Snoop channel carries an L2-victim invalidation
+  // (not a Directory-context Snoop); see DualL1MesiCluster.
+  assign snoop_from_l2_victim_core[0] = victim_snoop_active &&
+                                        (victim_snoop_target_q == 1'b0);
+  assign snoop_from_l2_victim_core[1] = victim_snoop_active &&
+                                        (victim_snoop_target_q == 1'b1);
   assign victim_snoop_data_to_l2 =
     (engine_state_q == ENGINE_VICTIM_SNOOP_WAIT) &&
     victim_snoop_data_expected_q;
@@ -666,8 +675,11 @@ module CoherentCacheSubsystem #(
   always_comb begin : route_put_xfer_start
     put_xfer_start_core[0] = 1'b0;
     put_xfer_start_core[1] = 1'b0;
+    // A stale PutM (line already evicted from L2) streams no data, so the
+    // owner L1 is not told to start; it receives the PutAck instead. The L2
+    // lookup addresses dir_xfer_addr while an idle engine sees a transfer.
     if (dir_xfer_start_valid && dir_xfer_start_ready &&
-        (dir_xfer_kind == XFER_PUTM_TO_L2))
+        (dir_xfer_kind == XFER_PUTM_TO_L2) && l2_lookup_hit)
       put_xfer_start_core[dir_xfer_src] = 1'b1;
   end
 
@@ -781,6 +793,8 @@ module CoherentCacheSubsystem #(
     dir_xfer_done_valid = (engine_state_q == ENGINE_XFER_DONE) ||
                           ((engine_state_q != ENGINE_XFER_DONE) &&
                            mem_mshr_done_found);
+    dir_xfer_done_stale = (engine_state_q == ENGINE_XFER_DONE) &&
+                          engine_putm_stale_q;
     dir_xfer_done_context_id = (engine_state_q == ENGINE_XFER_DONE) ?
                                engine_context_q :
                                mem_mshr_done_context;
@@ -894,6 +908,7 @@ module CoherentCacheSubsystem #(
     .dir_req_opcode(cluster_dir_req_opcode),
     .dir_req_line_addr(cluster_dir_req_addr), .dir_req_txn_id(cluster_dir_req_txn_id),
     .put_xfer_start(put_xfer_start_core),
+    .snoop_from_l2_victim(snoop_from_l2_victim_core),
     .put_xfer_addr(put_xfer_addr_core),
     .put_xfer_txn_id(put_xfer_txn_id_core),
     .put_data_valid(put_data_valid_core),
@@ -967,6 +982,7 @@ module CoherentCacheSubsystem #(
     .line_xfer_done_valid(dir_xfer_done_valid),
     .line_xfer_done_ready(dir_xfer_done_ready),
     .line_xfer_done_context_id(dir_xfer_done_context_id),
+    .line_xfer_done_stale(dir_xfer_done_stale),
     .grant_valid(dir_grant_valid), .grant_ready(dir_grant_ready),
     .grant_dst_id(dir_grant_dst), .grant_opcode(dir_grant_opcode),
     .grant_has_data(dir_grant_has_data), .grant_line_addr(dir_grant_addr),
@@ -1143,7 +1159,8 @@ module CoherentCacheSubsystem #(
     .victim_snoop_rsp_fire(victim_snoop_rsp_fire),
     .victim_targets_after_current(victim_targets_after_current),
     .victim_owner_retired_before_snoop(victim_owner_retired_before_snoop),
-    .engine_state_q(engine_state_bus), .engine_addr_q(engine_addr_q),
+    .engine_state_q(engine_state_bus), .engine_putm_stale_q(engine_putm_stale_q),
+    .engine_addr_q(engine_addr_q),
     .engine_txn_q(engine_txn_q), .engine_context_q(engine_context_q),
     .engine_src_q(engine_src_q), .mem_expected_beat_q(mem_expected_beat_q),
     .victim_expected_beat_q(victim_expected_beat_q), .victim_addr_q(victim_addr_q),

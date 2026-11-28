@@ -39,4 +39,7 @@
   logic snoop_data_to_l2, protocol_error;
   logic [3:0] protocol_error_code;
 
+  // No stale-PutM transfers in this environment (engine not modelled).
+  logic line_xfer_done_stale;
+  assign line_xfer_done_stale = 1'b0;
   DirectoryController dut (.*);
