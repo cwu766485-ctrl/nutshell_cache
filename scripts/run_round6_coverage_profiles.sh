@@ -30,6 +30,8 @@ run_profile seed_5EEDC0DE +seed=5EEDC0DE
 run_profile seed_DEADBEEF +seed=DEADBEEF
 run_profile seed_2468ACE0 +seed=2468ACE0
 run_profile legal_branch_closure +r6_legal_branch_closure
+run_profile legal_mshr_store_overlap +r6_write_mshr_overlap
+run_profile legal_same_line_miss_overlap +r6_same_line_miss_overlap
 # External reset is a legal input; the reset sweeps belong to the legal set
 # (see dv/blocks/coherent_cache_subsystem/testplan.md, reset transition audit).
 run_profile legal_reset_directory +r6_reset_directory
@@ -39,7 +41,9 @@ run_profile legal_reset_snoop +r6_reset_snoop
 # Keep protocol fault datasets separate from normal legal traffic. Faults are
 # injected only at child module input payload ports, never Ready or state.
 run_profile fault_error_matrix +r6_error_matrix
+run_profile fault_invalid_snoop +invalid_snoop_fault_only
 run_profile fault_engine_protocol +r6_engine_protocol_faults
 run_profile fault_directory_protocol +r6_directory_protocol_faults
 run_profile fault_engine_guard +r6_engine_guard_faults
 run_profile fault_array_boundary +r6_array_boundary_faults
+run_profile fault_snoop_boundary +r6_snoop_boundary_faults

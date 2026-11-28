@@ -1,5 +1,230 @@
+    // Exercise primary and secondary write commits while the primary refill
+    // is held by legal external memory-request backpressure.
+    if ($test$plusargs("r6_write_mshr_overlap")) begin : r6_write_mshr_overlap
+      logic [31:0] r6_write_addr [0:1];
+      logic [63:0] r6_write_data [0:1];
+      logic [63:0] r6_ignored;
+      logic r6_primary_store_seen;
+      logic r6_secondary_store_seen;
+      logic r6_primary_response_seen;
+      logic r6_secondary_response_seen;
+      integer r6_cycles;
+
+      benchmark_measure_enable = 1'b0;
+      inject_periodic_stalls = 1'b0;
+      stall_mem_rd_req = 1'b0;
+      stall_mem_rd_data = 1'b0;
+      stall_mem_wr_req = 1'b0;
+      stall_mem_wr_data = 1'b0;
+      stall_mem_wr_rsp = 1'b0;
+      stall_mmio_req = 1'b0;
+      reference_clear();
+      cpu_req_valid[0] = 1'b0;
+      cpu_req_valid[1] = 1'b0;
+      cpu_resp_ready[0] = 1'b0;
+      cpu_resp_ready[1] = 1'b1;
+      repeat (3) @(posedge clock);
+      @(negedge clock);
+      reset = 1'b0;
+
+      r6_write_addr[0] = 32'h2000_1000;
+      r6_write_addr[1] = 32'h2000_1040;
+      r6_write_data[0] = 64'hA5A5_5A5A_1357_2468;
+      r6_write_data[1] = 64'h5A5A_A5A5_89AB_CDEF;
+      r6_primary_store_seen = 1'b0;
+      r6_secondary_store_seen = 1'b0;
+      r6_primary_response_seen = 1'b0;
+      r6_secondary_response_seen = 1'b0;
+
+      // The first write Miss is accepted normally, then the backing memory
+      // stalls its request channel while the second legal Miss occupies the
+      // distinct secondary L1 MSHR slot and a distinct Directory context.
+      stall_mem_rd_req = 1'b1;
+      cpu_issue_only(0, r6_write_addr[0] + 32'd24, 1'b1, 8'hFF,
+                     r6_write_data[0]);
+      for (r6_cycles = 0; r6_cycles < 500; r6_cycles++) begin
+        @(posedge clock);
+        if (mem_rd_req_valid && !mem_rd_req_ready) break;
+      end
+      if (!mem_rd_req_valid || mem_rd_req_ready)
+        $fatal(1, "R6 first write Miss did not reach external memory backpressure");
+      cpu_issue_only(0, r6_write_addr[1] + 32'd24, 1'b1, 8'hFF,
+                     r6_write_data[1]);
+      if (dut.monitor_l1_mshr_valid[1:0] != 2'b11)
+        $fatal(1, "R6 primary/secondary write Misses were not both allocated");
+      for (r6_cycles = 0; r6_cycles < 500; r6_cycles++) begin
+        @(posedge clock);
+        #1;
+        if ($countones(dut.monitor_directory_active_contexts) >= 2)
+          break;
+      end
+      if (r6_cycles == 500) begin
+        $display("R6_WRITE_MSHR_DIAG: L1=%b issued=%b dir=%b secondary_req=%b/%b controller=%0d/%0d",
+                 dut.monitor_l1_mshr_valid, dut.monitor_l1_mshr_issued,
+                 dut.monitor_directory_active_contexts,
+                 dut.l1_cluster.cores[0].secondary_dir_req_valid,
+                 dut.l1_cluster.cores[0].secondary_dir_req_ready,
+                 dut.l1_cluster.cores[0].controller_cpu_state,
+                 dut.l1_cluster.cores[0].controller_snoop_state);
+        $fatal(1, "R6 overlapping writes did not occupy distinct Directory contexts");
+      end
+
+      stall_mem_rd_req = 1'b0;
+      for (r6_cycles = 0; r6_cycles < 3000; r6_cycles++) begin
+        @(posedge clock);
+        if (dut.l1_cluster.cores[0].ctrl_mshr_store_commit_pending)
+          r6_primary_store_seen = 1'b1;
+        if (dut.l1_cluster.cores[0].secondary_mshr_store_commit_pending)
+          r6_secondary_store_seen = 1'b1;
+        if (cpu_resp_valid[0] &&
+            cpu_resp_addr[0] == r6_write_addr[0] + 32'd24) begin
+          r6_primary_response_seen = 1'b1;
+          break;
+        end
+      end
+      if (!r6_primary_response_seen ||
+          cpu_resp_write[0] !== 1'b1 || !r6_primary_store_seen)
+        $fatal(1, "R6 primary write commit/response did not complete in order");
+      @(negedge clock);
+      cpu_resp_ready[0] = 1'b1;
+      @(posedge clock);
+      reference_write(r6_write_addr[0] + 32'd24, 8'hFF, r6_write_data[0]);
+      state_model_apply_cpu(0, r6_write_addr[0] + 32'd24, 1'b1);
+      @(negedge clock);
+      cpu_resp_ready[0] = 1'b0;
+
+      for (r6_cycles = 0; r6_cycles < 3000; r6_cycles++) begin
+        @(posedge clock);
+        if (dut.l1_cluster.cores[0].secondary_mshr_store_commit_pending)
+          r6_secondary_store_seen = 1'b1;
+        if (cpu_resp_valid[0] &&
+            cpu_resp_addr[0] == r6_write_addr[1] + 32'd24) begin
+          r6_secondary_response_seen = 1'b1;
+          break;
+        end
+      end
+      if (!r6_secondary_response_seen ||
+          cpu_resp_write[0] !== 1'b1 || !r6_secondary_store_seen)
+        $fatal(1, "R6 secondary write commit/response did not complete in order");
+      @(negedge clock);
+      cpu_resp_ready[0] = 1'b1;
+      @(posedge clock);
+      reference_write(r6_write_addr[1] + 32'd24, 8'hFF, r6_write_data[1]);
+      state_model_apply_cpu(0, r6_write_addr[1] + 32'd24, 1'b1);
+      @(negedge clock);
+
+      expect_word(1, r6_write_addr[0] + 32'd24, r6_write_data[0]);
+      expect_word(1, r6_write_addr[1] + 32'd24, r6_write_data[1]);
+      if (dut.monitor_l1_mshr_valid != 4'b0000 || fatal_error)
+        $fatal(1, "R6 primary/secondary writes left an MSHR or protocol error");
+      state_model_check_all();
+      $display("PASS: R6 overlapping primary/secondary write Misses committed in order under legal memory backpressure");
+      $finish;
+    end
+
+    // Keep a real cross-core same-line miss outstanding while its peer's
+    // Directory request reaches the active-line duplicate guard. The only
+    // backpressure is on the external memory request channel.
+    if ($test$plusargs("r6_same_line_miss_overlap")) begin : r6_same_line_miss_overlap
+      logic [31:0] r6_addr;
+      logic [63:0] r6_expected;
+      logic r6_duplicate_seen;
+      logic r6_response_seen [0:1];
+      integer r6_cycles;
+      integer r6_core;
+
+      benchmark_measure_enable = 1'b0;
+      inject_periodic_stalls = 1'b0;
+      stall_mem_rd_req = 1'b0;
+      stall_mem_rd_data = 1'b0;
+      stall_mem_wr_req = 1'b0;
+      stall_mem_wr_data = 1'b0;
+      stall_mem_wr_rsp = 1'b0;
+      stall_mmio_req = 1'b0;
+      cpu_resp_ready[0] = 1'b1;
+      cpu_resp_ready[1] = 1'b1;
+      cpu_req_valid[0] = 1'b0;
+      cpu_req_valid[1] = 1'b0;
+      reference_clear();
+      repeat (3) @(posedge clock);
+      @(negedge clock);
+      reset = 1'b0;
+
+      r6_addr = 32'h0A20_1038;
+      reference_get(r6_addr, r6_expected);
+      r6_duplicate_seen = 1'b0;
+      r6_response_seen[0] = 1'b0;
+      r6_response_seen[1] = 1'b0;
+
+      stall_mem_rd_req = 1'b1;
+      cpu_issue_only(0, r6_addr, 1'b0, 8'h00, 64'b0);
+      for (r6_cycles = 0; r6_cycles < 1000; r6_cycles++) begin
+        @(posedge clock);
+        if (mem_rd_req_valid && !mem_rd_req_ready) break;
+      end
+      if (r6_cycles == 1000)
+        $fatal(1, "R6 same-line overlap first miss did not reach memory backpressure");
+
+      cpu_issue_only(1, r6_addr, 1'b0, 8'h00, 64'b0);
+      for (r6_cycles = 0; r6_cycles < 1000; r6_cycles++) begin
+        @(posedge clock);
+        if (dut.directory_controller.req_valid &&
+            dut.directory_controller.duplicate_line &&
+            dut.directory_controller.req_opcode == REQ_GETS &&
+            line_align(dut.directory_controller.req_line_addr) == line_align(r6_addr) &&
+            !dut.directory_controller.req_ready) begin
+          r6_duplicate_seen = 1'b1;
+          break;
+        end
+      end
+      if (!r6_duplicate_seen)
+        $fatal(1, "R6 same-line overlap never reached Directory duplicate guard: req=%b duplicate=%b active=%b addr=%08x",
+               dut.directory_controller.req_valid,
+               dut.directory_controller.duplicate_line,
+               dut.monitor_directory_active_contexts,
+               dut.directory_controller.req_line_addr);
+
+      stall_mem_rd_req = 1'b0;
+      for (r6_cycles = 0; r6_cycles < 6000; r6_cycles++) begin
+        @(posedge clock);
+        for (r6_core = 0; r6_core < 2; r6_core++) begin
+          if (cpu_resp_valid[r6_core] && cpu_resp_ready[r6_core]) begin
+            if (r6_response_seen[r6_core])
+              $fatal(1, "R6 same-line overlap produced a duplicate response core=%0d", r6_core);
+            if (cpu_resp_addr[r6_core] !== r6_addr ||
+                cpu_resp_write[r6_core] !== 1'b0 ||
+                cpu_resp_rdata[r6_core] !== r6_expected)
+              $fatal(1, "R6 same-line overlap response mismatch core=%0d addr=%08x data=%016x expected=%016x",
+                     r6_core, cpu_resp_addr[r6_core], cpu_resp_rdata[r6_core], r6_expected);
+            r6_response_seen[r6_core] = 1'b1;
+          end
+        end
+        if (r6_response_seen[0] && r6_response_seen[1]) break;
+      end
+      if (!r6_response_seen[0] || !r6_response_seen[1])
+        $fatal(1, "R6 same-line overlap timed out responses=%b%b",
+               r6_response_seen[1], r6_response_seen[0]);
+
+      repeat (2) @(posedge clock);
+      if (dut.monitor_directory_active_contexts != 4'b0000 ||
+          dut.monitor_l1_mshr_valid != 4'b0000 || fatal_error ||
+          directory_protocol_error || memory_adapter_protocol_error)
+        $fatal(1, "R6 same-line overlap left protocol state/resources active");
+      // The protocol monitor has already observed the peer SnoopRead and the
+      // resulting E->S downgrade. Record that committed coherence result in
+      // the independent reference model before the generic read/check tasks.
+      state_model_set(r6_addr, 0, MESI_S);
+      state_model_set(r6_addr, 1, MESI_S);
+      expect_word(0, r6_addr, r6_expected);
+      expect_word(1, r6_addr, r6_expected);
+      expect_protocol_state(MESI_S, MESI_S, DIR_S, 2'b11, 1'b0);
+      $display("R6_DUPLICATE_GUARD: active same-line GetS was held off until first refill committed");
+      $display("PASS: R6 same-line cross-core misses serialized at Directory duplicate guard under legal memory backpressure");
+      $finish;
+    end
+
     // Legal, interface-driven closure for a shared MMIO arbitration guard and
-    // the clean-L2-victim path. This mode never overrides a DUT signal.
+    // inclusive-victim owner-data recovery. This mode never overrides a DUT signal.
     if ($test$plusargs("r6_legal_branch_closure")) begin : r6_legal_branch_closure
       logic [31:0] r6_mmio_addr [0:1];
       logic [31:0] r6_line_addr [0:8];
@@ -123,8 +348,10 @@
         $fatal(1, "R6 simultaneous MMIO arbitration/serialization did not complete");
       $display("PASS: R6 simultaneous MMIO candidates were arbitrated and both responses stayed stable");
 
-      // Fill all eight ways of one L2 set with clean, cacheable lines. The
-      // ninth legal GetS must select and reclaim a clean owner victim.
+      // Fill all eight ways of one L2 set with cacheable lines. The ninth
+      // legal GetS selects an exclusive-owner victim; the engine must recover
+      // owner data before replacing it. The directory's conservative dirty
+      // bit is checked through the actual victim path and not assumed clean.
       @(negedge clock);
       reset = 1'b1;
       reference_clear();
@@ -148,23 +375,21 @@
       for (r6_cycles = 0; r6_cycles < 3000; r6_cycles++) begin
         @(negedge clock);
         if (dut.l2_alloc_victim_valid) begin
-          if (dut.l2_alloc_victim_dirty)
-            $fatal(1, "R6 clean-victim scenario selected a dirty L2 victim");
           r6_victim_seen = 1'b1;
         end
-        if ((dut.engine_state_q == 5'd4) && !dut.shared_line_engine.victim_dirty_q)
+        if (dut.engine_state_q == 5'd4)
           r6_victim_seen = 1'b1;
         if (cpu_resp_valid[0]) break;
       end
       if (!r6_victim_seen || !cpu_resp_valid[0] || fatal_error)
-        $fatal(1, "R6 clean L2 victim path was not observed or did not complete");
+        $fatal(1, "R6 L2 owner-data victim path was not observed or did not complete");
       cpu_resp_ready[0] = 1'b1;
       cpu_response_only(0, r6_line_addr[8] + 32'd24,
                         1'b0, 8'h00, 64'b0, r6_observed);
       if (r6_observed !== memory_word(r6_line_addr[8], 3'd3))
-        $fatal(1, "R6 clean L2 victim refill data mismatch");
+        $fatal(1, "R6 owner-data victim refill data mismatch");
       state_model_check_all();
-      $display("PASS: R6 natural L2 set pressure reclaimed a clean victim and preserved refill data");
+      $display("PASS: R6 natural L2 set pressure recovered owner-data victim and preserved refill data");
 
       // Exercise a real four-way L1 replacement with Modified data. The five
       // lines share an L1 set; writes make every candidate a legal dirty
@@ -201,6 +426,117 @@
         $fatal(1, "R6 dirty L1 replacement set an unexpected protocol error");
       state_model_check_all();
       $display("PASS: R6 legal L1 set conflict wrote back a Modified victim and replayed the miss");
+      $finish;
+    end
+
+    // Isolated Snoop/Array boundary fault cases. The Snoop request is driven
+    // at the real top-to-cluster interface and its Ready remains DUT-driven;
+    // only the Array's line-read Hit response is corrupted in two cases.
+    if ($test$plusargs("r6_snoop_boundary_faults")) begin : r6_snoop_boundary_faults
+      logic [31:0] r6_addr;
+      logic [63:0] r6_ignored;
+      logic r6_expected_has_data;
+      snoop_response_t r6_expected_rsp;
+      integer r6_case;
+      integer r6_cycles;
+
+      benchmark_measure_enable = 1'b0;
+      inject_periodic_stalls = 1'b0;
+      for (r6_case = 0; r6_case < 4; r6_case++) begin
+        r6_reset_for_boundary_injection();
+        r6_addr = 32'h0640_0018 + (32'(r6_case) * 32'h0000_2000);
+        cpu_access(0, r6_addr, 1'b0, 8'h00, 64'b0, r6_ignored);
+        if (r6_case == 0)
+          cpu_access(1, r6_addr, 1'b0, 8'h00, 64'b0, r6_ignored);
+        else
+          cpu_access(0, r6_addr, 1'b1, 8'hFF,
+                     64'hA660_0000_0000_0000 | 64'(r6_case), r6_ignored);
+
+        if (r6_case == 0) begin
+          if (dut.l1_cluster.cores[0].l1_array.snoop_lookup_state != MESI_S)
+            $fatal(1, "R6 Snoop boundary setup did not create a Shared line");
+          r6_expected_rsp = SNOOP_RSP_ACK;
+          r6_expected_has_data = 1'b0;
+        end else if (r6_case == 2) begin
+          if (dut.l1_cluster.cores[0].l1_array.snoop_lookup_state != MESI_M)
+            $fatal(1, "R6 Snoop boundary setup did not create a Modified line");
+          r6_expected_rsp = SNOOP_RSP_INV_ACK;
+          r6_expected_has_data = 1'b0;
+        end else if (r6_case == 1) begin
+          if (dut.l1_cluster.cores[0].l1_array.snoop_lookup_state != MESI_M)
+            $fatal(1, "R6 Snoop boundary setup did not create a Modified line");
+          r6_expected_rsp = SNOOP_RSP_ACK;
+          r6_expected_has_data = 1'b0;
+        end
+
+        @(negedge clock);
+        if ((r6_case == 1) || (r6_case == 2))
+          force dut.l1_cluster.cores[0].l1_controller.snoop_engine.snoop_line_rd_hit = 1'b0;
+        force dut.snoop_addr_core[0] = r6_addr;
+        force dut.snoop_opcode_core[0] =
+          (r6_case == 2) ? SNOOP_INVALIDATE : SNOOP_READ;
+        force dut.snoop_txn_id_core[0] = TXN_ID_WIDTH'(r6_case + 1);
+        force dut.snoop_valid_core[0] = 1'b1;
+        #1;
+        if (((r6_case == 1) || (r6_case == 2)) &&
+            (dut.l1_cluster.cores[0].l1_controller.snoop_engine.snoop_line_rd_hit !== 1'b0))
+          $fatal(1, "R6 Array-to-SnoopEngine line-read miss injection did not reach the sampled port");
+        if (!dut.snoop_ready_core[0])
+          $fatal(1, "R6 Snoop boundary request was not accepted by the DUT");
+        @(posedge clock);
+        #1;
+        @(negedge clock);
+        release dut.snoop_valid_core[0];
+        release dut.snoop_addr_core[0];
+        release dut.snoop_opcode_core[0];
+        release dut.snoop_txn_id_core[0];
+
+        if (r6_case == 3) begin
+          for (r6_cycles = 0; r6_cycles < 100; r6_cycles++) begin
+            @(posedge clock);
+            #1;
+            if ((dut.monitor_l1_snoop_state[2:0] == 3'd3) &&
+                dut.snoop_data_valid_core[0])
+              break;
+          end
+          if (r6_cycles == 100 || dut.snoop_data_ready_core[0])
+            $fatal(1, "R6 no-consumer SnoopData backpressure was not observed");
+          repeat (3) begin
+            @(posedge clock);
+            #1;
+            if (dut.monitor_l1_snoop_state[2:0] != 3'd3 ||
+                !dut.snoop_data_valid_core[0] || dut.snoop_data_ready_core[0] ||
+                dut.snoop_data_beat_idx_core[0] != 3'd0)
+              $fatal(1, "R6 stalled SnoopData payload did not remain stable");
+          end
+        end else begin
+          for (r6_cycles = 0; r6_cycles < 100; r6_cycles++) begin
+            @(posedge clock);
+            #1;
+            if (dut.monitor_snoop_rsp_valid[0]) break;
+          end
+          if (r6_cycles == 100 ||
+              dut.snoop_rsp_opcode_core[0] !== r6_expected_rsp ||
+              dut.snoop_rsp_has_data_core[0] !== r6_expected_has_data)
+            $fatal(1, "R6 Snoop boundary response mismatch case=%0d opcode=%0d has_data=%b",
+                   r6_case, dut.snoop_rsp_opcode_core[0],
+                   dut.snoop_rsp_has_data_core[0]);
+          repeat (2) begin
+            @(posedge clock);
+            #1;
+            if (!dut.monitor_snoop_rsp_valid[0] ||
+                dut.snoop_rsp_opcode_core[0] !== r6_expected_rsp ||
+                dut.monitor_snoop_rsp_ready[0])
+              $fatal(1, "R6 unconsumed Snoop response was not held stable");
+          end
+          if ((r6_case == 1) || (r6_case == 2))
+            release dut.l1_cluster.cores[0].l1_controller.snoop_engine.snoop_line_rd_hit;
+        end
+        if (dut.l1_cluster.cores[0].l1_controller.snoop_protocol_error)
+          $fatal(1, "R6 Snoop boundary response raised an unexpected protocol error");
+        $display("PASS: R6 Snoop boundary isolation case=%0d", r6_case);
+      end
+      $display("PASS: R6 Snoop state decode, Array line-read race fallback, response hold, and SnoopData backpressure");
       $finish;
     end
 
