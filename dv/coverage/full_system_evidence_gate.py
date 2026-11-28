@@ -13,22 +13,22 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "reports/full_system"
 PLAN = ROOT / "dv/coverage/full_system_coverage_plan.json"
 SOURCE_PATHS = (
-    "workspace/nutshell_cache/rtl",
-    "workspace/nutshell_cache/dv",
-    "workspace/nutshell_cache/tests",
-    "workspace/nutshell_cache/Makefile",
-    "workspace/nutshell_cache/scripts",
-    "workspace/nutshell_cache/pytest.ini",
-    "workspace/nutshell_cache/rtl/Coherence.files.f",
-    "workspace/nutshell_cache/rtl/Cache.files.f",
-    "workspace/nutshell_cache/dv/coverage/full_system_coverage_plan.json",
+    "rtl",
+    "dv",
+    "tests",
+    "Makefile",
+    "scripts",
+    "pytest.ini",
+    "rtl/Coherence.files.f",
+    "rtl/Cache.files.f",
+    "dv/coverage/full_system_coverage_plan.json",
     ".github/workflows",
 )
 # This file contains human-reviewed release decisions, not inputs to the RTL/DV
 # run. The raw RTL coverage source fingerprint intentionally excludes it so
 # that adding review records does not make the evidence self-referential.
 REVIEW_EVIDENCE_PATHS = {
-    "workspace/nutshell_cache/dv/coverage/rtl_release_decisions.json",
+    "dv/coverage/rtl_release_decisions.json",
 }
 
 

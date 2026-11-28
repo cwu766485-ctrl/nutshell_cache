@@ -344,8 +344,8 @@ def test_checked_cross_negative_evidence_is_rejected(mutation, message):
 
 def test_source_snapshot_ignores_review_ledger_but_rejects_rtl_changes(tmp_path):
     repo = tmp_path / "repo"
-    ledger = repo / "workspace/nutshell_cache/dv/coverage/rtl_release_decisions.json"
-    rtl = repo / "workspace/nutshell_cache/rtl/Block.sv"
+    ledger = repo / "dv/coverage/rtl_release_decisions.json"
+    rtl = repo / "rtl/Block.sv"
     ledger.parent.mkdir(parents=True)
     rtl.parent.mkdir(parents=True)
     ledger.write_text("{}\n", encoding="utf-8")
@@ -365,12 +365,12 @@ def test_source_snapshot_ignores_review_ledger_but_rejects_rtl_changes(tmp_path)
     ledger.write_text('{"reviewed": true}\n', encoding="utf-8")
     _verify_source_snapshot(
         repo, source_sha,
-        source_paths=("workspace/nutshell_cache/dv", "workspace/nutshell_cache/rtl"),
+        source_paths=("dv", "rtl"),
     )
 
     rtl.write_text("module Block; wire changed; endmodule\n", encoding="utf-8")
     with pytest.raises(ValueError, match="tested source differs"):
         _verify_source_snapshot(
             repo, source_sha,
-            source_paths=("workspace/nutshell_cache/dv", "workspace/nutshell_cache/rtl"),
+            source_paths=("dv", "rtl"),
         )
