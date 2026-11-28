@@ -267,6 +267,7 @@ module DualL1MesiCluster #(
     logic [TXN_ID_WIDTH-1:0] hit_next_txn_id;
     logic [TXN_ID_WIDTH-1:0] hit_next_txn_id_safe;
     logic hit_under_miss_ready;
+    logic [1:0] refill_way_for_request;
     logic hit_under_miss_accept;
     logic snoop_meta_write_valid;
     logic snoop_meta_write_ready;
@@ -383,6 +384,16 @@ module DualL1MesiCluster #(
       (replace_state_q == REPLACE_IDLE) && !snoop_active_q &&
       !snoop_valid[core] && lookup_hit && !cpu_req_write[core] &&
       (!hit_resp_valid_q || cpu_resp_ready[core]);
+    // A request that hits (an S-state store issuing an Upgrade) must refill
+    // into the way that holds the line. The Directory answers an Upgrade with
+    // data (GRANT_DATA_M) when a racing GetM/Upgrade from the other core has
+    // already invalidated this copy; refilling into the replacement-policy way
+    // instead targeted a different valid line, so MesiL1Array never accepted
+    // the refill and the core hung. Once invalidated, the hit way stays free:
+    // the primary context is blocking and a queued secondary miss always uses
+    // a different set (see mshr_queue_ready). Found by litmus 2+2W/S/R/Co*
+    // runs with 600 iterations.
+    assign refill_way_for_request = lookup_hit ? lookup_way : replace_way_int;
     assign hit_under_miss_accept = cpu_req_valid[core] &&
                                    hit_under_miss_ready;
     // The queued second miss is launched into its own protocol context once
@@ -720,7 +731,7 @@ module DualL1MesiCluster #(
           l1_mshr_issued_q[l1_mshr_free_idx] <= 1'b0;
           l1_mshr_store_committed_q[l1_mshr_free_idx] <= 1'b0;
           l1_mshr_addr_q[l1_mshr_free_idx] <= cpu_req_addr[core];
-          l1_mshr_way_q[l1_mshr_free_idx] <= replace_way_int;
+          l1_mshr_way_q[l1_mshr_free_idx] <= refill_way_for_request;
           l1_mshr_hit_q[l1_mshr_free_idx] <= lookup_hit;
           l1_mshr_state_q[l1_mshr_free_idx] <= lookup_state;
           l1_mshr_write_q[l1_mshr_free_idx] <= cpu_req_write[core];
@@ -819,7 +830,7 @@ module DualL1MesiCluster #(
             l1_mshr_issued_q[l1_mshr_free_idx] <= 1'b0;
             l1_mshr_store_committed_q[l1_mshr_free_idx] <= 1'b0;
             l1_mshr_addr_q[l1_mshr_free_idx] <= cpu_req_addr[core];
-            l1_mshr_way_q[l1_mshr_free_idx] <= replace_way_int;
+            l1_mshr_way_q[l1_mshr_free_idx] <= refill_way_for_request;
             l1_mshr_hit_q[l1_mshr_free_idx] <= lookup_hit;
             l1_mshr_state_q[l1_mshr_free_idx] <= lookup_state;
             l1_mshr_write_q[l1_mshr_free_idx] <= cpu_req_write[core];
@@ -833,7 +844,7 @@ module DualL1MesiCluster #(
             // A hit or a cold miss with a free way skips REPLACE_CHECK. Capture
             // the allocation way now; the registered REPLAY state submits the
             // request to the controller on the next cycle.
-            allocation_way_q <= replace_way_int;
+            allocation_way_q <= refill_way_for_request;
             replace_state_q <= REPLACE_REPLAY;
           end
         end else if (!hit_under_miss_accept && !mshr_queue_accept) begin
