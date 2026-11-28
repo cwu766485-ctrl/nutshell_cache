@@ -3,7 +3,7 @@
 - **Status:** PASS
 - **PASS markers:** 303
 - **Functional coverage:** 38/38 (100.0%)
-- **Code line coverage:** 2203/2919 (75.5%)
+- **Code line coverage:** 2216/3014 (73.5%)
 - **Documented waivers:** 0
 
 Functional bins close only from structured `COV_EVENT` records emitted after the corresponding checker completes; PASS text is informational.

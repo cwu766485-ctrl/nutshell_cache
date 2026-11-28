@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "git_sha": "a2473e0b4a460f96803b5c8dfc0c64e292e0637d",
+  "git_sha": "fc03b60dac193104d79a49a36abf1c470ec0099c",
   "tool_versions": {
     "python": "3.12.3",
     "pytest": "9.1.1",
@@ -12,10 +12,10 @@
   "cross_bins": {
     "FS.CROSS.APB_WITH_AXI_TRAFFIC": 25,
     "FS.CROSS.AXI_R_BEAT_INTERLEAVE": 1,
-    "FS.CROSS.CORE0.READ": 465,
+    "FS.CROSS.CORE0.READ": 466,
     "FS.CROSS.CORE0.WRITE": 336,
-    "FS.CROSS.CORE1.READ": 468,
-    "FS.CROSS.CORE1.WRITE": 298,
+    "FS.CROSS.CORE1.READ": 470,
+    "FS.CROSS.CORE1.WRITE": 301,
     "FS.CROSS.CR03_DIRTY_L1_VICTIM_AXI_WRITEBACK_STALL": 2,
     "FS.CROSS.CR04_DIRTY_L2_VICTIM_SNOOP_APB": 2,
     "FS.CROSS.CR10_OWNERSHIP_PINGPONG_MMIO_APB": 2,
