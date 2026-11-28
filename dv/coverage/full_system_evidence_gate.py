@@ -352,7 +352,9 @@ def audit(root=ROOT):
         _require(artifact.get("tool_versions") == raw.get("tool_versions"),
                  f"{name} tool versions differ from raw coverage")
 
-    repo = root.parents[1]
+    # The project is the repository root (it used to sit two levels deep in
+    # open_verif_learning/workspace/nutshell_cache).
+    repo = root
     _verify_source_snapshot(repo, source_sha)
 
     bins, crosses, run_by_id = _aggregate(raw)
