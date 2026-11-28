@@ -172,6 +172,7 @@
     end
 
 `include "include/r6_directed_modes.svh"
+`include "include/c100_directed_modes.svh"
 
     line_addr = 32'h0000_1000;
     word_addr = line_addr + 32'd24;

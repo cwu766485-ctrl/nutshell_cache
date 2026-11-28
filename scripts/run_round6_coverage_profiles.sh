@@ -47,3 +47,4 @@ run_profile fault_directory_protocol +r6_directory_protocol_faults
 run_profile fault_engine_guard +r6_engine_guard_faults
 run_profile fault_array_boundary +r6_array_boundary_faults
 run_profile fault_snoop_boundary +r6_snoop_boundary_faults
+run_profile fault_c100_closure +c100_fault_closure

@@ -79,11 +79,34 @@ def read_points(path: Path, prefixes) -> dict[tuple, dict]:
     return points
 
 
+def resolve_anchor(item: dict) -> list[int]:
+    """Turn an anchor into RTL line numbers so waivers survive line shifts.
+
+    ``anchor`` is a full source line (compared after stripping whitespace)
+    that must occur exactly ``expect`` times (default 1); each occurrence
+    yields lines ``occurrence + offset`` .. ``+ span - 1``.
+    """
+    anchor = item["anchor"]
+    source = ROOT / item["source"]
+    text = source.read_text(encoding="utf-8").splitlines()
+    hits = [i + 1 for i, line in enumerate(text) if line.strip() == anchor.strip()]
+    expect = item.get("expect", 1)
+    if len(hits) != expect:
+        raise ValueError(f"waiver {item['id']}: anchor {anchor!r} matched {len(hits)} "
+                         f"line(s) in {item['source']}, expected {expect}")
+    offset, span = item.get("offset", 0), item.get("span", 1)
+    return [h + offset + k for h in hits for k in range(span)]
+
+
 def load_waivers(path: Path) -> list[dict]:
     if not path.is_file():
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
     for item in data:
+        if "anchor" in item:
+            if "lines" in item:
+                raise ValueError(f"waiver {item['id']}: use either anchor or lines")
+            item["lines"] = resolve_anchor(item)
         for field in ("id", "kinds", "source", "disposition", "evidence"):
             if field not in item:
                 raise ValueError(f"waiver missing {field}: {item}")
