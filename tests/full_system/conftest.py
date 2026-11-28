@@ -123,7 +123,7 @@ def pytest_sessionfinish(session, exitstatus):
             },
         } for env in envs],
     }
-    repo = Path(__file__).resolve().parents[3]
+    repo = Path(__file__).resolve().parents[2]
     revision = subprocess.run(
         ["git", "-C", str(repo), "rev-parse", "HEAD"],
         check=False, capture_output=True, text=True,
