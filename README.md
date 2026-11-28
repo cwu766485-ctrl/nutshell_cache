@@ -1,6 +1,9 @@
 # NutShell MESI Cache Subsystem — v1.3
 
-[![Cache CI](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml/badge.svg?branch=cache_coherence)](https://github.com/cwu766485-ctrl/open_verif_learning/actions/workflows/nutshell-cache-dv.yml)
+[![Cache CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml/badge.svg?branch=nutshell_v1.3_coverage_closure)](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml?query=branch%3Anutshell_v1.3_coverage_closure)
+
+> **版本分支 `nutshell_v1.3_coverage_closure`**：v1.3（非阻塞 L1 + 代码覆盖率 100% 收敛）。仓库按版本分支组织，每个 `nutshell_v*` 分支对应一个版本。本项目从 [open_verif_learning](https://github.com/cwu766485-ctrl/open_verif_learning) 的 `workspace/nutshell_cache` 独立出来，保留了原提交历史。
+
 
 这是一个双核目录式 MESI Cache 子系统及 Python/Toffee 验证工程。系统包含每核 32 KiB L1、共享 inclusive L2/Directory、AXI4 line-memory adapter、MMIO bypass 和 APB 性能 CSR。当前基线为 v1.3 两个 miss context/L1；本轮收敛冻结产品 RTL，只补充验证、证据和文档。
 

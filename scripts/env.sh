@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Activate this project's workspace-local Python and open-source EDA tools.
-# Source from workspace/nutshell_cache; generated tool installations stay out
-# of version control under the repository-root .tooling/ directory.
+# Source from the repository root; generated tool installations stay out
+# of version control in a .tooling/ directory two levels above the repository.
 
 _cache_project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 _cache_repo_root="$(cd "${_cache_project_root}/../.." && pwd)"
