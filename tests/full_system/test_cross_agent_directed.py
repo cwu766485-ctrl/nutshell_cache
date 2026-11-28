@@ -320,6 +320,9 @@ async def test_same_set_directory_conflict_overlaps_axi_ar_stall(full_system_env
     requests = [None, None]
     requests[owner_core] = CpuRequest(refill_addr)
     requests[snooper_core] = CpuRequest(owner_addr)
+    # Force the stall: the periodic pattern no longer lines up with the
+    # request after the v1.2 latency optimizations.
+    env.axi.force_ar_stall(2 + ar_stall_period)
     event_start = len(env.monitor.events)
     results = await env.cpu_access_pair(
         requests[0], requests[1],

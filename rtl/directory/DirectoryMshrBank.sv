@@ -16,6 +16,8 @@ module DirectoryMshrBank #(
   input coherence_protocol_pkg::request_opcode_t req_opcode,
   input logic [31:0] req_line_addr,
   input logic [TXN_ID_WIDTH-1:0] req_txn_id,
+  // The request's line is present in L2 (no refill, no L2 victim selection).
+  input logic lookup_hit,
   input coherence_protocol_pkg::directory_state_t lookup_dir_state,
   input logic [1:0] lookup_sharers,
   input logic lookup_owner_id,
@@ -63,6 +65,7 @@ module DirectoryMshrBank #(
   input logic [TXN_ID_WIDTH-1:0] grant_commit_txn_id,
 
   output logic snoop_data_to_l2,
+  input  logic owner_data_first_beat,
   output logic protocol_error,
   output logic [3:0] protocol_error_code,
   output logic [NUM_MSHRS-1:0] monitor_active_contexts
@@ -115,6 +118,11 @@ module DirectoryMshrBank #(
   logic same_line_put_conflict;
   logic same_line_active;
   logic active_set_conflict;
+  // Context holds a clean Put (PutS/PutE): it only rewrites Directory state of
+  // an existing L2 entry. It neither allocates/evicts an L2 way nor writes the
+  // L2 data port, so an L2-hit request to a different line of the same set
+  // cannot race it and need not wait.
+  logic [NUM_MSHRS-1:0] clean_put_q;
   logic [MSHR_ID_WIDTH-1:0] req_sel;
   logic commit_found;
   logic [MSHR_ID_WIDTH-1:0] commit_sel;
@@ -168,7 +176,8 @@ module DirectoryMshrBank #(
         if ((req_opcode == REQ_GETS || req_opcode == REQ_GETM ||
              req_opcode == REQ_UPGRADE) &&
             line_addr_q[i][6 +: L2_SET_INDEX_WIDTH] ==
-            req_line_addr[6 +: L2_SET_INDEX_WIDTH])
+            req_line_addr[6 +: L2_SET_INDEX_WIDTH] &&
+            !(clean_put_q[i] && lookup_hit))
           active_set_conflict = 1'b1;
       end
     end
@@ -325,6 +334,7 @@ module DirectoryMshrBank #(
         line_addr_q[i] <= '0;
         src_id_q[i] <= 1'b0;
         txn_id_q[i] <= '0;
+        clean_put_q[i] <= 1'b0;
       end
     end else begin
       if (req_valid && req_ready) begin
@@ -332,6 +342,8 @@ module DirectoryMshrBank #(
         line_addr_q[req_sel] <= line_align(req_line_addr);
         src_id_q[req_sel] <= req_src_id;
         txn_id_q[req_sel] <= req_txn_id;
+        clean_put_q[req_sel] <= (req_opcode == REQ_PUTS) ||
+                                (req_opcode == REQ_PUTE);
       end
       if (grant_commit_valid && grant_commit_ready)
         active_q[commit_sel] <= 1'b0;
@@ -414,7 +426,10 @@ module DirectoryMshrBank #(
                           (commit_sel == MSHR_ID_WIDTH'(c))),
       .grant_commit_ready(grant_commit_ready_ctx[c]),
       .grant_commit_txn_id(grant_commit_txn_id),
-      .snoop_data_to_l2(snoop_data_ctx[c]), .protocol_error(error_ctx[c]),
+      .snoop_data_to_l2(snoop_data_ctx[c]),
+      .owner_data_first_beat(owner_data_first_beat && snoop_active_q &&
+                             (snoop_active_idx_q == MSHR_ID_WIDTH'(c))),
+      .protocol_error(error_ctx[c]),
       .protocol_error_code(error_code_ctx[c])
     );
   end

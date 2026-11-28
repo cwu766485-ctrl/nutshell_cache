@@ -10,28 +10,28 @@ Main subsystem smoke, multisnoop and five seeded regressions, all from one commo
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 850/992 | 142 |
-| branch | 468/556 | 88 |
-| toggle | 19996/27474 | 7478 |
-| fsm_state | 30/54 | 24 |
-| fsm_arc | 7/48 | 41 |
+| line | 868/1021 | 153 |
+| branch | 495/582 | 87 |
+| toggle | 20507/28072 | 7565 |
+| fsm_state | 12/14 | 2 |
+| fsm_arc | 4/12 | 8 |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 32/34 | 429/738 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 51/54 | 72/82 | 5162/6796 | N/A | N/A |
-| `rtl/coherence/SharedLineEngine.sv` | 73/104 | 36/52 | 468/648 | N/A | N/A |
-| `rtl/directory/DirectoryController.sv` | 114/182 | 29/42 | 497/612 | 18/40 | 4/36 |
-| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 71/86 | 847/2292 | N/A | N/A |
+| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 32/34 | 433/740 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 60/71 | 94/104 | 5537/7252 | N/A | N/A |
+| `rtl/coherence/SharedLineEngine.sv` | 73/104 | 36/52 | 456/648 | N/A | N/A |
+| `rtl/directory/DirectoryController.sv` | 118/186 | 32/46 | 499/616 | N/A | N/A |
+| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 71/86 | 956/2294 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | N/A | 276/414 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 4/4 | 183/260 | N/A | N/A |
-| `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 18/20 | 1517/1872 | N/A | N/A |
-| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 4/4 | 1215/1374 | N/A | N/A |
-| `rtl/l1/MesiL1Array.sv` | 67/67 | 54/62 | 1314/2054 | N/A | N/A |
-| `rtl/l1/MesiL1Controller.sv` | 103/126 | 31/46 | 1291/1532 | 12/14 | 3/12 |
+| `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 18/20 | 1509/1872 | N/A | N/A |
+| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 4/4 | 1217/1376 | N/A | N/A |
+| `rtl/l1/MesiL1Array.sv` | 61/61 | 54/62 | 1320/2060 | N/A | N/A |
+| `rtl/l1/MesiL1Controller.sv` | 104/129 | 31/44 | 1277/1538 | 12/14 | 4/12 |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | N/A | 195/272 | N/A | N/A |
-| `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 67/74 | 992/1324 | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 50/50 | 5610/7286 | N/A | N/A |
+| `rtl/l2/SharedL2DirectoryArray.sv` | 76/80 | 67/74 | 1004/1336 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 131/132 | 52/52 | 5645/7394 | N/A | N/A |
 
 No Product RTL points emitted in this run:
 
@@ -46,31 +46,31 @@ Five official AXI E2E seeds merged only within this identical top/build/test def
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 901/1068 | 167 |
-| branch | 509/632 | 123 |
-| toggle | 15623/32332 | 16709 |
-| fsm_state | 30/54 | 24 |
-| fsm_arc | 4/48 | 44 |
+| line | 923/1097 | 174 |
+| branch | 542/658 | 116 |
+| toggle | 16056/32930 | 16874 |
+| fsm_state | 12/14 | 2 |
+| fsm_arc | 2/12 | 10 |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `rtl/bus/apb/CachePerformanceCsr.sv` | 13/17 | 7/8 | 117/558 | N/A | N/A |
-| `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | 50/51 | 57/68 | 793/1892 | N/A | N/A |
-| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 32/34 | 260/738 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 44/54 | 66/82 | 3856/6796 | N/A | N/A |
-| `rtl/coherence/SharedLineEngine.sv` | 66/104 | 34/52 | 309/648 | N/A | N/A |
-| `rtl/directory/DirectoryController.sv` | 113/182 | 27/42 | 282/612 | 18/40 | 2/36 |
-| `rtl/directory/DirectoryMshrBank.sv` | 91/104 | 70/86 | 516/2292 | N/A | N/A |
+| `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | 50/51 | 57/68 | 785/1892 | N/A | N/A |
+| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 32/34 | 274/740 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 53/71 | 90/104 | 4152/7252 | N/A | N/A |
+| `rtl/coherence/SharedLineEngine.sv` | 66/104 | 34/52 | 304/648 | N/A | N/A |
+| `rtl/directory/DirectoryController.sv` | 117/186 | 31/46 | 284/616 | N/A | N/A |
+| `rtl/directory/DirectoryMshrBank.sv` | 95/104 | 74/86 | 627/2294 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | N/A | 155/414 | N/A | N/A |
-| `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 4/4 | 104/260 | N/A | N/A |
-| `rtl/interconnect/CpuMmioRouter.sv` | 29/34 | 9/20 | 871/1872 | N/A | N/A |
-| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 4/4 | 998/1374 | N/A | N/A |
-| `rtl/l1/MesiL1Array.sv` | 67/67 | 53/62 | 799/2054 | N/A | N/A |
-| `rtl/l1/MesiL1Controller.sv` | 103/126 | 29/46 | 921/1532 | 12/14 | 2/12 |
+| `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 4/4 | 105/260 | N/A | N/A |
+| `rtl/interconnect/CpuMmioRouter.sv` | 29/34 | 9/20 | 863/1872 | N/A | N/A |
+| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 4/4 | 1000/1376 | N/A | N/A |
+| `rtl/l1/MesiL1Array.sv` | 61/61 | 53/62 | 807/2060 | N/A | N/A |
+| `rtl/l1/MesiL1Controller.sv` | 104/129 | 28/44 | 907/1538 | 12/14 | 2/12 |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | N/A | 63/272 | N/A | N/A |
-| `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 67/74 | 591/1324 | N/A | N/A |
-| `rtl/top/CoherentCacheAxiSubsystem.sv` | 8/8 | N/A | 1251/2408 | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 50/50 | 3737/7286 | N/A | N/A |
+| `rtl/l2/SharedL2DirectoryArray.sv` | 76/80 | 67/74 | 599/1336 | N/A | N/A |
+| `rtl/top/CoherentCacheAxiSubsystem.sv` | 8/8 | N/A | 1241/2408 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 131/132 | 52/52 | 3773/7394 | N/A | N/A |
 
 No Product RTL points emitted in this run:
 
@@ -82,15 +82,15 @@ Standalone DirectoryController directed TB.
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 122/182 | 60 |
-| branch | 30/42 | 12 |
-| toggle | 250/612 | 362 |
-| fsm_state | 10/10 | 0 |
-| fsm_arc | 3/9 | 6 |
+| line | 122/186 | 64 |
+| branch | 31/46 | 15 |
+| toggle | 250/616 | 366 |
+| fsm_state | N/A | N/A |
+| fsm_arc | N/A | N/A |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/directory/DirectoryController.sv` | 122/182 | 30/42 | 250/612 | 10/10 | 3/9 |
+| `rtl/directory/DirectoryController.sv` | 122/186 | 31/46 | 250/616 | N/A | N/A |
 
 No Product RTL points emitted in this run:
 
@@ -118,16 +118,16 @@ Standalone four-context MSHR directed/stress TB, including transfer-start backpr
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 167/286 | 119 |
-| branch | 100/128 | 28 |
-| toggle | 1063/2904 | 1841 |
-| fsm_state | 31/40 | 9 |
-| fsm_arc | 11/36 | 25 |
+| line | 167/290 | 123 |
+| branch | 101/132 | 31 |
+| toggle | 1063/2910 | 1847 |
+| fsm_state | N/A | N/A |
+| fsm_arc | N/A | N/A |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/directory/DirectoryController.sv` | 63/182 | 19/42 | 276/612 | 31/40 | 11/36 |
-| `rtl/directory/DirectoryMshrBank.sv` | 104/104 | 81/86 | 787/2292 | N/A | N/A |
+| `rtl/directory/DirectoryController.sv` | 63/186 | 20/46 | 276/616 | N/A | N/A |
+| `rtl/directory/DirectoryMshrBank.sv` | 104/104 | 81/86 | 787/2294 | N/A | N/A |
 
 No Product RTL points emitted in this run:
 
@@ -190,15 +190,15 @@ Standalone controller refill, snoop, reset and malformed-beat tests.
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 107/132 | 25 |
-| branch | 41/46 | 5 |
-| toggle | 688/1804 | 1116 |
+| line | 110/135 | 25 |
+| branch | 39/44 | 5 |
+| toggle | 694/1810 | 1116 |
 | fsm_state | 7/7 | 0 |
 | fsm_arc | 3/6 | 3 |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/l1/MesiL1Controller.sv` | 101/126 | 41/46 | 590/1532 | 7/7 | 3/6 |
+| `rtl/l1/MesiL1Controller.sv` | 104/129 | 39/44 | 596/1538 | 7/7 | 3/6 |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | N/A | 98/272 | N/A | N/A |
 
 No Product RTL points emitted in this run:
@@ -226,15 +226,15 @@ Standalone L2 array lookup, stream, victim and malformed-write tests.
 
 | Metric | Hit / total | Miss |
 | --- | ---: | ---: |
-| line | 75/79 | 4 |
+| line | 76/80 | 4 |
 | branch | 65/74 | 9 |
-| toggle | 197/1778 | 1581 |
+| toggle | 203/1790 | 1587 |
 | fsm_state | N/A | N/A |
 | fsm_arc | N/A | N/A |
 
 | Product RTL source | Line | Branch | Toggle | FSM state | FSM arc |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 65/74 | 197/1778 | N/A | N/A |
+| `rtl/l2/SharedL2DirectoryArray.sv` | 76/80 | 65/74 | 203/1790 | N/A | N/A |
 
 No Product RTL points emitted in this run:
 

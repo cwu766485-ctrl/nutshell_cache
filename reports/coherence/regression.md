@@ -1,9 +1,9 @@
 # Dual-L1 MESI Regression Report
 
 - **Status:** PASS
-- **PASS markers:** 204
-- **Functional coverage:** 38/38 (100.0%)
-- **Code line coverage:** 1607/1767 (90.9%)
+- **PASS markers:** 205
+- **Functional coverage:** 39/39 (100.0%)
+- **Code line coverage:** 1658/1827 (90.7%)
 - **Documented waivers:** 0
 
 Functional bins close only from structured `COV_EVENT` records emitted after the corresponding checker completes; PASS text is informational.
@@ -47,20 +47,21 @@ Functional bins close only from structured `COV_EVENT` records emitted after the
 | Directory MSHR concurrency | `mshr_bank.stalled_snoop_target_put` | hold a GetS owner Snoop stalled while the owner issues PutS / `directory_mshr_bank_transaction_checks` | `old_state=DIR_U, requester=Core0, opcode=GetS_plus_PutS, snoop_target=Core1, new_state=DIR_S, data_source=putbypass, beats=0, contexts=2` | 1 | hit |
 | Directory MSHR concurrency | `mshr_bank.snoop_independence` | hold one owner snoop while other contexts refill / `directory_mshr_bank_transaction_checks` | `old_state=DIR_U, requester=0, opcode=GetS_plus_GetS, snoop_target=owner1, new_state=mixed, data_source=owner_plus_memory, beats=8, contexts=4` | 1 | hit |
 | Directory MSHR concurrency | `mshr_bank.reset_cancel` | four active requests followed by reset / `directory_mshr_bank_transaction_checks` | `old_state=mixed, requester=multiple, opcode=GetS_plus_Reset, snoop_target=none, new_state=I, data_source=none, beats=0, contexts=4` | 1 | hit |
+| Directory MSHR concurrency | `mshr_bank.offer_lock_write_grant` | stall dir_write_ready and grant_ready for 3 cycles each on one active context / `directory_mshr_bank_transaction_checks` | `write_valid_stall=3, grant_valid_stall=3, context=0, one_handshake=1` | 1 | hit |
 | Seeded random data/state traffic | `random.seeded_data` | seeded 80-operation coherence/data scoreboard regression seed= / `subsystem_reference_scoreboard_and_protocol_invariants` | `old_state=mixed, requester=both, opcode=random, snoop_target=mixed, new_state=mixed, data_source=mixed, beats=8` | 6 | hit |
 
 ## Backpressure closure
 
 | Channel | Stalled cycles | Status |
 |---|---:|---|
-| `cpu_resp` | 33 | hit |
+| `cpu_resp` | 31 | hit |
 | `mmio_req` | 4 | hit |
 | `mmio_resp` | 5 | hit |
-| `mem_rd_req` | 24 | hit |
-| `l2_fill` | 2 | hit |
-| `mem_wr_req` | 10 | hit |
-| `mem_wr_data` | 831 | hit |
-| `dir_req` | 45 | hit |
+| `mem_rd_req` | 26 | hit |
+| `l2_fill` | 11 | hit |
+| `mem_wr_req` | 13 | hit |
+| `mem_wr_data` | 847 | hit |
+| `dir_req` | 120 | hit |
 
 Logs:
 
@@ -76,13 +77,13 @@ Logs:
 
 ## Performance and storage baseline
 
-- L1 hit: 2 average cycles (59 samples)
-- L1 miss: 43 average cycles (150 samples; 41 cycle penalty vs. hit)
-- Read hit: 2 average cycles (43 samples)
-- Write hit (E/M): 3 average cycles (16 samples)
-- S-to-M upgrade: 11 average cycles (10 samples)
-- Cold L1 miss: 45 average cycles (140 samples)
+- L1 hit: 1 average cycles (59 samples)
+- L1 miss: 29 average cycles (150 samples; 28 cycle penalty vs. hit)
+- Read hit: 1 average cycles (43 samples)
+- Write hit (E/M): 2 average cycles (16 samples)
+- S-to-M upgrade: 9 average cycles (10 samples)
+- Cold L1 miss: 31 average cycles (140 samples)
 - CPU request-ready stalled cycles: 0
-- Remote snoop: 19 average cycles (41 samples)
+- Remote snoop: 8 average cycles (41 samples)
 - Configured data capacity: 320 KiB (two 32 KiB L1s plus 256 KiB shared L2)
 - These are RTL simulation cycle counts and configured capacity. No target standard-cell library, SRAM compiler model, clock constraint, or physical-design flow is configured, so this report does not claim silicon area or static timing closure.

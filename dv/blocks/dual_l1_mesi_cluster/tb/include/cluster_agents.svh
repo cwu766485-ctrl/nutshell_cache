@@ -3,6 +3,16 @@
     #1;
   endtask
 
+  task automatic check_refill_response(
+    input logic core_id,
+    input logic [31:0] request_addr,
+    input logic [63:0] line_seed
+  );
+    if (cpu_resp_addr[core_id] != request_addr || cpu_resp_write[core_id] ||
+        cpu_resp_rdata[core_id] != (line_seed + request_addr[5:3]))
+      $fatal(1, "core %0d refill response address/data mismatch", core_id);
+  endtask
+
   task automatic complete_read_refill(
     input logic core_id,
     input logic [31:0] request_addr,
@@ -13,6 +23,7 @@
     integer timeout;
     logic response_seen;
     begin
+      response_seen = 1'b0;
       if (core_id == 1'b0) begin
         grant_opcode_drive[2:0] = GRANT_DATA_E;
         grant_txn_id_drive[TXN_ID_WIDTH-1:0] = txn_id;
@@ -55,6 +66,12 @@
         #1;
         if (!grant_data_ready[core_id])
           $fatal(1, "core %0d refill beat %0d was not accepted", core_id, beat);
+        // Early restart: the read response may complete while later refill
+        // beats are still streaming (cpu_resp_ready is held high).
+        if (cpu_resp_valid[core_id] && !response_seen) begin
+          response_seen = 1'b1;
+          check_refill_response(core_id, request_addr, line_seed);
+        end
         tick();
       end
       if (core_id == 1'b0)
@@ -62,20 +79,25 @@
       else
         grant_data_valid_drive[1] = 1'b0;
 
-      response_seen = 1'b0;
       for (timeout = 0; timeout < 8 && !response_seen; timeout = timeout + 1) begin
-        if (cpu_resp_valid[core_id])
+        if (cpu_resp_valid[core_id]) begin
           response_seen = 1'b1;
-        else
+          check_refill_response(core_id, request_addr, line_seed);
+        end else
           tick();
       end
       if (!response_seen)
-        $fatal(1, "core %0d did not receive a response after refill", core_id);
+        $fatal(1, "core %0d did not receive a response for its refill", core_id);
 
-      if (cpu_resp_addr[core_id] != request_addr || cpu_resp_write[core_id] ||
-          cpu_resp_rdata[core_id] !=
-            (line_seed + request_addr[5:3]))
-        $fatal(1, "core %0d refill response address/data mismatch", core_id);
+      // The grant commit follows the refill; with early restart it can come
+      // after the CPU response. Exactly one response is allowed.
+      for (timeout = 0; timeout < 8 &&
+           !(grant_commit_valid[core_id] && grant_commit_txn_id[core_id] == txn_id);
+           timeout = timeout + 1) begin
+        tick();
+        if (cpu_resp_valid[core_id])
+          $fatal(1, "core %0d produced a second response for one refill", core_id);
+      end
       if (!grant_commit_valid[core_id] ||
           grant_commit_txn_id[core_id] != txn_id)
         $fatal(1, "core %0d did not commit the matching grant", core_id);

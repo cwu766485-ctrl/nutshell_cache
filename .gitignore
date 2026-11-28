@@ -104,3 +104,29 @@ reports/closure/*
 !reports/closure/release_runs/
 reports/closure/release_runs/*
 !reports/closure/release_runs/*.log.gz
+
+# Bare-metal RISC-V workloads (sources only; build/ stays local).
+!workloads/
+!workloads/build.sh
+!workloads/common/
+!workloads/common/*
+!workloads/kernels/
+!workloads/kernels/*.c
+!tools/*.py
+
+# Archived process documents.
+!docs/archive/
+!docs/archive/**/
+!docs/archive/**/*.md
+!docs/archive/**/*.pdf
+!docs/archive/**/*.py
+
+# Small, reviewable litmus / workload / formal summaries.
+!reports/litmus/
+reports/litmus/*
+!reports/litmus/litmus_summary.md
+!reports/litmus/litmus_results.json
+!reports/workloads/
+reports/workloads/*
+!reports/workloads/trace_replay.json
+!reports/workloads/trace_replay.md

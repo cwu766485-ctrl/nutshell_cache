@@ -135,6 +135,8 @@ module MesiL1Controller #(
   snoop_response_t snoop_rsp_opcode_q;
   logic snoop_rsp_has_data_q;
   logic [2:0] refill_expected_beat_q;
+  logic [2:0] refill_count_q;
+  logic [2:0] snoop_count_q;
   logic [2:0] snoop_expected_beat_q;
   logic cpu_resp_pending_q;
   logic grant_commit_pending_q;
@@ -232,6 +234,8 @@ module MesiL1Controller #(
       snoop_rsp_opcode_q <= SNOOP_RSP_ACK;
       snoop_rsp_has_data_q <= 1'b0;
       refill_expected_beat_q <= '0;
+      refill_count_q <= '0;
+      snoop_count_q <= '0;
       snoop_expected_beat_q <= '0;
       cpu_resp_pending_q <= 1'b0;
       grant_commit_pending_q <= 1'b0;
@@ -249,7 +253,10 @@ module MesiL1Controller #(
             resp_addr_q <= cpu_req_addr;
             resp_write_q <= cpu_req_write;
             cpu_txn_q <= txn_counter_q;
-            txn_counter_q <= txn_counter_q + 1'b1;
+            // Txn space split (Directory matches commits by (src, txn)):
+            // controller 00x, cluster secondary miss 01x, replacement Puts
+            // 1xx. All three may be outstanding concurrently.
+            txn_counter_q <= {2'b00, txn_counter_q[TXN_ID_WIDTH-3:0] + 1'b1};
 
             if (cpu_req_hit && (cpu_req_line_state == MESI_I)) begin
               protocol_error <= 1'b1;
@@ -291,6 +298,7 @@ module MesiL1Controller #(
               grant_opcode_q <= grant_opcode;
               grant_commit_pending_q <= 1'b1;
               refill_expected_beat_q <= 3'd0;
+              refill_count_q <= 3'd0;
               cpu_state_q <= CPU_REFILL;
             end else begin
               grant_opcode_q <= grant_opcode;
@@ -303,21 +311,21 @@ module MesiL1Controller #(
         end
 
         CPU_REFILL: begin
+          // Critical word first: the first beat may have any index; later
+          // beats increment modulo 8 and the eighth carries LAST.
           if (grant_data_valid && grant_data_ready) begin
-            if ((grant_data_beat_idx != refill_expected_beat_q) ||
-                (grant_data_last != (grant_data_beat_idx == 3'd7)))
+            if ((refill_count_q != 3'd0 &&
+                 grant_data_beat_idx != refill_expected_beat_q) ||
+                (grant_data_last != (refill_count_q == 3'd7))) begin
               protocol_error <= 1'b1;
-
-            if ((grant_data_beat_idx == 3'd7) && grant_data_last) begin
+              cpu_state_q <= CPU_ERROR;
+            end else if (grant_data_last) begin
               cpu_meta_state_q <= grant_to_mesi(grant_opcode_q);
               cpu_meta_pending_q <= 1'b1;
               cpu_state_q <= CPU_META_WRITE;
-            end else if (grant_data_last ||
-                         (grant_data_beat_idx != refill_expected_beat_q) ||
-                         (grant_data_beat_idx == 3'd7)) begin
-              cpu_state_q <= CPU_ERROR;
             end else begin
-              refill_expected_beat_q <= refill_expected_beat_q + 1'b1;
+              refill_expected_beat_q <= grant_data_beat_idx + 3'd1;
+              refill_count_q <= refill_count_q + 3'd1;
             end
           end
         end
@@ -358,6 +366,7 @@ module MesiL1Controller #(
             snoop_addr_q <= line_align(snoop_line_addr);
             snoop_txn_q <= snoop_txn_id;
             snoop_expected_beat_q <= 3'd0;
+            snoop_count_q <= 3'd0;
             snoop_rsp_has_data_q <= 1'b0;
             snoop_state_change_q <= 1'b0;
             snoop_meta_state_q <= snoop_line_state;
@@ -423,23 +432,23 @@ module MesiL1Controller #(
         end
 
         SNP_SEND_DATA: begin
+          // Owner data may start at the requester's critical word and wrap;
+          // the eighth beat carries LAST.
           if (snoop_data_valid && snoop_data_ready) begin
-            if ((snoop_array_beat_idx != snoop_expected_beat_q) ||
-                (snoop_array_last != (snoop_array_beat_idx == 3'd7)))
+            if ((snoop_count_q != 3'd0 &&
+                 snoop_array_beat_idx != snoop_expected_beat_q) ||
+                (snoop_array_last != (snoop_count_q == 3'd7))) begin
               protocol_error <= 1'b1;
-
-            if ((snoop_array_beat_idx == 3'd7) && snoop_array_last) begin
+              snoop_state_q <= SNP_ERROR;
+            end else if (snoop_array_last) begin
               if (snoop_state_change_q) begin
                 snoop_meta_pending_q <= 1'b1;
                 snoop_state_q <= SNP_META_WRITE;
               end else
                 snoop_state_q <= SNP_IDLE;
-            end else if (snoop_array_last ||
-                         (snoop_array_beat_idx != snoop_expected_beat_q) ||
-                         (snoop_array_beat_idx == 3'd7)) begin
-              snoop_state_q <= SNP_ERROR;
             end else begin
-              snoop_expected_beat_q <= snoop_expected_beat_q + 1'b1;
+              snoop_expected_beat_q <= snoop_array_beat_idx + 3'd1;
+              snoop_count_q <= snoop_count_q + 3'd1;
             end
           end
         end

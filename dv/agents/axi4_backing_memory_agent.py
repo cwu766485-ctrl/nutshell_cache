@@ -61,9 +61,31 @@ class Axi4BackingMemoryAgent:
         self._read_order = 0
         self._forced_reorder_remaining = 0
         self._forced_reorder_group = []
+        self._forced_ar_stall = 0
+        self._forced_aw_stall = 0
         self._write_order = 0
         self._held_master_payload = {}
         self._held_slave_payload = {}
+
+    def force_ar_stall(self, cycles=4):
+        """Hold ARREADY low until the next AR has been stalled ``cycles`` times.
+
+        Stimulus control for scenarios that must observe an AR stall regardless
+        of how the periodic stall pattern aligns with DUT timing. It does not
+        weaken AXI protocol checking.
+        """
+        if cycles < 1:
+            raise ValueError("a forced AR stall needs at least one cycle")
+        self._forced_ar_stall = cycles
+
+    def force_aw_stall(self, cycles=4):
+        """Hold AWREADY low until the next AW has been stalled ``cycles`` times.
+
+        AW counterpart of ``force_ar_stall``; a stimulus control only.
+        """
+        if cycles < 1:
+            raise ValueError("a forced AW stall needs at least one cycle")
+        self._forced_aw_stall = cycles
 
     def force_next_reads_out_of_order(self, count=2):
         """Schedule the next accepted read group to complete in reverse order.
@@ -98,6 +120,12 @@ class Axi4BackingMemoryAgent:
         return value & Axi4BackingMemoryAgent.DATA_MASK
 
     def _check_master_stability(self, d):
+        # AXI requires VALID low during reset. Reset can be driven by another
+        # coroutine after this cycle's top-of-loop reset check, so re-check it
+        # here instead of reporting the reset-induced VALID drop as a violation.
+        if int(d.reset.value):
+            self._held_master_payload.clear()
+            return
         current = {
             "AR": (int(d.axi_arvalid.value), int(d.axi_arready.value),
                    (int(d.axi_arid.value), int(d.axi_araddr.value),
@@ -183,6 +211,8 @@ class Axi4BackingMemoryAgent:
                 read_rr = -1
                 self._forced_reorder_remaining = 0
                 self._forced_reorder_group.clear()
+                self._forced_ar_stall = 0
+                self._forced_aw_stall = 0
                 self._held_master_payload.clear()
                 self._held_slave_payload.clear()
                 d.axi_arready.value = 0
@@ -194,7 +224,15 @@ class Axi4BackingMemoryAgent:
                 continue
 
             ar_ready = int(self.cycle % self.periods["AR"] != 0)
+            if self._forced_ar_stall:
+                ar_ready = 0
+                if int(d.axi_arvalid.value):
+                    self._forced_ar_stall -= 1
             aw_ready = int(self.cycle % self.periods["AW"] != 0)
+            if self._forced_aw_stall:
+                aw_ready = 0
+                if int(d.axi_awvalid.value):
+                    self._forced_aw_stall -= 1
             w_ready = int(self.cycle % self.periods["W"] != 0)
             d.axi_arready.value = ar_ready
             d.axi_awready.value = aw_ready

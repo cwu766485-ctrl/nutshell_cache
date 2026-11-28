@@ -94,3 +94,15 @@ is retained in `benchmarks/results/rtl_opt_p1_hit_under_miss_baseline.json`.
 
 Each stage needs its own baseline, directed checks, randomized regression, and
 same-workload A/B data before being described as a performance improvement.
+
+## Correction (2026-11-26): bypass restricted to pending *read* misses
+
+The P1 bypass condition only checked the controller state. The litmus suite
+showed that a read could also bypass a pending S-state store (Upgrade): on the
+same line it returned the pre-store value, and consuming the bypass response
+committed the store data early (bug case 4 in `docs/bug_case_studies.md`).
+The bypass now additionally requires `!pending_cpu_write_q` and a different
+line from the pending miss, and store data commits only on the controller's
+own response handshake. The A/B workload above (a pending *read* miss plus
+warm hits to another line) is unaffected; `test_hit_under_miss.py` passes
+unchanged.

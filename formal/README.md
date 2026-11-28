@@ -100,3 +100,20 @@ These are harness/tooling setup failures from exploratory attempts, not
 counterexamples to the gated properties and not passing proofs. Do not include
 them in formal pass statistics. Other non-gating experiments are archived in
 the same directory without being treated as sign-off evidence.
+
+## v1.2 system-level targets (`make coherence_formal_system`)
+
+| Target | Engine | Scope | Result (2026-11-26) |
+| --- | --- | --- | --- |
+| `coherence_subsystem_swmr.sby` `bmc` | abc bmc3 | Complete `CoherentCacheSubsystem` with `L1_SETS=2`, `L2_SETS=2`; both cores issue symbolic loads/stores to four lines (three in one set); deterministic memory responder with symbolic stall. Asserts SWMR, L2 inclusion, Directory tracks every L1 copy, E/M copy is Directory owner, and no protocol/fatal error flag. | PASS, depth 40 (~19 min) |
+| `coherence_subsystem_swmr.sby` `cover` | smtbmc bitwuzla | Reachability: both cores with a Directory transaction (step 8), hit-under-miss bypass (step 40). Shared-S and owner-data transfer need more than 40 cycles from reset. | partial (see text) |
+| `axi4_adapter.sby` `bmc` | abc bmc3 | `LineMemoryAxi4Adapter` under a legal cache-side producer and AXI slave: AR/AW/W VALID+payload stability, aligned 8x64 INCR bursts, full strobes, WLAST on beat 8, W only after AW and in AW order, at most 4+4 outstanding, no `protocol_error`, read beats routed to the right ID in order, write responses only for accepted writes, end-to-end write-data integrity for a symbolic (ID, beat). | PASS, depth 20 (~15 min) |
+
+Honest limits: both are bounded proofs. The subsystem proof uses reduced
+geometry and four lines, so it covers every interleaving that fits in 40
+cycles from reset (single-core misses, racing requests, hit-under-miss), but
+not deeper sharing chains; the same invariants run in every simulation via
+`dv/sva/coherence_invariants_sva.sv`. The AXI harness pins the symbolic watch
+(ID, beat) by latching inputs during reset because yosys-slang ignores
+`(* anyconst *)` (the first run produced a spurious counterexample for this
+reason).

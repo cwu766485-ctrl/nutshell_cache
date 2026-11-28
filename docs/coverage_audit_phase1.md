@@ -1,6 +1,6 @@
 # Phase 1 Coverage Infrastructure Audit and Baseline Freeze
 
-Generated from the full regression artifacts on 2026-11-09 22:29 +08.
+Generated from the full regression artifacts on 2026-11-26 20:57 +08.
 
 ## Scope and source accounting
 
@@ -16,10 +16,10 @@ Each normalized (source, line) record is counted once. Hit + missed must equal t
 
 | Category | Hit | Total | Missed | Reconciliation |
 | --- | ---: | ---: | ---: | --- |
-| Product RTL | 850 | 992 | 142 | 850 + 142 = 992 |
-| Testbench | 757 | 769 | 12 | 757 + 12 = 769 |
+| Product RTL | 868 | 1021 | 153 | 868 + 153 = 1021 |
+| Testbench | 764 | 776 | 12 | 764 + 12 = 776 |
 | Generated/Other | 0 | 0 | 0 | 0 + 0 = 0 |
-| **All source records** | **1607** | **1761** | **154** | **1607 + 154 = 1761** |
+| **All source records** | **1632** | **1797** | **165** | **1632 + 165 = 1797** |
 
 ## Native Verilator coverage by source category
 
@@ -27,8 +27,8 @@ Native point totals are parsed from merged coverage.dat by point type; point hit
 
 | Category | Branch hit/total | Toggle hit/total | FSM state hit/total | FSM arc hit/total |
 | --- | ---: | ---: | ---: | ---: |
-| Product RTL | 468/556 | 19996/27474 | 30/54 | 7/48 |
-| Testbench | 239/274 | 4062/6630 | N/A (0 points) | N/A (0 points) |
+| Product RTL | 495/582 | 20507/28072 | 12/14 | 4/12 |
+| Testbench | 240/276 | 4048/6630 | N/A (0 points) | N/A (0 points) |
 | Generated/Other | N/A (0 points) | N/A (0 points) | N/A (0 points) | N/A (0 points) |
 
 ## Product RTL module raw coverage
@@ -39,46 +39,51 @@ Line columns use unique LCOV source-line records. Native columns use point recor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `rtl/bus/apb/CachePerformanceCsr.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
 | `rtl/bus/axi/LineMemoryAxi4Adapter.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 0 | 32/34 | 429/738 | N/A | N/A |
-| `rtl/cluster/DualL1MesiCluster.sv` | 51/54 | 3 | 72/82 | 5162/6796 | N/A | N/A |
-| `rtl/coherence/SharedLineEngine.sv` | 73/104 | 31 | 36/52 | 468/648 | N/A | N/A |
+| `rtl/bus/axi/MemoryRefillMshrBank.sv` | 37/37 | 0 | 32/34 | 433/740 | N/A | N/A |
+| `rtl/cluster/DualL1MesiCluster.sv` | 60/71 | 11 | 94/104 | 5537/7252 | N/A | N/A |
+| `rtl/coherence/SharedLineEngine.sv` | 73/104 | 31 | 36/52 | 456/648 | N/A | N/A |
 | `rtl/common/CoherenceProtocol.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/directory/DirectoryController.sv` | 114/182 | 68 | 29/42 | 497/612 | 18/40 | 4/36 |
-| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 10 | 71/86 | 847/2292 | N/A | N/A |
+| `rtl/directory/DirectoryController.sv` | 118/186 | 68 | 32/46 | 499/616 | N/A | N/A |
+| `rtl/directory/DirectoryMshrBank.sv` | 94/104 | 10 | 71/86 | 956/2294 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiter.sv` | 5/5 | 0 | N/A | 276/414 | N/A | N/A |
 | `rtl/interconnect/CoherenceRequestArbiterCore.sv` | 22/22 | 0 | 4/4 | 183/260 | N/A | N/A |
-| `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 3 | 18/20 | 1517/1872 | N/A | N/A |
-| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 0 | 4/4 | 1215/1374 | N/A | N/A |
-| `rtl/l1/MesiL1Array.sv` | 67/67 | 0 | 54/62 | 1314/2054 | N/A | N/A |
-| `rtl/l1/MesiL1Controller.sv` | 103/126 | 23 | 31/46 | 1291/1532 | 12/14 | 3/12 |
+| `rtl/interconnect/CpuMmioRouter.sv` | 31/34 | 3 | 18/20 | 1509/1872 | N/A | N/A |
+| `rtl/interconnect/L2LineWriteArbiter.sv` | 50/50 | 0 | 4/4 | 1217/1376 | N/A | N/A |
+| `rtl/l1/MesiL1Array.sv` | 61/61 | 0 | 54/62 | 1320/2060 | N/A | N/A |
+| `rtl/l1/MesiL1Controller.sv` | 104/129 | 25 | 31/44 | 1277/1538 | 12/14 | 4/12 |
 | `rtl/l1/MesiL1SnoopArbiter.sv` | 6/6 | 0 | N/A | 195/272 | N/A | N/A |
-| `rtl/l2/SharedL2DirectoryArray.sv` | 75/79 | 4 | 67/74 | 992/1324 | N/A | N/A |
+| `rtl/l2/SharedL2DirectoryArray.sv` | 76/80 | 4 | 67/74 | 1004/1336 | N/A | N/A |
 | `rtl/top/CoherentCacheAxiSubsystem.sv` | N/A | N/A | N/A | N/A | N/A | N/A |
-| `rtl/top/CoherentCacheSubsystem.sv` | 122/122 | 0 | 50/50 | 5610/7286 | N/A | N/A |
+| `rtl/top/CoherentCacheSubsystem.sv` | 131/132 | 1 | 52/52 | 5645/7394 | N/A | N/A |
 
-## Every uncovered Product RTL line (142 lines)
+## Every uncovered Product RTL line (153 lines)
 
 Each missed executable source line is linked to its original RTL path and line. Categories are source-context review labels: the default/FSM label is only an unreachability candidate, never a proof; error labels identify checks/actions, and legal/recovery labels identify paths for which directed stimulus is appropriate. No category automatically waives a line.
 
 | Review category | Lines |
 | --- | ---: |
-| DIR_I 上收到 Upgrade：非法状态组合，fail-stop 错误路径 | 4 |
-| Directory 状态编码 default：防御性 fail-stop，未证明不可达 | 4 |
-| FSM/default 防御分支（不可达候选，未证明） | 8 |
+| FSM/default 防御分支（不可达候选，未证明） | 10 |
 | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | 3 |
 | Refill beat/last 异常：CPU fail-stop 错误路径 | 2 |
-| Snoop beat/last 异常：Snoop fail-stop 错误路径 | 2 |
 | 合法 Grant Read / L2 Hit 等待路径（独立 Block 有命中） | 1 |
-| 合法 ready/valid Offer Lock（独立 Block 有命中） | 10 |
+| 合法 ready/valid Offer Lock（独立 Block 有命中） | 7 |
 | 合法恢复 / 重试路径未命中 | 6 |
-| 合法路径未命中 | 14 |
-| 非法协议检测 / 错误处理 | 88 |
+| 合法路径未命中 | 25 |
+| 非法协议检测 / 错误处理 | 99 |
 
 | Source line | Review category | Source text |
 | --- | --- | --- |
-| [`rtl/cluster/DualL1MesiCluster.sv:472`](../rtl/cluster/DualL1MesiCluster.sv#L472) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/cluster/DualL1MesiCluster.sv:473`](../rtl/cluster/DualL1MesiCluster.sv#L473) | 非法协议检测 / 错误处理 | `replace_protocol_error_q <= 1'b1;` |
-| [`rtl/cluster/DualL1MesiCluster.sv:474`](../rtl/cluster/DualL1MesiCluster.sv#L474) | 非法协议检测 / 错误处理 | `replace_state_q <= REPLACE_ERROR;` |
+| [`rtl/cluster/DualL1MesiCluster.sv:558`](../rtl/cluster/DualL1MesiCluster.sv#L558) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/cluster/DualL1MesiCluster.sv:559`](../rtl/cluster/DualL1MesiCluster.sv#L559) | 非法协议检测 / 错误处理 | `replace_protocol_error_q <= 1'b1;` |
+| [`rtl/cluster/DualL1MesiCluster.sv:560`](../rtl/cluster/DualL1MesiCluster.sv#L560) | 非法协议检测 / 错误处理 | `replace_state_q <= REPLACE_ERROR;` |
+| [`rtl/cluster/DualL1MesiCluster.sv:594`](../rtl/cluster/DualL1MesiCluster.sv#L594) | 合法路径未命中 | `REPLACE_CHECK: begin` |
+| [`rtl/cluster/DualL1MesiCluster.sv:595`](../rtl/cluster/DualL1MesiCluster.sv#L595) | 合法路径未命中 | `allocation_way_q <= replace_way_int;` |
+| [`rtl/cluster/DualL1MesiCluster.sv:604`](../rtl/cluster/DualL1MesiCluster.sv#L604) | 合法路径未命中 | `MESI_S: begin replace_opcode_q <= REQ_PUTS; replace_state_q <= REPLACE_EARLY_INV; end` |
+| [`rtl/cluster/DualL1MesiCluster.sv:605`](../rtl/cluster/DualL1MesiCluster.sv#L605) | 合法路径未命中 | `MESI_E: begin replace_opcode_q <= REQ_PUTE; replace_state_q <= REPLACE_EARLY_INV; end` |
+| [`rtl/cluster/DualL1MesiCluster.sv:606`](../rtl/cluster/DualL1MesiCluster.sv#L606) | 合法路径未命中 | `MESI_M: begin replace_opcode_q <= REQ_PUTM; replace_state_q <= REPLACE_SEND_PUT; end` |
+| [`rtl/cluster/DualL1MesiCluster.sv:607`](../rtl/cluster/DualL1MesiCluster.sv#L607) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/cluster/DualL1MesiCluster.sv:608`](../rtl/cluster/DualL1MesiCluster.sv#L608) | 非法协议检测 / 错误处理 | `replace_protocol_error_q <= 1'b1;` |
+| [`rtl/cluster/DualL1MesiCluster.sv:609`](../rtl/cluster/DualL1MesiCluster.sv#L609) | 非法协议检测 / 错误处理 | `replace_state_q <= REPLACE_ERROR;` |
 | [`rtl/coherence/SharedLineEngine.sv:133`](../rtl/coherence/SharedLineEngine.sv#L133) | 非法协议检测 / 错误处理 | `if (mem_r_protocol_bad) begin` |
 | [`rtl/coherence/SharedLineEngine.sv:134`](../rtl/coherence/SharedLineEngine.sv#L134) | 非法协议检测 / 错误处理 | `memory_adapter_protocol_error <= 1'b1;` |
 | [`rtl/coherence/SharedLineEngine.sv:135`](../rtl/coherence/SharedLineEngine.sv#L135) | 非法协议检测 / 错误处理 | `engine_state_q <= ENGINE_ERROR;` |
@@ -110,126 +115,130 @@ Each missed executable source line is linked to its original RTL path and line. 
 | [`rtl/coherence/SharedLineEngine.sv:366`](../rtl/coherence/SharedLineEngine.sv#L366) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
 | [`rtl/coherence/SharedLineEngine.sv:367`](../rtl/coherence/SharedLineEngine.sv#L367) | 非法协议检测 / 错误处理 | `memory_adapter_protocol_error <= 1'b1;` |
 | [`rtl/coherence/SharedLineEngine.sv:368`](../rtl/coherence/SharedLineEngine.sv#L368) | 非法协议检测 / 错误处理 | `engine_state_q <= ENGINE_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:238`](../rtl/directory/DirectoryController.sv#L238) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/directory/DirectoryController.sv:239`](../rtl/directory/DirectoryController.sv#L239) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:240`](../rtl/directory/DirectoryController.sv#L240) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd2;` |
-| [`rtl/directory/DirectoryController.sv:241`](../rtl/directory/DirectoryController.sv#L241) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:299`](../rtl/directory/DirectoryController.sv#L299) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/directory/DirectoryController.sv:300`](../rtl/directory/DirectoryController.sv#L300) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:301`](../rtl/directory/DirectoryController.sv#L301) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd2;` |
-| [`rtl/directory/DirectoryController.sv:302`](../rtl/directory/DirectoryController.sv#L302) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:353`](../rtl/directory/DirectoryController.sv#L353) | DIR_I 上收到 Upgrade：非法状态组合，fail-stop 错误路径 | `DIR_I: begin` |
-| [`rtl/directory/DirectoryController.sv:358`](../rtl/directory/DirectoryController.sv#L358) | DIR_I 上收到 Upgrade：非法状态组合，fail-stop 错误路径 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:359`](../rtl/directory/DirectoryController.sv#L359) | DIR_I 上收到 Upgrade：非法状态组合，fail-stop 错误路径 | `protocol_error_code <= 4'd4;` |
-| [`rtl/directory/DirectoryController.sv:360`](../rtl/directory/DirectoryController.sv#L360) | DIR_I 上收到 Upgrade：非法状态组合，fail-stop 错误路径 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:362`](../rtl/directory/DirectoryController.sv#L362) | Directory 状态编码 default：防御性 fail-stop，未证明不可达 | `default: begin` |
-| [`rtl/directory/DirectoryController.sv:363`](../rtl/directory/DirectoryController.sv#L363) | Directory 状态编码 default：防御性 fail-stop，未证明不可达 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:364`](../rtl/directory/DirectoryController.sv#L364) | Directory 状态编码 default：防御性 fail-stop，未证明不可达 | `protocol_error_code <= 4'd2;` |
-| [`rtl/directory/DirectoryController.sv:365`](../rtl/directory/DirectoryController.sv#L365) | Directory 状态编码 default：防御性 fail-stop，未证明不可达 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:384`](../rtl/directory/DirectoryController.sv#L384) | 非法协议检测 / 错误处理 | `end else if ((lookup_dir_state == DIR_U) &&` |
-| [`rtl/directory/DirectoryController.sv:385`](../rtl/directory/DirectoryController.sv#L385) | 合法路径未命中 | `(lookup_owner_id == req_src_id)) begin` |
-| [`rtl/directory/DirectoryController.sv:388`](../rtl/directory/DirectoryController.sv#L388) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:389`](../rtl/directory/DirectoryController.sv#L389) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd5;` |
-| [`rtl/directory/DirectoryController.sv:390`](../rtl/directory/DirectoryController.sv#L390) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:391`](../rtl/directory/DirectoryController.sv#L391) | 合法路径未命中 | `grant_opcode_q <= GRANT_PUT_ACK;` |
-| [`rtl/directory/DirectoryController.sv:392`](../rtl/directory/DirectoryController.sv#L392) | 非法协议检测 / 错误处理 | `end else if (lookup_dir_state != DIR_I) begin` |
-| [`rtl/directory/DirectoryController.sv:393`](../rtl/directory/DirectoryController.sv#L393) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:394`](../rtl/directory/DirectoryController.sv#L394) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd5;` |
-| [`rtl/directory/DirectoryController.sv:395`](../rtl/directory/DirectoryController.sv#L395) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:396`](../rtl/directory/DirectoryController.sv#L396) | 非法协议检测 / 错误处理 | `end else begin` |
-| [`rtl/directory/DirectoryController.sv:397`](../rtl/directory/DirectoryController.sv#L397) | 合法路径未命中 | `state_q <= DIR_COMMIT;` |
-| [`rtl/directory/DirectoryController.sv:409`](../rtl/directory/DirectoryController.sv#L409) | 非法协议检测 / 错误处理 | `end else if (lookup_dir_state == DIR_I) begin` |
-| [`rtl/directory/DirectoryController.sv:410`](../rtl/directory/DirectoryController.sv#L410) | 合法路径未命中 | `state_q <= DIR_COMMIT;` |
-| [`rtl/directory/DirectoryController.sv:411`](../rtl/directory/DirectoryController.sv#L411) | 非法协议检测 / 错误处理 | `end else begin` |
-| [`rtl/directory/DirectoryController.sv:412`](../rtl/directory/DirectoryController.sv#L412) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:413`](../rtl/directory/DirectoryController.sv#L413) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd6;` |
-| [`rtl/directory/DirectoryController.sv:414`](../rtl/directory/DirectoryController.sv#L414) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:434`](../rtl/directory/DirectoryController.sv#L434) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/directory/DirectoryController.sv:435`](../rtl/directory/DirectoryController.sv#L435) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:436`](../rtl/directory/DirectoryController.sv#L436) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd2;` |
-| [`rtl/directory/DirectoryController.sv:437`](../rtl/directory/DirectoryController.sv#L437) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:463`](../rtl/directory/DirectoryController.sv#L463) | 合法恢复 / 重试路径未命中 | `if (((snoop_rsp_opcode == SNOOP_RSP_INV_ACK) \|\|` |
-| [`rtl/directory/DirectoryController.sv:466`](../rtl/directory/DirectoryController.sv#L466) | 合法恢复 / 重试路径未命中 | `snoop_response_must_be_data_q)) begin` |
-| [`rtl/directory/DirectoryController.sv:471`](../rtl/directory/DirectoryController.sv#L471) | 合法恢复 / 重试路径未命中 | `next_dir_state_q <= DIR_U;` |
-| [`rtl/directory/DirectoryController.sv:472`](../rtl/directory/DirectoryController.sv#L472) | 合法恢复 / 重试路径未命中 | `next_sharers_q <= 2'b00;` |
-| [`rtl/directory/DirectoryController.sv:473`](../rtl/directory/DirectoryController.sv#L473) | 合法恢复 / 重试路径未命中 | `next_owner_q <= src_id_q;` |
-| [`rtl/directory/DirectoryController.sv:474`](../rtl/directory/DirectoryController.sv#L474) | 合法恢复 / 重试路径未命中 | `grant_has_data_q <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:479`](../rtl/directory/DirectoryController.sv#L479) | 合法路径未命中 | `line_xfer_kind_q <= XFER_L2_REFILL;` |
-| [`rtl/directory/DirectoryController.sv:480`](../rtl/directory/DirectoryController.sv#L480) | 合法路径未命中 | `snoop_response_must_be_data_q <= 1'b0;` |
-| [`rtl/directory/DirectoryController.sv:481`](../rtl/directory/DirectoryController.sv#L481) | 合法路径未命中 | `snoop_resume_q <= DIR_COMMIT;` |
-| [`rtl/directory/DirectoryController.sv:482`](../rtl/directory/DirectoryController.sv#L482) | 合法路径未命中 | `pending_targets_q <= 2'b00;` |
-| [`rtl/directory/DirectoryController.sv:483`](../rtl/directory/DirectoryController.sv#L483) | 合法路径未命中 | `state_q <= DIR_START_XFER;` |
-| [`rtl/directory/DirectoryController.sv:484`](../rtl/directory/DirectoryController.sv#L484) | 非法协议检测 / 错误处理 | `end else if ((snoop_opcode_q == SNOOP_READ) &&` |
-| [`rtl/directory/DirectoryController.sv:485`](../rtl/directory/DirectoryController.sv#L485) | 非法协议检测 / 错误处理 | `(snoop_rsp_opcode != SNOOP_RSP_DATA)) begin` |
-| [`rtl/directory/DirectoryController.sv:486`](../rtl/directory/DirectoryController.sv#L486) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:487`](../rtl/directory/DirectoryController.sv#L487) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd8;` |
-| [`rtl/directory/DirectoryController.sv:488`](../rtl/directory/DirectoryController.sv#L488) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:489`](../rtl/directory/DirectoryController.sv#L489) | 非法协议检测 / 错误处理 | `end else if ((snoop_opcode_q == SNOOP_INVALIDATE) &&` |
-| [`rtl/directory/DirectoryController.sv:491`](../rtl/directory/DirectoryController.sv#L491) | 非法协议检测 / 错误处理 | `(snoop_rsp_opcode != SNOOP_RSP_DATA)) begin` |
-| [`rtl/directory/DirectoryController.sv:492`](../rtl/directory/DirectoryController.sv#L492) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:493`](../rtl/directory/DirectoryController.sv#L493) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd10;` |
-| [`rtl/directory/DirectoryController.sv:494`](../rtl/directory/DirectoryController.sv#L494) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:497`](../rtl/directory/DirectoryController.sv#L497) | 非法协议检测 / 错误处理 | `(snoop_rsp_opcode != SNOOP_RSP_INV_ACK)) begin` |
-| [`rtl/directory/DirectoryController.sv:498`](../rtl/directory/DirectoryController.sv#L498) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:499`](../rtl/directory/DirectoryController.sv#L499) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd11;` |
-| [`rtl/directory/DirectoryController.sv:500`](../rtl/directory/DirectoryController.sv#L500) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:525`](../rtl/directory/DirectoryController.sv#L525) | 非法协议检测 / 错误处理 | `DIR_ERROR: state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryController.sv:527`](../rtl/directory/DirectoryController.sv#L527) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/directory/DirectoryController.sv:528`](../rtl/directory/DirectoryController.sv#L528) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/directory/DirectoryController.sv:529`](../rtl/directory/DirectoryController.sv#L529) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd9;` |
-| [`rtl/directory/DirectoryController.sv:530`](../rtl/directory/DirectoryController.sv#L530) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
-| [`rtl/directory/DirectoryMshrBank.sv:339`](../rtl/directory/DirectoryMshrBank.sv#L339) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (dir_write_valid && !dir_write_ready && !write_offer_lock_q) begin` |
-| [`rtl/directory/DirectoryMshrBank.sv:340`](../rtl/directory/DirectoryMshrBank.sv#L340) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `write_offer_lock_q <= 1'b1;` |
-| [`rtl/directory/DirectoryMshrBank.sv:341`](../rtl/directory/DirectoryMshrBank.sv#L341) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `write_offer_idx_q <= write_sel;` |
-| [`rtl/directory/DirectoryMshrBank.sv:362`](../rtl/directory/DirectoryMshrBank.sv#L362) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (line_xfer_start_valid && !line_xfer_start_ready &&` |
-| [`rtl/directory/DirectoryMshrBank.sv:363`](../rtl/directory/DirectoryMshrBank.sv#L363) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `!xfer_offer_lock_q) begin` |
-| [`rtl/directory/DirectoryMshrBank.sv:364`](../rtl/directory/DirectoryMshrBank.sv#L364) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `xfer_offer_lock_q <= 1'b1;` |
-| [`rtl/directory/DirectoryMshrBank.sv:365`](../rtl/directory/DirectoryMshrBank.sv#L365) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `xfer_offer_idx_q <= xfer_sel;` |
-| [`rtl/directory/DirectoryMshrBank.sv:372`](../rtl/directory/DirectoryMshrBank.sv#L372) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (grant_valid && !grant_ready && !grant_offer_lock_q) begin` |
-| [`rtl/directory/DirectoryMshrBank.sv:373`](../rtl/directory/DirectoryMshrBank.sv#L373) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `grant_offer_lock_q <= 1'b1;` |
-| [`rtl/directory/DirectoryMshrBank.sv:374`](../rtl/directory/DirectoryMshrBank.sv#L374) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `grant_offer_idx_q <= grant_sel;` |
+| [`rtl/directory/DirectoryController.sv:259`](../rtl/directory/DirectoryController.sv#L259) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/directory/DirectoryController.sv:260`](../rtl/directory/DirectoryController.sv#L260) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:261`](../rtl/directory/DirectoryController.sv#L261) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd2;` |
+| [`rtl/directory/DirectoryController.sv:262`](../rtl/directory/DirectoryController.sv#L262) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:320`](../rtl/directory/DirectoryController.sv#L320) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/directory/DirectoryController.sv:321`](../rtl/directory/DirectoryController.sv#L321) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:322`](../rtl/directory/DirectoryController.sv#L322) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd2;` |
+| [`rtl/directory/DirectoryController.sv:323`](../rtl/directory/DirectoryController.sv#L323) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:374`](../rtl/directory/DirectoryController.sv#L374) | 合法路径未命中 | `DIR_I: begin` |
+| [`rtl/directory/DirectoryController.sv:379`](../rtl/directory/DirectoryController.sv#L379) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:380`](../rtl/directory/DirectoryController.sv#L380) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd4;` |
+| [`rtl/directory/DirectoryController.sv:381`](../rtl/directory/DirectoryController.sv#L381) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:383`](../rtl/directory/DirectoryController.sv#L383) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/directory/DirectoryController.sv:384`](../rtl/directory/DirectoryController.sv#L384) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:385`](../rtl/directory/DirectoryController.sv#L385) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd2;` |
+| [`rtl/directory/DirectoryController.sv:386`](../rtl/directory/DirectoryController.sv#L386) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:405`](../rtl/directory/DirectoryController.sv#L405) | 非法协议检测 / 错误处理 | `end else if ((lookup_dir_state == DIR_U) &&` |
+| [`rtl/directory/DirectoryController.sv:406`](../rtl/directory/DirectoryController.sv#L406) | 合法路径未命中 | `(lookup_owner_id == req_src_id)) begin` |
+| [`rtl/directory/DirectoryController.sv:409`](../rtl/directory/DirectoryController.sv#L409) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:410`](../rtl/directory/DirectoryController.sv#L410) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd5;` |
+| [`rtl/directory/DirectoryController.sv:411`](../rtl/directory/DirectoryController.sv#L411) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:412`](../rtl/directory/DirectoryController.sv#L412) | 合法路径未命中 | `grant_opcode_q <= GRANT_PUT_ACK;` |
+| [`rtl/directory/DirectoryController.sv:413`](../rtl/directory/DirectoryController.sv#L413) | 非法协议检测 / 错误处理 | `end else if (lookup_dir_state != DIR_I) begin` |
+| [`rtl/directory/DirectoryController.sv:414`](../rtl/directory/DirectoryController.sv#L414) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:415`](../rtl/directory/DirectoryController.sv#L415) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd5;` |
+| [`rtl/directory/DirectoryController.sv:416`](../rtl/directory/DirectoryController.sv#L416) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:417`](../rtl/directory/DirectoryController.sv#L417) | 非法协议检测 / 错误处理 | `end else begin` |
+| [`rtl/directory/DirectoryController.sv:418`](../rtl/directory/DirectoryController.sv#L418) | 合法路径未命中 | `state_q <= DIR_COMMIT;` |
+| [`rtl/directory/DirectoryController.sv:430`](../rtl/directory/DirectoryController.sv#L430) | 非法协议检测 / 错误处理 | `end else if (lookup_dir_state == DIR_I) begin` |
+| [`rtl/directory/DirectoryController.sv:431`](../rtl/directory/DirectoryController.sv#L431) | 合法路径未命中 | `state_q <= DIR_COMMIT;` |
+| [`rtl/directory/DirectoryController.sv:432`](../rtl/directory/DirectoryController.sv#L432) | 非法协议检测 / 错误处理 | `end else begin` |
+| [`rtl/directory/DirectoryController.sv:433`](../rtl/directory/DirectoryController.sv#L433) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:434`](../rtl/directory/DirectoryController.sv#L434) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd6;` |
+| [`rtl/directory/DirectoryController.sv:435`](../rtl/directory/DirectoryController.sv#L435) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:455`](../rtl/directory/DirectoryController.sv#L455) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/directory/DirectoryController.sv:456`](../rtl/directory/DirectoryController.sv#L456) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:457`](../rtl/directory/DirectoryController.sv#L457) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd2;` |
+| [`rtl/directory/DirectoryController.sv:458`](../rtl/directory/DirectoryController.sv#L458) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:494`](../rtl/directory/DirectoryController.sv#L494) | 合法恢复 / 重试路径未命中 | `if (((snoop_rsp_opcode == SNOOP_RSP_INV_ACK) \|\|` |
+| [`rtl/directory/DirectoryController.sv:497`](../rtl/directory/DirectoryController.sv#L497) | 合法恢复 / 重试路径未命中 | `snoop_response_must_be_data_q)) begin` |
+| [`rtl/directory/DirectoryController.sv:502`](../rtl/directory/DirectoryController.sv#L502) | 合法恢复 / 重试路径未命中 | `next_dir_state_q <= DIR_U;` |
+| [`rtl/directory/DirectoryController.sv:503`](../rtl/directory/DirectoryController.sv#L503) | 合法恢复 / 重试路径未命中 | `next_sharers_q <= 2'b00;` |
+| [`rtl/directory/DirectoryController.sv:504`](../rtl/directory/DirectoryController.sv#L504) | 合法恢复 / 重试路径未命中 | `next_owner_q <= src_id_q;` |
+| [`rtl/directory/DirectoryController.sv:505`](../rtl/directory/DirectoryController.sv#L505) | 合法恢复 / 重试路径未命中 | `grant_has_data_q <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:510`](../rtl/directory/DirectoryController.sv#L510) | 合法路径未命中 | `line_xfer_kind_q <= XFER_L2_REFILL;` |
+| [`rtl/directory/DirectoryController.sv:511`](../rtl/directory/DirectoryController.sv#L511) | 合法路径未命中 | `snoop_response_must_be_data_q <= 1'b0;` |
+| [`rtl/directory/DirectoryController.sv:512`](../rtl/directory/DirectoryController.sv#L512) | 合法路径未命中 | `snoop_resume_q <= DIR_COMMIT;` |
+| [`rtl/directory/DirectoryController.sv:513`](../rtl/directory/DirectoryController.sv#L513) | 合法路径未命中 | `pending_targets_q <= 2'b00;` |
+| [`rtl/directory/DirectoryController.sv:514`](../rtl/directory/DirectoryController.sv#L514) | 合法路径未命中 | `state_q <= DIR_START_XFER;` |
+| [`rtl/directory/DirectoryController.sv:515`](../rtl/directory/DirectoryController.sv#L515) | 非法协议检测 / 错误处理 | `end else if ((snoop_opcode_q == SNOOP_READ) &&` |
+| [`rtl/directory/DirectoryController.sv:516`](../rtl/directory/DirectoryController.sv#L516) | 非法协议检测 / 错误处理 | `(snoop_rsp_opcode != SNOOP_RSP_DATA)) begin` |
+| [`rtl/directory/DirectoryController.sv:517`](../rtl/directory/DirectoryController.sv#L517) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:518`](../rtl/directory/DirectoryController.sv#L518) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd8;` |
+| [`rtl/directory/DirectoryController.sv:519`](../rtl/directory/DirectoryController.sv#L519) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:520`](../rtl/directory/DirectoryController.sv#L520) | 非法协议检测 / 错误处理 | `end else if ((snoop_opcode_q == SNOOP_INVALIDATE) &&` |
+| [`rtl/directory/DirectoryController.sv:522`](../rtl/directory/DirectoryController.sv#L522) | 非法协议检测 / 错误处理 | `(snoop_rsp_opcode != SNOOP_RSP_DATA)) begin` |
+| [`rtl/directory/DirectoryController.sv:523`](../rtl/directory/DirectoryController.sv#L523) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:524`](../rtl/directory/DirectoryController.sv#L524) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd10;` |
+| [`rtl/directory/DirectoryController.sv:525`](../rtl/directory/DirectoryController.sv#L525) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:528`](../rtl/directory/DirectoryController.sv#L528) | 非法协议检测 / 错误处理 | `(snoop_rsp_opcode != SNOOP_RSP_INV_ACK)) begin` |
+| [`rtl/directory/DirectoryController.sv:529`](../rtl/directory/DirectoryController.sv#L529) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:530`](../rtl/directory/DirectoryController.sv#L530) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd11;` |
+| [`rtl/directory/DirectoryController.sv:531`](../rtl/directory/DirectoryController.sv#L531) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:556`](../rtl/directory/DirectoryController.sv#L556) | 非法协议检测 / 错误处理 | `DIR_ERROR: state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryController.sv:558`](../rtl/directory/DirectoryController.sv#L558) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/directory/DirectoryController.sv:559`](../rtl/directory/DirectoryController.sv#L559) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/directory/DirectoryController.sv:560`](../rtl/directory/DirectoryController.sv#L560) | 非法协议检测 / 错误处理 | `protocol_error_code <= 4'd9;` |
+| [`rtl/directory/DirectoryController.sv:561`](../rtl/directory/DirectoryController.sv#L561) | 非法协议检测 / 错误处理 | `state_q <= DIR_ERROR;` |
+| [`rtl/directory/DirectoryMshrBank.sv:340`](../rtl/directory/DirectoryMshrBank.sv#L340) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (dir_write_valid && !dir_write_ready && !write_offer_lock_q) begin` |
+| [`rtl/directory/DirectoryMshrBank.sv:341`](../rtl/directory/DirectoryMshrBank.sv#L341) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `write_offer_lock_q <= 1'b1;` |
+| [`rtl/directory/DirectoryMshrBank.sv:342`](../rtl/directory/DirectoryMshrBank.sv#L342) | 合法路径未命中 | `write_offer_idx_q <= write_sel;` |
+| [`rtl/directory/DirectoryMshrBank.sv:363`](../rtl/directory/DirectoryMshrBank.sv#L363) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (line_xfer_start_valid && !line_xfer_start_ready &&` |
+| [`rtl/directory/DirectoryMshrBank.sv:364`](../rtl/directory/DirectoryMshrBank.sv#L364) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `!xfer_offer_lock_q) begin` |
+| [`rtl/directory/DirectoryMshrBank.sv:365`](../rtl/directory/DirectoryMshrBank.sv#L365) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `xfer_offer_lock_q <= 1'b1;` |
+| [`rtl/directory/DirectoryMshrBank.sv:366`](../rtl/directory/DirectoryMshrBank.sv#L366) | 合法路径未命中 | `xfer_offer_idx_q <= xfer_sel;` |
+| [`rtl/directory/DirectoryMshrBank.sv:373`](../rtl/directory/DirectoryMshrBank.sv#L373) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `if (grant_valid && !grant_ready && !grant_offer_lock_q) begin` |
+| [`rtl/directory/DirectoryMshrBank.sv:374`](../rtl/directory/DirectoryMshrBank.sv#L374) | 合法 ready/valid Offer Lock（独立 Block 有命中） | `grant_offer_lock_q <= 1'b1;` |
+| [`rtl/directory/DirectoryMshrBank.sv:375`](../rtl/directory/DirectoryMshrBank.sv#L375) | 合法路径未命中 | `grant_offer_idx_q <= grant_sel;` |
 | [`rtl/interconnect/CpuMmioRouter.sv:162`](../rtl/interconnect/CpuMmioRouter.sv#L162) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `default: begin` |
 | [`rtl/interconnect/CpuMmioRouter.sv:163`](../rtl/interconnect/CpuMmioRouter.sv#L163) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `protocol_error <= 1'b1;` |
 | [`rtl/interconnect/CpuMmioRouter.sv:164`](../rtl/interconnect/CpuMmioRouter.sv#L164) | MMIO FSM 非法编码 default：防御性复位，未证明不可达 | `mmio_state_q <= MMIO_IDLE;` |
-| [`rtl/l1/MesiL1Controller.sv:254`](../rtl/l1/MesiL1Controller.sv#L254) | 非法协议检测 / 错误处理 | `if (cpu_req_hit && (cpu_req_line_state == MESI_I)) begin` |
-| [`rtl/l1/MesiL1Controller.sv:255`](../rtl/l1/MesiL1Controller.sv#L255) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:256`](../rtl/l1/MesiL1Controller.sv#L256) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:287`](../rtl/l1/MesiL1Controller.sv#L287) | 非法协议检测 / 错误处理 | `if (grant_opcode == GRANT_PUT_ACK) begin` |
-| [`rtl/l1/MesiL1Controller.sv:288`](../rtl/l1/MesiL1Controller.sv#L288) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:289`](../rtl/l1/MesiL1Controller.sv#L289) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:317`](../rtl/l1/MesiL1Controller.sv#L317) | Refill beat/last 异常：CPU fail-stop 错误路径 | `(grant_data_beat_idx == 3'd7)) begin` |
+| [`rtl/l1/MesiL1Controller.sv:258`](../rtl/l1/MesiL1Controller.sv#L258) | 非法协议检测 / 错误处理 | `if (cpu_req_hit && (cpu_req_line_state == MESI_I)) begin` |
+| [`rtl/l1/MesiL1Controller.sv:259`](../rtl/l1/MesiL1Controller.sv#L259) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l1/MesiL1Controller.sv:260`](../rtl/l1/MesiL1Controller.sv#L260) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
+| [`rtl/l1/MesiL1Controller.sv:291`](../rtl/l1/MesiL1Controller.sv#L291) | 非法协议检测 / 错误处理 | `if (grant_opcode == GRANT_PUT_ACK) begin` |
+| [`rtl/l1/MesiL1Controller.sv:292`](../rtl/l1/MesiL1Controller.sv#L292) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l1/MesiL1Controller.sv:293`](../rtl/l1/MesiL1Controller.sv#L293) | 非法协议检测 / 错误处理 | `cpu_state_q <= CPU_ERROR;` |
+| [`rtl/l1/MesiL1Controller.sv:314`](../rtl/l1/MesiL1Controller.sv#L314) | 非法协议检测 / 错误处理 | `if ((refill_count_q != 3'd0 &&` |
+| [`rtl/l1/MesiL1Controller.sv:316`](../rtl/l1/MesiL1Controller.sv#L316) | 非法协议检测 / 错误处理 | `(grant_data_last != (refill_count_q == 3'd7))) begin` |
+| [`rtl/l1/MesiL1Controller.sv:317`](../rtl/l1/MesiL1Controller.sv#L317) | Refill beat/last 异常：CPU fail-stop 错误路径 | `protocol_error <= 1'b1;` |
 | [`rtl/l1/MesiL1Controller.sv:318`](../rtl/l1/MesiL1Controller.sv#L318) | Refill beat/last 异常：CPU fail-stop 错误路径 | `cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:345`](../rtl/l1/MesiL1Controller.sv#L345) | 非法协议检测 / 错误处理 | `CPU_ERROR: cpu_state_q <= CPU_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:347`](../rtl/l1/MesiL1Controller.sv#L347) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/l1/MesiL1Controller.sv:348`](../rtl/l1/MesiL1Controller.sv#L348) | 合法路径未命中 | `cpu_state_q <= CPU_IDLE;` |
-| [`rtl/l1/MesiL1Controller.sv:349`](../rtl/l1/MesiL1Controller.sv#L349) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:365`](../rtl/l1/MesiL1Controller.sv#L365) | 合法路径未命中 | `if (!snoop_tag_hit \|\| (snoop_line_state == MESI_I)) begin` |
-| [`rtl/l1/MesiL1Controller.sv:366`](../rtl/l1/MesiL1Controller.sv#L366) | 合法路径未命中 | `snoop_rsp_opcode_q <= (snoop_opcode == SNOOP_INVALIDATE) ?` |
-| [`rtl/l1/MesiL1Controller.sv:368`](../rtl/l1/MesiL1Controller.sv#L368) | 合法路径未命中 | `snoop_state_q <= SNP_SEND_RSP;` |
-| [`rtl/l1/MesiL1Controller.sv:394`](../rtl/l1/MesiL1Controller.sv#L394) | 非法协议检测 / 错误处理 | `end else begin` |
-| [`rtl/l1/MesiL1Controller.sv:395`](../rtl/l1/MesiL1Controller.sv#L395) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l1/MesiL1Controller.sv:439`](../rtl/l1/MesiL1Controller.sv#L439) | Snoop beat/last 异常：Snoop fail-stop 错误路径 | `(snoop_array_beat_idx == 3'd7)) begin` |
-| [`rtl/l1/MesiL1Controller.sv:440`](../rtl/l1/MesiL1Controller.sv#L440) | Snoop beat/last 异常：Snoop fail-stop 错误路径 | `snoop_state_q <= SNP_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:454`](../rtl/l1/MesiL1Controller.sv#L454) | 非法协议检测 / 错误处理 | `SNP_ERROR: snoop_state_q <= SNP_ERROR;` |
-| [`rtl/l1/MesiL1Controller.sv:456`](../rtl/l1/MesiL1Controller.sv#L456) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
-| [`rtl/l1/MesiL1Controller.sv:457`](../rtl/l1/MesiL1Controller.sv#L457) | 合法路径未命中 | `snoop_state_q <= SNP_IDLE;` |
-| [`rtl/l1/MesiL1Controller.sv:458`](../rtl/l1/MesiL1Controller.sv#L458) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l2/SharedL2DirectoryArray.sv:313`](../rtl/l2/SharedL2DirectoryArray.sv#L313) | 非法协议检测 / 错误处理 | `if (!line_wr_hit && !line_wr_free_found)` |
-| [`rtl/l2/SharedL2DirectoryArray.sv:314`](../rtl/l2/SharedL2DirectoryArray.sv#L314) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
-| [`rtl/l2/SharedL2DirectoryArray.sv:326`](../rtl/l2/SharedL2DirectoryArray.sv#L326) | 非法协议检测 / 错误处理 | `(line_wr_beat_idx != line_wr_expected_beat_q)) begin` |
-| [`rtl/l2/SharedL2DirectoryArray.sv:327`](../rtl/l2/SharedL2DirectoryArray.sv#L327) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l1/MesiL1Controller.sv:350`](../rtl/l1/MesiL1Controller.sv#L350) | 非法协议检测 / 错误处理 | `CPU_ERROR: cpu_state_q <= CPU_ERROR;` |
+| [`rtl/l1/MesiL1Controller.sv:352`](../rtl/l1/MesiL1Controller.sv#L352) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/l1/MesiL1Controller.sv:353`](../rtl/l1/MesiL1Controller.sv#L353) | 合法路径未命中 | `cpu_state_q <= CPU_IDLE;` |
+| [`rtl/l1/MesiL1Controller.sv:354`](../rtl/l1/MesiL1Controller.sv#L354) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l1/MesiL1Controller.sv:370`](../rtl/l1/MesiL1Controller.sv#L370) | 合法路径未命中 | `if (!snoop_tag_hit \|\| (snoop_line_state == MESI_I)) begin` |
+| [`rtl/l1/MesiL1Controller.sv:371`](../rtl/l1/MesiL1Controller.sv#L371) | 合法路径未命中 | `snoop_rsp_opcode_q <= (snoop_opcode == SNOOP_INVALIDATE) ?` |
+| [`rtl/l1/MesiL1Controller.sv:373`](../rtl/l1/MesiL1Controller.sv#L373) | 合法路径未命中 | `snoop_state_q <= SNP_SEND_RSP;` |
+| [`rtl/l1/MesiL1Controller.sv:399`](../rtl/l1/MesiL1Controller.sv#L399) | 非法协议检测 / 错误处理 | `end else begin` |
+| [`rtl/l1/MesiL1Controller.sv:400`](../rtl/l1/MesiL1Controller.sv#L400) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l1/MesiL1Controller.sv:444`](../rtl/l1/MesiL1Controller.sv#L444) | 合法路径未命中 | `(snoop_array_beat_idx == 3'd7)) begin` |
+| [`rtl/l1/MesiL1Controller.sv:445`](../rtl/l1/MesiL1Controller.sv#L445) | 非法协议检测 / 错误处理 | `snoop_state_q <= SNP_ERROR;` |
+| [`rtl/l1/MesiL1Controller.sv:459`](../rtl/l1/MesiL1Controller.sv#L459) | 非法协议检测 / 错误处理 | `SNP_ERROR: snoop_state_q <= SNP_ERROR;` |
+| [`rtl/l1/MesiL1Controller.sv:461`](../rtl/l1/MesiL1Controller.sv#L461) | FSM/default 防御分支（不可达候选，未证明） | `default: begin` |
+| [`rtl/l1/MesiL1Controller.sv:462`](../rtl/l1/MesiL1Controller.sv#L462) | 合法路径未命中 | `snoop_state_q <= SNP_IDLE;` |
+| [`rtl/l1/MesiL1Controller.sv:463`](../rtl/l1/MesiL1Controller.sv#L463) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l2/SharedL2DirectoryArray.sv:317`](../rtl/l2/SharedL2DirectoryArray.sv#L317) | 非法协议检测 / 错误处理 | `if (!line_wr_hit && !line_wr_free_found)` |
+| [`rtl/l2/SharedL2DirectoryArray.sv:318`](../rtl/l2/SharedL2DirectoryArray.sv#L318) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/l2/SharedL2DirectoryArray.sv:330`](../rtl/l2/SharedL2DirectoryArray.sv#L330) | 非法协议检测 / 错误处理 | `(line_wr_beat_idx != line_wr_expected_beat_q)) begin` |
+| [`rtl/l2/SharedL2DirectoryArray.sv:331`](../rtl/l2/SharedL2DirectoryArray.sv#L331) | 非法协议检测 / 错误处理 | `protocol_error <= 1'b1;` |
+| [`rtl/top/CoherentCacheSubsystem.sv:801`](../rtl/top/CoherentCacheSubsystem.sv#L801) | 合法路径未命中 | `l2_line_rd_start_beat = cluster_critical_word[grant_dst_q];` |
 
 ## Uncovered-line review and suggested testpoints
 
 | RTL module | Raw gap | Suggested Testpoint / checker |
 | --- | ---: | --- |
-| `rtl/cluster/DualL1MesiCluster.sv` | 3 (472–474) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/cluster/DualL1MesiCluster.sv` | 11 (558–560, 594–595, 604–609) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/coherence/SharedLineEngine.sv` | 31 (133–135, 141–143, 182–184, 191–193, 232–235, 246–248, 276, 278–280, 331–334, 348, 366–368) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
-| `rtl/directory/DirectoryController.sv` | 68 (238–241, 299–302, 353, 358–360, 362–365, 384–385, 388–397, 409–414, 434–437, 463, 466, 471–474, 479–489, 491–494, 497–500, 525, 527–530) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
-| `rtl/directory/DirectoryMshrBank.sv` | 10 (339–341, 362–365, 372–374) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/directory/DirectoryController.sv` | 68 (259–262, 320–323, 374, 379–381, 383–386, 405–406, 409–418, 430–435, 455–458, 494, 497, 502–505, 510–520, 522–525, 528–531, 556, 558–561) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/directory/DirectoryMshrBank.sv` | 10 (340–342, 363–366, 373–375) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 | `rtl/interconnect/CpuMmioRouter.sv` | 3 (162–164) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
-| `rtl/l1/MesiL1Controller.sv` | 23 (254–256, 287–289, 317–318, 345, 347–349, 365–366, 368, 394–395, 439–440, 454, 456–458) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
-| `rtl/l2/SharedL2DirectoryArray.sv` | 4 (313–314, 326–327) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/l1/MesiL1Controller.sv` | 25 (258–260, 291–293, 314, 316–318, 350, 352–354, 370–371, 373, 399–400, 444–445, 459, 461–463) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/l2/SharedL2DirectoryArray.sv` | 4 (317–318, 330–331) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
+| `rtl/top/CoherentCacheSubsystem.sv` | 1 (801) | Target unhit defensive/error paths with a source-specific checker; classify results before considering any waiver. |
 
 ## Functional Coverage map and checker closure
 

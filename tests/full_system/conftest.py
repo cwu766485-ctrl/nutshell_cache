@@ -12,6 +12,7 @@ import pytest
 from toffee import ClockCycles, Executor, start_clock
 from toffee_test import ToffeeRequest, fixture
 
+from dv.coverage.code_coverage_capture import attach as attach_code_coverage
 from dv.env.full_system_env import FullSystemEnv
 
 try:
@@ -203,6 +204,7 @@ async def full_system_env(toffee_request: ToffeeRequest, pytestconfig, request):
     async def start(*, axi_options=None, mmio_options=None, seed=None):
         dut = toffee_request.create_dut(
             DUTCoherentCacheAxiPythonWrapper, "clock")
+        attach_code_coverage(dut, request.node.nodeid, "coherent_axi_python")
         for name in (
             "cpu_req_valid", "cpu_req_addr", "cpu_req_write", "cpu_req_wmask",
             "cpu_req_wdata", "cpu_resp_ready", "reset", "mmio_req_ready",

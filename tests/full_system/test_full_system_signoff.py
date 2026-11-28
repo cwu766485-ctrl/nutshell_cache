@@ -680,10 +680,14 @@ async def test_dirty_l2_victim_snoops_live_modified_owner(full_system_env, seed)
         event_reference(f"owner_data_{event['beat']}", "owner_data", event)
         for event in owner_beats
     )
+    # AXI IDs are reused: the post-check refill of the target evicts another
+    # dirty line of the same L2 set under the same write ID, so bind the
+    # victim beats by line address as well as ID.
     victim_write_beats = [event for event in events
                           if event["source"] == "axi" and
                           event["event_type"] == "write_beat" and
-                          event["txn_id"] == victim_write[0]]
+                          event["txn_id"] == victim_write[0] and
+                          event["address"] & ~0x3F == target]
     event_refs.extend(
         event_reference(f"victim_write_beat_{event['beat']}", "victim", event)
         for event in victim_write_beats
@@ -814,6 +818,9 @@ async def test_apb_counters_writeback_and_reset_semantics(full_system_env):
 
     aw_before = len(env.axi.write_addresses)
     write_cursor = len(env.axi.write_beats)
+    # Force the stall: the periodic pattern no longer lines up with the
+    # request after the v1.2 latency optimizations.
+    env.axi.force_aw_stall(3)
     dirty_values = await _dirty_l2_set(env, 10, base=0x0140_2000)
     # Ten dirty lines in one 8-way L2 set require at least two dirty victims.
     # Set-up may have happened in _dirty_l2_set, so its traffic is retained.
@@ -942,6 +949,9 @@ async def test_reset_during_axi_ar_backpressure(full_system_env):
                                               "ar_stall_period": 2})
     address, value = 0x01E0_1008, 0xA11C_E001_0000_0001
     env.seed_word(address, value)
+    # Force the stall: the periodic pattern no longer lines up with the
+    # request after the v1.2 latency optimizations.
+    env.axi.force_ar_stall(6)
     pending = asyncio.create_task(env.cpu.access(0, address))
     try:
         await _wait_until(
@@ -1016,6 +1026,9 @@ async def test_reset_during_axi_aw_backpressure(full_system_env):
     await _dirty_l2_set(env, 8, base=0x01E0_4000)
     ninth = 0x01E0_4000 + 8 * L2_SET_STRIDE
     env.seed_word(ninth, 0xA11C_E004)
+    # Force the stall: the periodic pattern no longer lines up with the
+    # request after the v1.2 latency optimizations.
+    env.axi.force_aw_stall(6)
     pending = asyncio.create_task(
         env.cpu.access(0, ninth, write=True,
                        data=0xA11C_E004_0000_0004, mask=0xFF)
