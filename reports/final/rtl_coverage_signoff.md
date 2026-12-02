@@ -2,7 +2,7 @@
 
 **Decision: OPEN**
 
-- Repository HEAD: `c8fe2803112f24832964cbe00ce11d9172845548`
+- Repository HEAD: `a37dbc39afc987a06d1356c45d119225cb1aabbe`
 - Verification source fingerprint: `9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b`
 - Raw points inventoried: 80268; zero-count points requiring review: 11028
 - Raw-hit execution attestations: 0/69240; unattested hits: 69240
@@ -64,7 +64,7 @@ RAW_COVERED means only that a nonzero point was observed in the exact hashed dat
 - main_subsystem / fsm_arc: 6 unresolved finding(s)
 - main_subsystem / fsm_state: 6 unresolved finding(s)
 - main_subsystem / toggle: 2164 unresolved finding(s)
-- manifest / infrastructure: 9 unresolved finding(s)
+- manifest / infrastructure: 8 unresolved finding(s)
 - mesi_l1_controller / branch: 1 unresolved finding(s)
 - mesi_l1_controller / line: 6 unresolved finding(s)
 - mesi_l1_controller / toggle: 1081 unresolved finding(s)
@@ -73,6 +73,6 @@ RAW_COVERED means only that a nonzero point was observed in the exact hashed dat
 - shared_l2_directory_array / toggle: 1082 unresolved finding(s)
 - shared_line_engine / line: 3 unresolved finding(s)
 - shared_line_engine / toggle: 333 unresolved finding(s)
-- 11037 total point-level/infrastructure finding(s); see the machine-readable gate JSON and point matrix for stable IDs and details.
+- 11036 total point-level/infrastructure finding(s); see the machine-readable gate JSON and point matrix for stable IDs and details.
 
 A PASS requires current source and dataset fingerprints, hashed regression logs for all required gates, valid Test/Checker source contracts, and an individual accepted disposition for every zero-count point. A zero-count point cannot be marked COVERED; it must first be observed in this exact dataset. PROVEN_UNREACHABLE and REVIEWED_WAIVER require evidence and independent approval. Raw hits are never transferred across elaborated Tops, and no disposition changes Raw Coverage.

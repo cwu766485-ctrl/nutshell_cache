@@ -1,6 +1,6 @@
 # NutShell Cache v1.3 回归状态
 
-本快照对应 **c8fe2803112f24832964cbe00ce11d9172845548**，源码指纹 **9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b**。
+本快照对应 **a37dbc39afc987a06d1356c45d119225cb1aabbe**，源码指纹 **9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b**。
 
 | 命令 | 实测状态 |
 | --- | --- |
@@ -13,6 +13,7 @@
 | make COHERENCE_JOBS=2 coherence_coverage_audit | PENDING |
 | make COHERENCE_JOBS=2 coherence_full_system_evidence_gate | PENDING |
 | make COHERENCE_JOBS=2 coherence_full_system_replay_closure | PENDING |
+| make coherence_rtl_fsm_coverage | PASS |
 | make coherence_rtl_fsm_gate | PASS |
 | make COHERENCE_JOBS=2 coherence_release_gate | OPEN |
 

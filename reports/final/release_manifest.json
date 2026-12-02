@@ -15,5 +15,5 @@
   "schema_version": 2,
   "scope_manifest": "reports/final/coverage_scope_manifest.json",
   "source_fingerprint": "9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b",
-  "tested_commit": "c8fe2803112f24832964cbe00ce11d9172845548"
+  "tested_commit": "a37dbc39afc987a06d1356c45d119225cb1aabbe"
 }

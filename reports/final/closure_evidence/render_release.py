@@ -157,7 +157,11 @@ def main() -> None:
              f"| make doctor | {'PASS' if (LIVE / 'doctor.log').is_file() and 'verilator' in (LIVE / 'doctor.log').read_text() else 'PENDING'} |"]
     for name in gate.REQUIRED_GATES:
         lines.append(f"| make COHERENCE_JOBS=2 {name} | {runs.get(name, {}).get('result', 'PENDING')} |")
-    lines += [f"| make coherence_rtl_fsm_gate | {status['rtld_fsm_gate']} |",
+    fsm_collection_exit = LIVE / "fsm-coverage-command.exit"
+    fsm_collection = ("PASS" if live_fsm and fsm_collection_exit.is_file()
+                      and fsm_collection_exit.read_text().strip() == "0" else "PENDING")
+    lines += [f"| make coherence_rtl_fsm_coverage | {fsm_collection} |",
+              f"| make coherence_rtl_fsm_gate | {status['rtld_fsm_gate']} |",
               f"| make COHERENCE_JOBS=2 coherence_release_gate | {result['status']} |", "",
               "FSM 门禁执行完整采样并检查收敛。Native FSM 和 RTL-derived 转移矩阵分别保留。", "",
               "Stress、Formal、Mutation、Litmus、Cross、Replay 与 Benchmark 随所属门禁记录。", "",
