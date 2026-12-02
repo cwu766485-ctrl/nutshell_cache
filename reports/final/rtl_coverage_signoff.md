@@ -2,7 +2,7 @@
 
 **Decision: OPEN**
 
-- Repository HEAD: `fef31448af3934f36fe7eb23456849ca34da13c9`
+- Repository HEAD: `c8fe2803112f24832964cbe00ce11d9172845548`
 - Verification source fingerprint: `9455197d1dacc8b60f181c3bac3f000c6a6d14a685e3c542678a4426ff7dca2b`
 - Raw points inventoried: 80268; zero-count points requiring review: 11028
 - Raw-hit execution attestations: 0/69240; unattested hits: 69240

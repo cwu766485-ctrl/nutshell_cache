@@ -1,0 +1,241 @@
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI reset cancels two issued reads and permits fresh refills
+PASS: AXI owner-missing ACK retries from L2 core=0 dirty=0 delay=0
+PASS: AXI owner-missing ACK retries from L2 core=0 dirty=1 delay=0
+PASS: AXI owner-missing ACK retries from L2 core=1 dirty=0 delay=0
+PASS: AXI owner-missing ACK retries from L2 core=1 dirty=1 delay=0
+PASS: AXI R SLVERR fails closed, drains the burst and recovers after reset
+PASS: AXI B SLVERR fails closed and recovers after reset
+PASS: AXI unknown BID fails closed and recovers after reset
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI shared victim invalidates both sharers before one checked writeback
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI dirty eviction holds AW and W, then retires when the overlapping R and B are released
+PASS: AXI reset cancels an outstanding B and R together and allows a fresh read
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI address walk and bidirectional masked data checked across cores
+PASS: both cores exchange checked dirty data across cacheable address bits
+PASS: AXI wrapper arbitrates and backpressures MMIO through external ports
+PASS: AXI wrapper rejects APB write/unmapped read and unsolicited MMIO response
+PASS: AXI APB counters correlate cold, resident and backpressured CPU accesses
+PASS: AXI early RLAST and unknown RID fail closed and recover after reset
+PASS: AXI set and way sweep checks replacement and replay in every L1 set
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI concurrent refills hold response payloads for both CPU sinks
+PASS: AXI four outstanding refills preserve both cores and miss contexts
+PASS: AXI address sweep checks four saturated refills with reversed response order
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback and refetch preserve all eight data words
+PASS: AXI writeback/refetch scoreboard walks backing-memory address bits
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=0
+PASS: AXI hit under refill holds data, wraps IDs and preserves the pending miss core=1
+PASS: AXI hit bypass preserves both cores' resident data across the address sweep
+PASS: APB rejects each unmapped address used by the decode sweep
+PASS: MMIO masked writes round-trip over both cores and stay off backing AXI
+- /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/reports/coherence/closure-final/axi-secondary-arbitration/tb/include/benchmark_sequence.svh:62: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 896us; walltime 7.646 s; speed 117.232 us/s
+- Verilator: cpu 7.859 s on 1 threads; allocated 40 MB
+
+reports/coherence/closure-final/axi-secondary-arbitration/seed-12648430.log
+AXI RAM: AR=15 R-beats=120 peak-RD=2 AW=4 W-beats=32 B=4 stalls(ar/aw/w)=5/3/12
+AXI_TOP_BENCH,{"seed":12648430,"cycles":1397,"ops":64,"mean_latency_cycles":19.671875,"p95_latency_cycles":67,"ops_per_cycle":0.04581246,"read_beats":120,"write_beats":32,"read_bytes_per_cycle":0.68718683,"write_bytes_per_cycle":0.18324982,"total_bytes_per_cycle":0.87043665,"peak_read_outstanding":2,"ar_stalls":5,"aw_stalls":3,"w_stalls":12,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/reports/coherence/closure-final/axi-secondary-arbitration/tb/include/benchmark_sequence.svh:197: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 14us; walltime 0.476 s; speed 29.459 us/s
+- Verilator: cpu 0.489 s on 1 threads; allocated 40 MB
+
+reports/coherence/closure-final/axi-secondary-arbitration/seed-195936478.log
+AXI RAM: AR=19 R-beats=152 peak-RD=2 AW=7 W-beats=56 B=7 stalls(ar/aw/w)=7/3/19
+AXI_TOP_BENCH,{"seed":195936478,"cycles":1576,"ops":64,"mean_latency_cycles":22.421875,"p95_latency_cycles":79,"ops_per_cycle":0.04060914,"read_beats":152,"write_beats":56,"read_bytes_per_cycle":0.77157360,"write_bytes_per_cycle":0.28426396,"total_bytes_per_cycle":1.05583756,"peak_read_outstanding":2,"ar_stalls":7,"aw_stalls":3,"w_stalls":19,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/reports/coherence/closure-final/axi-secondary-arbitration/tb/include/benchmark_sequence.svh:197: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 16us; walltime 0.492 s; speed 32.133 us/s
+- Verilator: cpu 0.506 s on 1 threads; allocated 40 MB
+
+reports/coherence/closure-final/axi-secondary-arbitration/seed-219540062.log
+AXI RAM: AR=18 R-beats=144 peak-RD=2 AW=7 W-beats=56 B=7 stalls(ar/aw/w)=5/4/18
+AXI_TOP_BENCH,{"seed":219540062,"cycles":1514,"ops":64,"mean_latency_cycles":21.750000,"p95_latency_cycles":75,"ops_per_cycle":0.04227213,"read_beats":144,"write_beats":56,"read_bytes_per_cycle":0.76089828,"write_bytes_per_cycle":0.29590489,"total_bytes_per_cycle":1.05680317,"peak_read_outstanding":2,"ar_stalls":5,"aw_stalls":4,"w_stalls":18,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/reports/coherence/closure-final/axi-secondary-arbitration/tb/include/benchmark_sequence.svh:197: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 15us; walltime 0.496 s; speed 30.619 us/s
+- Verilator: cpu 0.510 s on 1 threads; allocated 40 MB
+
+reports/coherence/closure-final/axi-secondary-arbitration/seed-24301.log
+AXI RAM: AR=16 R-beats=128 peak-RD=2 AW=5 W-beats=40 B=5 stalls(ar/aw/w)=5/3/13
+AXI_TOP_BENCH,{"seed":24301,"cycles":1505,"ops":64,"mean_latency_cycles":21.421875,"p95_latency_cycles":73,"ops_per_cycle":0.04252492,"read_beats":128,"write_beats":40,"read_bytes_per_cycle":0.68039867,"write_bytes_per_cycle":0.21262458,"total_bytes_per_cycle":0.89302326,"peak_read_outstanding":2,"ar_stalls":5,"aw_stalls":3,"w_stalls":13,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/reports/coherence/closure-final/axi-secondary-arbitration/tb/include/benchmark_sequence.svh:197: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 15us; walltime 0.501 s; speed 30.130 us/s
+- Verilator: cpu 0.515 s on 1 threads; allocated 40 MB
+
+reports/coherence/closure-final/axi-secondary-arbitration/seed-6699.log
+AXI RAM: AR=16 R-beats=128 peak-RD=2 AW=5 W-beats=40 B=5 stalls(ar/aw/w)=7/3/13
+AXI_TOP_BENCH,{"seed":6699,"cycles":1390,"ops":64,"mean_latency_cycles":19.781250,"p95_latency_cycles":68,"ops_per_cycle":0.04604317,"read_beats":128,"write_beats":40,"read_bytes_per_cycle":0.73669065,"write_bytes_per_cycle":0.23021583,"total_bytes_per_cycle":0.96690647,"peak_read_outstanding":2,"ar_stalls":7,"aw_stalls":3,"w_stalls":13,"r_stalls":0,"b_stalls":0}
+PASS: AXI memory-model end-to-end MESI read/write stress
+- /home/preston/workspace/nutshell_cache/.tooling/worktrees/integration-latest/reports/coherence/closure-final/axi-secondary-arbitration/tb/include/benchmark_sequence.svh:197: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 14us; walltime 0.497 s; speed 28.064 us/s
+- Verilator: cpu 0.511 s on 1 threads; allocated 40 MB

@@ -1,0 +1,3361 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Executing script file `reports/coherence/closure-final/opcode-paths/integrated_opcode_routes.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    DualL1MesiCluster
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$2130'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$2091'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$2086'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$2074'.
+Removing empty process `DualL1MesiCluster.$2072'.
+Removing empty process `DualL1MesiCluster.$2053'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1968'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1691'.
+Removing empty process `DualL1MesiCluster.$1659'.
+Removing empty process `DualL1MesiCluster.$1621'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1565'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1384'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1364'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1331'.
+Removing empty process `DualL1MesiCluster.$1326'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1302'.
+Removing empty process `DualL1MesiCluster.$1247'.
+Removing empty process `DualL1MesiCluster.$1017'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$932'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$655'.
+Removing empty process `DualL1MesiCluster.$623'.
+Removing empty process `DualL1MesiCluster.$585'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$529'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$348'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$328'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$295'.
+Removing empty process `DualL1MesiCluster.$290'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$266'.
+Removing empty process `DualL1MesiCluster.$211'.
+Cleaned up 18 empty switches.
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 14 switch rules as full_case in process $1565 in module DualL1MesiCluster.
+Marked 41 switch rules as full_case in process $1384 in module DualL1MesiCluster.
+Marked 3 switch rules as full_case in process $1364 in module DualL1MesiCluster.
+Marked 1 switch rules as full_case in process $1331 in module DualL1MesiCluster.
+Marked 5 switch rules as full_case in process $2091 in module DualL1MesiCluster.
+Marked 3 switch rules as full_case in process $2074 in module DualL1MesiCluster.
+Marked 58 switch rules as full_case in process $655 in module DualL1MesiCluster.
+Marked 14 switch rules as full_case in process $529 in module DualL1MesiCluster.
+Marked 41 switch rules as full_case in process $348 in module DualL1MesiCluster.
+Marked 3 switch rules as full_case in process $328 in module DualL1MesiCluster.
+Marked 1 switch rules as full_case in process $295 in module DualL1MesiCluster.
+Marked 58 switch rules as full_case in process $1691 in module DualL1MesiCluster.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 237 redundant assignments.
+Promoted 2 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~339 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\DualL1MesiCluster.$2132'.
+     1/1: $2135
+Creating decoders for process `\DualL1MesiCluster.$2130'.
+     1/1: $check_protocol_routes.reset_seen$2131
+Creating decoders for process `\DualL1MesiCluster.$1565'.
+     1/38: $cores[1].sec_state_q$1602
+     2/38: $cores[1].sec_state_q$1600
+     3/38: $cores[1].sec_state_q$1595
+     4/38: $cores[1].sec_resp_data_q$1594
+     5/38: $cores[1].sec_resp_valid_q$1593
+     6/38: $cores[1].sec_resp_data_q$1598
+     7/38: $cores[1].sec_resp_valid_q$1597
+     8/38: $cores[1].sec_state_q$1596
+     9/38: $cores[1].sec_protocol_error_q$1586
+    10/38: $cores[1].sec_state_q$1585
+    11/38: $cores[1].sec_protocol_error_q$1589
+    12/38: $cores[1].sec_grant_opcode_q$1588
+    13/38: $cores[1].sec_state_q$1587
+    14/38: $cores[1].sec_state_q$1578
+    15/38: $cores[1].sec_state_q$1603
+    16/38: $cores[1].sec_txn_toggle_q$1577
+    17/38: $cores[1].sec_txn_q$1576
+    18/38: $cores[1].sec_way_q$1575
+    19/38: $cores[1].sec_addr_q$1574
+    20/38: $cores[1].sec_state_q$1573
+    21/38: $cores[1].sec_protocol_error_q$1611
+    22/38: $cores[1].sec_resp_data_q$1610
+    23/38: $cores[1].sec_resp_valid_q$1609
+    24/38: $cores[1].sec_grant_opcode_q$1608
+    25/38: $cores[1].sec_txn_toggle_q$1607
+    26/38: $cores[1].sec_txn_q$1606
+    27/38: $cores[1].sec_way_q$1605
+    28/38: $cores[1].sec_addr_q$1604
+    29/38: $cores[1].sec_resp_valid_q$1571
+    30/38: $cores[1].sec_protocol_error_q$1620
+    31/38: $cores[1].sec_resp_data_q$1619
+    32/38: $cores[1].sec_resp_valid_q$1618
+    33/38: $cores[1].sec_grant_opcode_q$1617
+    34/38: $cores[1].sec_txn_toggle_q$1616
+    35/38: $cores[1].sec_txn_q$1615
+    36/38: $cores[1].sec_way_q$1614
+    37/38: $cores[1].sec_addr_q$1613
+    38/38: $cores[1].sec_state_q$1612
+Creating decoders for process `\DualL1MesiCluster.$1384'.
+     1/127: $cores[1].replace_state_q$1487
+     2/127: $cores[1].replace_state_q$1485
+     3/127: $cores[1].replace_state_q$1481
+     4/127: $cores[1].early_inv_q$1480
+     5/127: $cores[1].replace_state_q$1483
+     6/127: $cores[1].early_inv_q$1482
+     7/127: $cores[1].replace_state_q$1478
+     8/127: $cores[1].replace_state_q$1475
+     9/127: $cores[1].replace_state_q$1472
+    10/127: $cores[1].replace_state_q$1470
+    11/127: $cores[1].replay_pending_q$1463
+    12/127: $cores[1].replace_state_q$1462
+    13/127: $cores[1].replace_state_q$1465
+    14/127: $cores[1].replay_pending_q$1464
+    15/127: $cores[1].replace_state_q$1454
+    16/127: $cores[1].replace_state_q$1451
+    17/127: $cores[1].replace_protocol_error_q$1453
+    18/127: $cores[1].replace_opcode_q$1452
+    19/127: $cores[1].replace_protocol_error_q$1459
+    20/127: $cores[1].replace_txn_counter_q$1458
+    21/127: $cores[1].replace_txn_q$1457
+    22/127: $cores[1].replace_line_addr_q$1456
+    23/127: $cores[1].replace_opcode_q$1455
+    24/127: $cores[1].replace_protocol_error_q$1496
+    25/127: $cores[1].replace_txn_counter_q$1495
+    26/127: $cores[1].replace_txn_q$1494
+    27/127: $cores[1].replace_line_addr_q$1493
+    28/127: $cores[1].replace_opcode_q$1492
+    29/127: $cores[1].replace_state_q$1491
+    30/127: $cores[1].replay_pending_q$1490
+    31/127: $cores[1].early_inv_q$1489
+    32/127: $cores[1].allocation_way_q$1488
+    33/127: $cores[1].array_rd_active_q$1447
+    34/127: $cores[1].array_rd_active_q$1448
+    35/127: $cores[1].array_rd_owner_evict_q$1449
+    36/127: $cores[1].snoop_active_q$1440
+    37/127: $cores[1].snoop_active_q$1438
+    38/127: $cores[1].snoop_active_q$1508
+    39/127: $cores[1].replace_protocol_error_q$1507
+    40/127: $cores[1].replace_txn_counter_q$1506
+    41/127: $cores[1].replace_txn_q$1505
+    42/127: $cores[1].replace_line_addr_q$1504
+    43/127: $cores[1].replace_opcode_q$1503
+    44/127: $cores[1].replace_state_q$1502
+    45/127: $cores[1].array_rd_owner_evict_q$1501
+    46/127: $cores[1].array_rd_active_q$1500
+    47/127: $cores[1].replay_pending_q$1499
+    48/127: $cores[1].early_inv_q$1498
+    49/127: $cores[1].allocation_way_q$1497
+    50/127: $cores[1].replace_protocol_error_q$1525
+    51/127: $cores[1].replace_txn_counter_q$1524
+    52/127: $cores[1].replace_txn_q$1523
+    53/127: $cores[1].replace_line_addr_q$1520
+    54/127: $cores[1].replace_opcode_q$1519
+    55/127: $cores[1].replace_state_q$1518
+    56/127: $cores[1].early_inv_q$1513
+    57/127: $cores[1].allocation_way_q$1509
+    58/127: $cores[1].replace_state_q$1430
+    59/127: $cores[1].allocation_way_q$1427
+    60/127: $cores[1].replace_state_q$1423
+    61/127: $cores[1].replace_protocol_error_q$1425
+    62/127: $cores[1].replace_opcode_q$1424
+    63/127: $cores[1].inv_pending_q$1422
+    64/127: $cores[1].early_inv_q$1421
+    65/127: $cores[1].replace_protocol_error_q$1435
+    66/127: $cores[1].replace_txn_counter_q$1434
+    67/127: $cores[1].replace_txn_q$1433
+    68/127: $cores[1].replace_line_addr_q$1432
+    69/127: $cores[1].replace_opcode_q$1431
+    70/127: $cores[1].inv_pending_q$1429
+    71/127: $cores[1].early_inv_q$1428
+    72/127: $cores[1].snoop_active_q$1526
+    73/127: $cores[1].pending_cpu_write_q$1522
+    74/127: $cores[1].pending_cpu_addr_q$1521
+    75/127: $cores[1].array_rd_owner_evict_q$1517
+    76/127: $cores[1].array_rd_active_q$1516
+    77/127: $cores[1].replay_pending_q$1515
+    78/127: $cores[1].inv_pending_q$1514
+    79/127: $cores[1].hit_bypass_started_q$1512
+    80/127: $cores[1].store_wdata_q$1511
+    81/127: $cores[1].store_wmask_q$1510
+    82/127: $cores[1].hit_resp_valid_q$1406
+    83/127: $cores[1].hit_resp_valid_q$1407
+    84/127: $cores[1].hit_next_txn_id_q$1412
+    85/127: $cores[1].hit_bypass_started_q$1411
+    86/127: $cores[1].hit_resp_txn_id_q$1410
+    87/127: $cores[1].hit_resp_data_q$1409
+    88/127: $cores[1].hit_resp_addr_q$1408
+    89/127: $cores[1].early_resp_done_q$1404
+    90/127: $cores[1].early_resp_valid_q$1396
+    91/127: $cores[1].early_resp_valid_q$1397
+    92/127: $cores[1].early_resp_txn_id_q$1401
+    93/127: $cores[1].early_resp_data_q$1400
+    94/127: $cores[1].early_resp_addr_q$1399
+    95/127: $cores[1].early_resp_done_q$1398
+    96/127: $cores[1].inv_pending_q$1392
+    97/127: $cores[1].snoop_start_beat_q$1389
+    98/127: $cores[1].replay_pending_q$1387
+    99/127: $cores[1].snoop_active_q$1555
+   100/127: $cores[1].replace_protocol_error_q$1554
+   101/127: $cores[1].replace_txn_counter_q$1553
+   102/127: $cores[1].replace_txn_q$1552
+   103/127: $cores[1].pending_cpu_write_q$1551
+   104/127: $cores[1].pending_cpu_addr_q$1550
+   105/127: $cores[1].replace_line_addr_q$1549
+   106/127: $cores[1].replace_opcode_q$1548
+   107/127: $cores[1].replace_state_q$1547
+   108/127: $cores[1].array_rd_owner_evict_q$1546
+   109/127: $cores[1].array_rd_active_q$1545
+   110/127: $cores[1].early_resp_txn_id_q$1544
+   111/127: $cores[1].early_resp_data_q$1543
+   112/127: $cores[1].early_resp_addr_q$1542
+   113/127: $cores[1].early_resp_done_q$1541
+   114/127: $cores[1].early_resp_valid_q$1540
+   115/127: $cores[1].snoop_start_beat_q$1539
+   116/127: $cores[1].replay_pending_q$1538
+   117/127: $cores[1].inv_pending_q$1537
+   118/127: $cores[1].early_inv_q$1536
+   119/127: $cores[1].hit_next_txn_id_q$1535
+   120/127: $cores[1].hit_bypass_started_q$1534
+   121/127: $cores[1].hit_resp_txn_id_q$1533
+   122/127: $cores[1].hit_resp_data_q$1532
+   123/127: $cores[1].hit_resp_addr_q$1531
+   124/127: $cores[1].hit_resp_valid_q$1530
+   125/127: $cores[1].store_wdata_q$1529
+   126/127: $cores[1].store_wmask_q$1528
+   127/127: $cores[1].allocation_way_q$1527
+Creating decoders for process `\DualL1MesiCluster.$1364'.
+     1/9: $cores[1].array_rd_select_evict$1368
+     2/9: $cores[1].array_line_rd_addr$1367
+     3/9: $cores[1].array_line_rd_valid$1366
+     4/9: $cores[1].array_line_rd_valid$1369
+     5/9: $cores[1].array_rd_select_evict$1371
+     6/9: $cores[1].array_line_rd_addr$1370
+     7/9: $cores[1].array_rd_select_evict$1374
+     8/9: $cores[1].array_line_rd_addr$1373
+     9/9: $cores[1].array_line_rd_valid$1372
+Creating decoders for process `\DualL1MesiCluster.$1331'.
+     1/1: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$1330
+Creating decoders for process `\DualL1MesiCluster.$2091'.
+     1/8: $request_arbiter.core.locked_q$2096
+     2/8: $request_arbiter.core.locked_src_q$2097
+     3/8: $request_arbiter.core.locked_q$2099
+     4/8: $request_arbiter.core.locked_src_q$2100
+     5/8: $request_arbiter.core.prefer_core1_q$2098
+     6/8: $request_arbiter.core.locked_src_q$2103
+     7/8: $request_arbiter.core.locked_q$2102
+     8/8: $request_arbiter.core.prefer_core1_q$2101
+Creating decoders for process `\DualL1MesiCluster.$1302'.
+     1/1: $cores[1].replacement_snoop_available$1306
+Creating decoders for process `\DualL1MesiCluster.$2086'.
+     1/1: $request_arbiter.core.in_ready$2089
+Creating decoders for process `\DualL1MesiCluster.$2074'.
+     1/2: $request_arbiter.core.select_src$2076
+     2/2: $request_arbiter.core.select_src$2077
+Creating decoders for process `\DualL1MesiCluster.$932'.
+Creating decoders for process `\DualL1MesiCluster.$655'.
+     1/203: $cores[0].l1_controller.snoop_meta_pending_q$895
+     2/203: $cores[0].l1_controller.snoop_state_q$894
+     3/203: $cores[0].l1_controller.snoop_state_q$875
+     4/203: $cores[0].l1_controller.snoop_meta_pending_q$876
+     5/203: $cores[0].l1_controller.snoop_meta_pending_q$882
+     6/203: $cores[0].l1_controller.snoop_expected_beat_q$881
+     7/203: $cores[0].l1_controller.snoop_count_q$880
+     8/203: $cores[0].l1_controller.snoop_state_q$879
+     9/203: $cores[0].l1_controller.snoop_state_q$884
+    10/203: $cores[0].l1_controller.snoop_meta_pending_q$887
+    11/203: $cores[0].l1_controller.snoop_expected_beat_q$886
+    12/203: $cores[0].l1_controller.snoop_count_q$885
+    13/203: $cores[0].l1_controller.protocol_error$883
+    14/203: $cores[0].l1_controller.snoop_meta_pending_q$892
+    15/203: $cores[0].l1_controller.snoop_expected_beat_q$891
+    16/203: $cores[0].l1_controller.snoop_count_q$890
+    17/203: $cores[0].l1_controller.snoop_state_q$889
+    18/203: $cores[0].l1_controller.protocol_error$888
+    19/203: $cores[0].l1_controller.snoop_state_q$858
+    20/203: $cores[0].l1_controller.snoop_state_change_q$862
+    21/203: $cores[0].l1_controller.snoop_meta_pending_q$861
+    22/203: $cores[0].l1_controller.snoop_rsp_has_data_q$860
+    23/203: $cores[0].l1_controller.snoop_rsp_opcode_q$859
+    24/203: $cores[0].l1_controller.snoop_state_change_q$867
+    25/203: $cores[0].l1_controller.snoop_meta_pending_q$866
+    26/203: $cores[0].l1_controller.snoop_rsp_has_data_q$865
+    27/203: $cores[0].l1_controller.snoop_rsp_opcode_q$864
+    28/203: $cores[0].l1_controller.snoop_state_q$863
+    29/203: $cores[0].l1_controller.snoop_state_q$854
+    30/203: $cores[0].l1_controller.snoop_state_q$897
+    31/203: $cores[0].l1_controller.snoop_rsp_opcode_q$818
+    32/203: $cores[0].l1_controller.snoop_state_q$817
+    33/203: $cores[0].l1_controller.snoop_meta_pending_q$820
+    34/203: $cores[0].l1_controller.snoop_rsp_has_data_q$819
+    35/203: $cores[0].l1_controller.snoop_state_change_q$827
+    36/203: $cores[0].l1_controller.snoop_meta_pending_q$826
+    37/203: $cores[0].l1_controller.snoop_rsp_has_data_q$825
+    38/203: $cores[0].l1_controller.snoop_rsp_opcode_q$824
+    39/203: $cores[0].l1_controller.snoop_meta_state_q$823
+    40/203: $cores[0].l1_controller.snoop_state_q$822
+    41/203: $cores[0].l1_controller.protocol_error$821
+    42/203: $cores[0].l1_controller.snoop_state_change_q$834
+    43/203: $cores[0].l1_controller.snoop_rsp_has_data_q$832
+    44/203: $cores[0].l1_controller.snoop_rsp_opcode_q$831
+    45/203: $cores[0].l1_controller.snoop_meta_state_q$830
+    46/203: $cores[0].l1_controller.snoop_state_q$829
+    47/203: $cores[0].l1_controller.snoop_rsp_opcode_q$810
+    48/203: $cores[0].l1_controller.snoop_state_q$808
+    49/203: $cores[0].l1_controller.snoop_state_change_q$812
+    50/203: $cores[0].l1_controller.snoop_rsp_has_data_q$811
+    51/203: $cores[0].l1_controller.snoop_meta_state_q$809
+    52/203: $cores[0].l1_controller.snoop_meta_pending_q$833
+    53/203: $cores[0].l1_controller.protocol_error$828
+    54/203: $cores[0].l1_controller.snoop_rsp_opcode_q$838
+    55/203: $cores[0].l1_controller.snoop_state_q$836
+    56/203: $cores[0].l1_controller.snoop_state_change_q$841
+    57/203: $cores[0].l1_controller.snoop_meta_pending_q$840
+    58/203: $cores[0].l1_controller.snoop_rsp_has_data_q$839
+    59/203: $cores[0].l1_controller.snoop_meta_state_q$837
+    60/203: $cores[0].l1_controller.protocol_error$835
+    61/203: $cores[0].l1_controller.snoop_state_change_q$852
+    62/203: $cores[0].l1_controller.snoop_meta_pending_q$851
+    63/203: $cores[0].l1_controller.snoop_expected_beat_q$850
+    64/203: $cores[0].l1_controller.snoop_count_q$849
+    65/203: $cores[0].l1_controller.snoop_rsp_has_data_q$848
+    66/203: $cores[0].l1_controller.snoop_rsp_opcode_q$847
+    67/203: $cores[0].l1_controller.snoop_meta_state_q$846
+    68/203: $cores[0].l1_controller.snoop_addr_q$845
+    69/203: $cores[0].l1_controller.snoop_txn_q$844
+    70/203: $cores[0].l1_controller.snoop_state_q$843
+    71/203: $cores[0].l1_controller.protocol_error$842
+    72/203: $cores[0].l1_controller.snoop_state_change_q$906
+    73/203: $cores[0].l1_controller.snoop_meta_pending_q$905
+    74/203: $cores[0].l1_controller.snoop_expected_beat_q$904
+    75/203: $cores[0].l1_controller.snoop_count_q$903
+    76/203: $cores[0].l1_controller.snoop_rsp_has_data_q$902
+    77/203: $cores[0].l1_controller.snoop_rsp_opcode_q$901
+    78/203: $cores[0].l1_controller.snoop_meta_state_q$900
+    79/203: $cores[0].l1_controller.snoop_addr_q$899
+    80/203: $cores[0].l1_controller.snoop_txn_q$898
+    81/203: $cores[0].l1_controller.protocol_error$896
+    82/203: $cores[0].l1_controller.cpu_state_q$780
+    83/203: $cores[0].l1_controller.grant_commit_pending_q$772
+    84/203: $cores[0].l1_controller.cpu_resp_pending_q$770
+    85/203: $cores[0].l1_controller.cpu_meta_pending_q$768
+    86/203: $cores[0].l1_controller.cpu_resp_pending_q$767
+    87/203: $cores[0].l1_controller.cpu_state_q$766
+    88/203: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$745
+    89/203: $cores[0].l1_controller.cpu_meta_pending_q$752
+    90/203: $cores[0].l1_controller.refill_count_q$751
+    91/203: $cores[0].l1_controller.refill_expected_beat_q$750
+    92/203: $cores[0].l1_controller.cpu_meta_state_q$749
+    93/203: $cores[0].l1_controller.cpu_state_q$748
+    94/203: $cores[0].l1_controller.cpu_state_q$754
+    95/203: $cores[0].l1_controller.cpu_meta_pending_q$758
+    96/203: $cores[0].l1_controller.refill_count_q$757
+    97/203: $cores[0].l1_controller.refill_expected_beat_q$756
+    98/203: $cores[0].l1_controller.cpu_meta_state_q$755
+    99/203: $cores[0].l1_controller.protocol_error$753
+   100/203: $cores[0].l1_controller.cpu_meta_pending_q$764
+   101/203: $cores[0].l1_controller.refill_count_q$763
+   102/203: $cores[0].l1_controller.refill_expected_beat_q$762
+   103/203: $cores[0].l1_controller.cpu_meta_state_q$761
+   104/203: $cores[0].l1_controller.cpu_state_q$760
+   105/203: $cores[0].l1_controller.protocol_error$759
+   106/203: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$714
+   107/203: $cores[0].l1_controller.grant_commit_pending_q$720
+   108/203: $cores[0].l1_controller.grant_opcode_q$716
+   109/203: $cores[0].l1_controller.cpu_state_q$715
+   110/203: $cores[0].l1_controller.cpu_meta_pending_q$721
+   111/203: $cores[0].l1_controller.refill_count_q$719
+   112/203: $cores[0].l1_controller.refill_expected_beat_q$718
+   113/203: $cores[0].l1_controller.cpu_meta_state_q$717
+   114/203: $cores[0].l1_controller.cpu_state_q$723
+   115/203: $cores[0].l1_controller.cpu_meta_pending_q$729
+   116/203: $cores[0].l1_controller.grant_commit_pending_q$728
+   117/203: $cores[0].l1_controller.refill_count_q$727
+   118/203: $cores[0].l1_controller.refill_expected_beat_q$726
+   119/203: $cores[0].l1_controller.cpu_meta_state_q$725
+   120/203: $cores[0].l1_controller.grant_opcode_q$724
+   121/203: $cores[0].l1_controller.protocol_error$722
+   122/203: $cores[0].l1_controller.cpu_meta_pending_q$737
+   123/203: $cores[0].l1_controller.grant_commit_pending_q$736
+   124/203: $cores[0].l1_controller.refill_count_q$735
+   125/203: $cores[0].l1_controller.refill_expected_beat_q$734
+   126/203: $cores[0].l1_controller.cpu_meta_state_q$733
+   127/203: $cores[0].l1_controller.grant_opcode_q$732
+   128/203: $cores[0].l1_controller.cpu_state_q$731
+   129/203: $cores[0].l1_controller.protocol_error$730
+   130/203: $cores[0].l1_controller.cpu_state_q$706
+   131/203: $cores[0].l1_controller.cpu_state_q$782
+   132/203: $cores[0].l1_controller.req_opcode_q$673
+   133/203: $cores[0].l1_controller.cpu_state_q$672
+   134/203: $cores[0].l1_controller.cpu_state_q$674
+   135/203: $cores[0].l1_controller.cpu_meta_pending_q$677
+   136/203: $cores[0].l1_controller.cpu_meta_state_q$676
+   137/203: $cores[0].l1_controller.req_opcode_q$675
+   138/203: $cores[0].l1_controller.cpu_state_q$678
+   139/203: $cores[0].l1_controller.cpu_meta_pending_q$682
+   140/203: $cores[0].l1_controller.cpu_resp_pending_q$681
+   141/203: $cores[0].l1_controller.cpu_meta_state_q$680
+   142/203: $cores[0].l1_controller.req_opcode_q$679
+   143/203: $cores[0].l1_controller.cpu_resp_pending_q$686
+   144/203: $cores[0].l1_controller.cpu_state_q$683
+   145/203: $cores[0].l1_controller.cpu_meta_pending_q$687
+   146/203: $cores[0].l1_controller.cpu_meta_state_q$685
+   147/203: $cores[0].l1_controller.req_opcode_q$684
+   148/203: $cores[0].l1_controller.cpu_state_q$689
+   149/203: $cores[0].l1_controller.cpu_meta_pending_q$693
+   150/203: $cores[0].l1_controller.cpu_resp_pending_q$692
+   151/203: $cores[0].l1_controller.cpu_meta_state_q$691
+   152/203: $cores[0].l1_controller.req_opcode_q$690
+   153/203: $cores[0].l1_controller.protocol_error$688
+   154/203: $cores[0].l1_controller.cpu_meta_pending_q$704
+   155/203: $cores[0].l1_controller.cpu_resp_pending_q$703
+   156/203: $cores[0].l1_controller.cpu_meta_state_q$702
+   157/203: $cores[0].l1_controller.req_opcode_q$701
+   158/203: $cores[0].l1_controller.resp_write_q$700
+   159/203: $cores[0].l1_controller.resp_addr_q$699
+   160/203: $cores[0].l1_controller.cpu_addr_q$698
+   161/203: $cores[0].l1_controller.cpu_txn_q$697
+   162/203: $cores[0].l1_controller.txn_counter_q$696
+   163/203: $cores[0].l1_controller.cpu_state_q$695
+   164/203: $cores[0].l1_controller.protocol_error$694
+   165/203: $cores[0].l1_controller.cpu_meta_pending_q$795
+   166/203: $cores[0].l1_controller.grant_commit_pending_q$794
+   167/203: $cores[0].l1_controller.cpu_resp_pending_q$793
+   168/203: $cores[0].l1_controller.refill_count_q$792
+   169/203: $cores[0].l1_controller.refill_expected_beat_q$791
+   170/203: $cores[0].l1_controller.cpu_meta_state_q$790
+   171/203: $cores[0].l1_controller.req_opcode_q$789
+   172/203: $cores[0].l1_controller.resp_write_q$788
+   173/203: $cores[0].l1_controller.resp_addr_q$787
+   174/203: $cores[0].l1_controller.cpu_addr_q$786
+   175/203: $cores[0].l1_controller.grant_opcode_q$785
+   176/203: $cores[0].l1_controller.cpu_txn_q$784
+   177/203: $cores[0].l1_controller.txn_counter_q$783
+   178/203: $cores[0].l1_controller.protocol_error$781
+   179/203: $cores[0].l1_controller.snoop_state_change_q$931
+   180/203: $cores[0].l1_controller.snoop_meta_pending_q$930
+   181/203: $cores[0].l1_controller.cpu_meta_pending_q$929
+   182/203: $cores[0].l1_controller.grant_commit_pending_q$928
+   183/203: $cores[0].l1_controller.cpu_resp_pending_q$927
+   184/203: $cores[0].l1_controller.snoop_expected_beat_q$926
+   185/203: $cores[0].l1_controller.snoop_count_q$925
+   186/203: $cores[0].l1_controller.refill_count_q$924
+   187/203: $cores[0].l1_controller.refill_expected_beat_q$923
+   188/203: $cores[0].l1_controller.snoop_rsp_has_data_q$922
+   189/203: $cores[0].l1_controller.snoop_rsp_opcode_q$921
+   190/203: $cores[0].l1_controller.snoop_meta_state_q$920
+   191/203: $cores[0].l1_controller.cpu_meta_state_q$919
+   192/203: $cores[0].l1_controller.req_opcode_q$918
+   193/203: $cores[0].l1_controller.resp_write_q$917
+   194/203: $cores[0].l1_controller.resp_addr_q$916
+   195/203: $cores[0].l1_controller.snoop_addr_q$915
+   196/203: $cores[0].l1_controller.cpu_addr_q$914
+   197/203: $cores[0].l1_controller.grant_opcode_q$913
+   198/203: $cores[0].l1_controller.snoop_txn_q$912
+   199/203: $cores[0].l1_controller.cpu_txn_q$911
+   200/203: $cores[0].l1_controller.txn_counter_q$910
+   201/203: $cores[0].l1_controller.snoop_state_q$909
+   202/203: $cores[0].l1_controller.cpu_state_q$908
+   203/203: $cores[0].l1_controller.protocol_error$907
+Creating decoders for process `\DualL1MesiCluster.$2145'.
+     1/2: $2151
+     2/2: $2147
+Creating decoders for process `\DualL1MesiCluster.$2137'.
+     1/2: $2143
+     2/2: $2139
+Creating decoders for process `\DualL1MesiCluster.$529'.
+     1/38: $cores[0].sec_state_q$566
+     2/38: $cores[0].sec_state_q$564
+     3/38: $cores[0].sec_state_q$559
+     4/38: $cores[0].sec_resp_data_q$558
+     5/38: $cores[0].sec_resp_valid_q$557
+     6/38: $cores[0].sec_resp_data_q$562
+     7/38: $cores[0].sec_resp_valid_q$561
+     8/38: $cores[0].sec_state_q$560
+     9/38: $cores[0].sec_protocol_error_q$550
+    10/38: $cores[0].sec_state_q$549
+    11/38: $cores[0].sec_protocol_error_q$553
+    12/38: $cores[0].sec_grant_opcode_q$552
+    13/38: $cores[0].sec_state_q$551
+    14/38: $cores[0].sec_state_q$542
+    15/38: $cores[0].sec_state_q$567
+    16/38: $cores[0].sec_txn_toggle_q$541
+    17/38: $cores[0].sec_txn_q$540
+    18/38: $cores[0].sec_way_q$539
+    19/38: $cores[0].sec_addr_q$538
+    20/38: $cores[0].sec_state_q$537
+    21/38: $cores[0].sec_protocol_error_q$575
+    22/38: $cores[0].sec_resp_data_q$574
+    23/38: $cores[0].sec_resp_valid_q$573
+    24/38: $cores[0].sec_grant_opcode_q$572
+    25/38: $cores[0].sec_txn_toggle_q$571
+    26/38: $cores[0].sec_txn_q$570
+    27/38: $cores[0].sec_way_q$569
+    28/38: $cores[0].sec_addr_q$568
+    29/38: $cores[0].sec_resp_valid_q$535
+    30/38: $cores[0].sec_protocol_error_q$584
+    31/38: $cores[0].sec_resp_data_q$583
+    32/38: $cores[0].sec_resp_valid_q$582
+    33/38: $cores[0].sec_grant_opcode_q$581
+    34/38: $cores[0].sec_txn_toggle_q$580
+    35/38: $cores[0].sec_txn_q$579
+    36/38: $cores[0].sec_way_q$578
+    37/38: $cores[0].sec_addr_q$577
+    38/38: $cores[0].sec_state_q$576
+Creating decoders for process `\DualL1MesiCluster.$348'.
+     1/127: $cores[0].replace_state_q$451
+     2/127: $cores[0].replace_state_q$449
+     3/127: $cores[0].replace_state_q$445
+     4/127: $cores[0].early_inv_q$444
+     5/127: $cores[0].replace_state_q$447
+     6/127: $cores[0].early_inv_q$446
+     7/127: $cores[0].replace_state_q$442
+     8/127: $cores[0].replace_state_q$439
+     9/127: $cores[0].replace_state_q$436
+    10/127: $cores[0].replace_state_q$434
+    11/127: $cores[0].replay_pending_q$427
+    12/127: $cores[0].replace_state_q$426
+    13/127: $cores[0].replace_state_q$429
+    14/127: $cores[0].replay_pending_q$428
+    15/127: $cores[0].replace_state_q$418
+    16/127: $cores[0].replace_state_q$415
+    17/127: $cores[0].replace_protocol_error_q$417
+    18/127: $cores[0].replace_opcode_q$416
+    19/127: $cores[0].replace_protocol_error_q$423
+    20/127: $cores[0].replace_txn_counter_q$422
+    21/127: $cores[0].replace_txn_q$421
+    22/127: $cores[0].replace_line_addr_q$420
+    23/127: $cores[0].replace_opcode_q$419
+    24/127: $cores[0].replace_protocol_error_q$460
+    25/127: $cores[0].replace_txn_counter_q$459
+    26/127: $cores[0].replace_txn_q$458
+    27/127: $cores[0].replace_line_addr_q$457
+    28/127: $cores[0].replace_opcode_q$456
+    29/127: $cores[0].replace_state_q$455
+    30/127: $cores[0].replay_pending_q$454
+    31/127: $cores[0].early_inv_q$453
+    32/127: $cores[0].allocation_way_q$452
+    33/127: $cores[0].array_rd_active_q$411
+    34/127: $cores[0].array_rd_active_q$412
+    35/127: $cores[0].array_rd_owner_evict_q$413
+    36/127: $cores[0].snoop_active_q$404
+    37/127: $cores[0].snoop_active_q$402
+    38/127: $cores[0].snoop_active_q$472
+    39/127: $cores[0].replace_protocol_error_q$471
+    40/127: $cores[0].replace_txn_counter_q$470
+    41/127: $cores[0].replace_txn_q$469
+    42/127: $cores[0].replace_line_addr_q$468
+    43/127: $cores[0].replace_opcode_q$467
+    44/127: $cores[0].replace_state_q$466
+    45/127: $cores[0].array_rd_owner_evict_q$465
+    46/127: $cores[0].array_rd_active_q$464
+    47/127: $cores[0].replay_pending_q$463
+    48/127: $cores[0].early_inv_q$462
+    49/127: $cores[0].allocation_way_q$461
+    50/127: $cores[0].replace_protocol_error_q$489
+    51/127: $cores[0].replace_txn_counter_q$488
+    52/127: $cores[0].replace_txn_q$487
+    53/127: $cores[0].replace_line_addr_q$484
+    54/127: $cores[0].replace_opcode_q$483
+    55/127: $cores[0].replace_state_q$482
+    56/127: $cores[0].early_inv_q$477
+    57/127: $cores[0].allocation_way_q$473
+    58/127: $cores[0].replace_state_q$394
+    59/127: $cores[0].allocation_way_q$391
+    60/127: $cores[0].replace_state_q$387
+    61/127: $cores[0].replace_protocol_error_q$389
+    62/127: $cores[0].replace_opcode_q$388
+    63/127: $cores[0].inv_pending_q$386
+    64/127: $cores[0].early_inv_q$385
+    65/127: $cores[0].replace_protocol_error_q$399
+    66/127: $cores[0].replace_txn_counter_q$398
+    67/127: $cores[0].replace_txn_q$397
+    68/127: $cores[0].replace_line_addr_q$396
+    69/127: $cores[0].replace_opcode_q$395
+    70/127: $cores[0].inv_pending_q$393
+    71/127: $cores[0].early_inv_q$392
+    72/127: $cores[0].snoop_active_q$490
+    73/127: $cores[0].pending_cpu_write_q$486
+    74/127: $cores[0].pending_cpu_addr_q$485
+    75/127: $cores[0].array_rd_owner_evict_q$481
+    76/127: $cores[0].array_rd_active_q$480
+    77/127: $cores[0].replay_pending_q$479
+    78/127: $cores[0].inv_pending_q$478
+    79/127: $cores[0].hit_bypass_started_q$476
+    80/127: $cores[0].store_wdata_q$475
+    81/127: $cores[0].store_wmask_q$474
+    82/127: $cores[0].hit_resp_valid_q$370
+    83/127: $cores[0].hit_resp_valid_q$371
+    84/127: $cores[0].hit_next_txn_id_q$376
+    85/127: $cores[0].hit_bypass_started_q$375
+    86/127: $cores[0].hit_resp_txn_id_q$374
+    87/127: $cores[0].hit_resp_data_q$373
+    88/127: $cores[0].hit_resp_addr_q$372
+    89/127: $cores[0].early_resp_done_q$368
+    90/127: $cores[0].early_resp_valid_q$360
+    91/127: $cores[0].early_resp_valid_q$361
+    92/127: $cores[0].early_resp_txn_id_q$365
+    93/127: $cores[0].early_resp_data_q$364
+    94/127: $cores[0].early_resp_addr_q$363
+    95/127: $cores[0].early_resp_done_q$362
+    96/127: $cores[0].inv_pending_q$356
+    97/127: $cores[0].snoop_start_beat_q$353
+    98/127: $cores[0].replay_pending_q$351
+    99/127: $cores[0].snoop_active_q$519
+   100/127: $cores[0].replace_protocol_error_q$518
+   101/127: $cores[0].replace_txn_counter_q$517
+   102/127: $cores[0].replace_txn_q$516
+   103/127: $cores[0].pending_cpu_write_q$515
+   104/127: $cores[0].pending_cpu_addr_q$514
+   105/127: $cores[0].replace_line_addr_q$513
+   106/127: $cores[0].replace_opcode_q$512
+   107/127: $cores[0].replace_state_q$511
+   108/127: $cores[0].array_rd_owner_evict_q$510
+   109/127: $cores[0].array_rd_active_q$509
+   110/127: $cores[0].early_resp_txn_id_q$508
+   111/127: $cores[0].early_resp_data_q$507
+   112/127: $cores[0].early_resp_addr_q$506
+   113/127: $cores[0].early_resp_done_q$505
+   114/127: $cores[0].early_resp_valid_q$504
+   115/127: $cores[0].snoop_start_beat_q$503
+   116/127: $cores[0].replay_pending_q$502
+   117/127: $cores[0].inv_pending_q$501
+   118/127: $cores[0].early_inv_q$500
+   119/127: $cores[0].hit_next_txn_id_q$499
+   120/127: $cores[0].hit_bypass_started_q$498
+   121/127: $cores[0].hit_resp_txn_id_q$497
+   122/127: $cores[0].hit_resp_data_q$496
+   123/127: $cores[0].hit_resp_addr_q$495
+   124/127: $cores[0].hit_resp_valid_q$494
+   125/127: $cores[0].store_wdata_q$493
+   126/127: $cores[0].store_wmask_q$492
+   127/127: $cores[0].allocation_way_q$491
+Creating decoders for process `\DualL1MesiCluster.$328'.
+     1/9: $cores[0].array_rd_select_evict$332
+     2/9: $cores[0].array_line_rd_addr$331
+     3/9: $cores[0].array_line_rd_valid$330
+     4/9: $cores[0].array_line_rd_valid$333
+     5/9: $cores[0].array_rd_select_evict$335
+     6/9: $cores[0].array_line_rd_addr$334
+     7/9: $cores[0].array_rd_select_evict$338
+     8/9: $cores[0].array_line_rd_addr$337
+     9/9: $cores[0].array_line_rd_valid$336
+Creating decoders for process `\DualL1MesiCluster.$295'.
+     1/1: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$294
+Creating decoders for process `\DualL1MesiCluster.$1968'.
+Creating decoders for process `\DualL1MesiCluster.$266'.
+     1/1: $cores[0].replacement_snoop_available$270
+Creating decoders for process `\DualL1MesiCluster.$1691'.
+     1/203: $cores[1].l1_controller.snoop_meta_pending_q$1931
+     2/203: $cores[1].l1_controller.snoop_state_q$1930
+     3/203: $cores[1].l1_controller.snoop_state_q$1911
+     4/203: $cores[1].l1_controller.snoop_meta_pending_q$1912
+     5/203: $cores[1].l1_controller.snoop_meta_pending_q$1918
+     6/203: $cores[1].l1_controller.snoop_expected_beat_q$1917
+     7/203: $cores[1].l1_controller.snoop_count_q$1916
+     8/203: $cores[1].l1_controller.snoop_state_q$1915
+     9/203: $cores[1].l1_controller.snoop_state_q$1920
+    10/203: $cores[1].l1_controller.snoop_meta_pending_q$1923
+    11/203: $cores[1].l1_controller.snoop_expected_beat_q$1922
+    12/203: $cores[1].l1_controller.snoop_count_q$1921
+    13/203: $cores[1].l1_controller.protocol_error$1919
+    14/203: $cores[1].l1_controller.snoop_meta_pending_q$1928
+    15/203: $cores[1].l1_controller.snoop_expected_beat_q$1927
+    16/203: $cores[1].l1_controller.snoop_count_q$1926
+    17/203: $cores[1].l1_controller.snoop_state_q$1925
+    18/203: $cores[1].l1_controller.protocol_error$1924
+    19/203: $cores[1].l1_controller.snoop_state_q$1894
+    20/203: $cores[1].l1_controller.snoop_state_change_q$1898
+    21/203: $cores[1].l1_controller.snoop_meta_pending_q$1897
+    22/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1896
+    23/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1895
+    24/203: $cores[1].l1_controller.snoop_state_change_q$1903
+    25/203: $cores[1].l1_controller.snoop_meta_pending_q$1902
+    26/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1901
+    27/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1900
+    28/203: $cores[1].l1_controller.snoop_state_q$1899
+    29/203: $cores[1].l1_controller.snoop_state_q$1890
+    30/203: $cores[1].l1_controller.snoop_state_q$1933
+    31/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1854
+    32/203: $cores[1].l1_controller.snoop_state_q$1853
+    33/203: $cores[1].l1_controller.snoop_meta_pending_q$1856
+    34/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1855
+    35/203: $cores[1].l1_controller.snoop_state_change_q$1863
+    36/203: $cores[1].l1_controller.snoop_meta_pending_q$1862
+    37/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1861
+    38/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1860
+    39/203: $cores[1].l1_controller.snoop_meta_state_q$1859
+    40/203: $cores[1].l1_controller.snoop_state_q$1858
+    41/203: $cores[1].l1_controller.protocol_error$1857
+    42/203: $cores[1].l1_controller.snoop_state_change_q$1870
+    43/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1868
+    44/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1867
+    45/203: $cores[1].l1_controller.snoop_meta_state_q$1866
+    46/203: $cores[1].l1_controller.snoop_state_q$1865
+    47/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1846
+    48/203: $cores[1].l1_controller.snoop_state_q$1844
+    49/203: $cores[1].l1_controller.snoop_state_change_q$1848
+    50/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1847
+    51/203: $cores[1].l1_controller.snoop_meta_state_q$1845
+    52/203: $cores[1].l1_controller.snoop_meta_pending_q$1869
+    53/203: $cores[1].l1_controller.protocol_error$1864
+    54/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1874
+    55/203: $cores[1].l1_controller.snoop_state_q$1872
+    56/203: $cores[1].l1_controller.snoop_state_change_q$1877
+    57/203: $cores[1].l1_controller.snoop_meta_pending_q$1876
+    58/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1875
+    59/203: $cores[1].l1_controller.snoop_meta_state_q$1873
+    60/203: $cores[1].l1_controller.protocol_error$1871
+    61/203: $cores[1].l1_controller.snoop_state_change_q$1888
+    62/203: $cores[1].l1_controller.snoop_meta_pending_q$1887
+    63/203: $cores[1].l1_controller.snoop_expected_beat_q$1886
+    64/203: $cores[1].l1_controller.snoop_count_q$1885
+    65/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1884
+    66/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1883
+    67/203: $cores[1].l1_controller.snoop_meta_state_q$1882
+    68/203: $cores[1].l1_controller.snoop_addr_q$1881
+    69/203: $cores[1].l1_controller.snoop_txn_q$1880
+    70/203: $cores[1].l1_controller.snoop_state_q$1879
+    71/203: $cores[1].l1_controller.protocol_error$1878
+    72/203: $cores[1].l1_controller.snoop_state_change_q$1942
+    73/203: $cores[1].l1_controller.snoop_meta_pending_q$1941
+    74/203: $cores[1].l1_controller.snoop_expected_beat_q$1940
+    75/203: $cores[1].l1_controller.snoop_count_q$1939
+    76/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1938
+    77/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1937
+    78/203: $cores[1].l1_controller.snoop_meta_state_q$1936
+    79/203: $cores[1].l1_controller.snoop_addr_q$1935
+    80/203: $cores[1].l1_controller.snoop_txn_q$1934
+    81/203: $cores[1].l1_controller.protocol_error$1932
+    82/203: $cores[1].l1_controller.cpu_state_q$1816
+    83/203: $cores[1].l1_controller.grant_commit_pending_q$1808
+    84/203: $cores[1].l1_controller.cpu_resp_pending_q$1806
+    85/203: $cores[1].l1_controller.cpu_meta_pending_q$1804
+    86/203: $cores[1].l1_controller.cpu_resp_pending_q$1803
+    87/203: $cores[1].l1_controller.cpu_state_q$1802
+    88/203: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$1781
+    89/203: $cores[1].l1_controller.cpu_meta_pending_q$1788
+    90/203: $cores[1].l1_controller.refill_count_q$1787
+    91/203: $cores[1].l1_controller.refill_expected_beat_q$1786
+    92/203: $cores[1].l1_controller.cpu_meta_state_q$1785
+    93/203: $cores[1].l1_controller.cpu_state_q$1784
+    94/203: $cores[1].l1_controller.cpu_state_q$1790
+    95/203: $cores[1].l1_controller.cpu_meta_pending_q$1794
+    96/203: $cores[1].l1_controller.refill_count_q$1793
+    97/203: $cores[1].l1_controller.refill_expected_beat_q$1792
+    98/203: $cores[1].l1_controller.cpu_meta_state_q$1791
+    99/203: $cores[1].l1_controller.protocol_error$1789
+   100/203: $cores[1].l1_controller.cpu_meta_pending_q$1800
+   101/203: $cores[1].l1_controller.refill_count_q$1799
+   102/203: $cores[1].l1_controller.refill_expected_beat_q$1798
+   103/203: $cores[1].l1_controller.cpu_meta_state_q$1797
+   104/203: $cores[1].l1_controller.cpu_state_q$1796
+   105/203: $cores[1].l1_controller.protocol_error$1795
+   106/203: $$root.coherence_protocol_pkg.grant_to_mesi.grant_to_mesi$1750
+   107/203: $cores[1].l1_controller.grant_commit_pending_q$1756
+   108/203: $cores[1].l1_controller.grant_opcode_q$1752
+   109/203: $cores[1].l1_controller.cpu_state_q$1751
+   110/203: $cores[1].l1_controller.cpu_meta_pending_q$1757
+   111/203: $cores[1].l1_controller.refill_count_q$1755
+   112/203: $cores[1].l1_controller.refill_expected_beat_q$1754
+   113/203: $cores[1].l1_controller.cpu_meta_state_q$1753
+   114/203: $cores[1].l1_controller.cpu_state_q$1759
+   115/203: $cores[1].l1_controller.cpu_meta_pending_q$1765
+   116/203: $cores[1].l1_controller.grant_commit_pending_q$1764
+   117/203: $cores[1].l1_controller.refill_count_q$1763
+   118/203: $cores[1].l1_controller.refill_expected_beat_q$1762
+   119/203: $cores[1].l1_controller.cpu_meta_state_q$1761
+   120/203: $cores[1].l1_controller.grant_opcode_q$1760
+   121/203: $cores[1].l1_controller.protocol_error$1758
+   122/203: $cores[1].l1_controller.cpu_meta_pending_q$1773
+   123/203: $cores[1].l1_controller.grant_commit_pending_q$1772
+   124/203: $cores[1].l1_controller.refill_count_q$1771
+   125/203: $cores[1].l1_controller.refill_expected_beat_q$1770
+   126/203: $cores[1].l1_controller.cpu_meta_state_q$1769
+   127/203: $cores[1].l1_controller.grant_opcode_q$1768
+   128/203: $cores[1].l1_controller.cpu_state_q$1767
+   129/203: $cores[1].l1_controller.protocol_error$1766
+   130/203: $cores[1].l1_controller.cpu_state_q$1742
+   131/203: $cores[1].l1_controller.cpu_state_q$1818
+   132/203: $cores[1].l1_controller.req_opcode_q$1709
+   133/203: $cores[1].l1_controller.cpu_state_q$1708
+   134/203: $cores[1].l1_controller.cpu_state_q$1710
+   135/203: $cores[1].l1_controller.cpu_meta_pending_q$1713
+   136/203: $cores[1].l1_controller.cpu_meta_state_q$1712
+   137/203: $cores[1].l1_controller.req_opcode_q$1711
+   138/203: $cores[1].l1_controller.cpu_state_q$1714
+   139/203: $cores[1].l1_controller.cpu_meta_pending_q$1718
+   140/203: $cores[1].l1_controller.cpu_resp_pending_q$1717
+   141/203: $cores[1].l1_controller.cpu_meta_state_q$1716
+   142/203: $cores[1].l1_controller.req_opcode_q$1715
+   143/203: $cores[1].l1_controller.cpu_resp_pending_q$1722
+   144/203: $cores[1].l1_controller.cpu_state_q$1719
+   145/203: $cores[1].l1_controller.cpu_meta_pending_q$1723
+   146/203: $cores[1].l1_controller.cpu_meta_state_q$1721
+   147/203: $cores[1].l1_controller.req_opcode_q$1720
+   148/203: $cores[1].l1_controller.cpu_state_q$1725
+   149/203: $cores[1].l1_controller.cpu_meta_pending_q$1729
+   150/203: $cores[1].l1_controller.cpu_resp_pending_q$1728
+   151/203: $cores[1].l1_controller.cpu_meta_state_q$1727
+   152/203: $cores[1].l1_controller.req_opcode_q$1726
+   153/203: $cores[1].l1_controller.protocol_error$1724
+   154/203: $cores[1].l1_controller.cpu_meta_pending_q$1740
+   155/203: $cores[1].l1_controller.cpu_resp_pending_q$1739
+   156/203: $cores[1].l1_controller.cpu_meta_state_q$1738
+   157/203: $cores[1].l1_controller.req_opcode_q$1737
+   158/203: $cores[1].l1_controller.resp_write_q$1736
+   159/203: $cores[1].l1_controller.resp_addr_q$1735
+   160/203: $cores[1].l1_controller.cpu_addr_q$1734
+   161/203: $cores[1].l1_controller.cpu_txn_q$1733
+   162/203: $cores[1].l1_controller.txn_counter_q$1732
+   163/203: $cores[1].l1_controller.cpu_state_q$1731
+   164/203: $cores[1].l1_controller.protocol_error$1730
+   165/203: $cores[1].l1_controller.cpu_meta_pending_q$1831
+   166/203: $cores[1].l1_controller.grant_commit_pending_q$1830
+   167/203: $cores[1].l1_controller.cpu_resp_pending_q$1829
+   168/203: $cores[1].l1_controller.refill_count_q$1828
+   169/203: $cores[1].l1_controller.refill_expected_beat_q$1827
+   170/203: $cores[1].l1_controller.cpu_meta_state_q$1826
+   171/203: $cores[1].l1_controller.req_opcode_q$1825
+   172/203: $cores[1].l1_controller.resp_write_q$1824
+   173/203: $cores[1].l1_controller.resp_addr_q$1823
+   174/203: $cores[1].l1_controller.cpu_addr_q$1822
+   175/203: $cores[1].l1_controller.grant_opcode_q$1821
+   176/203: $cores[1].l1_controller.cpu_txn_q$1820
+   177/203: $cores[1].l1_controller.txn_counter_q$1819
+   178/203: $cores[1].l1_controller.protocol_error$1817
+   179/203: $cores[1].l1_controller.snoop_state_change_q$1967
+   180/203: $cores[1].l1_controller.snoop_meta_pending_q$1966
+   181/203: $cores[1].l1_controller.cpu_meta_pending_q$1965
+   182/203: $cores[1].l1_controller.grant_commit_pending_q$1964
+   183/203: $cores[1].l1_controller.cpu_resp_pending_q$1963
+   184/203: $cores[1].l1_controller.snoop_expected_beat_q$1962
+   185/203: $cores[1].l1_controller.snoop_count_q$1961
+   186/203: $cores[1].l1_controller.refill_count_q$1960
+   187/203: $cores[1].l1_controller.refill_expected_beat_q$1959
+   188/203: $cores[1].l1_controller.snoop_rsp_has_data_q$1958
+   189/203: $cores[1].l1_controller.snoop_rsp_opcode_q$1957
+   190/203: $cores[1].l1_controller.snoop_meta_state_q$1956
+   191/203: $cores[1].l1_controller.cpu_meta_state_q$1955
+   192/203: $cores[1].l1_controller.req_opcode_q$1954
+   193/203: $cores[1].l1_controller.resp_write_q$1953
+   194/203: $cores[1].l1_controller.resp_addr_q$1952
+   195/203: $cores[1].l1_controller.snoop_addr_q$1951
+   196/203: $cores[1].l1_controller.cpu_addr_q$1950
+   197/203: $cores[1].l1_controller.grant_opcode_q$1949
+   198/203: $cores[1].l1_controller.snoop_txn_q$1948
+   199/203: $cores[1].l1_controller.cpu_txn_q$1947
+   200/203: $cores[1].l1_controller.txn_counter_q$1946
+   201/203: $cores[1].l1_controller.snoop_state_q$1945
+   202/203: $cores[1].l1_controller.cpu_state_q$1944
+   203/203: $cores[1].l1_controller.protocol_error$1943
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$2132'.
+Removing empty process `DualL1MesiCluster.$2132'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$2130'.
+Removing empty process `DualL1MesiCluster.$2130'.
+Found and cleaned up 23 empty switches in `\DualL1MesiCluster.$1565'.
+Removing empty process `DualL1MesiCluster.$1565'.
+Found and cleaned up 61 empty switches in `\DualL1MesiCluster.$1384'.
+Removing empty process `DualL1MesiCluster.$1384'.
+Found and cleaned up 5 empty switches in `\DualL1MesiCluster.$1364'.
+Removing empty process `DualL1MesiCluster.$1364'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1331'.
+Removing empty process `DualL1MesiCluster.$1331'.
+Found and cleaned up 5 empty switches in `\DualL1MesiCluster.$2091'.
+Removing empty process `DualL1MesiCluster.$2091'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$1302'.
+Removing empty process `DualL1MesiCluster.$1302'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$2086'.
+Removing empty process `DualL1MesiCluster.$2086'.
+Found and cleaned up 3 empty switches in `\DualL1MesiCluster.$2074'.
+Removing empty process `DualL1MesiCluster.$2074'.
+Removing empty process `DualL1MesiCluster.$932'.
+Found and cleaned up 71 empty switches in `\DualL1MesiCluster.$655'.
+Removing empty process `DualL1MesiCluster.$655'.
+Found and cleaned up 2 empty switches in `\DualL1MesiCluster.$2145'.
+Removing empty process `DualL1MesiCluster.$2145'.
+Found and cleaned up 2 empty switches in `\DualL1MesiCluster.$2137'.
+Removing empty process `DualL1MesiCluster.$2137'.
+Found and cleaned up 23 empty switches in `\DualL1MesiCluster.$529'.
+Removing empty process `DualL1MesiCluster.$529'.
+Found and cleaned up 61 empty switches in `\DualL1MesiCluster.$348'.
+Removing empty process `DualL1MesiCluster.$348'.
+Found and cleaned up 5 empty switches in `\DualL1MesiCluster.$328'.
+Removing empty process `DualL1MesiCluster.$328'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$295'.
+Removing empty process `DualL1MesiCluster.$295'.
+Removing empty process `DualL1MesiCluster.$1968'.
+Found and cleaned up 1 empty switch in `\DualL1MesiCluster.$266'.
+Removing empty process `DualL1MesiCluster.$266'.
+Found and cleaned up 71 empty switches in `\DualL1MesiCluster.$1691'.
+Removing empty process `DualL1MesiCluster.$1691'.
+Cleaned up 339 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+Couldn't topologically sort cells, optimizing module DualL1MesiCluster may take a longer time.
+Couldn't topologically sort cells, optimizing module DualL1MesiCluster may take a longer time.
+<suppressed ~368 debug messages>
+
+2. Executing CUTPOINT pass.
+Removing cell DualL1MesiCluster.cores[1].l1_array, making all cell outputs cutpoints.
+Removing cell DualL1MesiCluster.cores[0].l1_array, making all cell outputs cutpoints.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \DualL1MesiCluster
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \DualL1MesiCluster
+Removed 0 unused modules.
+Module DualL1MesiCluster directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+Couldn't topologically sort cells, optimizing module DualL1MesiCluster may take a longer time.
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module DualL1MesiCluster...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+Couldn't topologically sort cells, optimizing module DualL1MesiCluster may take a longer time.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module DualL1MesiCluster...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 118 unused cells and 3056 unused wires.
+<suppressed ~518 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+<suppressed ~6 debug messages>
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 4124 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 3351 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 3317 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 3307 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 3305 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 3303 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+<suppressed ~2463 debug messages>
+Removed a total of 821 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$430: \cores[1].early_inv_q -> 1'0
+      Replacing known input bits on port A of cell $procmux$5268: \cores[0].early_inv_q -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$5579.
+    dead port 1/2 on $mux $procmux$5576.
+    dead port 2/2 on $mux $procmux$5574.
+    dead port 1/2 on $mux $procmux$7698.
+    dead port 1/2 on $mux $procmux$5560.
+    dead port 1/2 on $mux $procmux$5557.
+    dead port 1/2 on $mux $procmux$5554.
+    dead port 2/2 on $mux $procmux$5552.
+    dead port 2/2 on $mux $procmux$7695.
+    dead port 2/2 on $mux $procmux$5550.
+    dead port 1/2 on $mux $procmux$7684.
+    dead port 1/2 on $mux $procmux$5534.
+    dead port 1/2 on $mux $procmux$5531.
+    dead port 1/2 on $mux $procmux$5528.
+    dead port 2/2 on $mux $procmux$5526.
+    dead port 2/2 on $mux $procmux$7681.
+    dead port 2/2 on $mux $procmux$5524.
+    dead port 1/2 on $mux $procmux$7670.
+    dead port 1/2 on $mux $procmux$5508.
+    dead port 1/2 on $mux $procmux$5505.
+    dead port 1/2 on $mux $procmux$5502.
+    dead port 2/2 on $mux $procmux$5500.
+    dead port 2/2 on $mux $procmux$7667.
+    dead port 2/2 on $mux $procmux$5498.
+    dead port 1/2 on $mux $procmux$7656.
+    dead port 1/2 on $mux $procmux$5482.
+    dead port 1/2 on $mux $procmux$5479.
+    dead port 1/2 on $mux $procmux$5476.
+    dead port 2/2 on $mux $procmux$5474.
+    dead port 2/2 on $mux $procmux$7653.
+    dead port 1/2 on $mux $procmux$5460.
+    dead port 1/2 on $mux $procmux$5457.
+    dead port 1/2 on $mux $procmux$5454.
+    dead port 2/2 on $mux $procmux$5452.
+    dead port 1/2 on $mux $procmux$5440.
+    dead port 1/2 on $mux $procmux$5437.
+    dead port 1/2 on $mux $procmux$5434.
+    dead port 2/2 on $mux $procmux$5432.
+    dead port 1/2 on $mux $procmux$5420.
+    dead port 1/2 on $mux $procmux$5417.
+    dead port 1/2 on $mux $procmux$5414.
+    dead port 2/2 on $mux $procmux$5412.
+    dead port 1/2 on $mux $procmux$7642.
+    dead port 2/2 on $mux $procmux$5410.
+    dead port 1/2 on $mux $procmux$5398.
+    dead port 1/2 on $mux $procmux$5395.
+    dead port 1/2 on $mux $procmux$5392.
+    dead port 2/2 on $mux $procmux$5390.
+    dead port 2/2 on $mux $procmux$7639.
+    dead port 2/2 on $mux $procmux$5388.
+    dead port 1/2 on $mux $procmux$5376.
+    dead port 1/2 on $mux $procmux$5373.
+    dead port 1/2 on $mux $procmux$5370.
+    dead port 2/2 on $mux $procmux$5368.
+    dead port 1/2 on $mux $procmux$5358.
+    dead port 1/2 on $mux $procmux$5355.
+    dead port 1/2 on $mux $procmux$5352.
+    dead port 2/2 on $mux $procmux$5350.
+    dead port 2/2 on $mux $procmux$7637.
+    dead port 1/2 on $mux $procmux$5341.
+    dead port 1/2 on $mux $procmux$5338.
+    dead port 1/2 on $mux $procmux$5335.
+    dead port 2/2 on $mux $procmux$5333.
+    dead port 1/2 on $mux $procmux$5325.
+    dead port 1/2 on $mux $procmux$5322.
+    dead port 1/2 on $mux $procmux$5319.
+    dead port 2/2 on $mux $procmux$5317.
+    dead port 1/2 on $mux $procmux$7625.
+    dead port 1/2 on $mux $procmux$5310.
+    dead port 1/2 on $mux $procmux$5307.
+    dead port 1/2 on $mux $procmux$5304.
+    dead port 2/2 on $mux $procmux$5302.
+    dead port 2/2 on $mux $procmux$7622.
+    dead port 1/2 on $mux $procmux$5295.
+    dead port 1/2 on $mux $procmux$5292.
+    dead port 1/2 on $mux $procmux$5289.
+    dead port 2/2 on $mux $procmux$5287.
+    dead port 1/2 on $mux $procmux$7986.
+    dead port 1/2 on $mux $procmux$5280.
+    dead port 1/2 on $mux $procmux$5277.
+    dead port 1/2 on $mux $procmux$5274.
+    dead port 2/2 on $mux $procmux$5272.
+    dead port 2/2 on $mux $procmux$7620.
+    dead port 2/2 on $mux $procmux$5270.
+    dead port 1/2 on $mux $procmux$5263.
+    dead port 1/2 on $mux $procmux$5260.
+    dead port 1/2 on $mux $procmux$5257.
+    dead port 2/2 on $mux $procmux$5255.
+    dead port 2/2 on $mux $procmux$5253.
+    dead port 1/2 on $mux $procmux$5246.
+    dead port 1/2 on $mux $procmux$5243.
+    dead port 1/2 on $mux $procmux$5240.
+    dead port 2/2 on $mux $procmux$5238.
+    dead port 1/2 on $mux $procmux$7608.
+    dead port 1/2 on $mux $procmux$5233.
+    dead port 1/2 on $mux $procmux$5230.
+    dead port 1/2 on $mux $procmux$5227.
+    dead port 2/2 on $mux $procmux$5225.
+    dead port 2/2 on $mux $procmux$7605.
+    dead port 2/2 on $mux $procmux$8194.
+    dead port 1/2 on $mux $procmux$5185.
+    dead port 1/2 on $mux $procmux$5180.
+    dead port 1/2 on $mux $procmux$8197.
+    dead port 2/2 on $mux $procmux$7983.
+    dead port 1/2 on $mux $procmux$5154.
+    dead port 2/2 on $mux $procmux$7603.
+    dead port 1/2 on $mux $procmux$5141.
+    dead port 1/2 on $mux $procmux$5128.
+    dead port 1/2 on $mux $procmux$5117.
+    dead port 1/2 on $mux $procmux$5107.
+    dead port 1/2 on $mux $procmux$7591.
+    dead port 1/2 on $mux $procmux$5097.
+    dead port 2/2 on $mux $procmux$7588.
+    dead port 1/2 on $mux $procmux$5086.
+    dead port 2/2 on $mux $procmux$5083.
+    dead port 1/2 on $mux $procmux$5073.
+    dead port 2/2 on $mux $procmux$5070.
+    dead port 2/2 on $mux $procmux$7586.
+    dead port 2/2 on $mux $procmux$8206.
+    dead port 1/2 on $mux $procmux$8209.
+    dead port 1/2 on $mux $procmux$5047.
+    dead port 2/2 on $mux $procmux$5044.
+    dead port 1/2 on $mux $procmux$7574.
+    dead port 1/2 on $mux $procmux$5034.
+    dead port 2/2 on $mux $procmux$5031.
+    dead port 2/2 on $mux $procmux$7571.
+    dead port 1/2 on $mux $procmux$5021.
+    dead port 2/2 on $mux $procmux$7569.
+    dead port 1/2 on $mux $procmux$5004.
+    dead port 2/2 on $mux $procmux$5001.
+    dead port 1/2 on $mux $procmux$7557.
+    dead port 1/2 on $mux $procmux$4992.
+    dead port 2/2 on $mux $procmux$4989.
+    dead port 2/2 on $mux $procmux$7554.
+    dead port 1/2 on $mux $procmux$4980.
+    dead port 2/2 on $mux $procmux$4977.
+    dead port 1/2 on $mux $procmux$7976.
+    dead port 1/2 on $mux $procmux$4968.
+    dead port 2/2 on $mux $procmux$4965.
+    dead port 2/2 on $mux $procmux$7552.
+    dead port 1/2 on $mux $procmux$4956.
+    dead port 2/2 on $mux $procmux$4953.
+    dead port 2/2 on $mux $procmux$4951.
+    dead port 1/2 on $mux $procmux$4942.
+    dead port 2/2 on $mux $procmux$4939.
+    dead port 1/2 on $mux $procmux$7540.
+    dead port 2/2 on $mux $procmux$4937.
+    dead port 1/2 on $mux $procmux$4928.
+    dead port 2/2 on $mux $procmux$4925.
+    dead port 2/2 on $mux $procmux$7537.
+    dead port 1/2 on $mux $procmux$4917.
+    dead port 2/2 on $mux $procmux$4914.
+    dead port 2/2 on $mux $procmux$7973.
+    dead port 1/2 on $mux $procmux$4906.
+    dead port 2/2 on $mux $procmux$4903.
+    dead port 2/2 on $mux $procmux$7535.
+    dead port 1/2 on $mux $procmux$4895.
+    dead port 2/2 on $mux $procmux$4892.
+    dead port 2/2 on $mux $procmux$4890.
+    dead port 1/2 on $mux $procmux$4883.
+    dead port 2/2 on $mux $procmux$4880.
+    dead port 1/2 on $mux $procmux$7523.
+    dead port 2/2 on $mux $procmux$4878.
+    dead port 1/2 on $mux $procmux$4871.
+    dead port 2/2 on $mux $procmux$4868.
+    dead port 2/2 on $mux $procmux$7520.
+    dead port 2/2 on $mux $procmux$4866.
+    dead port 1/2 on $mux $procmux$4858.
+    dead port 2/2 on $mux $procmux$4855.
+    dead port 2/2 on $mux $procmux$8073.
+    dead port 1/2 on $mux $procmux$4849.
+    dead port 2/2 on $mux $procmux$4846.
+    dead port 2/2 on $mux $procmux$7518.
+    dead port 1/2 on $mux $procmux$4733.
+    dead port 1/2 on $mux $procmux$4718.
+    dead port 1/2 on $mux $procmux$7516.
+    dead port 1/2 on $mux $procmux$4705.
+    dead port 1/2 on $mux $procmux$4692.
+    dead port 1/2 on $mux $procmux$7503.
+    dead port 1/2 on $mux $procmux$4681.
+    dead port 2/2 on $mux $procmux$7500.
+    dead port 1/2 on $mux $procmux$4668.
+    dead port 1/2 on $mux $procmux$4655.
+    dead port 2/2 on $mux $procmux$7498.
+    dead port 1/2 on $mux $procmux$4642.
+    dead port 1/2 on $mux $procmux$7496.
+    dead port 1/2 on $mux $procmux$4629.
+    dead port 1/2 on $mux $procmux$7483.
+    dead port 2/2 on $mux $procmux$7480.
+    dead port 1/2 on $mux $procmux$4615.
+    dead port 1/2 on $mux $procmux$7966.
+    dead port 2/2 on $mux $procmux$7478.
+    dead port 1/2 on $mux $procmux$4603.
+    dead port 1/2 on $mux $procmux$7476.
+    dead port 2/2 on $mux $procmux$7473.
+    dead port 1/2 on $mux $procmux$4591.
+    dead port 1/2 on $mux $procmux$7461.
+    dead port 2/2 on $mux $procmux$7458.
+    dead port 1/2 on $mux $procmux$4579.
+    dead port 2/2 on $mux $procmux$7963.
+    dead port 2/2 on $mux $procmux$7456.
+    dead port 1/2 on $mux $procmux$4569.
+    dead port 1/2 on $mux $procmux$7454.
+    dead port 2/2 on $mux $procmux$7451.
+    dead port 1/2 on $mux $procmux$7439.
+    dead port 1/2 on $mux $procmux$4554.
+    dead port 2/2 on $mux $procmux$4551.
+    dead port 2/2 on $mux $procmux$7436.
+    dead port 1/2 on $mux $procmux$4539.
+    dead port 2/2 on $mux $procmux$4536.
+    dead port 1/2 on $mux $procmux$8071.
+    dead port 1/2 on $mux $procmux$4524.
+    dead port 2/2 on $mux $procmux$4521.
+    dead port 2/2 on $mux $procmux$7434.
+    dead port 1/2 on $mux $procmux$4509.
+    dead port 2/2 on $mux $procmux$4506.
+    dead port 1/2 on $mux $procmux$7432.
+    dead port 1/2 on $mux $procmux$4494.
+    dead port 2/2 on $mux $procmux$4491.
+    dead port 2/2 on $mux $procmux$7429.
+    dead port 1/2 on $mux $procmux$4479.
+    dead port 2/2 on $mux $procmux$4476.
+    dead port 1/2 on $mux $procmux$4464.
+    dead port 2/2 on $mux $procmux$4461.
+    dead port 1/2 on $mux $procmux$7417.
+    dead port 1/2 on $mux $procmux$4449.
+    dead port 2/2 on $mux $procmux$4446.
+    dead port 2/2 on $mux $procmux$7414.
+    dead port 1/2 on $mux $procmux$4434.
+    dead port 2/2 on $mux $procmux$4431.
+    dead port 1/2 on $mux $procmux$4419.
+    dead port 2/2 on $mux $procmux$4416.
+    dead port 2/2 on $mux $procmux$7412.
+    dead port 1/2 on $mux $procmux$4404.
+    dead port 2/2 on $mux $procmux$4401.
+    dead port 1/2 on $mux $procmux$7410.
+    dead port 1/2 on $mux $procmux$4389.
+    dead port 2/2 on $mux $procmux$4386.
+    dead port 2/2 on $mux $procmux$7407.
+    dead port 2/2 on $mux $procmux$4384.
+    dead port 1/2 on $mux $procmux$4372.
+    dead port 2/2 on $mux $procmux$4369.
+    dead port 2/2 on $mux $procmux$4367.
+    dead port 1/2 on $mux $procmux$4354.
+    dead port 2/2 on $mux $procmux$4351.
+    dead port 1/2 on $mux $procmux$7395.
+    dead port 2/2 on $mux $procmux$4349.
+    dead port 1/2 on $mux $procmux$4336.
+    dead port 2/2 on $mux $procmux$4333.
+    dead port 2/2 on $mux $procmux$7392.
+    dead port 2/2 on $mux $procmux$4331.
+    dead port 1/2 on $mux $procmux$4318.
+    dead port 2/2 on $mux $procmux$4315.
+    dead port 1/2 on $mux $procmux$7956.
+    dead port 2/2 on $mux $procmux$4313.
+    dead port 1/2 on $mux $procmux$4300.
+    dead port 2/2 on $mux $procmux$4297.
+    dead port 2/2 on $mux $procmux$7390.
+    dead port 2/2 on $mux $procmux$4295.
+    dead port 1/2 on $mux $procmux$4282.
+    dead port 2/2 on $mux $procmux$4279.
+    dead port 1/2 on $mux $procmux$7388.
+    dead port 2/2 on $mux $procmux$4277.
+    dead port 1/2 on $mux $procmux$4275.
+    dead port 1/2 on $mux $procmux$4261.
+    dead port 2/2 on $mux $procmux$4258.
+    dead port 2/2 on $mux $procmux$7385.
+    dead port 2/2 on $mux $procmux$4256.
+    dead port 1/2 on $mux $procmux$4254.
+    dead port 1/2 on $mux $procmux$4240.
+    dead port 2/2 on $mux $procmux$4237.
+    dead port 2/2 on $mux $procmux$4235.
+    dead port 1/2 on $mux $procmux$4233.
+    dead port 1/2 on $mux $procmux$4219.
+    dead port 2/2 on $mux $procmux$4216.
+    dead port 1/2 on $mux $procmux$7373.
+    dead port 2/2 on $mux $procmux$4214.
+    dead port 1/2 on $mux $procmux$4212.
+    dead port 1/2 on $mux $procmux$4198.
+    dead port 2/2 on $mux $procmux$4195.
+    dead port 2/2 on $mux $procmux$7370.
+    dead port 2/2 on $mux $procmux$4193.
+    dead port 1/2 on $mux $procmux$4191.
+    dead port 1/2 on $mux $procmux$4177.
+    dead port 2/2 on $mux $procmux$4174.
+    dead port 2/2 on $mux $procmux$7953.
+    dead port 2/2 on $mux $procmux$4172.
+    dead port 1/2 on $mux $procmux$4170.
+    dead port 1/2 on $mux $procmux$4167.
+    dead port 1/2 on $mux $procmux$4153.
+    dead port 2/2 on $mux $procmux$4150.
+    dead port 2/2 on $mux $procmux$7368.
+    dead port 2/2 on $mux $procmux$4148.
+    dead port 1/2 on $mux $procmux$4146.
+    dead port 1/2 on $mux $procmux$4143.
+    dead port 1/2 on $mux $procmux$4129.
+    dead port 2/2 on $mux $procmux$4126.
+    dead port 1/2 on $mux $procmux$7366.
+    dead port 2/2 on $mux $procmux$4124.
+    dead port 1/2 on $mux $procmux$4122.
+    dead port 1/2 on $mux $procmux$4119.
+    dead port 1/2 on $mux $procmux$4106.
+    dead port 2/2 on $mux $procmux$4103.
+    dead port 2/2 on $mux $procmux$4101.
+    dead port 1/2 on $mux $procmux$4099.
+    dead port 1/2 on $mux $procmux$4096.
+    dead port 1/2 on $mux $procmux$4082.
+    dead port 2/2 on $mux $procmux$4079.
+    dead port 1/2 on $mux $procmux$7352.
+    dead port 2/2 on $mux $procmux$4077.
+    dead port 1/2 on $mux $procmux$4075.
+    dead port 1/2 on $mux $procmux$4072.
+    dead port 1/2 on $mux $procmux$4058.
+    dead port 2/2 on $mux $procmux$4055.
+    dead port 2/2 on $mux $procmux$7349.
+    dead port 2/2 on $mux $procmux$4053.
+    dead port 1/2 on $mux $procmux$4051.
+    dead port 1/2 on $mux $procmux$4048.
+    dead port 1/2 on $mux $procmux$4045.
+    dead port 1/2 on $mux $procmux$4031.
+    dead port 2/2 on $mux $procmux$4028.
+    dead port 2/2 on $mux $procmux$4026.
+    dead port 1/2 on $mux $procmux$4024.
+    dead port 1/2 on $mux $procmux$4021.
+    dead port 1/2 on $mux $procmux$4018.
+    dead port 1/2 on $mux $procmux$4005.
+    dead port 2/2 on $mux $procmux$4002.
+    dead port 2/2 on $mux $procmux$7347.
+    dead port 2/2 on $mux $procmux$4000.
+    dead port 1/2 on $mux $procmux$3998.
+    dead port 1/2 on $mux $procmux$3995.
+    dead port 1/2 on $mux $procmux$3992.
+    dead port 1/2 on $mux $procmux$3979.
+    dead port 2/2 on $mux $procmux$3976.
+    dead port 1/2 on $mux $procmux$7345.
+    dead port 2/2 on $mux $procmux$3974.
+    dead port 1/2 on $mux $procmux$3972.
+    dead port 1/2 on $mux $procmux$3969.
+    dead port 1/2 on $mux $procmux$3966.
+    dead port 1/2 on $mux $procmux$3952.
+    dead port 2/2 on $mux $procmux$3949.
+    dead port 2/2 on $mux $procmux$3947.
+    dead port 1/2 on $mux $procmux$3945.
+    dead port 1/2 on $mux $procmux$3942.
+    dead port 1/2 on $mux $procmux$3939.
+    dead port 1/2 on $mux $procmux$3936.
+    dead port 1/2 on $mux $procmux$3924.
+    dead port 2/2 on $mux $procmux$3921.
+    dead port 1/2 on $mux $procmux$7331.
+    dead port 2/2 on $mux $procmux$3919.
+    dead port 1/2 on $mux $procmux$3917.
+    dead port 1/2 on $mux $procmux$3914.
+    dead port 1/2 on $mux $procmux$3911.
+    dead port 1/2 on $mux $procmux$3908.
+    dead port 1/2 on $mux $procmux$3895.
+    dead port 2/2 on $mux $procmux$7328.
+    dead port 2/2 on $mux $procmux$7326.
+    dead port 1/2 on $mux $procmux$7324.
+    dead port 1/2 on $mux $procmux$7310.
+    dead port 2/2 on $mux $procmux$7307.
+    dead port 1/2 on $mux $procmux$3877.
+    dead port 2/2 on $mux $procmux$3874.
+    dead port 1/2 on $mux $procmux$7947.
+    dead port 1/2 on $mux $procmux$3864.
+    dead port 2/2 on $mux $procmux$3861.
+    dead port 2/2 on $mux $procmux$7305.
+    dead port 1/2 on $mux $procmux$3851.
+    dead port 2/2 on $mux $procmux$3848.
+    dead port 1/2 on $mux $procmux$7303.
+    dead port 1/2 on $mux $procmux$3838.
+    dead port 2/2 on $mux $procmux$3835.
+    dead port 1/2 on $mux $procmux$3825.
+    dead port 2/2 on $mux $procmux$3822.
+    dead port 1/2 on $mux $procmux$7289.
+    dead port 1/2 on $mux $procmux$3812.
+    dead port 2/2 on $mux $procmux$3809.
+    dead port 2/2 on $mux $procmux$7286.
+    dead port 1/2 on $mux $procmux$3799.
+    dead port 2/2 on $mux $procmux$3796.
+    dead port 2/2 on $mux $procmux$7944.
+    dead port 1/2 on $mux $procmux$3786.
+    dead port 2/2 on $mux $procmux$3783.
+    dead port 2/2 on $mux $procmux$7284.
+    dead port 1/2 on $mux $procmux$3773.
+    dead port 2/2 on $mux $procmux$3770.
+    dead port 1/2 on $mux $procmux$7282.
+    dead port 1/2 on $mux $procmux$3760.
+    dead port 2/2 on $mux $procmux$3757.
+    dead port 2/2 on $mux $procmux$3755.
+    dead port 1/2 on $mux $procmux$3745.
+    dead port 2/2 on $mux $procmux$3742.
+    dead port 1/2 on $mux $procmux$7268.
+    dead port 2/2 on $mux $procmux$3740.
+    dead port 1/2 on $mux $procmux$3729.
+    dead port 2/2 on $mux $procmux$3726.
+    dead port 2/2 on $mux $procmux$7265.
+    dead port 2/2 on $mux $procmux$3724.
+    dead port 1/2 on $mux $procmux$3713.
+    dead port 2/2 on $mux $procmux$3710.
+    dead port 2/2 on $mux $procmux$3708.
+    dead port 1/2 on $mux $procmux$3697.
+    dead port 2/2 on $mux $procmux$3694.
+    dead port 2/2 on $mux $procmux$7263.
+    dead port 2/2 on $mux $procmux$3692.
+    dead port 1/2 on $mux $procmux$3681.
+    dead port 2/2 on $mux $procmux$3678.
+    dead port 1/2 on $mux $procmux$7261.
+    dead port 2/2 on $mux $procmux$3676.
+    dead port 1/2 on $mux $procmux$3665.
+    dead port 2/2 on $mux $procmux$3662.
+    dead port 1/2 on $mux $procmux$7258.
+    dead port 2/2 on $mux $procmux$3660.
+    dead port 1/2 on $mux $procmux$3649.
+    dead port 2/2 on $mux $procmux$3646.
+    dead port 2/2 on $mux $procmux$3644.
+    dead port 1/2 on $mux $procmux$3633.
+    dead port 2/2 on $mux $procmux$3630.
+    dead port 1/2 on $mux $procmux$7246.
+    dead port 2/2 on $mux $procmux$3628.
+    dead port 1/2 on $mux $procmux$3626.
+    dead port 1/2 on $mux $procmux$3614.
+    dead port 2/2 on $mux $procmux$3611.
+    dead port 2/2 on $mux $procmux$7243.
+    dead port 2/2 on $mux $procmux$3609.
+    dead port 1/2 on $mux $procmux$3607.
+    dead port 1/2 on $mux $procmux$3596.
+    dead port 2/2 on $mux $procmux$3593.
+    dead port 2/2 on $mux $procmux$3591.
+    dead port 1/2 on $mux $procmux$3589.
+    dead port 1/2 on $mux $procmux$3578.
+    dead port 2/2 on $mux $procmux$3575.
+    dead port 2/2 on $mux $procmux$7241.
+    dead port 2/2 on $mux $procmux$3573.
+    dead port 1/2 on $mux $procmux$3571.
+    dead port 1/2 on $mux $procmux$3559.
+    dead port 2/2 on $mux $procmux$3556.
+    dead port 1/2 on $mux $procmux$7239.
+    dead port 2/2 on $mux $procmux$3554.
+    dead port 1/2 on $mux $procmux$3552.
+    dead port 1/2 on $mux $procmux$3540.
+    dead port 2/2 on $mux $procmux$3537.
+    dead port 1/2 on $mux $procmux$7236.
+    dead port 2/2 on $mux $procmux$3535.
+    dead port 1/2 on $mux $procmux$3533.
+    dead port 1/2 on $mux $procmux$3522.
+    dead port 2/2 on $mux $procmux$3519.
+    dead port 2/2 on $mux $procmux$3517.
+    dead port 1/2 on $mux $procmux$3515.
+    dead port 1/2 on $mux $procmux$3504.
+    dead port 2/2 on $mux $procmux$3501.
+    dead port 1/2 on $mux $procmux$7223.
+    dead port 2/2 on $mux $procmux$3499.
+    dead port 1/2 on $mux $procmux$3497.
+    dead port 1/2 on $mux $procmux$3494.
+    dead port 1/2 on $mux $procmux$3481.
+    dead port 2/2 on $mux $procmux$3478.
+    dead port 2/2 on $mux $procmux$7220.
+    dead port 1/2 on $mux $procmux$3469.
+    dead port 2/2 on $mux $procmux$3466.
+    dead port 1/2 on $mux $procmux$7937.
+    dead port 1/2 on $mux $procmux$3457.
+    dead port 2/2 on $mux $procmux$3454.
+    dead port 2/2 on $mux $procmux$7218.
+    dead port 1/2 on $mux $procmux$3445.
+    dead port 2/2 on $mux $procmux$3442.
+    dead port 1/2 on $mux $procmux$7216.
+    dead port 1/2 on $mux $procmux$3433.
+    dead port 2/2 on $mux $procmux$3430.
+    dead port 1/2 on $mux $procmux$7213.
+    dead port 1/2 on $mux $procmux$3421.
+    dead port 2/2 on $mux $procmux$3418.
+    dead port 1/2 on $mux $procmux$3409.
+    dead port 2/2 on $mux $procmux$3406.
+    dead port 1/2 on $mux $procmux$7200.
+    dead port 2/2 on $mux $procmux$3404.
+    dead port 1/2 on $mux $procmux$3395.
+    dead port 2/2 on $mux $procmux$3392.
+    dead port 2/2 on $mux $procmux$7197.
+    dead port 2/2 on $mux $procmux$3390.
+    dead port 1/2 on $mux $procmux$3380.
+    dead port 2/2 on $mux $procmux$3377.
+    dead port 2/2 on $mux $procmux$7934.
+    dead port 2/2 on $mux $procmux$3375.
+    dead port 1/2 on $mux $procmux$3365.
+    dead port 2/2 on $mux $procmux$3362.
+    dead port 2/2 on $mux $procmux$7195.
+    dead port 2/2 on $mux $procmux$3360.
+    dead port 1/2 on $mux $procmux$3350.
+    dead port 2/2 on $mux $procmux$3347.
+    dead port 1/2 on $mux $procmux$7193.
+    dead port 2/2 on $mux $procmux$3345.
+    dead port 1/2 on $mux $procmux$3335.
+    dead port 2/2 on $mux $procmux$3332.
+    dead port 1/2 on $mux $procmux$7190.
+    dead port 2/2 on $mux $procmux$3330.
+    dead port 1/2 on $mux $procmux$3320.
+    dead port 2/2 on $mux $procmux$3317.
+    dead port 2/2 on $mux $procmux$3315.
+    dead port 1/2 on $mux $procmux$3313.
+    dead port 1/2 on $mux $procmux$3302.
+    dead port 2/2 on $mux $procmux$3299.
+    dead port 1/2 on $mux $procmux$7177.
+    dead port 2/2 on $mux $procmux$3297.
+    dead port 1/2 on $mux $procmux$3295.
+    dead port 1/2 on $mux $procmux$3284.
+    dead port 2/2 on $mux $procmux$3281.
+    dead port 2/2 on $mux $procmux$7174.
+    dead port 2/2 on $mux $procmux$3279.
+    dead port 1/2 on $mux $procmux$3277.
+    dead port 1/2 on $mux $procmux$3267.
+    dead port 2/2 on $mux $procmux$3264.
+    dead port 1/2 on $mux $procmux$8060.
+    dead port 2/2 on $mux $procmux$3262.
+    dead port 1/2 on $mux $procmux$3260.
+    dead port 1/2 on $mux $procmux$3250.
+    dead port 2/2 on $mux $procmux$3247.
+    dead port 2/2 on $mux $procmux$7172.
+    dead port 2/2 on $mux $procmux$3245.
+    dead port 1/2 on $mux $procmux$3243.
+    dead port 1/2 on $mux $procmux$3232.
+    dead port 2/2 on $mux $procmux$3229.
+    dead port 1/2 on $mux $procmux$7170.
+    dead port 2/2 on $mux $procmux$3227.
+    dead port 1/2 on $mux $procmux$3225.
+    dead port 2/2 on $mux $procmux$3222.
+    dead port 1/2 on $mux $procmux$3210.
+    dead port 2/2 on $mux $procmux$3207.
+    dead port 1/2 on $mux $procmux$7167.
+    dead port 1/2 on $mux $procmux$3200.
+    dead port 2/2 on $mux $procmux$3197.
+    dead port 1/2 on $mux $procmux$3190.
+    dead port 2/2 on $mux $procmux$3187.
+    dead port 1/2 on $mux $procmux$7154.
+    dead port 1/2 on $mux $procmux$3180.
+    dead port 2/2 on $mux $procmux$3177.
+    dead port 2/2 on $mux $procmux$7151.
+    dead port 1/2 on $mux $procmux$3171.
+    dead port 2/2 on $mux $procmux$3168.
+    dead port 1/2 on $mux $procmux$3161.
+    dead port 2/2 on $mux $procmux$3158.
+    dead port 2/2 on $mux $procmux$7149.
+    dead port 1/2 on $mux $procmux$3151.
+    dead port 1/2 on $mux $procmux$3137.
+    dead port 1/2 on $mux $procmux$7147.
+    dead port 1/2 on $mux $procmux$3124.
+    dead port 1/2 on $mux $procmux$7144.
+    dead port 1/2 on $mux $procmux$3111.
+    dead port 1/2 on $mux $procmux$3098.
+    dead port 1/2 on $mux $procmux$7131.
+    dead port 2/2 on $mux $procmux$7128.
+    dead port 1/2 on $mux $procmux$3085.
+    dead port 1/2 on $mux $procmux$7927.
+    dead port 2/2 on $mux $procmux$7126.
+    dead port 1/2 on $mux $procmux$3072.
+    dead port 1/2 on $mux $procmux$7124.
+    dead port 1/2 on $mux $procmux$7121.
+    dead port 1/2 on $mux $procmux$3060.
+    dead port 1/2 on $mux $procmux$7108.
+    dead port 1/2 on $mux $procmux$3048.
+    dead port 2/2 on $mux $procmux$7105.
+    dead port 2/2 on $mux $procmux$7103.
+    dead port 1/2 on $mux $procmux$7101.
+    dead port 1/2 on $mux $procmux$3033.
+    dead port 1/2 on $mux $procmux$7098.
+    dead port 2/2 on $mux $procmux$7095.
+    dead port 1/2 on $mux $procmux$3020.
+    dead port 2/2 on $mux $procmux$3017.
+    dead port 1/2 on $mux $procmux$3006.
+    dead port 2/2 on $mux $procmux$3003.
+    dead port 1/2 on $mux $procmux$7083.
+    dead port 1/2 on $mux $procmux$2992.
+    dead port 2/2 on $mux $procmux$2989.
+    dead port 2/2 on $mux $procmux$7080.
+    dead port 1/2 on $mux $procmux$2978.
+    dead port 2/2 on $mux $procmux$2975.
+    dead port 1/2 on $mux $procmux$2964.
+    dead port 2/2 on $mux $procmux$2961.
+    dead port 2/2 on $mux $procmux$7078.
+    dead port 1/2 on $mux $procmux$2950.
+    dead port 2/2 on $mux $procmux$2947.
+    dead port 1/2 on $mux $procmux$7076.
+    dead port 1/2 on $mux $procmux$2936.
+    dead port 2/2 on $mux $procmux$2933.
+    dead port 1/2 on $mux $procmux$7073.
+    dead port 1/2 on $mux $procmux$2922.
+    dead port 2/2 on $mux $procmux$2919.
+    dead port 2/2 on $mux $procmux$7070.
+    dead port 1/2 on $mux $procmux$2908.
+    dead port 2/2 on $mux $procmux$2905.
+    dead port 1/2 on $mux $procmux$2894.
+    dead port 2/2 on $mux $procmux$2891.
+    dead port 1/2 on $mux $procmux$7058.
+    dead port 1/2 on $mux $procmux$2880.
+    dead port 2/2 on $mux $procmux$2877.
+    dead port 2/2 on $mux $procmux$7055.
+    dead port 1/2 on $mux $procmux$2866.
+    dead port 2/2 on $mux $procmux$2863.
+    dead port 2/2 on $mux $procmux$2861.
+    dead port 1/2 on $mux $procmux$2849.
+    dead port 2/2 on $mux $procmux$2846.
+    dead port 2/2 on $mux $procmux$7053.
+    dead port 2/2 on $mux $procmux$2844.
+    dead port 1/2 on $mux $procmux$2832.
+    dead port 2/2 on $mux $procmux$2829.
+    dead port 1/2 on $mux $procmux$7051.
+    dead port 2/2 on $mux $procmux$2827.
+    dead port 1/2 on $mux $procmux$2815.
+    dead port 2/2 on $mux $procmux$2812.
+    dead port 1/2 on $mux $procmux$7048.
+    dead port 2/2 on $mux $procmux$2810.
+    dead port 1/2 on $mux $procmux$2798.
+    dead port 2/2 on $mux $procmux$2795.
+    dead port 2/2 on $mux $procmux$7045.
+    dead port 2/2 on $mux $procmux$2793.
+    dead port 1/2 on $mux $procmux$2781.
+    dead port 2/2 on $mux $procmux$2778.
+    dead port 2/2 on $mux $procmux$2776.
+    dead port 1/2 on $mux $procmux$2764.
+    dead port 2/2 on $mux $procmux$2761.
+    dead port 1/2 on $mux $procmux$7033.
+    dead port 2/2 on $mux $procmux$2759.
+    dead port 1/2 on $mux $procmux$2747.
+    dead port 2/2 on $mux $procmux$2744.
+    dead port 2/2 on $mux $procmux$7030.
+    dead port 2/2 on $mux $procmux$2742.
+    dead port 1/2 on $mux $procmux$2740.
+    dead port 1/2 on $mux $procmux$2727.
+    dead port 2/2 on $mux $procmux$2724.
+    dead port 2/2 on $mux $procmux$2722.
+    dead port 1/2 on $mux $procmux$2720.
+    dead port 1/2 on $mux $procmux$2707.
+    dead port 2/2 on $mux $procmux$2704.
+    dead port 2/2 on $mux $procmux$7028.
+    dead port 2/2 on $mux $procmux$2702.
+    dead port 1/2 on $mux $procmux$2700.
+    dead port 2/2 on $mux $procmux$2697.
+    dead port 1/2 on $mux $procmux$2685.
+    dead port 2/2 on $mux $procmux$2682.
+    dead port 1/2 on $mux $procmux$7026.
+    dead port 2/2 on $mux $procmux$2680.
+    dead port 1/2 on $mux $procmux$2678.
+    dead port 2/2 on $mux $procmux$2675.
+    dead port 1/2 on $mux $procmux$2663.
+    dead port 2/2 on $mux $procmux$2660.
+    dead port 1/2 on $mux $procmux$7023.
+    dead port 2/2 on $mux $procmux$2658.
+    dead port 1/2 on $mux $procmux$2656.
+    dead port 2/2 on $mux $procmux$2653.
+    dead port 1/2 on $mux $procmux$2641.
+    dead port 2/2 on $mux $procmux$2638.
+    dead port 2/2 on $mux $procmux$7020.
+    dead port 2/2 on $mux $procmux$2636.
+    dead port 1/2 on $mux $procmux$2634.
+    dead port 2/2 on $mux $procmux$2631.
+    dead port 1/2 on $mux $procmux$2619.
+    dead port 2/2 on $mux $procmux$2616.
+    dead port 2/2 on $mux $procmux$2614.
+    dead port 1/2 on $mux $procmux$2612.
+    dead port 2/2 on $mux $procmux$2609.
+    dead port 1/2 on $mux $procmux$2597.
+    dead port 2/2 on $mux $procmux$2594.
+    dead port 1/2 on $mux $procmux$7008.
+    dead port 2/2 on $mux $procmux$2592.
+    dead port 1/2 on $mux $procmux$2590.
+    dead port 1/2 on $mux $procmux$2576.
+    dead port 2/2 on $mux $procmux$2573.
+    dead port 2/2 on $mux $procmux$2571.
+    dead port 1/2 on $mux $procmux$2569.
+    dead port 1/2 on $mux $procmux$2555.
+    dead port 2/2 on $mux $procmux$2552.
+    dead port 2/2 on $mux $procmux$2550.
+    dead port 1/2 on $mux $procmux$2548.
+    dead port 1/2 on $mux $procmux$2534.
+    dead port 2/2 on $mux $procmux$2531.
+    dead port 2/2 on $mux $procmux$2529.
+    dead port 1/2 on $mux $procmux$2527.
+    dead port 1/2 on $mux $procmux$2513.
+    dead port 2/2 on $mux $procmux$2510.
+    dead port 1/2 on $mux $procmux$7913.
+    dead port 2/2 on $mux $procmux$2508.
+    dead port 1/2 on $mux $procmux$2506.
+    dead port 1/2 on $mux $procmux$2492.
+    dead port 2/2 on $mux $procmux$2489.
+    dead port 2/2 on $mux $procmux$2487.
+    dead port 1/2 on $mux $procmux$2485.
+    dead port 1/2 on $mux $procmux$2482.
+    dead port 1/2 on $mux $procmux$2470.
+    dead port 2/2 on $mux $procmux$2467.
+    dead port 2/2 on $mux $procmux$2465.
+    dead port 1/2 on $mux $procmux$2463.
+    dead port 1/2 on $mux $procmux$2460.
+    dead port 1/2 on $mux $procmux$2447.
+    dead port 2/2 on $mux $procmux$2444.
+    dead port 2/2 on $mux $procmux$8057.
+    dead port 2/2 on $mux $procmux$2442.
+    dead port 1/2 on $mux $procmux$2440.
+    dead port 1/2 on $mux $procmux$2437.
+    dead port 1/2 on $mux $procmux$2424.
+    dead port 2/2 on $mux $procmux$2421.
+    dead port 1/2 on $mux $procmux$6992.
+    dead port 2/2 on $mux $procmux$2419.
+    dead port 1/2 on $mux $procmux$2417.
+    dead port 1/2 on $mux $procmux$2414.
+    dead port 1/2 on $mux $procmux$2401.
+    dead port 2/2 on $mux $procmux$2398.
+    dead port 2/2 on $mux $procmux$6989.
+    dead port 2/2 on $mux $procmux$2396.
+    dead port 1/2 on $mux $procmux$2394.
+    dead port 1/2 on $mux $procmux$2391.
+    dead port 1/2 on $mux $procmux$2378.
+    dead port 2/2 on $mux $procmux$2375.
+    dead port 1/2 on $mux $procmux$7900.
+    dead port 2/2 on $mux $procmux$2373.
+    dead port 1/2 on $mux $procmux$2371.
+    dead port 1/2 on $mux $procmux$2368.
+    dead port 1/2 on $mux $procmux$2355.
+    dead port 2/2 on $mux $procmux$2352.
+    dead port 2/2 on $mux $procmux$2350.
+    dead port 1/2 on $mux $procmux$2348.
+    dead port 1/2 on $mux $procmux$2345.
+    dead port 1/2 on $mux $procmux$2332.
+    dead port 2/2 on $mux $procmux$2329.
+    dead port 1/2 on $mux $procmux$6980.
+    dead port 2/2 on $mux $procmux$2327.
+    dead port 1/2 on $mux $procmux$2325.
+    dead port 1/2 on $mux $procmux$2322.
+    dead port 2/2 on $mux $procmux$2319.
+    dead port 1/2 on $mux $procmux$2307.
+    dead port 2/2 on $mux $procmux$2304.
+    dead port 2/2 on $mux $procmux$6977.
+    dead port 2/2 on $mux $procmux$2302.
+    dead port 1/2 on $mux $procmux$2300.
+    dead port 1/2 on $mux $procmux$2297.
+    dead port 2/2 on $mux $procmux$2294.
+    dead port 1/2 on $mux $procmux$2282.
+    dead port 2/2 on $mux $procmux$2279.
+    dead port 2/2 on $mux $procmux$2277.
+    dead port 1/2 on $mux $procmux$2275.
+    dead port 1/2 on $mux $procmux$2272.
+    dead port 2/2 on $mux $procmux$2269.
+    dead port 1/2 on $mux $procmux$2257.
+    dead port 2/2 on $mux $procmux$2254.
+    dead port 2/2 on $mux $procmux$2252.
+    dead port 1/2 on $mux $procmux$2250.
+    dead port 1/2 on $mux $procmux$2247.
+    dead port 2/2 on $mux $procmux$2244.
+    dead port 1/2 on $mux $procmux$2232.
+    dead port 1/2 on $mux $procmux$6968.
+    dead port 2/2 on $mux $procmux$6965.
+    dead port 1/2 on $mux $procmux$6956.
+    dead port 2/2 on $mux $procmux$6953.
+    dead port 1/2 on $mux $procmux$2216.
+    dead port 2/2 on $mux $procmux$2213.
+    dead port 1/2 on $mux $procmux$7887.
+    dead port 1/2 on $mux $procmux$2204.
+    dead port 2/2 on $mux $procmux$2201.
+    dead port 1/2 on $mux $procmux$2192.
+    dead port 2/2 on $mux $procmux$2189.
+    dead port 1/2 on $mux $procmux$6944.
+    dead port 1/2 on $mux $procmux$2180.
+    dead port 2/2 on $mux $procmux$2177.
+    dead port 2/2 on $mux $procmux$6941.
+    dead port 1/2 on $mux $procmux$2168.
+    dead port 2/2 on $mux $procmux$2165.
+    dead port 1/2 on $mux $procmux$2156.
+    dead port 2/2 on $mux $procmux$2153.
+    dead port 1/2 on $mux $procmux$2144.
+    dead port 2/2 on $mux $procmux$2141.
+    dead port 1/2 on $mux $procmux$6932.
+    dead port 2/2 on $mux $procmux$2139.
+    dead port 1/2 on $mux $procmux$2130.
+    dead port 2/2 on $mux $procmux$2127.
+    dead port 2/2 on $mux $procmux$6929.
+    dead port 2/2 on $mux $procmux$2125.
+    dead port 1/2 on $mux $procmux$2116.
+    dead port 2/2 on $mux $procmux$2113.
+    dead port 2/2 on $mux $procmux$8055.
+    dead port 2/2 on $mux $procmux$2111.
+    dead port 1/2 on $mux $procmux$2102.
+    dead port 2/2 on $mux $procmux$2099.
+    dead port 2/2 on $mux $procmux$2097.
+    dead port 1/2 on $mux $procmux$2088.
+    dead port 2/2 on $mux $procmux$2085.
+    dead port 1/2 on $mux $procmux$6920.
+    dead port 2/2 on $mux $procmux$2083.
+    dead port 1/2 on $mux $procmux$2074.
+    dead port 2/2 on $mux $procmux$2071.
+    dead port 2/2 on $mux $procmux$6917.
+    dead port 1/2 on $mux $procmux$2063.
+    dead port 2/2 on $mux $procmux$2060.
+    dead port 1/2 on $mux $procmux$7874.
+    dead port 1/2 on $mux $procmux$2052.
+    dead port 2/2 on $mux $procmux$2049.
+    dead port 2/2 on $mux $procmux$6915.
+    dead port 1/2 on $mux $procmux$2041.
+    dead port 2/2 on $mux $procmux$2038.
+    dead port 1/2 on $mux $procmux$2030.
+    dead port 2/2 on $mux $procmux$2027.
+    dead port 1/2 on $mux $procmux$6906.
+    dead port 1/2 on $mux $procmux$2019.
+    dead port 2/2 on $mux $procmux$2016.
+    dead port 2/2 on $mux $procmux$6903.
+    dead port 2/2 on $mux $procmux$2014.
+    dead port 1/2 on $mux $procmux$2006.
+    dead port 2/2 on $mux $procmux$2003.
+    dead port 1/2 on $mux $procmux$8053.
+    dead port 2/2 on $mux $procmux$2001.
+    dead port 1/2 on $mux $procmux$1992.
+    dead port 2/2 on $mux $procmux$1989.
+    dead port 2/2 on $mux $procmux$6901.
+    dead port 2/2 on $mux $procmux$1987.
+    dead port 1/2 on $mux $procmux$1978.
+    dead port 2/2 on $mux $procmux$1975.
+    dead port 2/2 on $mux $procmux$1973.
+    dead port 1/2 on $mux $procmux$1964.
+    dead port 2/2 on $mux $procmux$1961.
+    dead port 1/2 on $mux $procmux$6892.
+    dead port 2/2 on $mux $procmux$1959.
+    dead port 1/2 on $mux $procmux$1950.
+    dead port 2/2 on $mux $procmux$1947.
+    dead port 2/2 on $mux $procmux$6889.
+    dead port 2/2 on $mux $procmux$1945.
+    dead port 1/2 on $mux $procmux$1943.
+    dead port 1/2 on $mux $procmux$1933.
+    dead port 2/2 on $mux $procmux$1930.
+    dead port 2/2 on $mux $procmux$1928.
+    dead port 1/2 on $mux $procmux$1926.
+    dead port 1/2 on $mux $procmux$1917.
+    dead port 2/2 on $mux $procmux$1914.
+    dead port 2/2 on $mux $procmux$6887.
+    dead port 2/2 on $mux $procmux$1912.
+    dead port 1/2 on $mux $procmux$1910.
+    dead port 1/2 on $mux $procmux$1901.
+    dead port 2/2 on $mux $procmux$1898.
+    dead port 2/2 on $mux $procmux$1896.
+    dead port 1/2 on $mux $procmux$1894.
+    dead port 1/2 on $mux $procmux$1884.
+    dead port 2/2 on $mux $procmux$1881.
+    dead port 1/2 on $mux $procmux$6878.
+    dead port 2/2 on $mux $procmux$1879.
+    dead port 1/2 on $mux $procmux$1877.
+    dead port 2/2 on $mux $procmux$1874.
+    dead port 1/2 on $mux $procmux$1865.
+    dead port 2/2 on $mux $procmux$1862.
+    dead port 2/2 on $mux $procmux$6875.
+    dead port 2/2 on $mux $procmux$1860.
+    dead port 1/2 on $mux $procmux$1858.
+    dead port 2/2 on $mux $procmux$1855.
+    dead port 1/2 on $mux $procmux$1846.
+    dead port 2/2 on $mux $procmux$1843.
+    dead port 1/2 on $mux $procmux$1837.
+    dead port 2/2 on $mux $procmux$1834.
+    dead port 2/2 on $mux $procmux$6873.
+    dead port 1/2 on $mux $procmux$1824.
+    dead port 1/2 on $mux $procmux$1801.
+    dead port 1/2 on $mux $procmux$1795.
+    dead port 1/2 on $mux $procmux$1788.
+    dead port 1/2 on $mux $procmux$1781.
+    dead port 1/2 on $mux $procmux$1778.
+    dead port 1/2 on $mux $procmux$1772.
+    dead port 1/2 on $mux $procmux$1769.
+    dead port 2/2 on $mux $procmux$8218.
+    dead port 1/2 on $mux $procmux$8221.
+    dead port 1/2 on $mux $procmux$1743.
+    dead port 1/2 on $mux $procmux$1737.
+    dead port 1/2 on $mux $procmux$1731.
+    dead port 1/2 on $mux $procmux$1729.
+    dead port 2/2 on $mux $procmux$8230.
+    dead port 1/2 on $mux $procmux$8233.
+    dead port 1/2 on $mux $procmux$1717.
+    dead port 1/2 on $mux $procmux$1715.
+    dead port 1/2 on $mux $procmux$6864.
+    dead port 2/2 on $mux $procmux$8242.
+    dead port 1/2 on $mux $procmux$8245.
+    dead port 1/2 on $mux $procmux$1594.
+    dead port 2/2 on $mux $procmux$6861.
+    dead port 1/2 on $mux $procmux$1583.
+    dead port 1/2 on $mux $procmux$1577.
+    dead port 1/2 on $mux $procmux$1570.
+    dead port 1/2 on $mux $procmux$1563.
+    dead port 1/2 on $mux $procmux$1556.
+    dead port 1/2 on $mux $procmux$1549.
+    dead port 1/2 on $mux $procmux$1542.
+    dead port 1/2 on $mux $procmux$1539.
+    dead port 1/2 on $mux $procmux$1534.
+    dead port 1/2 on $mux $procmux$1528.
+    dead port 1/2 on $mux $procmux$1521.
+    dead port 1/2 on $mux $procmux$1514.
+    dead port 1/2 on $mux $procmux$1507.
+    dead port 1/2 on $mux $procmux$1500.
+    dead port 1/2 on $mux $procmux$1493.
+    dead port 1/2 on $mux $procmux$1486.
+    dead port 1/2 on $mux $procmux$1483.
+    dead port 2/2 on $mux $procmux$8254.
+    dead port 1/2 on $mux $procmux$8257.
+    dead port 1/2 on $mux $procmux$1462.
+    dead port 1/2 on $mux $procmux$1454.
+    dead port 1/2 on $mux $procmux$1446.
+    dead port 1/2 on $mux $procmux$1438.
+    dead port 1/2 on $mux $procmux$1430.
+    dead port 1/2 on $mux $procmux$1422.
+    dead port 1/2 on $mux $procmux$1414.
+    dead port 1/2 on $mux $procmux$1406.
+    dead port 1/2 on $mux $procmux$1398.
+    dead port 2/2 on $mux $procmux$1395.
+    dead port 1/2 on $mux $procmux$1388.
+    dead port 2/2 on $mux $procmux$1385.
+    dead port 1/2 on $mux $procmux$1378.
+    dead port 2/2 on $mux $procmux$1375.
+    dead port 1/2 on $mux $procmux$1368.
+    dead port 2/2 on $mux $procmux$1365.
+    dead port 1/2 on $mux $procmux$1358.
+    dead port 2/2 on $mux $procmux$1355.
+    dead port 1/2 on $mux $procmux$1348.
+    dead port 2/2 on $mux $procmux$1345.
+    dead port 1/2 on $mux $procmux$1338.
+    dead port 2/2 on $mux $procmux$1335.
+    dead port 1/2 on $mux $procmux$1328.
+    dead port 2/2 on $mux $procmux$1325.
+    dead port 2/2 on $mux $procmux$1323.
+    dead port 1/2 on $mux $procmux$1315.
+    dead port 2/2 on $mux $procmux$1312.
+    dead port 2/2 on $mux $procmux$1310.
+    dead port 1/2 on $mux $procmux$5764.
+    dead port 1/2 on $mux $procmux$7861.
+    dead port 2/2 on $mux $procmux$6859.
+    dead port 1/2 on $mux $procmux$1302.
+    dead port 2/2 on $mux $procmux$1299.
+    dead port 2/2 on $mux $procmux$1297.
+    dead port 1/2 on $mux $procmux$6850.
+    dead port 1/2 on $mux $procmux$1289.
+    dead port 2/2 on $mux $procmux$1286.
+    dead port 2/2 on $mux $procmux$1284.
+    dead port 2/2 on $mux $procmux$6847.
+    dead port 1/2 on $mux $procmux$8043.
+    dead port 1/2 on $mux $procmux$1276.
+    dead port 2/2 on $mux $procmux$1273.
+    dead port 2/2 on $mux $procmux$1271.
+    dead port 1/2 on $mux $procmux$5750.
+    dead port 1/2 on $mux $procmux$6839.
+    dead port 2/2 on $mux $procmux$6836.
+    dead port 1/2 on $mux $procmux$1253.
+    dead port 2/2 on $mux $procmux$1250.
+    dead port 1/2 on $mux $procmux$8270.
+    dead port 1/2 on $mux $procmux$1235.
+    dead port 1/2 on $mux $procmux$1227.
+    dead port 1/2 on $mux $procmux$1219.
+    dead port 1/2 on $mux $procmux$1211.
+    dead port 1/2 on $mux $procmux$1203.
+    dead port 1/2 on $mux $procmux$1195.
+    dead port 1/2 on $mux $procmux$1187.
+    dead port 1/2 on $mux $procmux$8273.
+    dead port 2/2 on $mux $procmux$8275.
+    dead port 1/2 on $mux $procmux$1170.
+    dead port 1/2 on $mux $procmux$1167.
+    dead port 1/2 on $mux $procmux$1161.
+    dead port 1/2 on $mux $procmux$1158.
+    dead port 1/2 on $mux $procmux$1152.
+    dead port 1/2 on $mux $procmux$1149.
+    dead port 1/2 on $mux $procmux$1143.
+    dead port 1/2 on $mux $procmux$1140.
+    dead port 1/2 on $mux $procmux$1134.
+    dead port 1/2 on $mux $procmux$1131.
+    dead port 1/2 on $mux $procmux$1125.
+    dead port 1/2 on $mux $procmux$1122.
+    dead port 1/2 on $mux $procmux$1116.
+    dead port 1/2 on $mux $procmux$1113.
+    dead port 1/2 on $mux $procmux$1107.
+    dead port 1/2 on $mux $procmux$1104.
+    dead port 1/2 on $mux $procmux$1098.
+    dead port 1/2 on $mux $procmux$1095.
+    dead port 1/2 on $mux $procmux$1089.
+    dead port 1/2 on $mux $procmux$1086.
+    dead port 1/2 on $mux $procmux$1080.
+    dead port 1/2 on $mux $procmux$1077.
+    dead port 1/2 on $mux $procmux$1071.
+    dead port 1/2 on $mux $procmux$1068.
+    dead port 1/2 on $mux $procmux$1065.
+    dead port 1/2 on $mux $procmux$1061.
+    dead port 1/2 on $mux $procmux$1058.
+    dead port 1/2 on $mux $procmux$1055.
+    dead port 1/2 on $mux $procmux$1050.
+    dead port 1/2 on $mux $procmux$1047.
+    dead port 1/2 on $mux $procmux$1044.
+    dead port 1/2 on $mux $procmux$1038.
+    dead port 1/2 on $mux $procmux$1035.
+    dead port 1/2 on $mux $procmux$1032.
+    dead port 1/2 on $mux $procmux$1026.
+    dead port 1/2 on $mux $procmux$1023.
+    dead port 1/2 on $mux $procmux$1020.
+    dead port 1/2 on $mux $procmux$1018.
+    dead port 2/2 on $mux $procmux$8277.
+    dead port 1/2 on $mux $procmux$8280.
+    dead port 1/2 on $mux $procmux$8291.
+    dead port 2/2 on $mux $procmux$8293.
+    dead port 1/2 on $mux $procmux$993.
+    dead port 1/2 on $mux $procmux$990.
+    dead port 1/2 on $mux $procmux$987.
+    dead port 1/2 on $mux $procmux$6828.
+    dead port 1/2 on $mux $procmux$979.
+    dead port 1/2 on $mux $procmux$976.
+    dead port 1/2 on $mux $procmux$973.
+    dead port 2/2 on $mux $procmux$6825.
+    dead port 1/2 on $mux $procmux$960.
+    dead port 1/2 on $mux $procmux$957.
+    dead port 1/2 on $mux $procmux$954.
+    dead port 2/2 on $mux $procmux$8040.
+    dead port 1/2 on $mux $procmux$6817.
+    dead port 2/2 on $mux $procmux$6814.
+    dead port 1/2 on $mux $procmux$932.
+    dead port 1/2 on $mux $procmux$929.
+    dead port 1/2 on $mux $procmux$926.
+    dead port 1/2 on $mux $procmux$7848.
+    dead port 1/2 on $mux $procmux$912.
+    dead port 1/2 on $mux $procmux$909.
+    dead port 1/2 on $mux $procmux$906.
+    dead port 1/2 on $mux $procmux$892.
+    dead port 1/2 on $mux $procmux$889.
+    dead port 1/2 on $mux $procmux$886.
+    dead port 1/2 on $mux $procmux$6806.
+    dead port 1/2 on $mux $procmux$872.
+    dead port 1/2 on $mux $procmux$869.
+    dead port 1/2 on $mux $procmux$866.
+    dead port 2/2 on $mux $procmux$6803.
+    dead port 1/2 on $mux $procmux$852.
+    dead port 1/2 on $mux $procmux$849.
+    dead port 1/2 on $mux $procmux$846.
+    dead port 1/2 on $mux $procmux$8078.
+    dead port 1/2 on $mux $procmux$832.
+    dead port 1/2 on $mux $procmux$829.
+    dead port 1/2 on $mux $procmux$826.
+    dead port 2/2 on $mux $procmux$824.
+    dead port 1/2 on $mux $procmux$810.
+    dead port 1/2 on $mux $procmux$807.
+    dead port 1/2 on $mux $procmux$804.
+    dead port 2/2 on $mux $procmux$802.
+    dead port 1/2 on $mux $procmux$6795.
+    dead port 1/2 on $mux $procmux$788.
+    dead port 1/2 on $mux $procmux$785.
+    dead port 1/2 on $mux $procmux$782.
+    dead port 2/2 on $mux $procmux$780.
+    dead port 2/2 on $mux $procmux$6792.
+    dead port 1/2 on $mux $procmux$766.
+    dead port 1/2 on $mux $procmux$763.
+    dead port 1/2 on $mux $procmux$760.
+    dead port 2/2 on $mux $procmux$758.
+    dead port 1/2 on $mux $procmux$744.
+    dead port 1/2 on $mux $procmux$741.
+    dead port 1/2 on $mux $procmux$738.
+    dead port 2/2 on $mux $procmux$736.
+    dead port 2/2 on $mux $procmux$6790.
+    dead port 1/2 on $mux $procmux$722.
+    dead port 1/2 on $mux $procmux$719.
+    dead port 1/2 on $mux $procmux$716.
+    dead port 2/2 on $mux $procmux$714.
+    dead port 2/2 on $mux $procmux$712.
+    dead port 1/2 on $mux $procmux$6782.
+    dead port 2/2 on $mux $procmux$6779.
+    dead port 2/2 on $mux $procmux$8038.
+    dead port 1/2 on $mux $procmux$696.
+    dead port 1/2 on $mux $procmux$693.
+    dead port 1/2 on $mux $procmux$690.
+    dead port 2/2 on $mux $procmux$688.
+    dead port 2/2 on $mux $procmux$6777.
+    dead port 2/2 on $mux $procmux$686.
+    dead port 1/2 on $mux $procmux$6768.
+    dead port 2/2 on $mux $procmux$6765.
+    dead port 1/2 on $mux $procmux$670.
+    dead port 1/2 on $mux $procmux$667.
+    dead port 1/2 on $mux $procmux$664.
+    dead port 2/2 on $mux $procmux$662.
+    dead port 1/2 on $mux $procmux$7836.
+    dead port 2/2 on $mux $procmux$660.
+    dead port 2/2 on $mux $procmux$6763.
+    dead port 1/2 on $mux $procmux$6754.
+    dead port 1/2 on $mux $procmux$644.
+    dead port 1/2 on $mux $procmux$641.
+    dead port 1/2 on $mux $procmux$638.
+    dead port 2/2 on $mux $procmux$636.
+    dead port 2/2 on $mux $procmux$6751.
+    dead port 1/2 on $mux $procmux$622.
+    dead port 1/2 on $mux $procmux$619.
+    dead port 1/2 on $mux $procmux$616.
+    dead port 2/2 on $mux $procmux$614.
+    dead port 1/2 on $mux $procmux$8036.
+    dead port 1/2 on $mux $procmux$602.
+    dead port 1/2 on $mux $procmux$599.
+    dead port 1/2 on $mux $procmux$596.
+    dead port 2/2 on $mux $procmux$594.
+    dead port 2/2 on $mux $procmux$6749.
+    dead port 1/2 on $mux $procmux$582.
+    dead port 1/2 on $mux $procmux$579.
+    dead port 1/2 on $mux $procmux$576.
+    dead port 2/2 on $mux $procmux$574.
+    dead port 2/2 on $mux $procmux$572.
+    dead port 1/2 on $mux $procmux$560.
+    dead port 1/2 on $mux $procmux$557.
+    dead port 1/2 on $mux $procmux$554.
+    dead port 2/2 on $mux $procmux$552.
+    dead port 1/2 on $mux $procmux$6740.
+    dead port 2/2 on $mux $procmux$550.
+    dead port 1/2 on $mux $procmux$538.
+    dead port 1/2 on $mux $procmux$535.
+    dead port 1/2 on $mux $procmux$532.
+    dead port 2/2 on $mux $procmux$530.
+    dead port 2/2 on $mux $procmux$6737.
+    dead port 1/2 on $mux $procmux$520.
+    dead port 1/2 on $mux $procmux$517.
+    dead port 1/2 on $mux $procmux$514.
+    dead port 2/2 on $mux $procmux$512.
+    dead port 1/2 on $mux $procmux$503.
+    dead port 1/2 on $mux $procmux$500.
+    dead port 1/2 on $mux $procmux$497.
+    dead port 2/2 on $mux $procmux$495.
+    dead port 2/2 on $mux $procmux$6735.
+    dead port 1/2 on $mux $procmux$487.
+    dead port 1/2 on $mux $procmux$484.
+    dead port 1/2 on $mux $procmux$481.
+    dead port 2/2 on $mux $procmux$479.
+    dead port 1/2 on $mux $procmux$472.
+    dead port 1/2 on $mux $procmux$469.
+    dead port 1/2 on $mux $procmux$466.
+    dead port 2/2 on $mux $procmux$464.
+    dead port 1/2 on $mux $procmux$6726.
+    dead port 1/2 on $mux $procmux$457.
+    dead port 1/2 on $mux $procmux$454.
+    dead port 1/2 on $mux $procmux$451.
+    dead port 2/2 on $mux $procmux$449.
+    dead port 2/2 on $mux $procmux$6723.
+    dead port 1/2 on $mux $procmux$442.
+    dead port 1/2 on $mux $procmux$439.
+    dead port 1/2 on $mux $procmux$436.
+    dead port 2/2 on $mux $procmux$434.
+    dead port 2/2 on $mux $procmux$432.
+    dead port 1/2 on $mux $procmux$425.
+    dead port 1/2 on $mux $procmux$422.
+    dead port 1/2 on $mux $procmux$419.
+    dead port 2/2 on $mux $procmux$417.
+    dead port 2/2 on $mux $procmux$6721.
+    dead port 2/2 on $mux $procmux$415.
+    dead port 1/2 on $mux $procmux$408.
+    dead port 1/2 on $mux $procmux$405.
+    dead port 1/2 on $mux $procmux$402.
+    dead port 2/2 on $mux $procmux$400.
+    dead port 1/2 on $mux $procmux$6719.
+    dead port 1/2 on $mux $procmux$395.
+    dead port 1/2 on $mux $procmux$392.
+    dead port 1/2 on $mux $procmux$389.
+    dead port 2/2 on $mux $procmux$387.
+    dead port 2/2 on $mux $procmux$8295.
+    dead port 1/2 on $mux $procmux$347.
+    dead port 1/2 on $mux $procmux$342.
+    dead port 1/2 on $mux $procmux$8298.
+    dead port 1/2 on $mux $procmux$8309.
+    dead port 2/2 on $mux $procmux$8311.
+    dead port 1/2 on $mux $procmux$316.
+    dead port 1/2 on $mux $procmux$6709.
+    dead port 1/2 on $mux $procmux$303.
+    dead port 2/2 on $mux $procmux$6706.
+    dead port 1/2 on $mux $procmux$290.
+    dead port 1/2 on $mux $procmux$279.
+    dead port 1/2 on $mux $procmux$269.
+    dead port 1/2 on $mux $procmux$7824.
+    dead port 1/2 on $mux $procmux$259.
+    dead port 2/2 on $mux $procmux$6704.
+    dead port 1/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$245.
+    dead port 1/2 on $mux $procmux$6702.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 2/2 on $mux $procmux$232.
+    dead port 1/2 on $mux $procmux$6693.
+    dead port 2/2 on $mux $procmux$8313.
+    dead port 1/2 on $mux $procmux$8316.
+    dead port 1/2 on $mux $procmux$209.
+    dead port 2/2 on $mux $procmux$206.
+    dead port 2/2 on $mux $procmux$6690.
+    dead port 1/2 on $mux $procmux$196.
+    dead port 2/2 on $mux $procmux$193.
+    dead port 1/2 on $mux $procmux$8026.
+    dead port 1/2 on $mux $procmux$183.
+    dead port 2/2 on $mux $procmux$6688.
+    dead port 1/2 on $mux $procmux$6686.
+    dead port 1/2 on $mux $procmux$166.
+    dead port 2/2 on $mux $procmux$163.
+    dead port 1/2 on $mux $procmux$6677.
+    dead port 1/2 on $mux $procmux$154.
+    dead port 2/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$6674.
+    dead port 1/2 on $mux $procmux$142.
+    dead port 2/2 on $mux $procmux$139.
+    dead port 2/2 on $mux $procmux$8023.
+    dead port 1/2 on $mux $procmux$130.
+    dead port 2/2 on $mux $procmux$127.
+    dead port 2/2 on $mux $procmux$6672.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 2/2 on $mux $procmux$115.
+    dead port 1/2 on $mux $procmux$6670.
+    dead port 2/2 on $mux $procmux$113.
+    dead port 1/2 on $mux $procmux$104.
+    dead port 2/2 on $mux $procmux$101.
+    dead port 2/2 on $mux $procmux$99.
+    dead port 1/2 on $mux $procmux$90.
+    dead port 2/2 on $mux $procmux$87.
+    dead port 1/2 on $mux $procmux$6660.
+    dead port 1/2 on $mux $procmux$79.
+    dead port 2/2 on $mux $procmux$76.
+    dead port 2/2 on $mux $procmux$6657.
+    dead port 1/2 on $mux $procmux$68.
+    dead port 2/2 on $mux $procmux$65.
+    dead port 2/2 on $mux $procmux$8075.
+    dead port 1/2 on $mux $procmux$57.
+    dead port 2/2 on $mux $procmux$54.
+    dead port 2/2 on $mux $procmux$6655.
+    dead port 2/2 on $mux $procmux$52.
+    dead port 1/2 on $mux $procmux$45.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 1/2 on $mux $procmux$6653.
+    dead port 2/2 on $mux $procmux$40.
+    dead port 1/2 on $mux $procmux$33.
+    dead port 2/2 on $mux $procmux$30.
+    dead port 2/2 on $mux $procmux$6650.
+    dead port 2/2 on $mux $procmux$28.
+    dead port 1/2 on $mux $procmux$20.
+    dead port 2/2 on $mux $procmux$17.
+    dead port 1/2 on $mux $procmux$11.
+    dead port 2/2 on $mux $procmux$8.
+    dead port 1/2 on $mux $procmux$6641.
+    dead port 2/2 on $mux $procmux$8106.
+    dead port 2/2 on $mux $procmux$6638.
+    dead port 1/2 on $mux $procmux$8328.
+    dead port 2/2 on $mux $procmux$8330.
+    dead port 2/2 on $mux $procmux$8332.
+    dead port 1/2 on $mux $procmux$8335.
+    dead port 1/2 on $mux $procmux$8347.
+    dead port 2/2 on $mux $procmux$8349.
+    dead port 2/2 on $mux $procmux$6636.
+    dead port 2/2 on $mux $procmux$8351.
+    dead port 1/2 on $mux $procmux$8354.
+    dead port 1/2 on $mux $procmux$9509.
+    dead port 1/2 on $mux $procmux$6634.
+    dead port 2/2 on $mux $procmux$6631.
+    dead port 1/2 on $mux $procmux$6622.
+    dead port 1/2 on $mux $procmux$9494.
+    dead port 2/2 on $mux $procmux$6619.
+    dead port 1/2 on $mux $procmux$9481.
+    dead port 2/2 on $mux $procmux$8021.
+    dead port 1/2 on $mux $procmux$9468.
+    dead port 1/2 on $mux $procmux$9457.
+    dead port 1/2 on $mux $procmux$6613.
+    dead port 1/2 on $mux $procmux$9444.
+    dead port 2/2 on $mux $procmux$6610.
+    dead port 1/2 on $mux $procmux$9431.
+    dead port 1/2 on $mux $procmux$7809.
+    dead port 1/2 on $mux $procmux$9418.
+    dead port 1/2 on $mux $procmux$9405.
+    dead port 1/2 on $mux $procmux$9391.
+    dead port 1/2 on $mux $procmux$9379.
+    dead port 1/2 on $mux $procmux$9367.
+    dead port 1/2 on $mux $procmux$9355.
+    dead port 1/2 on $mux $procmux$9345.
+    dead port 2/2 on $mux $procmux$8108.
+    dead port 1/2 on $mux $procmux$8089.
+    dead port 2/2 on $mux $procmux$8091.
+    dead port 1/2 on $mux $procmux$5747.
+    dead port 1/2 on $mux $procmux$8111.
+    dead port 1/2 on $mux $procmux$6581.
+    dead port 1/2 on $mux $procmux$6575.
+    dead port 1/2 on $mux $procmux$6569.
+    dead port 1/2 on $mux $procmux$6567.
+    dead port 2/2 on $mux $procmux$8121.
+    dead port 1/2 on $mux $procmux$8019.
+    dead port 2/2 on $mux $procmux$8123.
+    dead port 1/2 on $mux $procmux$6555.
+    dead port 1/2 on $mux $procmux$6553.
+    dead port 1/2 on $mux $procmux$8126.
+    dead port 2/2 on $mux $procmux$8136.
+    dead port 1/2 on $mux $procmux$5744.
+    dead port 1/2 on $mux $procmux$9330.
+    dead port 2/2 on $mux $procmux$9327.
+    dead port 1/2 on $mux $procmux$9315.
+    dead port 2/2 on $mux $procmux$9312.
+    dead port 1/2 on $mux $procmux$9300.
+    dead port 2/2 on $mux $procmux$9297.
+    dead port 1/2 on $mux $procmux$9285.
+    dead port 2/2 on $mux $procmux$9282.
+    dead port 1/2 on $mux $procmux$8365.
+    dead port 2/2 on $mux $procmux$8367.
+    dead port 2/2 on $mux $procmux$8369.
+    dead port 1/2 on $mux $procmux$8372.
+    dead port 1/2 on $mux $procmux$8383.
+    dead port 1/2 on $mux $procmux$6432.
+    dead port 1/2 on $mux $procmux$7726.
+    dead port 2/2 on $mux $procmux$8385.
+    dead port 1/2 on $mux $procmux$9270.
+    dead port 2/2 on $mux $procmux$9267.
+    dead port 2/2 on $mux $procmux$8138.
+    dead port 1/2 on $mux $procmux$8141.
+    dead port 1/2 on $mux $procmux$9255.
+    dead port 2/2 on $mux $procmux$9252.
+    dead port 1/2 on $mux $procmux$6421.
+    dead port 1/2 on $mux $procmux$9240.
+    dead port 2/2 on $mux $procmux$9237.
+    dead port 1/2 on $mux $procmux$6415.
+    dead port 1/2 on $mux $procmux$6408.
+    dead port 1/2 on $mux $procmux$9225.
+    dead port 2/2 on $mux $procmux$9222.
+    dead port 1/2 on $mux $procmux$6401.
+    dead port 1/2 on $mux $procmux$9210.
+    dead port 1/2 on $mux $procmux$6394.
+    dead port 2/2 on $mux $procmux$9207.
+    dead port 1/2 on $mux $procmux$5730.
+    dead port 1/2 on $mux $procmux$6387.
+    dead port 1/2 on $mux $procmux$9195.
+    dead port 2/2 on $mux $procmux$9192.
+    dead port 1/2 on $mux $procmux$6380.
+    dead port 1/2 on $mux $procmux$6377.
+    dead port 1/2 on $mux $procmux$9180.
+    dead port 2/2 on $mux $procmux$9177.
+    dead port 1/2 on $mux $procmux$6372.
+    dead port 1/2 on $mux $procmux$6366.
+    dead port 1/2 on $mux $procmux$9165.
+    dead port 2/2 on $mux $procmux$9162.
+    dead port 1/2 on $mux $procmux$6359.
+    dead port 2/2 on $mux $procmux$9160.
+    dead port 1/2 on $mux $procmux$6352.
+    dead port 1/2 on $mux $procmux$9148.
+    dead port 2/2 on $mux $procmux$9145.
+    dead port 1/2 on $mux $procmux$5727.
+    dead port 1/2 on $mux $procmux$6345.
+    dead port 2/2 on $mux $procmux$9143.
+    dead port 1/2 on $mux $procmux$9130.
+    dead port 1/2 on $mux $procmux$6338.
+    dead port 2/2 on $mux $procmux$9127.
+    dead port 1/2 on $mux $procmux$6331.
+    dead port 1/2 on $mux $procmux$6324.
+    dead port 1/2 on $mux $procmux$6321.
+    dead port 2/2 on $mux $procmux$9125.
+    dead port 1/2 on $mux $procmux$9112.
+    dead port 2/2 on $mux $procmux$9109.
+    dead port 1/2 on $mux $procmux$5724.
+    dead port 2/2 on $mux $procmux$9107.
+    dead port 2/2 on $mux $procmux$8151.
+    dead port 2/2 on $mux $procmux$8153.
+    dead port 1/2 on $mux $procmux$9094.
+    dead port 2/2 on $mux $procmux$9091.
+    dead port 1/2 on $mux $procmux$6300.
+    dead port 1/2 on $mux $procmux$5626.
+    dead port 2/2 on $mux $procmux$7723.
+    dead port 1/2 on $mux $procmux$6292.
+    dead port 1/2 on $mux $procmux$6284.
+    dead port 2/2 on $mux $procmux$9089.
+    dead port 1/2 on $mux $procmux$9076.
+    dead port 2/2 on $mux $procmux$9073.
+    dead port 1/2 on $mux $procmux$6276.
+    dead port 2/2 on $mux $procmux$9071.
+    dead port 1/2 on $mux $procmux$6268.
+    dead port 1/2 on $mux $procmux$6260.
+    dead port 1/2 on $mux $procmux$6252.
+    dead port 1/2 on $mux $procmux$6244.
+    dead port 1/2 on $mux $procmux$6236.
+    dead port 1/2 on $mux $procmux$9058.
+    dead port 2/2 on $mux $procmux$9055.
+    dead port 2/2 on $mux $procmux$6233.
+    dead port 1/2 on $mux $procmux$6226.
+    dead port 2/2 on $mux $procmux$6223.
+    dead port 1/2 on $mux $procmux$6216.
+    dead port 2/2 on $mux $procmux$6213.
+    dead port 1/2 on $mux $procmux$5623.
+    dead port 1/2 on $mux $procmux$5710.
+    dead port 1/2 on $mux $procmux$6206.
+    dead port 2/2 on $mux $procmux$6203.
+    dead port 1/2 on $mux $procmux$6196.
+    dead port 2/2 on $mux $procmux$9053.
+    dead port 1/2 on $mux $procmux$5707.
+    dead port 2/2 on $mux $procmux$6193.
+    dead port 2/2 on $mux $procmux$5596.
+    dead port 1/2 on $mux $procmux$5620.
+    dead port 1/2 on $mux $procmux$6186.
+    dead port 1/2 on $mux $procmux$5704.
+    dead port 2/2 on $mux $procmux$6183.
+    dead port 1/2 on $mux $procmux$9051.
+    dead port 1/2 on $mux $procmux$6176.
+    dead port 2/2 on $mux $procmux$6173.
+    dead port 1/2 on $mux $procmux$9037.
+    dead port 1/2 on $mux $procmux$6166.
+    dead port 2/2 on $mux $procmux$9034.
+    dead port 2/2 on $mux $procmux$5618.
+    dead port 2/2 on $mux $procmux$6163.
+    dead port 2/2 on $mux $procmux$6161.
+    dead port 2/2 on $mux $procmux$9032.
+    dead port 1/2 on $mux $procmux$9030.
+    dead port 1/2 on $mux $procmux$9016.
+    dead port 2/2 on $mux $procmux$9013.
+    dead port 2/2 on $mux $procmux$9011.
+    dead port 1/2 on $mux $procmux$9009.
+    dead port 1/2 on $mux $procmux$8995.
+    dead port 2/2 on $mux $procmux$8992.
+    dead port 2/2 on $mux $procmux$8387.
+    dead port 1/2 on $mux $procmux$8390.
+    dead port 1/2 on $mux $procmux$8402.
+    dead port 2/2 on $mux $procmux$8404.
+    dead port 2/2 on $mux $procmux$8406.
+    dead port 1/2 on $mux $procmux$8409.
+    dead port 2/2 on $mux $procmux$8420.
+    dead port 1/2 on $mux $procmux$6153.
+    dead port 2/2 on $mux $procmux$8990.
+    dead port 1/2 on $mux $procmux$8988.
+    dead port 1/2 on $mux $procmux$8974.
+    dead port 2/2 on $mux $procmux$8971.
+    dead port 2/2 on $mux $procmux$6150.
+    dead port 2/2 on $mux $procmux$8969.
+    dead port 1/2 on $mux $procmux$8967.
+    dead port 1/2 on $mux $procmux$8953.
+    dead port 2/2 on $mux $procmux$8950.
+    dead port 2/2 on $mux $procmux$6148.
+    dead port 2/2 on $mux $procmux$8948.
+    dead port 1/2 on $mux $procmux$8946.
+    dead port 1/2 on $mux $procmux$8943.
+    dead port 1/2 on $mux $procmux$8929.
+    dead port 2/2 on $mux $procmux$8926.
+    dead port 2/2 on $mux $procmux$8924.
+    dead port 1/2 on $mux $procmux$8922.
+    dead port 1/2 on $mux $procmux$8919.
+    dead port 1/2 on $mux $procmux$8905.
+    dead port 2/2 on $mux $procmux$8902.
+    dead port 2/2 on $mux $procmux$7998.
+    dead port 2/2 on $mux $procmux$8900.
+    dead port 1/2 on $mux $procmux$8898.
+    dead port 1/2 on $mux $procmux$8895.
+    dead port 1/2 on $mux $procmux$8882.
+    dead port 2/2 on $mux $procmux$8879.
+    dead port 1/2 on $mux $procmux$7796.
+    dead port 2/2 on $mux $procmux$8877.
+    dead port 1/2 on $mux $procmux$8875.
+    dead port 1/2 on $mux $procmux$8872.
+    dead port 1/2 on $mux $procmux$8858.
+    dead port 2/2 on $mux $procmux$8855.
+    dead port 2/2 on $mux $procmux$7793.
+    dead port 2/2 on $mux $procmux$8853.
+    dead port 1/2 on $mux $procmux$8851.
+    dead port 1/2 on $mux $procmux$8848.
+    dead port 1/2 on $mux $procmux$8834.
+    dead port 2/2 on $mux $procmux$8831.
+    dead port 1/2 on $mux $procmux$6140.
+    dead port 2/2 on $mux $procmux$8829.
+    dead port 1/2 on $mux $procmux$8827.
+    dead port 1/2 on $mux $procmux$8824.
+    dead port 1/2 on $mux $procmux$8821.
+    dead port 1/2 on $mux $procmux$8807.
+    dead port 2/2 on $mux $procmux$8804.
+    dead port 2/2 on $mux $procmux$6137.
+    dead port 2/2 on $mux $procmux$8802.
+    dead port 1/2 on $mux $procmux$8800.
+    dead port 1/2 on $mux $procmux$8797.
+    dead port 1/2 on $mux $procmux$8794.
+    dead port 1/2 on $mux $procmux$8781.
+    dead port 2/2 on $mux $procmux$8778.
+    dead port 2/2 on $mux $procmux$6135.
+    dead port 2/2 on $mux $procmux$8776.
+    dead port 1/2 on $mux $procmux$8774.
+    dead port 1/2 on $mux $procmux$8771.
+    dead port 1/2 on $mux $procmux$8768.
+    dead port 1/2 on $mux $procmux$8755.
+    dead port 2/2 on $mux $procmux$8752.
+    dead port 1/2 on $mux $procmux$5690.
+    dead port 2/2 on $mux $procmux$8750.
+    dead port 1/2 on $mux $procmux$8748.
+    dead port 1/2 on $mux $procmux$8745.
+    dead port 1/2 on $mux $procmux$8742.
+    dead port 2/2 on $mux $procmux$8093.
+    dead port 1/2 on $mux $procmux$8096.
+    dead port 1/2 on $mux $procmux$5687.
+    dead port 1/2 on $mux $procmux$8008.
+    dead port 1/2 on $mux $procmux$6127.
+    dead port 2/2 on $mux $procmux$6124.
+    dead port 2/2 on $mux $procmux$6122.
+    dead port 1/2 on $mux $procmux$5684.
+    dead port 1/2 on $mux $procmux$7782.
+    dead port 2/2 on $mux $procmux$7779.
+    dead port 1/2 on $mux $procmux$8728.
+    dead port 2/2 on $mux $procmux$8005.
+    dead port 1/2 on $mux $procmux$6114.
+    dead port 2/2 on $mux $procmux$6111.
+    dead port 2/2 on $mux $procmux$6109.
+    dead port 1/2 on $mux $procmux$7768.
+    dead port 2/2 on $mux $procmux$7765.
+    dead port 1/2 on $mux $procmux$8156.
+    dead port 2/2 on $mux $procmux$8166.
+    dead port 1/2 on $mux $procmux$6091.
+    dead port 2/2 on $mux $procmux$8725.
+    dead port 2/2 on $mux $procmux$6088.
+    dead port 2/2 on $mux $procmux$8168.
+    dead port 2/2 on $mux $procmux$8723.
+    dead port 1/2 on $mux $procmux$8721.
+    dead port 1/2 on $mux $procmux$8718.
+    dead port 1/2 on $mux $procmux$8715.
+    dead port 1/2 on $mux $procmux$8712.
+    dead port 1/2 on $mux $procmux$6073.
+    dead port 1/2 on $mux $procmux$8700.
+    dead port 2/2 on $mux $procmux$8697.
+    dead port 2/2 on $mux $procmux$8695.
+    dead port 1/2 on $mux $procmux$8693.
+    dead port 1/2 on $mux $procmux$6065.
+    dead port 1/2 on $mux $procmux$8690.
+    dead port 2/2 on $mux $procmux$8422.
+    dead port 1/2 on $mux $procmux$5670.
+    dead port 1/2 on $mux $procmux$6057.
+    dead port 1/2 on $mux $procmux$8687.
+    dead port 1/2 on $mux $procmux$8684.
+    dead port 1/2 on $mux $procmux$6049.
+    dead port 1/2 on $mux $procmux$8425.
+    dead port 2/2 on $mux $procmux$8436.
+    dead port 1/2 on $mux $procmux$6041.
+    dead port 2/2 on $mux $procmux$8438.
+    dead port 1/2 on $mux $procmux$8441.
+    dead port 1/2 on $mux $procmux$6033.
+    dead port 1/2 on $mux $procmux$6025.
+    dead port 1/2 on $mux $procmux$8671.
+    dead port 1/2 on $mux $procmux$5667.
+    dead port 1/2 on $mux $procmux$8171.
+    dead port 2/2 on $mux $procmux$8452.
+    dead port 2/2 on $mux $procmux$8180.
+    dead port 1/2 on $mux $procmux$6008.
+    dead port 1/2 on $mux $procmux$6005.
+    dead port 1/2 on $mux $procmux$5999.
+    dead port 1/2 on $mux $procmux$5996.
+    dead port 1/2 on $mux $procmux$5990.
+    dead port 1/2 on $mux $procmux$8653.
+    dead port 2/2 on $mux $procmux$8650.
+    dead port 1/2 on $mux $procmux$5987.
+    dead port 1/2 on $mux $procmux$5981.
+    dead port 1/2 on $mux $procmux$8640.
+    dead port 2/2 on $mux $procmux$8637.
+    dead port 1/2 on $mux $procmux$5978.
+    dead port 1/2 on $mux $procmux$5972.
+    dead port 1/2 on $mux $procmux$8627.
+    dead port 1/2 on $mux $procmux$5969.
+    dead port 2/2 on $mux $procmux$8624.
+    dead port 1/2 on $mux $procmux$5664.
+    dead port 1/2 on $mux $procmux$5963.
+    dead port 1/2 on $mux $procmux$8614.
+    dead port 2/2 on $mux $procmux$8611.
+    dead port 1/2 on $mux $procmux$5960.
+    dead port 1/2 on $mux $procmux$5954.
+    dead port 1/2 on $mux $procmux$8601.
+    dead port 1/2 on $mux $procmux$5951.
+    dead port 2/2 on $mux $procmux$8598.
+    dead port 1/2 on $mux $procmux$5945.
+    dead port 1/2 on $mux $procmux$5942.
+    dead port 1/2 on $mux $procmux$8588.
+    dead port 2/2 on $mux $procmux$8585.
+    dead port 1/2 on $mux $procmux$5936.
+    dead port 1/2 on $mux $procmux$5933.
+    dead port 1/2 on $mux $procmux$8575.
+    dead port 2/2 on $mux $procmux$8572.
+    dead port 1/2 on $mux $procmux$5927.
+    dead port 2/2 on $mux $procmux$5662.
+    dead port 1/2 on $mux $procmux$5924.
+    dead port 1/2 on $mux $procmux$8562.
+    dead port 2/2 on $mux $procmux$8559.
+    dead port 1/2 on $mux $procmux$5918.
+    dead port 1/2 on $mux $procmux$5915.
+    dead port 1/2 on $mux $procmux$8549.
+    dead port 1/2 on $mux $procmux$5909.
+    dead port 1/2 on $mux $procmux$5906.
+    dead port 1/2 on $mux $procmux$5903.
+    dead port 2/2 on $mux $procmux$8546.
+    dead port 1/2 on $mux $procmux$8536.
+    dead port 2/2 on $mux $procmux$8533.
+    dead port 1/2 on $mux $procmux$7712.
+    dead port 1/2 on $mux $procmux$5899.
+    dead port 1/2 on $mux $procmux$5896.
+    dead port 1/2 on $mux $procmux$5893.
+    dead port 2/2 on $mux $procmux$8531.
+    dead port 1/2 on $mux $procmux$5888.
+    dead port 1/2 on $mux $procmux$5885.
+    dead port 1/2 on $mux $procmux$8521.
+    dead port 1/2 on $mux $procmux$5882.
+    dead port 1/2 on $mux $procmux$5648.
+    dead port 1/2 on $mux $procmux$5876.
+    dead port 2/2 on $mux $procmux$8518.
+    dead port 1/2 on $mux $procmux$5873.
+    dead port 1/2 on $mux $procmux$5870.
+    dead port 2/2 on $mux $procmux$8516.
+    dead port 1/2 on $mux $procmux$8505.
+    dead port 2/2 on $mux $procmux$8502.
+    dead port 1/2 on $mux $procmux$5864.
+    dead port 2/2 on $mux $procmux$8500.
+    dead port 1/2 on $mux $procmux$5861.
+    dead port 1/2 on $mux $procmux$5858.
+    dead port 1/2 on $mux $procmux$5856.
+    dead port 2/2 on $mux $procmux$8182.
+    dead port 1/2 on $mux $procmux$8185.
+    dead port 1/2 on $mux $procmux$7754.
+    dead port 1/2 on $mux $procmux$5831.
+    dead port 1/2 on $mux $procmux$8489.
+    dead port 1/2 on $mux $procmux$5828.
+    dead port 1/2 on $mux $procmux$5825.
+    dead port 2/2 on $mux $procmux$7751.
+    dead port 1/2 on $mux $procmux$5817.
+    dead port 1/2 on $mux $procmux$5814.
+    dead port 1/2 on $mux $procmux$5811.
+    dead port 1/2 on $mux $procmux$5604.
+    dead port 1/2 on $mux $procmux$5645.
+    dead port 2/2 on $mux $procmux$8003.
+    dead port 1/2 on $mux $procmux$5798.
+    dead port 2/2 on $mux $procmux$8486.
+    dead port 1/2 on $mux $procmux$5795.
+    dead port 1/2 on $mux $procmux$5792.
+    dead port 1/2 on $mux $procmux$5582.
+    dead port 1/2 on $mux $procmux$5642.
+    dead port 1/2 on $mux $procmux$5601.
+    dead port 1/2 on $mux $procmux$7740.
+    dead port 2/2 on $mux $procmux$5640.
+    dead port 2/2 on $mux $procmux$8484.
+    dead port 2/2 on $mux $procmux$7737.
+    dead port 1/2 on $mux $procmux$8001.
+    dead port 1/2 on $mux $procmux$8473.
+    dead port 2/2 on $mux $procmux$8470.
+    dead port 1/2 on $mux $procmux$5598.
+    dead port 2/2 on $mux $procmux$7709.
+    dead port 1/2 on $mux $procmux$5770.
+    dead port 1/2 on $mux $procmux$5767.
+    dead port 2/2 on $mux $procmux$8468.
+    dead port 1/2 on $mux $procmux$8457.
+    dead port 2/2 on $mux $procmux$8454.
+Removed 1626 multiplexer ports.
+<suppressed ~3126 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+    New ctrl vector for $pmux cell $procmux$5494: { $procmux$6133_CMP $auto$opt_reduce.cc:137:opt_pmux$9698 }
+    New ctrl vector for $pmux cell $procmux$3141: { $auto$opt_reduce.cc:137:opt_pmux$9700 $procmux$3145_CMP $procmux$3149_CMP }
+    New ctrl vector for $pmux cell $procmux$9497: { $auto$opt_reduce.cc:137:opt_pmux$9702 $procmux$8076_CMP $procmux$8278_CMP $procmux$9507_CMP }
+    New ctrl vector for $pmux cell $procmux$1281: $auto$opt_reduce.cc:137:opt_pmux$9704
+    New ctrl vector for $pmux cell $procmux$1268: $auto$opt_reduce.cc:137:opt_pmux$9706
+    New ctrl vector for $pmux cell $procmux$4721: { $auto$opt_reduce.cc:137:opt_pmux$9708 $procmux$4726_CMP $procmux$4728_CMP $procmux$4731_CMP }
+    New ctrl vector for $pmux cell $procmux$7917: { $auto$opt_reduce.cc:137:opt_pmux$9710 $procmux$7921_CMP $procmux$7925_CMP }
+    New ctrl vector for $pmux cell $procmux$6119: $auto$opt_reduce.cc:137:opt_pmux$9712
+    New ctrl vector for $pmux cell $procmux$6106: $auto$opt_reduce.cc:137:opt_pmux$9714
+    New ctrl vector for $pmux cell $procmux$5520: $auto$opt_reduce.cc:137:opt_pmux$9716
+    New ctrl vector for $pmux cell $procmux$682: $auto$opt_reduce.cc:137:opt_pmux$9718
+    New ctrl vector for $pmux cell $procmux$656: { $procmux$1295_CMP $auto$opt_reduce.cc:137:opt_pmux$9720 }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$9703: { $procmux$1322_CMP $procmux$1295_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$9705: { $procmux$1322_CMP $procmux$1295_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$9711: { $procmux$6160_CMP $procmux$6133_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$9713: { $procmux$6160_CMP $procmux$6133_CMP }
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 19 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1687 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1669 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1667 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1665 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 0 unused cells and 2457 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1142 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1665 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$1833 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$1686 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$1324 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$797 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$650 ($mod).
+Removed top 25 bits (of 32) from port B of cell DualL1MesiCluster.$288 ($mod).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$101 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$105 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$108 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$111 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$414 ($add).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$657 ($add).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$669 ($eq).
+Removed top 2 bits (of 3) from mux cell DualL1MesiCluster.$671 ($mux).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$746 ($add).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$747 ($add).
+Removed top 1 bits (of 2) from mux cell DualL1MesiCluster.$803 ($mux).
+Removed top 1 bits (of 2) from mux cell DualL1MesiCluster.$857 ($mux).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$877 ($add).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$878 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1137 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1141 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1144 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1147 ($add).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$1450 ($add).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$1693 ($add).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$1705 ($eq).
+Removed top 2 bits (of 3) from mux cell DualL1MesiCluster.$1707 ($mux).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$1782 ($add).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$1783 ($add).
+Removed top 1 bits (of 2) from mux cell DualL1MesiCluster.$1839 ($mux).
+Removed top 1 bits (of 2) from mux cell DualL1MesiCluster.$1893 ($mux).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$1913 ($add).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$1914 ($add).
+Removed top 30 bits (of 32) from port A of cell DualL1MesiCluster.$2079 ($mul).
+Removed top 31 bits (of 32) from port B of cell DualL1MesiCluster.$2079 ($mul).
+Removed top 29 bits (of 33) from port B of cell DualL1MesiCluster.$2080 ($shiftx).
+Removed top 26 bits (of 32) from port A of cell DualL1MesiCluster.$2081 ($mul).
+Removed top 31 bits (of 32) from port B of cell DualL1MesiCluster.$2081 ($mul).
+Removed top 25 bits (of 33) from port B of cell DualL1MesiCluster.$2082 ($shiftx).
+Removed top 29 bits (of 32) from port A of cell DualL1MesiCluster.$2083 ($mul).
+Removed top 31 bits (of 32) from port B of cell DualL1MesiCluster.$2083 ($mul).
+Removed top 28 bits (of 33) from port B of cell DualL1MesiCluster.$2084 ($shiftx).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$179_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$277_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$288_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell DualL1MesiCluster.$procmux$570 ($mux).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$945_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$947_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$953_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$procmux$1322_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$1762_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$1762_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$1763_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1816_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1816_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1816_CMP2 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$1816_CMP3 ($eq).
+Removed top 1 bits (of 3) from mux cell DualL1MesiCluster.$procmux$2081 ($mux).
+Removed top 1 bits (of 3) from mux cell DualL1MesiCluster.$procmux$2629 ($mux).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3145_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3146_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3147_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3219_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3219_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3220_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3490_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3490_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$3491_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell DualL1MesiCluster.$procmux$3905 ($mux).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$4726_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$4728_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$4729_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$5017_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$5115_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$5126_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell DualL1MesiCluster.$procmux$5408 ($mux).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$5783_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$5785_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$5791_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell DualL1MesiCluster.$procmux$6160_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$6600_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$6600_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$6601_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$6604_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$6604_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$6604_CMP2 ($eq).
+Removed top 1 bits (of 4) from port B of cell DualL1MesiCluster.$procmux$6604_CMP3 ($eq).
+Removed top 1 bits (of 3) from mux cell DualL1MesiCluster.$procmux$6857 ($mux).
+Removed top 1 bits (of 3) from mux cell DualL1MesiCluster.$procmux$7405 ($mux).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$7921_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$7922_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$7923_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$7995_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$7995_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$7996_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$8076_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$8266_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$8266_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$8267_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$8278_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell DualL1MesiCluster.$procmux$8681 ($mux).
+Removed top 2 bits (of 3) from port B of cell DualL1MesiCluster.$procmux$9505_CMP0 ($eq).
+Removed top 1 bits (of 4) from wire DualL1MesiCluster.$cores[1].replace_state_q$1462.
+Removed top 1 bits (of 3) from wire DualL1MesiCluster.$cores[1].l1_controller.snoop_state_q$1894.
+Removed top 1 bits (of 2) from wire DualL1MesiCluster.$1893y.
+Removed top 1 bits (of 3) from wire DualL1MesiCluster.$cores[1].l1_controller.snoop_state_q$1844.
+Removed top 1 bits (of 2) from wire DualL1MesiCluster.$1839y.
+Removed top 1 bits (of 3) from wire DualL1MesiCluster.$cores[0].l1_controller.snoop_state_q$858.
+Removed top 1 bits (of 2) from wire DualL1MesiCluster.$857y.
+Removed top 1 bits (of 3) from wire DualL1MesiCluster.$cores[0].l1_controller.snoop_state_q$808.
+Removed top 1 bits (of 2) from wire DualL1MesiCluster.$803y.
+Removed top 1 bits (of 3) from wire DualL1MesiCluster.$cores[0].l1_controller.req_opcode_q$673.
+Removed top 2 bits (of 3) from wire DualL1MesiCluster.$671y.
+Removed top 1 bits (of 4) from wire DualL1MesiCluster.$cores[0].replace_state_q$426.
+Removed top 1 bits (of 3) from wire DualL1MesiCluster.$cores[1].l1_controller.req_opcode_q$1709.
+Removed top 2 bits (of 3) from wire DualL1MesiCluster.$1707y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 0 unused cells and 14 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1665 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1661 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== DualL1MesiCluster ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1926 wires
+    11139 wire bits
+      616 public wires
+     5774 public wire bits
+       75 ports
+     1350 port bits
+     1661 cells
+       20   $add
+        1   $and
+       40   $anyseq
+        7   $check
+        1   $demux
+      120   $dff
+      120   $eq
+        3   $le
+      322   $logic_and
+      108   $logic_not
+       62   $logic_or
+        6   $mod
+        3   $mul
+      746   $mux
+       16   $ne
+        1   $not
+        4   $or
+       50   $pmux
+        6   $reduce_bool
+       16   $reduce_or
+        3   $shiftx
+        6   $sub
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module DualL1MesiCluster...
+Found and reported 0 problems.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+<suppressed ~18 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1665 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1150 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1665 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$request_arbiter.core.prefer_core1_q ($dff) from module DualL1MesiCluster (D = $procmux$1798_Y, Q = \request_arbiter.core.prefer_core1_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9770 ($sdff) from module DualL1MesiCluster (D = $2093y, Q = \request_arbiter.core.prefer_core1_q).
+Adding SRST signal on $driver$request_arbiter.core.locked_src_q ($dff) from module DualL1MesiCluster (D = $procmux$1792_Y, Q = \request_arbiter.core.locked_src_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9772 ($sdff) from module DualL1MesiCluster (D = \request_arbiter.core.select_src, Q = \request_arbiter.core.locked_src_q).
+Adding SRST signal on $driver$request_arbiter.core.locked_q ($dff) from module DualL1MesiCluster (D = $procmux$1766_Y, Q = \request_arbiter.core.locked_q, rval = 1'0).
+Adding SRST signal on $driver$cores[1].snoop_active_q ($dff) from module DualL1MesiCluster (D = $cores[1].snoop_active_q$1526, Q = \cores[1].snoop_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9781 ($sdff) from module DualL1MesiCluster (D = $cores[1].snoop_active_q$1440, Q = \cores[1].snoop_active_q).
+Adding SRST signal on $driver$cores[1].sec_txn_toggle_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_txn_toggle_q$1607, Q = \cores[1].sec_txn_toggle_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9791 ($sdff) from module DualL1MesiCluster (D = $1572y, Q = \cores[1].sec_txn_toggle_q).
+Adding SRST signal on $driver$cores[1].sec_txn_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_txn_q$1606, Q = \cores[1].sec_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$9795 ($sdff) from module DualL1MesiCluster (D = { 3'010 \cores[1].sec_txn_toggle_q }, Q = \cores[1].sec_txn_q).
+Adding SRST signal on $driver$cores[1].sec_state_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_state_q$1603, Q = \cores[1].sec_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$9799 ($sdff) from module DualL1MesiCluster (D = $cores[1].sec_state_q$1603, Q = \cores[1].sec_state_q).
+Adding SRST signal on $driver$cores[1].sec_resp_valid_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_resp_valid_q$1609, Q = \cores[1].sec_resp_valid_q, rval = 1'0).
+Adding SRST signal on $driver$cores[1].sec_resp_data_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_resp_data_q$1610, Q = \cores[1].sec_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$9820 ($sdff) from module DualL1MesiCluster (D = \grant_data [63:0], Q = \cores[1].sec_resp_data_q).
+Adding SRST signal on $driver$cores[1].sec_protocol_error_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_protocol_error_q$1611, Q = \cores[1].sec_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9824 ($sdff) from module DualL1MesiCluster (D = 1'1, Q = \cores[1].sec_protocol_error_q).
+Adding SRST signal on $driver$cores[1].sec_grant_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_grant_opcode_q$1608, Q = \cores[1].sec_grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$9830 ($sdff) from module DualL1MesiCluster (D = \grant_opcode [2:0], Q = \cores[1].sec_grant_opcode_q).
+Adding SRST signal on $driver$cores[1].sec_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].sec_addr_q$1604, Q = \cores[1].sec_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$9834 ($sdff) from module DualL1MesiCluster (D = \cpu_req_addr [31:0], Q = \cores[1].sec_addr_q).
+Adding SRST signal on $driver$cores[1].replay_pending_q ($dff) from module DualL1MesiCluster (D = $cores[1].replay_pending_q$1515, Q = \cores[1].replay_pending_q, rval = 1'0).
+Adding SRST signal on $driver$cores[1].replace_txn_q ($dff) from module DualL1MesiCluster (D = $cores[1].replace_txn_q$1523, Q = \cores[1].replace_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$9839 ($sdff) from module DualL1MesiCluster (D = $cores[1].replace_txn_q$1523, Q = \cores[1].replace_txn_q).
+Adding SRST signal on $driver$cores[1].replace_txn_counter_q ($dff) from module DualL1MesiCluster (D = $cores[1].replace_txn_counter_q$1524, Q = \cores[1].replace_txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$9847 ($sdff) from module DualL1MesiCluster (D = $cores[1].replace_txn_counter_q$1524, Q = \cores[1].replace_txn_counter_q).
+Adding SRST signal on $driver$cores[1].replace_state_q ($dff) from module DualL1MesiCluster (D = $cores[1].replace_state_q$1518, Q = \cores[1].replace_state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$9855 ($sdff) from module DualL1MesiCluster (D = $cores[1].replace_state_q$1518, Q = \cores[1].replace_state_q).
+Adding SRST signal on $driver$cores[1].replace_protocol_error_q ($dff) from module DualL1MesiCluster (D = $cores[1].replace_protocol_error_q$1525, Q = \cores[1].replace_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9879 ($sdff) from module DualL1MesiCluster (D = $cores[1].replace_protocol_error_q$1525, Q = \cores[1].replace_protocol_error_q).
+Adding SRST signal on $driver$cores[1].replace_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[1].replace_opcode_q$1519, Q = \cores[1].replace_opcode_q, rval = 3'011).
+Adding EN signal on $auto$ff.cc:337:slice$9887 ($sdff) from module DualL1MesiCluster (D = $cores[1].replace_opcode_q$1519, Q = \cores[1].replace_opcode_q).
+Adding SRST signal on $driver$cores[1].replace_line_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].replace_line_addr_q$1520, Q = \cores[1].replace_line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$9903 ($sdff) from module DualL1MesiCluster (D = $cores[1].replace_line_addr_q$1520, Q = \cores[1].replace_line_addr_q).
+Adding SRST signal on $driver$cores[1].pending_cpu_write_q ($dff) from module DualL1MesiCluster (D = $cores[1].pending_cpu_write_q$1522, Q = \cores[1].pending_cpu_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9911 ($sdff) from module DualL1MesiCluster (D = \cpu_req_write [0], Q = \cores[1].pending_cpu_write_q).
+Adding SRST signal on $driver$cores[1].pending_cpu_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].pending_cpu_addr_q$1521, Q = \cores[1].pending_cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$9913 ($sdff) from module DualL1MesiCluster (D = \cpu_req_addr [31:0], Q = \cores[1].pending_cpu_addr_q).
+Adding SRST signal on $driver$cores[1].l1_controller.txn_counter_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.txn_counter_q$1819, Q = \cores[1].l1_controller.txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$9915 ($sdff) from module DualL1MesiCluster (D = { 2'00 $1693y }, Q = \cores[1].l1_controller.txn_counter_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_txn_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_txn_q$1934, Q = \cores[1].l1_controller.snoop_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$9919 ($sdff) from module DualL1MesiCluster (D = \snoop_txn_id [3:0], Q = \cores[1].l1_controller.snoop_txn_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_state_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_state_q$1933, Q = \cores[1].l1_controller.snoop_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$9923 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_state_q$1933, Q = \cores[1].l1_controller.snoop_state_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_state_change_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_state_change_q$1942, Q = \cores[1].l1_controller.snoop_state_change_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9941 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_state_change_q$1942, Q = \cores[1].l1_controller.snoop_state_change_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_rsp_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_rsp_opcode_q$1937, Q = \cores[1].l1_controller.snoop_rsp_opcode_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$9951 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_rsp_opcode_q$1937, Q = \cores[1].l1_controller.snoop_rsp_opcode_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_rsp_has_data_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_rsp_has_data_q$1938, Q = \cores[1].l1_controller.snoop_rsp_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9965 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_rsp_has_data_q$1938, Q = \cores[1].l1_controller.snoop_rsp_has_data_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_meta_state_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_meta_state_q$1936, Q = \cores[1].l1_controller.snoop_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$9977 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_meta_state_q$1873, Q = \cores[1].l1_controller.snoop_meta_state_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_meta_pending_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_meta_pending_q$1941, Q = \cores[1].l1_controller.snoop_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$9981 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_meta_pending_q$1941, Q = \cores[1].l1_controller.snoop_meta_pending_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_expected_beat_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_expected_beat_q$1940, Q = \cores[1].l1_controller.snoop_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10001 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_expected_beat_q$1940, Q = \cores[1].l1_controller.snoop_expected_beat_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_count_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_count_q$1939, Q = \cores[1].l1_controller.snoop_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10015 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_count_q$1939, Q = \cores[1].l1_controller.snoop_count_q).
+Adding SRST signal on $driver$cores[1].l1_controller.snoop_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.snoop_addr_q$1935, Q = \cores[1].l1_controller.snoop_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10029 ($sdff) from module DualL1MesiCluster (D = $1304y, Q = \cores[1].l1_controller.snoop_addr_q).
+Adding SRST signal on $driver$cores[1].l1_controller.resp_write_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.resp_write_q$1824, Q = \cores[1].l1_controller.resp_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10033 ($sdff) from module DualL1MesiCluster (D = \cores[1].l1_controller.cpu_req_write, Q = \cores[1].l1_controller.resp_write_q).
+Adding SRST signal on $driver$cores[1].l1_controller.resp_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.resp_addr_q$1823, Q = \cores[1].l1_controller.resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10037 ($sdff) from module DualL1MesiCluster (D = \cores[1].l1_controller.cpu_req_addr, Q = \cores[1].l1_controller.resp_addr_q).
+Adding SRST signal on $driver$cores[1].l1_controller.req_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.req_opcode_q$1825, Q = \cores[1].l1_controller.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10041 ($sdff) from module DualL1MesiCluster (D = { 1'0 $auto$wreduce.cc:514:run$9733 [1:0] }, Q = \cores[1].l1_controller.req_opcode_q).
+Adding SRST signal on $driver$cores[1].l1_controller.refill_expected_beat_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.refill_expected_beat_q$1827, Q = \cores[1].l1_controller.refill_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10053 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.refill_expected_beat_q$1827, Q = \cores[1].l1_controller.refill_expected_beat_q).
+Adding SRST signal on $driver$cores[1].l1_controller.refill_count_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.refill_count_q$1828, Q = \cores[1].l1_controller.refill_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10071 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.refill_count_q$1828, Q = \cores[1].l1_controller.refill_count_q).
+Adding SRST signal on $driver$cores[1].l1_controller.protocol_error ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.protocol_error$1932, Q = \cores[1].l1_controller.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$cores[1].l1_controller.grant_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.grant_opcode_q$1821, Q = \cores[1].l1_controller.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10090 ($sdff) from module DualL1MesiCluster (D = \grant_opcode [2:0], Q = \cores[1].l1_controller.grant_opcode_q).
+Adding SRST signal on $driver$cores[1].l1_controller.grant_commit_pending_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.grant_commit_pending_q$1830, Q = \cores[1].l1_controller.grant_commit_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10096 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.grant_commit_pending_q$1830, Q = \cores[1].l1_controller.grant_commit_pending_q).
+Adding SRST signal on $driver$cores[1].l1_controller.cpu_txn_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_txn_q$1820, Q = \cores[1].l1_controller.cpu_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10108 ($sdff) from module DualL1MesiCluster (D = \cores[1].l1_controller.txn_counter_q, Q = \cores[1].l1_controller.cpu_txn_q).
+Adding SRST signal on $driver$cores[1].l1_controller.cpu_state_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_state_q$1818, Q = \cores[1].l1_controller.cpu_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10112 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_state_q$1818, Q = \cores[1].l1_controller.cpu_state_q).
+Adding SRST signal on $driver$cores[1].l1_controller.cpu_resp_pending_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_resp_pending_q$1829, Q = \cores[1].l1_controller.cpu_resp_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10130 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_resp_pending_q$1829, Q = \cores[1].l1_controller.cpu_resp_pending_q).
+Adding SRST signal on $driver$cores[1].l1_controller.cpu_meta_state_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_meta_state_q$1826, Q = \cores[1].l1_controller.cpu_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$10140 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_meta_state_q$1826, Q = \cores[1].l1_controller.cpu_meta_state_q).
+Adding SRST signal on $driver$cores[1].l1_controller.cpu_meta_pending_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_meta_pending_q$1831, Q = \cores[1].l1_controller.cpu_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10168 ($sdff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_meta_pending_q$1831, Q = \cores[1].l1_controller.cpu_meta_pending_q).
+Adding SRST signal on $driver$cores[1].l1_controller.cpu_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].l1_controller.cpu_addr_q$1822, Q = \cores[1].l1_controller.cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10188 ($sdff) from module DualL1MesiCluster (D = \cores[1].l1_controller.cpu_req_addr, Q = \cores[1].l1_controller.cpu_addr_q).
+Adding SRST signal on $driver$cores[1].inv_pending_q ($dff) from module DualL1MesiCluster (D = $cores[1].inv_pending_q$1514, Q = \cores[1].inv_pending_q, rval = 1'0).
+Adding SRST signal on $driver$cores[1].hit_resp_valid_q ($dff) from module DualL1MesiCluster (D = $cores[1].hit_resp_valid_q$1407, Q = \cores[1].hit_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10193 ($sdff) from module DualL1MesiCluster (D = $cores[1].hit_resp_valid_q$1407, Q = \cores[1].hit_resp_valid_q).
+Adding SRST signal on $driver$cores[1].hit_resp_txn_id_q ($dff) from module DualL1MesiCluster (D = $cores[1].hit_resp_txn_id_q$1410, Q = \cores[1].hit_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10197 ($sdff) from module DualL1MesiCluster (D = \cores[1].hit_alloc_txn_id_safe, Q = \cores[1].hit_resp_txn_id_q).
+Adding SRST signal on $driver$cores[1].hit_resp_data_q ($dff) from module DualL1MesiCluster (D = $cores[1].hit_resp_data_q$1409, Q = \cores[1].hit_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$10199 ($sdff) from module DualL1MesiCluster (D = \cores[1].lookup_word, Q = \cores[1].hit_resp_data_q).
+Adding SRST signal on $driver$cores[1].hit_resp_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].hit_resp_addr_q$1408, Q = \cores[1].hit_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10201 ($sdff) from module DualL1MesiCluster (D = \cpu_req_addr [31:0], Q = \cores[1].hit_resp_addr_q).
+Adding SRST signal on $driver$cores[1].hit_next_txn_id_q ($dff) from module DualL1MesiCluster (D = $cores[1].hit_next_txn_id_q$1412, Q = \cores[1].hit_next_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10203 ($sdff) from module DualL1MesiCluster (D = \cores[1].hit_next_txn_id_safe, Q = \cores[1].hit_next_txn_id_q).
+Adding SRST signal on $driver$cores[1].hit_bypass_started_q ($dff) from module DualL1MesiCluster (D = $cores[1].hit_bypass_started_q$1411, Q = \cores[1].hit_bypass_started_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10205 ($sdff) from module DualL1MesiCluster (D = 1'1, Q = \cores[1].hit_bypass_started_q).
+Adding SRST signal on $driver$cores[1].early_resp_valid_q ($dff) from module DualL1MesiCluster (D = $cores[1].early_resp_valid_q$1397, Q = \cores[1].early_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10209 ($sdff) from module DualL1MesiCluster (D = $cores[1].early_resp_valid_q$1397, Q = \cores[1].early_resp_valid_q).
+Adding SRST signal on $driver$cores[1].early_resp_txn_id_q ($dff) from module DualL1MesiCluster (D = $cores[1].early_resp_txn_id_q$1401, Q = \cores[1].early_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10213 ($sdff) from module DualL1MesiCluster (D = \cores[1].l1_controller.cpu_txn_q, Q = \cores[1].early_resp_txn_id_q).
+Adding SRST signal on $driver$cores[1].early_resp_done_q ($dff) from module DualL1MesiCluster (D = $cores[1].early_resp_done_q$1398, Q = \cores[1].early_resp_done_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10215 ($sdff) from module DualL1MesiCluster (D = 1'1, Q = \cores[1].early_resp_done_q).
+Adding SRST signal on $driver$cores[1].early_resp_data_q ($dff) from module DualL1MesiCluster (D = $cores[1].early_resp_data_q$1400, Q = \cores[1].early_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$10219 ($sdff) from module DualL1MesiCluster (D = \grant_data [63:0], Q = \cores[1].early_resp_data_q).
+Adding SRST signal on $driver$cores[1].early_resp_addr_q ($dff) from module DualL1MesiCluster (D = $cores[1].early_resp_addr_q$1399, Q = \cores[1].early_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10221 ($sdff) from module DualL1MesiCluster (D = \cores[1].l1_controller.resp_addr_q, Q = \cores[1].early_resp_addr_q).
+Adding SRST signal on $driver$cores[1].early_inv_q ($dff) from module DualL1MesiCluster (D = $cores[1].early_inv_q$1513, Q = \cores[1].early_inv_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10223 ($sdff) from module DualL1MesiCluster (D = $cores[1].early_inv_q$1513, Q = \cores[1].early_inv_q).
+Adding SRST signal on $driver$cores[1].array_rd_owner_evict_q ($dff) from module DualL1MesiCluster (D = $cores[1].array_rd_owner_evict_q$1517, Q = \cores[1].array_rd_owner_evict_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10237 ($sdff) from module DualL1MesiCluster (D = \cores[1].array_rd_select_evict, Q = \cores[1].array_rd_owner_evict_q).
+Adding SRST signal on $driver$cores[1].array_rd_active_q ($dff) from module DualL1MesiCluster (D = $cores[1].array_rd_active_q$1516, Q = \cores[1].array_rd_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10245 ($sdff) from module DualL1MesiCluster (D = $cores[1].array_rd_active_q$1448, Q = \cores[1].array_rd_active_q).
+Adding SRST signal on $driver$cores[0].snoop_active_q ($dff) from module DualL1MesiCluster (D = $cores[0].snoop_active_q$490, Q = \cores[0].snoop_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10255 ($sdff) from module DualL1MesiCluster (D = $cores[0].snoop_active_q$404, Q = \cores[0].snoop_active_q).
+Adding SRST signal on $driver$cores[0].sec_txn_toggle_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_txn_toggle_q$571, Q = \cores[0].sec_txn_toggle_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10265 ($sdff) from module DualL1MesiCluster (D = $536y, Q = \cores[0].sec_txn_toggle_q).
+Adding SRST signal on $driver$cores[0].sec_txn_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_txn_q$570, Q = \cores[0].sec_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10269 ($sdff) from module DualL1MesiCluster (D = { 3'010 \cores[0].sec_txn_toggle_q }, Q = \cores[0].sec_txn_q).
+Adding SRST signal on $driver$cores[0].sec_state_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_state_q$567, Q = \cores[0].sec_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10273 ($sdff) from module DualL1MesiCluster (D = $cores[0].sec_state_q$567, Q = \cores[0].sec_state_q).
+Adding SRST signal on $driver$cores[0].sec_resp_valid_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_resp_valid_q$573, Q = \cores[0].sec_resp_valid_q, rval = 1'0).
+Adding SRST signal on $driver$cores[0].sec_resp_data_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_resp_data_q$574, Q = \cores[0].sec_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$10294 ($sdff) from module DualL1MesiCluster (D = \grant_data [127:64], Q = \cores[0].sec_resp_data_q).
+Adding SRST signal on $driver$cores[0].sec_protocol_error_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_protocol_error_q$575, Q = \cores[0].sec_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10298 ($sdff) from module DualL1MesiCluster (D = 1'1, Q = \cores[0].sec_protocol_error_q).
+Adding SRST signal on $driver$cores[0].sec_grant_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_grant_opcode_q$572, Q = \cores[0].sec_grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10304 ($sdff) from module DualL1MesiCluster (D = \grant_opcode [5:3], Q = \cores[0].sec_grant_opcode_q).
+Adding SRST signal on $driver$cores[0].sec_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].sec_addr_q$568, Q = \cores[0].sec_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10308 ($sdff) from module DualL1MesiCluster (D = \cpu_req_addr [63:32], Q = \cores[0].sec_addr_q).
+Adding SRST signal on $driver$cores[0].replay_pending_q ($dff) from module DualL1MesiCluster (D = $cores[0].replay_pending_q$479, Q = \cores[0].replay_pending_q, rval = 1'0).
+Adding SRST signal on $driver$cores[0].replace_txn_q ($dff) from module DualL1MesiCluster (D = $cores[0].replace_txn_q$487, Q = \cores[0].replace_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10313 ($sdff) from module DualL1MesiCluster (D = $cores[0].replace_txn_q$487, Q = \cores[0].replace_txn_q).
+Adding SRST signal on $driver$cores[0].replace_txn_counter_q ($dff) from module DualL1MesiCluster (D = $cores[0].replace_txn_counter_q$488, Q = \cores[0].replace_txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10321 ($sdff) from module DualL1MesiCluster (D = $cores[0].replace_txn_counter_q$488, Q = \cores[0].replace_txn_counter_q).
+Adding SRST signal on $driver$cores[0].replace_state_q ($dff) from module DualL1MesiCluster (D = $cores[0].replace_state_q$482, Q = \cores[0].replace_state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10329 ($sdff) from module DualL1MesiCluster (D = $cores[0].replace_state_q$482, Q = \cores[0].replace_state_q).
+Adding SRST signal on $driver$cores[0].replace_protocol_error_q ($dff) from module DualL1MesiCluster (D = $cores[0].replace_protocol_error_q$489, Q = \cores[0].replace_protocol_error_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10353 ($sdff) from module DualL1MesiCluster (D = $cores[0].replace_protocol_error_q$489, Q = \cores[0].replace_protocol_error_q).
+Adding SRST signal on $driver$cores[0].replace_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[0].replace_opcode_q$483, Q = \cores[0].replace_opcode_q, rval = 3'011).
+Adding EN signal on $auto$ff.cc:337:slice$10361 ($sdff) from module DualL1MesiCluster (D = $cores[0].replace_opcode_q$483, Q = \cores[0].replace_opcode_q).
+Adding SRST signal on $driver$cores[0].replace_line_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].replace_line_addr_q$484, Q = \cores[0].replace_line_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10377 ($sdff) from module DualL1MesiCluster (D = $cores[0].replace_line_addr_q$484, Q = \cores[0].replace_line_addr_q).
+Adding SRST signal on $driver$cores[0].pending_cpu_write_q ($dff) from module DualL1MesiCluster (D = $cores[0].pending_cpu_write_q$486, Q = \cores[0].pending_cpu_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10385 ($sdff) from module DualL1MesiCluster (D = \cpu_req_write [1], Q = \cores[0].pending_cpu_write_q).
+Adding SRST signal on $driver$cores[0].pending_cpu_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].pending_cpu_addr_q$485, Q = \cores[0].pending_cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10387 ($sdff) from module DualL1MesiCluster (D = \cpu_req_addr [63:32], Q = \cores[0].pending_cpu_addr_q).
+Adding SRST signal on $driver$cores[0].l1_controller.txn_counter_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.txn_counter_q$783, Q = \cores[0].l1_controller.txn_counter_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10389 ($sdff) from module DualL1MesiCluster (D = { 2'00 $657y }, Q = \cores[0].l1_controller.txn_counter_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_txn_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_txn_q$898, Q = \cores[0].l1_controller.snoop_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10393 ($sdff) from module DualL1MesiCluster (D = \snoop_txn_id [7:4], Q = \cores[0].l1_controller.snoop_txn_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_state_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_state_q$897, Q = \cores[0].l1_controller.snoop_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10397 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_state_q$897, Q = \cores[0].l1_controller.snoop_state_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_state_change_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_state_change_q$906, Q = \cores[0].l1_controller.snoop_state_change_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10415 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_state_change_q$906, Q = \cores[0].l1_controller.snoop_state_change_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_rsp_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_rsp_opcode_q$901, Q = \cores[0].l1_controller.snoop_rsp_opcode_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$10425 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_rsp_opcode_q$901, Q = \cores[0].l1_controller.snoop_rsp_opcode_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_rsp_has_data_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_rsp_has_data_q$902, Q = \cores[0].l1_controller.snoop_rsp_has_data_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10439 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_rsp_has_data_q$902, Q = \cores[0].l1_controller.snoop_rsp_has_data_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_meta_state_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_meta_state_q$900, Q = \cores[0].l1_controller.snoop_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$10451 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_meta_state_q$837, Q = \cores[0].l1_controller.snoop_meta_state_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_meta_pending_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_meta_pending_q$905, Q = \cores[0].l1_controller.snoop_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10455 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_meta_pending_q$905, Q = \cores[0].l1_controller.snoop_meta_pending_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_expected_beat_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_expected_beat_q$904, Q = \cores[0].l1_controller.snoop_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10475 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_expected_beat_q$904, Q = \cores[0].l1_controller.snoop_expected_beat_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_count_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_count_q$903, Q = \cores[0].l1_controller.snoop_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10489 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_count_q$903, Q = \cores[0].l1_controller.snoop_count_q).
+Adding SRST signal on $driver$cores[0].l1_controller.snoop_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.snoop_addr_q$899, Q = \cores[0].l1_controller.snoop_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10503 ($sdff) from module DualL1MesiCluster (D = $268y, Q = \cores[0].l1_controller.snoop_addr_q).
+Adding SRST signal on $driver$cores[0].l1_controller.resp_write_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.resp_write_q$788, Q = \cores[0].l1_controller.resp_write_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10507 ($sdff) from module DualL1MesiCluster (D = \cores[0].l1_controller.cpu_req_write, Q = \cores[0].l1_controller.resp_write_q).
+Adding SRST signal on $driver$cores[0].l1_controller.resp_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.resp_addr_q$787, Q = \cores[0].l1_controller.resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10511 ($sdff) from module DualL1MesiCluster (D = \cores[0].l1_controller.cpu_req_addr, Q = \cores[0].l1_controller.resp_addr_q).
+Adding SRST signal on $driver$cores[0].l1_controller.req_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.req_opcode_q$789, Q = \cores[0].l1_controller.req_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10515 ($sdff) from module DualL1MesiCluster (D = { 1'0 $auto$wreduce.cc:514:run$9730 [1:0] }, Q = \cores[0].l1_controller.req_opcode_q).
+Adding SRST signal on $driver$cores[0].l1_controller.refill_expected_beat_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.refill_expected_beat_q$791, Q = \cores[0].l1_controller.refill_expected_beat_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10527 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.refill_expected_beat_q$791, Q = \cores[0].l1_controller.refill_expected_beat_q).
+Adding SRST signal on $driver$cores[0].l1_controller.refill_count_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.refill_count_q$792, Q = \cores[0].l1_controller.refill_count_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10545 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.refill_count_q$792, Q = \cores[0].l1_controller.refill_count_q).
+Adding SRST signal on $driver$cores[0].l1_controller.protocol_error ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.protocol_error$896, Q = \cores[0].l1_controller.protocol_error, rval = 1'0).
+Adding SRST signal on $driver$cores[0].l1_controller.grant_opcode_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.grant_opcode_q$785, Q = \cores[0].l1_controller.grant_opcode_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10564 ($sdff) from module DualL1MesiCluster (D = \grant_opcode [5:3], Q = \cores[0].l1_controller.grant_opcode_q).
+Adding SRST signal on $driver$cores[0].l1_controller.grant_commit_pending_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.grant_commit_pending_q$794, Q = \cores[0].l1_controller.grant_commit_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10570 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.grant_commit_pending_q$794, Q = \cores[0].l1_controller.grant_commit_pending_q).
+Adding SRST signal on $driver$cores[0].l1_controller.cpu_txn_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_txn_q$784, Q = \cores[0].l1_controller.cpu_txn_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10582 ($sdff) from module DualL1MesiCluster (D = \cores[0].l1_controller.txn_counter_q, Q = \cores[0].l1_controller.cpu_txn_q).
+Adding SRST signal on $driver$cores[0].l1_controller.cpu_state_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_state_q$782, Q = \cores[0].l1_controller.cpu_state_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$10586 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_state_q$782, Q = \cores[0].l1_controller.cpu_state_q).
+Adding SRST signal on $driver$cores[0].l1_controller.cpu_resp_pending_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_resp_pending_q$793, Q = \cores[0].l1_controller.cpu_resp_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10604 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_resp_pending_q$793, Q = \cores[0].l1_controller.cpu_resp_pending_q).
+Adding SRST signal on $driver$cores[0].l1_controller.cpu_meta_state_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_meta_state_q$790, Q = \cores[0].l1_controller.cpu_meta_state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$10614 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_meta_state_q$790, Q = \cores[0].l1_controller.cpu_meta_state_q).
+Adding SRST signal on $driver$cores[0].l1_controller.cpu_meta_pending_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_meta_pending_q$795, Q = \cores[0].l1_controller.cpu_meta_pending_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10642 ($sdff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_meta_pending_q$795, Q = \cores[0].l1_controller.cpu_meta_pending_q).
+Adding SRST signal on $driver$cores[0].l1_controller.cpu_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].l1_controller.cpu_addr_q$786, Q = \cores[0].l1_controller.cpu_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10662 ($sdff) from module DualL1MesiCluster (D = \cores[0].l1_controller.cpu_req_addr, Q = \cores[0].l1_controller.cpu_addr_q).
+Adding SRST signal on $driver$cores[0].inv_pending_q ($dff) from module DualL1MesiCluster (D = $cores[0].inv_pending_q$478, Q = \cores[0].inv_pending_q, rval = 1'0).
+Adding SRST signal on $driver$cores[0].hit_resp_valid_q ($dff) from module DualL1MesiCluster (D = $cores[0].hit_resp_valid_q$371, Q = \cores[0].hit_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10667 ($sdff) from module DualL1MesiCluster (D = $cores[0].hit_resp_valid_q$371, Q = \cores[0].hit_resp_valid_q).
+Adding SRST signal on $driver$cores[0].hit_resp_txn_id_q ($dff) from module DualL1MesiCluster (D = $cores[0].hit_resp_txn_id_q$374, Q = \cores[0].hit_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10671 ($sdff) from module DualL1MesiCluster (D = \cores[0].hit_alloc_txn_id_safe, Q = \cores[0].hit_resp_txn_id_q).
+Adding SRST signal on $driver$cores[0].hit_resp_data_q ($dff) from module DualL1MesiCluster (D = $cores[0].hit_resp_data_q$373, Q = \cores[0].hit_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$10673 ($sdff) from module DualL1MesiCluster (D = \cores[0].lookup_word, Q = \cores[0].hit_resp_data_q).
+Adding SRST signal on $driver$cores[0].hit_resp_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].hit_resp_addr_q$372, Q = \cores[0].hit_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10675 ($sdff) from module DualL1MesiCluster (D = \cpu_req_addr [63:32], Q = \cores[0].hit_resp_addr_q).
+Adding SRST signal on $driver$cores[0].hit_next_txn_id_q ($dff) from module DualL1MesiCluster (D = $cores[0].hit_next_txn_id_q$376, Q = \cores[0].hit_next_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10677 ($sdff) from module DualL1MesiCluster (D = \cores[0].hit_next_txn_id_safe, Q = \cores[0].hit_next_txn_id_q).
+Adding SRST signal on $driver$cores[0].hit_bypass_started_q ($dff) from module DualL1MesiCluster (D = $cores[0].hit_bypass_started_q$375, Q = \cores[0].hit_bypass_started_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10679 ($sdff) from module DualL1MesiCluster (D = 1'1, Q = \cores[0].hit_bypass_started_q).
+Adding SRST signal on $driver$cores[0].early_resp_valid_q ($dff) from module DualL1MesiCluster (D = $cores[0].early_resp_valid_q$361, Q = \cores[0].early_resp_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10683 ($sdff) from module DualL1MesiCluster (D = $cores[0].early_resp_valid_q$361, Q = \cores[0].early_resp_valid_q).
+Adding SRST signal on $driver$cores[0].early_resp_txn_id_q ($dff) from module DualL1MesiCluster (D = $cores[0].early_resp_txn_id_q$365, Q = \cores[0].early_resp_txn_id_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$10687 ($sdff) from module DualL1MesiCluster (D = \cores[0].l1_controller.cpu_txn_q, Q = \cores[0].early_resp_txn_id_q).
+Adding SRST signal on $driver$cores[0].early_resp_done_q ($dff) from module DualL1MesiCluster (D = $cores[0].early_resp_done_q$362, Q = \cores[0].early_resp_done_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10689 ($sdff) from module DualL1MesiCluster (D = 1'1, Q = \cores[0].early_resp_done_q).
+Adding SRST signal on $driver$cores[0].early_resp_data_q ($dff) from module DualL1MesiCluster (D = $cores[0].early_resp_data_q$364, Q = \cores[0].early_resp_data_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$10693 ($sdff) from module DualL1MesiCluster (D = \grant_data [127:64], Q = \cores[0].early_resp_data_q).
+Adding SRST signal on $driver$cores[0].early_resp_addr_q ($dff) from module DualL1MesiCluster (D = $cores[0].early_resp_addr_q$363, Q = \cores[0].early_resp_addr_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$10695 ($sdff) from module DualL1MesiCluster (D = \cores[0].l1_controller.resp_addr_q, Q = \cores[0].early_resp_addr_q).
+Adding SRST signal on $driver$cores[0].early_inv_q ($dff) from module DualL1MesiCluster (D = $cores[0].early_inv_q$477, Q = \cores[0].early_inv_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10697 ($sdff) from module DualL1MesiCluster (D = $cores[0].early_inv_q$477, Q = \cores[0].early_inv_q).
+Adding SRST signal on $driver$cores[0].array_rd_owner_evict_q ($dff) from module DualL1MesiCluster (D = $cores[0].array_rd_owner_evict_q$481, Q = \cores[0].array_rd_owner_evict_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10711 ($sdff) from module DualL1MesiCluster (D = \cores[0].array_rd_select_evict, Q = \cores[0].array_rd_owner_evict_q).
+Adding SRST signal on $driver$cores[0].array_rd_active_q ($dff) from module DualL1MesiCluster (D = $cores[0].array_rd_active_q$480, Q = \cores[0].array_rd_active_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$10719 ($sdff) from module DualL1MesiCluster (D = $cores[0].array_rd_active_q$412, Q = \cores[0].array_rd_active_q).
+Adding EN signal on $driver$check_protocol_routes.reset_seen ($dff) from module DualL1MesiCluster (D = 1'1, Q = \check_protocol_routes.reset_seen).
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$10516 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$10390 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$10390 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$10270 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$10270 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$10042 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$9916 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$9916 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$9796 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$9796 ($sdffe) from module DualL1MesiCluster.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 254 unused cells and 264 unused wires.
+<suppressed ~255 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+<suppressed ~50 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~857 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1776 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1628 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1610 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Computing hashes of 1608 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+<suppressed ~504 debug messages>
+Removed a total of 168 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$10583 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$10583 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$10109 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$10109 ($sdffe) from module DualL1MesiCluster.
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+Removed 0 unused cells and 166 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~879 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1608 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$10688 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$10688 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$10214 ($sdffe) from module DualL1MesiCluster.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$10214 ($sdffe) from module DualL1MesiCluster.
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+4.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \DualL1MesiCluster..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~879 debug messages>
+
+4.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \DualL1MesiCluster.
+Performed a total of 0 changes.
+
+4.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\DualL1MesiCluster'.
+Computing hashes of 1608 cells of `\DualL1MesiCluster'.
+Finding duplicate cells in `\DualL1MesiCluster'.
+Removed a total of 0 cells.
+
+4.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \DualL1MesiCluster..
+
+4.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module DualL1MesiCluster.
+
+4.30. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 1608 cells to SAT database.
+Import set-constraint from init attribute: \check_protocol_routes.reset_seen = 1'0
+Final init constraint equation: \check_protocol_routes.reset_seen = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 1608 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 1608 cells to SAT database.
+Import proof for assert: $1973y when 1'1.
+Import proof for assert: $2136y when $2135.
+Import proof for assert: $2140y when $2139.
+Import proof for assert: $2144y when $2143.
+Import proof for assert: $2148y when $2147.
+Import proof for assert: $2152y when $2151.
+Import proof for assert: $937y when 1'1.
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 1608 cells to SAT database.
+Import proof for assert: $1973y when 1'1.
+Import proof for assert: $2136y when $2135.
+Import proof for assert: $2140y when $2139.
+Import proof for assert: $2144y when $2143.
+Import proof for assert: $2148y when $2147.
+Import proof for assert: $2152y when $2151.
+Import proof for assert: $937y when 1'1.
+
+[base case 1] Solving problem with 94060 variables and 251074 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 1608 cells to SAT database.
+Import proof for assert: $1973y when 1'1.
+Import proof for assert: $2136y when $2135.
+Import proof for assert: $2140y when $2139.
+Import proof for assert: $2144y when $2143.
+Import proof for assert: $2148y when $2147.
+Import proof for assert: $2152y when $2151.
+Import proof for assert: $937y when 1'1.
+
+[induction step 1] Solving problem with 59951 variables and 158916 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: c58fb84929, time: 2.19s, user: 2.02s, system: 0.22s, MEM: 143.73 MB peak
+Yosys 0.70+186 (git sha1 3718f7f13, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 50% 1x sat (1 sec), 12% 9x opt_clean (0 sec), ...

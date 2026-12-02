@@ -121,6 +121,10 @@ def proof_group(point: dict) -> str:
             if name in {"grant_addr_q", "grant_dst_q", "grant_txn_q"}:
                 return "engine_grant_tieoff"
     elif kind == "line":
+        if integrated and file == "MesiL1Controller.sv" and line in {296, 297, 298, 405, 406}:
+            return "integrated_opcode_routes"
+        if integrated and file == "DirectoryController.sv" and 455 <= line <= 458:
+            return "integrated_opcode_routes"
         if file == "DualL1MesiCluster.sv" and line in {662, 663, 672, 673, 674, 675, 676, 677, 681, 792}:
             return "l1_cluster_state_encoding"
         if file == "CpuMmioRouter.sv" and 162 <= line <= 164:
@@ -237,6 +241,13 @@ def main() -> None:
     fields = list(zero_rows[0])
     table(EVIDENCE / "remaining_points.csv", fields, zero_rows)
     table(FINAL / "coverage_waivers.csv", fields, proposed)
+    secondary = [
+        row for row in zero_rows
+        if row["source"].endswith("/DualL1MesiCluster.sv")
+        and ("sec_protocol_error_q" in row["identity"]
+             or (row["metric"] == "branch" and row["source_line"] in {771, 774}))
+    ]
+    table(EVIDENCE / "secondary-grant-open.csv", fields, secondary)
 
     save_json(FINAL / "rtl_coverage_dataset_manifest.json", manifest)
     save_json(gate.DECISION_LEDGER, ledger)

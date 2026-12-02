@@ -1,0 +1,147 @@
+--- a/dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh
++++ b/dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh
+@@ -67,7 +67,8 @@
+   endtask
+ 
+   task automatic check_four_refills(
+-    input logic [31:0] addresses [0:1][0:1], input bit reverse_order
++    input logic [31:0] addresses [0:1][0:1], input bit reverse_order,
++    input bit simultaneous_secondaries = 1'b0
+   );
+     logic [3:0] completed;
+     int slot;
+@@ -75,8 +76,31 @@
+     reverse_read_order = reverse_order;
+     hold_read_responses = 1'b1;
+     for (int miss = 0; miss < 2; miss++) begin
+-      for (int core = 0; core < 2; core++)
+-        issue_cpu_request(core, 1'b0, addresses[core][miss], '0);
++      if (miss == 1 && simultaneous_secondaries) begin
++        // Both cores request their secondary allocations on the same CPU edge.
++        // The shared Directory admits at most one on any given edge.
++        @(negedge clock);
++        for (int core = 0; core < 2; core++) begin
++          cpu_req_valid[core] = 1'b1;
++          cpu_req_addr[core] = addresses[core][1];
++          cpu_req_write[core] = 1'b0;
++          cpu_req_wmask[core] = '1;
++          cpu_req_wdata[core] = '0;
++        end
++        @(posedge clock);
++        if (!cpu_req_ready[0] || !cpu_req_ready[1])
++          $fatal(1, "Both cores must accept their secondary miss on the same edge");
++        @(negedge clock);
++        cpu_req_valid = '{default: 1'b0};
++        if (dut.cache_core.l1_cluster.cores[0].sec_state_q != 3'd1 ||
++            dut.cache_core.l1_cluster.cores[1].sec_state_q != 3'd1 ||
++            (dut.cache_core.l1_cluster.cores[0].sec_req_fire &&
++             dut.cache_core.l1_cluster.cores[1].sec_req_fire))
++          $fatal(1, "Concurrent secondary directory requests did not exercise arbitration");
++      end else begin
++        for (int core = 0; core < 2; core++)
++          issue_cpu_request(core, 1'b0, addresses[core][miss], '0);
++      end
+       wait_for_ar_count((miss + 1)*2);
+     end
+     if (peak_read_outstanding_q != 4 || returned_r_beat_count_q != 0)
+@@ -122,6 +146,8 @@
+         addresses[core][miss] = 32'h0001_0000 + 32'(core*2 + miss)*32'h440 + 32'(miss)*8;
+     check_four_refills(addresses, 1'b0);
+     reset_axi_case();
++    check_four_refills(addresses, 1'b1, 1'b1);
++    reset_axi_case();
+     hold_read_responses = 1'b1;
+     for (int core = 0; core < 2; core++)
+       issue_cpu_request(core, 1'b0, addresses[core][0], '0);
+@@ -362,36 +388,53 @@
+     $display("PASS: AXI address walk and bidirectional masked data checked across cores");
+   endtask
+ 
+-  task automatic check_shared_victim;
+-    localparam logic [31:0] BASE = 32'h0040_0018;
++  task automatic check_bilateral_dirty_owner_sweep;
++    logic [31:0] line_address;
++    logic [63:0] expected;
++    reset_axi_case();
++    for (int address_bit = 6; address_bit < 32; address_bit++) begin
++      line_address = (32'b1 << address_bit) |
++                     ((address_bit == 30) ? 32'h8000_0000 : 32'b0);
++      expected = 64'h9635_a5c3_42f0_bde1 ^ 64'(line_address);
++      cpu_access(0, 1'b1, line_address, expected, 1'b0, '0);
++      cpu_access(1, 1'b0, line_address, '0, 1'b1, expected);
++      cpu_access(1, 1'b1, line_address, ~expected, 1'b0, '0);
++      cpu_access(0, 1'b0, line_address, '0, 1'b1, ~expected);
++    end
++    if (fatal_error) $fatal(1, "Dirty-owner address sweep entered fail-stop");
++    $display("PASS: both cores exchange checked dirty data across cacheable address bits");
++  endtask
++
++  task automatic check_shared_victim(input logic [31:0] base = 32'h0040_0018);
+     localparam logic [31:0] STRIDE = 32'h8000;
+-    localparam logic [31:0] VICTIM = BASE + 6*STRIDE;
+-    localparam logic [31:0] REPLACEMENT = BASE + 8*STRIDE;
++    logic [31:0] victim, replacement;
+     logic [1:0] invalidated;
+     logic wrote_victim;
++    victim = base + 6*STRIDE;
++    replacement = base + 8*STRIDE;
+     reset_axi_case();
+     invalidated = '0;
+     wrote_victim = 1'b0;
+     for (int way = 0; way < 7; way++)
+-      cpu_access(0, 1'b0, BASE + 32'(way)*STRIDE, '0,
+-                 1'b1, cold_word(BASE + 32'(way)*STRIDE));
+-    cpu_access(1, 1'b0, VICTIM, '0, 1'b1, cold_word(VICTIM));
+-    cpu_access(0, 1'b0, BASE + 7*STRIDE, '0, 1'b1, cold_word(BASE + 7*STRIDE));
++      cpu_access(0, 1'b0, base + 32'(way)*STRIDE, '0,
++                 1'b1, cold_word(base + 32'(way)*STRIDE));
++    cpu_access(1, 1'b0, victim, '0, 1'b1, cold_word(victim));
++    cpu_access(0, 1'b0, base + 7*STRIDE, '0, 1'b1, cold_word(base + 7*STRIDE));
+     fork
+       begin
+-        cpu_access(1, 1'b0, REPLACEMENT, '0, 1'b1, cold_word(REPLACEMENT));
++        cpu_access(1, 1'b0, replacement, '0, 1'b1, cold_word(replacement));
+       end
+       begin
+         for (int cycle = 0; cycle < 300 && !wrote_victim; cycle++) begin
+           @(posedge clock);
+           if (dut.cache_core.monitor_victim_snoop_accept_valid &&
+-              dut.cache_core.monitor_victim_snoop_accept_addr == (VICTIM & 32'hffff_ffc0)) begin
++              dut.cache_core.monitor_victim_snoop_accept_addr == (victim & 32'hffff_ffc0)) begin
+             if (invalidated[dut.cache_core.monitor_victim_snoop_accept_core])
+               $fatal(1, "Shared victim invalidated one core twice");
+             invalidated[dut.cache_core.monitor_victim_snoop_accept_core] = 1'b1;
+           end
+           if (axi_awvalid && axi_awready) begin
+-            if (axi_awaddr != (VICTIM & 32'hffff_ffc0) || invalidated != '1)
++            if (axi_awaddr != (victim & 32'hffff_ffc0) || invalidated != '1)
+               $fatal(1, "Shared victim writeback had the wrong address or preceded invalidation");
+             wrote_victim = 1'b1;
+           end
+@@ -406,7 +449,7 @@
+       $fatal(1, "Shared victim did not complete exactly one AXI writeback");
+     for (int beat = 0; beat < 8; beat++) begin
+       logic [31:0] address;
+-      address = (VICTIM & 32'hffff_ffc0) + 32'(beat)*8;
++      address = (victim & 32'hffff_ffc0) + 32'(beat)*8;
+       if (memory_read_word(address) !== cold_word(address))
+         $fatal(1, "Shared victim writeback changed data at %08x", address);
+     end
+@@ -478,11 +521,17 @@
+     check_axi_write_fault(1'b0);
+     check_axi_write_fault(1'b1);
+     check_shared_victim();
++    for (int bit_index = 6; bit_index < 32; bit_index++) begin
++      logic [31:0] base;
++      base = (32'b1 << bit_index) | ((bit_index == 30) ? 32'h8000_0000 : 32'b0);
++      check_shared_victim(base);
++    end
+     check_axi_writeback_payload();
+     check_writeback_stalls_and_cancellation();
+     for (int core = 0; core < 2; core++)
+       check_hit_during_axi_refill(core);
+     check_data_and_address_patterns();
++    check_bilateral_dirty_owner_sweep();
+     check_external_mmio_and_apb();
+     check_external_cache_counters();
+     check_malformed_axi_reads();

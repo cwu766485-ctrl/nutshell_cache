@@ -3,6 +3,7 @@
 当前候选保留八个独立 elaborated top。Canonical ID 由发布门禁按 dataset、metric、RTL 源路径和工具点身份生成。
 
 - [完整点矩阵](../rtl_release_point_matrix.csv.gz) 包含测得的 Raw 点及门禁认定状态。
+- [AXI Line 和 Branch 缺口分组](axi-control-gap-inventory.csv) 精确列出 RTL 位置、共同控制路径和 Proof Group。
 - [零命中点矩阵](remaining_points.csv.gz) 提供逐项源码位置、Point ID、证明分组和 OPEN 状态。
 - [待审明细](../coverage_waivers.csv) 提供严格匹配数据集的 evidence SHA256。有效批准由独立审核人写入 [决策清单](../../../dv/coverage/rtl_release_decisions.json)。
 - [逐点增量汇总](point_delta.json) 对比参考提交 0101685 的[重新提取库存](reference-canonical-inventory.csv.gz)。[原始清单 SHA256](reference-inventory.sha256) 校验解压后的 CSV。

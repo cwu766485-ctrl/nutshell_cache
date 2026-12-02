@@ -1,0 +1,38 @@
+--- a/dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh
++++ b/dv/blocks/coherent_cache_axi_subsystem/tb/include/coverage_directed.svh
+@@ -74,11 +74,31 @@
+     completed = '0;
+     reverse_read_order = reverse_order;
+     hold_read_responses = 1'b1;
+-    for (int miss = 0; miss < 2; miss++) begin
+-      for (int core = 0; core < 2; core++)
+-        issue_cpu_request(core, 1'b0, addresses[core][miss], '0);
+-      wait_for_ar_count((miss + 1)*2);
++    for (int core = 0; core < 2; core++)
++      issue_cpu_request(core, 1'b0, addresses[core][0], '0);
++    wait_for_ar_count(2);
++
++    // Both cores request their secondary allocations on the same CPU edge.
++    // The shared Directory admits at most one on any given edge.
++    @(negedge clock);
++    for (int core = 0; core < 2; core++) begin
++      cpu_req_valid[core] = 1'b1;
++      cpu_req_addr[core] = addresses[core][1];
++      cpu_req_write[core] = 1'b0;
++      cpu_req_wmask[core] = '1;
++      cpu_req_wdata[core] = '0;
+     end
++    @(posedge clock);
++    if (!cpu_req_ready[0] || !cpu_req_ready[1])
++      $fatal(1, "Both cores must accept their secondary miss on the same edge");
++    @(negedge clock);
++    cpu_req_valid = '{default: 1'b0};
++    if (dut.cache_core.l1_cluster.cores[0].sec_state_q != 3'd1 ||
++        dut.cache_core.l1_cluster.cores[1].sec_state_q != 3'd1 ||
++        (dut.cache_core.l1_cluster.cores[0].sec_req_fire &&
++         dut.cache_core.l1_cluster.cores[1].sec_req_fire))
++      $fatal(1, "Concurrent secondary directory requests did not exercise arbitration");
++    wait_for_ar_count(4);
+     if (peak_read_outstanding_q != 4 || returned_r_beat_count_q != 0)
+       $fatal(1, "Both primary and secondary AXI misses did not remain outstanding");
+     // The memory model gives each new AR up to six cycles of service delay.

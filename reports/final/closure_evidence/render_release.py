@@ -55,13 +55,17 @@ def main() -> None:
 
     fsm = ROOT / "reports/coherence/rtl_fsm"
     marker = fsm / "source_fingerprint.txt"
-    fsm_pass = (LIVE / "fsm.exit").is_file() and (LIVE / "fsm.exit").read_text().strip() == "0"
-    fsm_pass = fsm_pass and marker.is_file() and marker.read_text().strip() == source_fp
-    if fsm_pass:
+    strict_exit = LIVE / "fsm.exit"
+    strict_pass = strict_exit.is_file() and strict_exit.read_text().strip() == "0"
+    live_fsm = strict_pass and marker.is_file() and marker.read_text().strip() == source_fp
+    archived_marker = EVIDENCE / "fsm-source_fingerprint.txt"
+    archived_fsm = strict_pass and archived_marker.is_file() and archived_marker.read_text().strip() == source_fp
+    fsm_pass = live_fsm or archived_fsm
+    if live_fsm:
         shutil.copyfile(fsm / "transition_matrix.csv", FINAL / "fsm_transition_matrix.csv")
         for name in ("summary.md", "summary.json", "source_fingerprint.txt"):
             shutil.copyfile(fsm / name, EVIDENCE / ("fsm-" + name))
-    else:
+    elif not archived_fsm:
         (FINAL / "fsm_transition_matrix.csv").write_text("status,source_fingerprint\nPENDING," + source_fp + "\n", encoding="utf-8")
     gate_exit = LIVE / "release-gate.exit"
     status = {
@@ -137,7 +141,9 @@ def main() -> None:
               "双核全组全路扫描、脏行逐拍写回与读回、命中绕行和 APB/MMIO 事务。", "",
               "Bank 地址对齐证明以四个 Context 和同步复位为条件，使用时序归纳。"
               "MMIO 写读测试覆盖字节地址低位，地址窗口证明约束 bit 31 和固定 Size。"
-              "Secondary MSHR 错误位和非数据 Grant 分支保持 OPEN，并附顶层组合归纳证明待审。SEC_SEND 等待分支待补测。", "",
+              "Secondary MSHR 错误位和非数据 Grant 分支保持 OPEN，并附顶层组合归纳证明待审。", "",
+              "隔离 AXI 仿真以双核请求同拍抵达命中 SEC_SEND 等待边，候选审计中仍 OPEN。"
+              "[实测分支与检查器](closure_evidence/diagnostics/axi-secondary-arbitration.md)", "",
               "隔离 Bank 仿真新命中 4 个 Canonical Toggle 点。冻结候选的 Raw 统计仍以登记测试源为准。"
               "[仿真结果及逐点 ID](closure_evidence/diagnostics/bank-context-backpressure.md)", "",
               "[逐点覆盖矩阵](rtl_release_point_matrix.csv.gz) · [未命中点](closure_evidence/remaining_points.csv.gz) · "
