@@ -285,6 +285,8 @@ begin : cov_l2_protocol_error
   cov_gap_reset();
 
   // DIR_I with no sharers or owner is the required state before invalidation.
+  // Clearing an absent line (a stale Put commit) is dropped, so the entry is
+  // created as owned first and then cleared, as in a real eviction.
   @(negedge clock);
   force dut.l2_array.dir_write_valid = 1'b1;
   force dut.l2_array.dir_write_line_addr = l2_branch_addr;
@@ -293,7 +295,18 @@ begin : cov_l2_protocol_error
   force dut.l2_array.dir_write_owner_id = 1'b0;
   #1;
   if (!dut.l2_array.dir_write_ready)
-    $fatal(1, "L2 DIR_I setup was not ready");
+    $fatal(1, "L2 absent-line DIR_I write was not ready");
+  @(posedge clock);
+  @(negedge clock);
+  if (dut.l2_array.protocol_error ||
+      dut.l2_array.valid_array[l2_branch_addr[6 +: 9]][7])
+    $fatal(1, "L2 allocated an entry for an absent-line DIR_I write");
+  force dut.l2_array.dir_write_state = DIR_U;
+  @(posedge clock);
+  @(negedge clock);
+  if (!dut.l2_array.valid_array[l2_branch_addr[6 +: 9]][7])
+    $fatal(1, "L2 did not allocate the owned entry to clear");
+  force dut.l2_array.dir_write_state = DIR_I;
   @(posedge clock);
   @(negedge clock);
   release dut.l2_array.dir_write_valid;
