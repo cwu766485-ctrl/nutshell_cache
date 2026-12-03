@@ -250,7 +250,10 @@ module SharedL2DirectoryArray #(
     alloc_victim_dirty = alloc_victim_valid ?
       dirty_array[alloc_set][replacement_ptr[alloc_set]] : 1'b0;
 
-    dir_write_ready = write_hit || write_free_found;
+    // Clearing the Directory state of an absent line is accepted and dropped:
+    // it is the commit of a stale Put whose line an L2-victim eviction removed
+    // first. It must neither wait for a free way nor allocate an entry.
+    dir_write_ready = write_hit || write_free_found || (dir_write_state == DIR_I);
     entry_invalidate_ready = invalidate_hit;
     mark_clean_ready = clean_hit && !line_wr_pending_q;
     line_wr_ready = line_wr_pending_q ? 1'b1 : (line_wr_hit || line_wr_free_found);
@@ -294,7 +297,7 @@ module SharedL2DirectoryArray #(
              ((dir_write_sharers == 2'b00) || dir_write_owner_id)) ||
             ((dir_write_state == DIR_U) && (dir_write_sharers != 2'b00))) begin
           protocol_error <= 1'b1;
-        end else begin
+        end else if (write_hit || (dir_write_state != DIR_I)) begin
           valid_array[write_set][write_way] <= 1'b1;
           tag_array[write_set][write_way] <= write_tag;
           dir_state_array[write_set][write_way] <= dir_write_state;

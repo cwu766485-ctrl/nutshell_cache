@@ -65,14 +65,14 @@
       '{REQ_PUTS, DIR_S, 2'b10, 0, 5},
       '{REQ_PUTS, DIR_U, 2'b00, 0, 5},
       '{REQ_PUTE, DIR_S, 2'b01, 0, 6},
-      '{REQ_PUTM, DIR_U, 2'b00, 1, 7}
+      '{REQ_PUTM, DIR_S, 2'b01, 0, 7}
     };
     foreach (cases[i]) begin
       issue_req(0, cases[i].op, 32'h3000_0000, TXN_ID_WIDTH'(i),
                 cases[i].state, cases[i].sharers, cases[i].owner);
       expect_directory_fail_stop(cases[i].error_code);
     end
-    issue_req(0, REQ_PUTS, 32'h3000_0000, 4'h1, DIR_U, 0, 1);
+    issue_req(0, REQ_PUTS, 32'h3000_0000, 4'h1, directory_state_t'(3), 0, 0);
     expect_directory_fail_stop(5);
     issue_req(1, REQ_GETS, 32'h3000_0000, 4'h2, DIR_U, 0, 0);
     finish_snoop(0, SNOOP_READ, 4'h2, snoop_response_t'(3), 1);

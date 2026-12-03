@@ -372,13 +372,17 @@ module DirectoryController #(
                       end
                     end
                     DIR_I: begin
-                      // Upgrade requires a resident shared copy. DIR_I means
-                      // the requester has no directory-tracked copy, so this
-                      // is an inconsistent block request. Fail-stop instead
-                      // of refilling and granting M after reporting an error.
-                      protocol_error <= 1'b1;
-                      protocol_error_code <= 4'd4;
-                      state_q <= DIR_ERROR;
+                      // The requester held the line in S when it issued the
+                      // Upgrade, but an L2-victim eviction invalidated it
+                      // while the request waited for the Directory. Recover
+                      // it as a GetM on an untracked line.
+                      grant_opcode_q <= GRANT_DATA_M;
+                      grant_has_data_q <= 1'b1;
+                      next_dir_state_q <= DIR_U;
+                      next_sharers_q <= 2'b00;
+                      next_owner_q <= req_src_id;
+                      line_xfer_kind_q <= XFER_L2_REFILL;
+                      state_q <= DIR_START_XFER;
                     end
                     default: begin
                       protocol_error <= 1'b1;
@@ -410,12 +414,16 @@ module DirectoryController #(
                     protocol_error_code <= 4'd5;
                     state_q <= DIR_ERROR;
                     grant_opcode_q <= GRANT_PUT_ACK;
-                  end else if (lookup_dir_state != DIR_I) begin
+                  end else if ((lookup_dir_state == DIR_I) ||
+                               (lookup_dir_state == DIR_U)) begin
+                    // Stale Put: an L2-victim eviction removed this copy
+                    // first. The line is absent (I) or owned by the other
+                    // core (U); commit the unchanged snapshot and acknowledge.
+                    state_q <= DIR_COMMIT;
+                  end else begin
                     protocol_error <= 1'b1;
                     protocol_error_code <= 4'd5;
                     state_q <= DIR_ERROR;
-                  end else begin
-                    state_q <= DIR_COMMIT;
                   end
                 end
 
@@ -427,7 +435,9 @@ module DirectoryController #(
                     next_sharers_q <= 2'b00;
                     next_owner_q <= 1'b0;
                     state_q <= DIR_COMMIT;
-                  end else if (lookup_dir_state == DIR_I) begin
+                  end else if ((lookup_dir_state == DIR_I) ||
+                               (lookup_dir_state == DIR_U)) begin
+                    // Stale Put (see REQ_PUTS): no copy left to retire.
                     state_q <= DIR_COMMIT;
                   end else begin
                     protocol_error <= 1'b1;
@@ -445,6 +455,11 @@ module DirectoryController #(
                     next_owner_q <= 1'b0;
                     line_xfer_kind_q <= XFER_PUTM_TO_L2;
                     state_q <= DIR_START_XFER;
+                  end else if ((lookup_dir_state == DIR_I) ||
+                               (lookup_dir_state == DIR_U)) begin
+                    // Stale Put (see REQ_PUTS): the L2-victim Snoop already
+                    // collected the owner's data, so no transfer is needed.
+                    state_q <= DIR_COMMIT;
                   end else begin
                     protocol_error <= 1'b1;
                     protocol_error_code <= 4'd7;

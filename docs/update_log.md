@@ -2,6 +2,14 @@
 
 所有记录按时间倒序，简要说明变更、发现的问题和修复思路。
 
+## 2026-12-03（v1.3.2：修复两个与 L2 victim 驱逐相关的挂死）
+
+复现：`coherence_dense_set_stress` 规模提高到 50 seed × 400 次操作后，v1.3 RTL 有 6/50 个 seed 挂死（原 20×200 抓不到）。波形确认是两个独立问题。
+
+- **L2 victim 驱逐与同一行的 L1 Put 互相等待（5/6）。** engine 驱逐 L2 行 X，等待 owner L1 接收 snoop；该 L1 正在对 X 做 PutM，替换期间拒收同一行 snoop；PutM 的传输又只能由这个 engine 执行。干净的 PutS/PutE 也有同类环路：等待 engine 的 `xfer_start` 会阻止 Directory 接收 Put。修复：`SEND_PUT`/`WAIT_XFER` 期间 L1 接收来自 L2 victim 的同一行 snoop，原 Put 变成过期 Put。engine 发现 PutM 的行已不在 L2 时不传数据；Directory 对过期 Put 按原快照提交并回 PutAck；L2 阵列接受并丢弃"把不存在的行写成 `DIR_I`"，既不等空闲 way，也不分配没有数据的条目；驱逐期间 Directory 不接收针对 victim 行的请求。
+- **Upgrade 排队时副本被 L2 驱逐（1/6）。** core 的 S 副本被 L2 victim snoop 失效后，它的 Upgrade 才到达 Directory，目录状态为 `DIR_I`，原实现报错码 4 并停机。现在按 GetM 处理：refill 并授予 `GRANT_DATA_M`，与 `DIR_U` 下的过期 Upgrade 一致。
+- **错误检测的变化。** 错误码 4 不再产生。`DIR_U`（另一核为 owner）下的 PutS/PutE/PutM 不再报错，因为它们是合法的过期 Put；`DIR_S` 下非 sharer 的 PutS、`DIR_S` 下的 PutE/PutM、owner 自己发 PutS 以及非法目录编码仍然报错。
+
 ## 2026-11-27（v1.2 候选，第五轮：去掉两处结构性短板）
 
 - **R5a 每核独立 grant 读口**（`SharedL2DirectoryArray`、`CoherentCacheSubsystem`）：两个核的 data grant 不再串行挤在 `SharedLineEngine` 的一条 64 bit 通道上。ptrchase IPC 0.0899 → 0.1047，平均延迟 25.36 → 20.66；双核 stream 1.459 → 1.511 B/cycle。开发中引入过一个 grant valid/ready 条件不一致导致 grant 丢失的 bug，已修复并加断言。

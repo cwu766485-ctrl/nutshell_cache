@@ -187,7 +187,13 @@ module SharedLineEngine #(
                 engine_state_q <= ENGINE_MEM_REQ;
             end else if (dir_xfer_kind == XFER_PUTM_TO_L2) begin
               engine_src_q <= dir_xfer_src;
-              engine_state_q <= ENGINE_PUTM_STREAM;
+              // L2 is inclusive, so a PutM line is resident unless an
+              // L2-victim eviction already took the owner's data. Same-line
+              // requests are serialized behind the active Put, so the line
+              // cannot come back meanwhile: a miss means the PutM is stale
+              // and completes without a data stream.
+              engine_state_q <= l2_lookup_hit ? ENGINE_PUTM_STREAM :
+                                                ENGINE_XFER_DONE;
             end else begin
               memory_adapter_protocol_error <= 1'b1;
               engine_state_q <= ENGINE_ERROR;

@@ -114,13 +114,18 @@ begin : cov_dir_puts_on_e
   $display("PASS: DirectoryController REQ_PUTS-on-E owner error path covered");
 end // cov_dir_puts_on_e
 
-// REQ_PUTS from a non-owner while metadata is DIR_U takes the non-I error
-// branch. A PutS to DIR_I is an idempotent retirement and commits a PUT_ACK.
+// REQ_PUTS from a non-owner while metadata is DIR_U is a stale Put: the
+// snapshot is committed unchanged. A PutS to DIR_I is an idempotent retirement and commits a PUT_ACK.
 begin : cov_dir_puts_owner_and_invalid_line
   cov_gap_reset();
   cov_issue_directory_request(REQ_PUTS, DIR_U, 2'b00, 1'b1, 1'b0,
                               32'h0148_0000, 4'hD);
-  cov_expect_directory_error(4'd5, "PUTS from a non-owner");
+  if (dut.directory_controller.contexts[0].context_i.state_q != 4'd5 ||
+      dut.directory_controller.contexts[0].context_i.protocol_error ||
+      dut.directory_controller.contexts[0].context_i.next_dir_state_q != DIR_U ||
+      !dut.directory_controller.contexts[0].context_i.next_owner_q ||
+      dut.directory_controller.contexts[0].context_i.grant_opcode_q != GRANT_PUT_ACK)
+    $fatal(1, "stale PutS did not keep the other core's ownership");
   cov_gap_reset();
 
   cov_issue_directory_request(REQ_PUTS, DIR_I, 2'b00, 1'b0, 1'b0,
@@ -131,7 +136,7 @@ begin : cov_dir_puts_owner_and_invalid_line
       dut.directory_controller.contexts[0].context_i.grant_has_data_q)
     $fatal(1, "PUTS against DIR_I did not enter the checked PUT_ACK commit path");
   cov_gap_reset();
-  $display("PASS: DirectoryController PUTS non-owner error and DIR_I commit covered");
+  $display("PASS: DirectoryController stale PUTS and DIR_I commit covered");
 end // cov_dir_puts_owner_and_invalid_line
 
 // 15. DirectoryController REQ_PUTE with wrong dir_state (lines 430-435)
@@ -527,9 +532,14 @@ begin : cov_dir_upgrade_errors
   cov_gap_reset();
   cov_issue_directory_request(REQ_UPGRADE, DIR_I, 2'b00, 1'b0, 1'b0,
                               32'h0260_0000, 4'h9);
-  cov_expect_directory_error(4'd4, "UPGRADE with invalid directory state");
+  // Legal stale Upgrade (L2-victim eviction won the race): served as GetM.
+  if (dut.directory_controller.contexts[0].context_i.state_q != 4'd1 ||
+      dut.directory_controller.contexts[0].context_i.protocol_error ||
+      dut.directory_controller.contexts[0].context_i.grant_opcode_q != GRANT_DATA_M ||
+      !dut.directory_controller.contexts[0].context_i.grant_has_data_q)
+    $fatal(1, "stale Upgrade on DIR_I was not recovered as a refill with DataM");
   cov_gap_reset();
-  $display("PASS: DirectoryController REQ_UPGRADE + DIR_I covered");
+  $display("PASS: DirectoryController stale REQ_UPGRADE + DIR_I refill path covered");
 
   cov_gap_reset();
   cov_issue_directory_request(REQ_UPGRADE, 2'd3, 2'b00, 1'b0, 1'b0,

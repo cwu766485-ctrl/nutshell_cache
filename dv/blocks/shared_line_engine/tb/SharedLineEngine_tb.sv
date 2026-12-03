@@ -161,6 +161,8 @@ module SharedLineEngine_tb;
     reset_dut();
     test_putm_stream();
     reset_dut();
+    test_putm_stale();
+    reset_dut();
     test_putm_malformed_beat();
     reset_dut();
     test_dirty_unowned_victim_missed_read();

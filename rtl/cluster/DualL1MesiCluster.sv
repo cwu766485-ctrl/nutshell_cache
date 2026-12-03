@@ -38,6 +38,10 @@ module DualL1MesiCluster #(
   output logic [31:0] dir_req_line_addr,
   output logic [TXN_ID_WIDTH-1:0] dir_req_txn_id,
 
+  // The Snoop channel carries an L2-victim invalidation from the shared line
+  // engine, not a Directory-context Snoop.
+  input  logic snoop_from_l2_victim [0:1],
+
   // PutM data starts when the Directory grants the line-transfer slot.
   input  logic put_xfer_start [0:1],
   input  logic [31:0] put_xfer_addr [0:1],
@@ -274,6 +278,9 @@ module DualL1MesiCluster #(
     logic replace_protocol_error_q;
     logic snoop_active_q;
     logic replacement_snoop_available;
+    // The current PutM was acknowledged without a transfer: an L2-victim
+    // Snoop took its data and already invalidated the line.
+    logic put_stale_q;
     assign monitor_replace_state[core*4 +: 4] = replace_state_q;
     logic arb_req_is_replace;
     logic evict_grant_ready;
@@ -434,7 +441,8 @@ module DualL1MesiCluster #(
     assign evict_grant_ready = (grant_txn_id[core] == replace_txn_q) &&
                                (grant_opcode[core] == GRANT_PUT_ACK);
     assign grant_ready[core] = putack_grant ?
-      ((replace_state_q == REPLACE_WAIT_ACK) && evict_grant_ready) :
+      (((replace_state_q == REPLACE_WAIT_ACK) ||
+        (replace_state_q == REPLACE_WAIT_XFER)) && evict_grant_ready) :
       sec_grant_match ? 1'b1 : ctrl_grant_ready;
     assign replace_commit_offer = (replace_state_q == REPLACE_WAIT_COMMIT) &&
                                   !inv_pending_q;
@@ -450,13 +458,21 @@ module DualL1MesiCluster #(
     // is required when an L2 victim Snoop targets an L1 that is waiting for a
     // PutAck: serializing all Snoops behind that replacement deadlocks the
     // shared line engine. A Snoop for the replacement's own line remains
-    // serialized until the Put transaction retires.
+    // serialized until the Put transaction retires, with one exception: an
+    // L2-victim Snoop. The engine evicting that line is the only engine that
+    // can run the PutM transfer, and a transfer waiting for it also keeps the
+    // Directory from accepting the Put, so waiting for the Put deadlocks. The
+    // L1 answers the Snoop and its Put becomes stale.
     always_comb begin
       replacement_snoop_available = 1'b0;
       case (replace_state_q)
         REPLACE_IDLE: replacement_snoop_available = 1'b1;
         REPLACE_SEND_PUT,
-        REPLACE_WAIT_XFER,
+        REPLACE_WAIT_XFER:
+          // A clean victim answers once its early local invalidation is done.
+          replacement_snoop_available =
+            (line_align(snoop_line_addr[core]) != replace_line_addr_q) ||
+            (snoop_from_l2_victim[core] && !inv_pending_q);
         REPLACE_WAIT_ACK,
         REPLACE_WAIT_COMMIT:
           replacement_snoop_available =
@@ -544,6 +560,7 @@ module DualL1MesiCluster #(
         replace_txn_counter_q <= '0;
         replace_protocol_error_q <= 1'b0;
         early_inv_q <= 1'b0;
+        put_stale_q <= 1'b0;
         inv_pending_q <= 1'b0;
         snoop_start_beat_q <= '0;
         replay_pending_q <= 1'b0;
@@ -698,6 +715,11 @@ module DualL1MesiCluster #(
                 (put_xfer_addr[core] == replace_line_addr_q) &&
                 (put_xfer_txn_id[core] == replace_txn_q))
               replace_state_q <= REPLACE_READ_REQ;
+            else if (grant_valid[core] && grant_ready[core] && putack_grant) begin
+              // Stale PutM: acknowledged without a transfer.
+              put_stale_q <= 1'b1;
+              replace_state_q <= REPLACE_WAIT_COMMIT;
+            end
           end
           REPLACE_READ_REQ: begin
             if (evict_line_rd_valid && evict_line_rd_ready)
@@ -720,7 +742,11 @@ module DualL1MesiCluster #(
                 early_inv_q <= 1'b0;
                 replace_state_q <= REPLACE_IDLE;
               end else begin
-                replace_state_q <= REPLACE_INVALIDATE;
+                // The line of a stale PutM is already gone; the array rejects
+                // a metadata write to an absent line.
+                put_stale_q <= 1'b0;
+                replace_state_q <= put_stale_q ? REPLACE_REPLAY :
+                                                 REPLACE_INVALIDATE;
               end
             end
           end

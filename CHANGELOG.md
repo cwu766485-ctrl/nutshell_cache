@@ -11,6 +11,14 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Isolated the coherence, per-instance FSM, and full-system CI campaigns following a runner shutdown.
 - Release review remains open. The current evidence is in the [coverage report](reports/final/final_coverage_report.md) and [regression summary](reports/final/final_regression_summary.md).
 
+## [v1.3.2] — unreleased (`nutshell_v1.3.2_coverage_closure`)
+
+- Moved to the standalone `nutshell_cache` repository; based on the performance-optimized v1.3 RTL.
+- Fixed a deadlock between an L2-victim eviction and the owner L1's Put of the same line (stale Put handling).
+- Fixed a false protocol error when an L2-victim eviction invalidates a line whose Upgrade is still queued.
+- `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
+- Coverage evidence under `reports/` predates these RTL changes and must be regenerated.
+
 ## [v1.3-rc1] — 2026-12-01 (Release Candidate — `final-dv-signoff`)
 
 ### Frozen Product RTL

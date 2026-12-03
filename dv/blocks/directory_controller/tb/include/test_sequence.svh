@@ -163,29 +163,34 @@
     if (protocol_error) $fatal(1, "Directory shared/stale-Upgrade cases raised protocol error");
     $display("PASS: Directory shared lookup, stale Upgrade and last-sharer PutS commit");
 
-    // Fault-inject an Upgrade without a directory-tracked shared copy. This
-    // is not the legal stale-U recovery above: DIR_I + Upgrade must fail-stop
-    // and must never issue a refill, metadata write, snoop, or successful Grant.
-    @(negedge clock); reset = 1; repeat (2) tick();
-    @(negedge clock); reset = 0;
-    issue_req(0, REQ_UPGRADE, 32'h3000_0060, 4'hE, DIR_I, 2'b00, 1'b0);
-    #1;
-    if (!protocol_error || protocol_error_code != 4'd4 ||
-        line_xfer_start_valid || dir_write_valid || snoop_req_valid ||
-        grant_valid)
-      $fatal(1, "DIR_I Upgrade did not fail-stop without side effects");
-    repeat (3) begin
-      tick(); #1;
-      if (!protocol_error || protocol_error_code != 4'd4 ||
-          line_xfer_start_valid || dir_write_valid || snoop_req_valid ||
-          grant_valid)
-        $fatal(1, "DIR_I Upgrade escaped fail-stop while error was held");
-    end
-    @(negedge clock); reset = 1; tick();
-    @(negedge clock); reset = 0; #1;
-    if (protocol_error || protocol_error_code != 4'd0 || !req_ready)
-      $fatal(1, "reset did not recover Directory after invalid Upgrade");
-    $display("PASS: DIR_I Upgrade reports protocol error and fail-stops without Grant/refill");
+    // An L2-victim eviction can remove the requester's S copy while its
+    // Upgrade waits for the Directory. DIR_I + Upgrade is therefore a legal
+    // stale request and is served as a GetM: refill, then U and DataM.
+    issue_req(0, REQ_UPGRADE, 32'h3000_0020, 4'hE, DIR_I, 2'b00, 1'b0);
+    if (snoop_req_valid) $fatal(1, "DIR_I Upgrade snooped an untracked line");
+    finish_xfer(4'hE, 32'h3000_0000, XFER_L2_REFILL);
+    finish_commit(DIR_U, 2'b00, 0);
+    finish_grant(4'hE, GRANT_DATA_M, 1, 0);
+    if (protocol_error) $fatal(1, "stale DIR_I Upgrade raised a protocol error");
+    $display("PASS: stale Upgrade on DIR_I is refilled and granted DataM");
+
+    // Stale Puts: the copy was already removed by an L2-victim Snoop. The
+    // Directory snapshot (absent, or owned by the other core) is unchanged.
+    issue_req(0, REQ_PUTM, 32'h3000_0020, 4'h1, DIR_I, 2'b00, 1'b0);
+    finish_commit(DIR_I, 2'b00, 0);
+    finish_grant(4'h1, GRANT_PUT_ACK, 0, 0);
+    issue_req(0, REQ_PUTM, 32'h3000_0020, 4'h2, DIR_U, 2'b00, 1'b1);
+    finish_commit(DIR_U, 2'b00, 1);
+    finish_grant(4'h2, GRANT_PUT_ACK, 0, 0);
+    issue_req(0, REQ_PUTE, 32'h3000_0020, 4'h3, DIR_U, 2'b00, 1'b1);
+    finish_commit(DIR_U, 2'b00, 1);
+    finish_grant(4'h3, GRANT_PUT_ACK, 0, 0);
+    issue_req(0, REQ_PUTS, 32'h3000_0020, 4'h4, DIR_U, 2'b00, 1'b1);
+    finish_commit(DIR_U, 2'b00, 1);
+    finish_grant(4'h4, GRANT_PUT_ACK, 0, 0);
+    if (protocol_error || line_xfer_start_valid)
+      $fatal(1, "stale Put raised an error or requested a line transfer");
+    $display("PASS: stale PutM/PutE/PutS are acknowledged without changing ownership");
     test_directory_retirements();
     test_directory_faults();
     test_late_owner_response(SNOOP_RSP_DATA);

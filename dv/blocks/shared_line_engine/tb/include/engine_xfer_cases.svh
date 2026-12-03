@@ -65,12 +65,36 @@
     end
   endtask
 
+  // The line was evicted from L2 before its PutM transfer started: the engine
+  // completes the transfer without entering the data stream.
+  task automatic test_putm_stale;
+    begin
+      @(negedge clock);
+      dir_xfer_start_valid = 1'b1;
+      dir_xfer_start_ready = 1'b1;
+      dir_xfer_kind = XFER_PUTM_TO_L2;
+      dir_xfer_addr = 32'h0000_9a40;
+      dir_xfer_src = 1'b0;
+      dir_xfer_txn_id = TXN_ID_WIDTH'(5);
+      l2_lookup_hit = 1'b0;
+      @(posedge clock);
+      #1;
+      if (engine_state_q !== ENGINE_XFER_DONE || memory_adapter_protocol_error)
+        $fatal(1, "stale PutM did not complete without a data stream");
+      @(negedge clock);
+      dir_xfer_start_valid = 1'b0;
+      complete_xfer();
+      $display("PASS: stale PutM completes without streaming");
+    end
+  endtask
+
   task automatic test_putm_stream;
     begin
       @(negedge clock);
       dir_xfer_start_valid = 1'b1;
       dir_xfer_start_ready = 1'b1;
       dir_xfer_kind = XFER_PUTM_TO_L2;
+      l2_lookup_hit = 1'b1;
       dir_xfer_addr = 32'h0000_7207;
       dir_xfer_src = 1'b1;
       dir_xfer_txn_id = TXN_ID_WIDTH'(4);
@@ -116,6 +140,7 @@
       dir_xfer_start_valid = 1'b1;
       dir_xfer_start_ready = 1'b1;
       dir_xfer_kind = XFER_PUTM_TO_L2;
+      l2_lookup_hit = 1'b1;
       dir_xfer_txn_id = TXN_ID_WIDTH'(7);
       @(posedge clock);
       #1;

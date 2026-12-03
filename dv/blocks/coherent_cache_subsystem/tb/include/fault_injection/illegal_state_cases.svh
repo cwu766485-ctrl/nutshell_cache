@@ -149,8 +149,10 @@ begin : cov_directory_error_context_toggle
         injected_state = directory_state_t'(2'd3);
       end
       2: begin
-        expected_code = 4'd4;
+        expected_code = 4'd3;
         injected_opcode = REQ_UPGRADE;
+        injected_state = DIR_S;
+        injected_sharers = 2'b10;
       end
       default: expected_code = 4'd9;
     endcase

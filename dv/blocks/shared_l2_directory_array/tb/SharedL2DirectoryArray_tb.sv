@@ -267,6 +267,14 @@ module SharedL2DirectoryArray_tb;
         alloc_victim_dir_state != DIR_U || !alloc_victim_dirty)
       $fatal(1, "L2 live victim report mismatch");
 
+    // The commit of a stale Put clears a line that is no longer in L2. It is
+    // accepted even when the set is full, and leaves the set unchanged.
+    write_directory(32'h1200, DIR_I, 2'b00, 1'b0);
+    lookup_addr = 32'h1200; alloc_addr = 32'h1200; #1;
+    if (lookup_hit || !alloc_victim_valid || alloc_victim_addr != 32'h1000 ||
+        alloc_victim_dir_state != DIR_U)
+      $fatal(1, "absent-line Directory clear disturbed a full L2 set");
+
     // Reclaim is allowed only after directory is invalid and data is clean.
     write_directory(32'h1000, DIR_I, 2'b00, 1'b0);
     @(negedge clock); mark_clean_valid = 1; mark_clean_line_addr = 32'h1000;
@@ -279,6 +287,12 @@ module SharedL2DirectoryArray_tb;
     alloc_addr = 32'h1200; #1;
     if (alloc_victim_valid || alloc_way != 1)
       $fatal(1, "invalidated slot was not made allocatable");
+    // With a free way it must not allocate an entry without data either.
+    write_directory(32'h1200, DIR_I, 2'b00, 1'b0);
+    lookup_addr = 32'h1200; #1;
+    if (lookup_hit || alloc_victim_valid || alloc_way != 1)
+      $fatal(1, "absent-line Directory clear allocated a phantom L2 entry");
+    $display("PASS: absent-line Directory clear is accepted and dropped");
 
     if (protocol_error) $fatal(1, "unexpected L2 protocol_error");
 

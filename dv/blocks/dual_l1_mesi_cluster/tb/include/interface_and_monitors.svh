@@ -128,4 +128,8 @@
   logic [2:0] dir_req_critical_word [0:1];  // observed only by the subsystem
   // Block tests stream owner data in beat order.
   logic [2:0] snoop_start_beat [0:1] = '{3'd0, 3'd0};
+  // This block test drives no L2-victim Snoops.
+  logic snoop_from_l2_victim [0:1];
+  assign snoop_from_l2_victim[0] = 1'b0;
+  assign snoop_from_l2_victim[1] = 1'b0;
   DualL1MesiCluster dut (.*);

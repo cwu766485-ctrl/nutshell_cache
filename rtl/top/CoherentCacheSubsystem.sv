@@ -298,6 +298,8 @@ module CoherentCacheSubsystem #(
   logic [MSHR_ID_WIDTH-1:0] engine_context_q;
   logic dir_snoop_data_to_l2;
   logic victim_snoop_active, victim_snoop_data_to_l2;
+  logic victim_evict_active, victim_line_req_block;
+  logic snoop_from_l2_victim_core [0:1];
   logic victim_snoop_rsp_fire;
   logic [1:0] victim_pending_targets_q;
   logic [1:0] victim_targets_after_current;
@@ -473,6 +475,21 @@ module CoherentCacheSubsystem #(
   assign victim_snoop_active =
     (engine_state_q == ENGINE_VICTIM_SNOOP_SEND) ||
     (engine_state_q == ENGINE_VICTIM_SNOOP_WAIT);
+  assign snoop_from_l2_victim_core[0] = victim_snoop_active && !victim_snoop_target_q;
+  assign snoop_from_l2_victim_core[1] = victim_snoop_active && victim_snoop_target_q;
+  // From victim selection until its L2 entry is gone, a request for that line
+  // would snapshot Directory state that the eviction is about to clear. Hold
+  // it; the eviction never depends on accepting a Directory request.
+  assign victim_evict_active = victim_snoop_active ||
+    (engine_state_q == ENGINE_VICTIM_CLEAR_DIR) ||
+    (engine_state_q == ENGINE_VICTIM_READ) ||
+    (engine_state_q == ENGINE_VICTIM_WRITE_REQ) ||
+    (engine_state_q == ENGINE_VICTIM_WRITE_STREAM) ||
+    (engine_state_q == ENGINE_VICTIM_WRITE_WAIT_RSP) ||
+    (engine_state_q == ENGINE_VICTIM_MARK_CLEAN) ||
+    (engine_state_q == ENGINE_VICTIM_INVALIDATE);
+  assign victim_line_req_block = victim_evict_active &&
+    (line_align(cluster_dir_req_addr) == victim_addr_q);
   assign victim_snoop_data_to_l2 =
     (engine_state_q == ENGINE_VICTIM_SNOOP_WAIT) &&
     victim_snoop_data_expected_q;
@@ -510,7 +527,7 @@ module CoherentCacheSubsystem #(
   // context while a transfer-start or grant lookup owns that port, or the
   // newly accepted request can capture another line's owner/sharer state.
   assign dir_lookup_available = !reset && !dir_xfer_start_valid &&
-                                !dir_grant_valid;
+                                !dir_grant_valid && !victim_line_req_block;
   assign dir_req_ready = dir_bank_req_ready && dir_lookup_available;
   assign l2_alloc_addr = dir_xfer_start_valid ? dir_xfer_addr : engine_addr_q;
   assign monitor_dir_lookup_conflict_valid = !reset && cluster_dir_req_valid &&
@@ -681,8 +698,10 @@ module CoherentCacheSubsystem #(
   always_comb begin : route_put_xfer_start
     put_xfer_start_core[0] = 1'b0;
     put_xfer_start_core[1] = 1'b0;
+    // A stale PutM (line already evicted from L2) moves no data; its owner is
+    // not told to start and receives only the PutAck.
     if (dir_xfer_start_valid && dir_xfer_start_ready &&
-        (dir_xfer_kind == XFER_PUTM_TO_L2))
+        (dir_xfer_kind == XFER_PUTM_TO_L2) && l2_lookup_hit)
       put_xfer_start_core[dir_xfer_src] = 1'b1;
   end
 
@@ -936,6 +955,7 @@ module CoherentCacheSubsystem #(
     .dir_req_src_id(cluster_dir_req_src_id),
     .dir_req_opcode(cluster_dir_req_opcode),
     .dir_req_line_addr(cluster_dir_req_addr), .dir_req_txn_id(cluster_dir_req_txn_id),
+    .snoop_from_l2_victim(snoop_from_l2_victim_core),
     .put_xfer_start(put_xfer_start_core),
     .put_xfer_addr(put_xfer_addr_core),
     .put_xfer_txn_id(put_xfer_txn_id_core),

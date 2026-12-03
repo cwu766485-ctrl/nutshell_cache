@@ -334,9 +334,10 @@ Core1 Write A -> GetM -> SnoopInvalidate(Core0)
   阶段时，Snoop 可以先执行，Directory 随后基于更新后的目录状态处理排队请求。
   被前一笔事务反失效的旧 Upgrade 在目录仍为 `DIR_U` 且当前 owner 是另一核时，
   会按 GetM 恢复：对当前 owner 发 SnoopInvalidate，收回完整权威数据后才提交新
-  owner 并发送带数据的 `DATA_M`。如果目录为 `DIR_I`，requester 却仍提交声称持有
-  S 副本的 Upgrade，则视为协议状态不一致：设置 protocol error/fail-stop，不作为
-  v1 的透明成功恢复保证。`DIR_U` 已由 requester 持有时的 GetM 自恢复属于防御性
+  owner 并发送带数据的 `DATA_M`。如果目录为 `DIR_I`，说明 requester 的 S 副本在
+  Upgrade 排队期间被 L2 victim 驱逐失效，同样按 GetM 恢复：refill 后授予 `DATA_M`
+  （v1.3.2 起；此前为 fail-stop）。L2 victim Snoop 也可以让同一行尚未开始传输的
+  Put 变成过期 Put：Directory 不改变目录状态，只回 PutAck。`DIR_U` 已由 requester 持有时的 GetM 自恢复属于防御性
   Directory 路径；正常 L1 在 E/M 命中，不会为该行再发 GetM。
 - CPU 与 Snoop 在两个 FSM 都 idle 时同周期请求同一行，Snoop 优先接收，CPU request
   不握手，随后重试。这避免 E→M 本地 store 晚于 SnoopRead 数据采样提交。
@@ -556,7 +557,7 @@ NutShell 原始单核 L1 的权威实现仍是上游 Chisel；本 MESI 子系统
 - L2 保留 inclusive Tag/Directory；驱逐 live victim 前先反失效 L1，dirty owner 数据先回收。
 - 每个 L1 只有一个阻塞式 miss，Directory 有四个事务上下文，读 refill 有四个 MSHR；L1 Snoop 有独立 FSM。同址
   Snoop/CPU 依阶段仲裁，异址 Snoop 可并行推进；同址 E→M stall、过期 Upgrade 和
-  异址 Snoop stall 场景已有定向回归。被同址竞争提前失效的 `DIR_U` 旧 Upgrade 由独立 Python/Toffee 集成用例闭环；`DIR_I` 收到 stale Upgrade 属于状态不一致并触发 fail-stop。
+  异址 Snoop stall 场景已有定向回归。被同址竞争提前失效的 `DIR_U` 旧 Upgrade 由独立 Python/Toffee 集成用例闭环；`DIR_I` 收到的 Upgrade（S 副本在请求排队时被 L2 victim 驱逐失效）从 v1.3.2 起按 GetM 恢复。
 - 同址 CPU/Snoop 逐行串行，idle 同周期冲突由 Snoop 获胜；异址 Snoop 可在 CPU FSM 活跃时接收。CPU/Snoop response ready 最终解除是进度假设。
 - SRAM 逻辑组织已冻结为 64-bit × 8 beat banks、每份 L1 32 KiB、共享 L2 256 KiB；同步读延迟通过 wrapper ready/valid 表示。因没有目标 FPGA/工艺，具体 macro 型号、时序和 PPA 未定。
 - 新的一致性消息与旧 SimpleBus Probe 语义分开。
