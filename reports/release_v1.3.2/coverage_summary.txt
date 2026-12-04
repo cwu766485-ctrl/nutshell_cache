@@ -1,0 +1,17 @@
+legal stimulus only (natural + AXI top)
+  line   1017/1157 (87.90%)
+  branch 637/710 (89.72%)
+  toggle 31101/34712 (89.60%)
+subsystem white-box/fault + AXI top
+  line   1157/1157 (100.00%)
+  branch 706/710 (99.44%)
+    open: bus/axi/LineMemoryAxi4Adapter.sv 363 10 else
+    open: bus/axi/LineMemoryAxi4Adapter.sv 364 11 if
+    open: bus/axi/LineMemoryAxi4Adapter.sv 368 12 else
+    open: coherence/SharedLineEngine.sv 195 50 cond_else
+  toggle 31408/34712 (90.48%)
+all datasets
+  line   1157/1157 (100.00%)
+  branch 709/710 (99.86%)
+    open: bus/axi/LineMemoryAxi4Adapter.sv 368 12 else
+  toggle 32806/35328 (92.86%)
