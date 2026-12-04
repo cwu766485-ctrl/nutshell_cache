@@ -5451,5 +5451,5 @@
   "scenario": "M Owner remote read with injected checker expected-data bit flip",
   "schema_version": 2,
   "seed": 61857,
-  "source_sha": "74fed30637aa60077539859aa480db7d0628eee5"
+  "source_sha": "cb66e44454b25acc1e188a8c0c6894ea4e35f927"
 }

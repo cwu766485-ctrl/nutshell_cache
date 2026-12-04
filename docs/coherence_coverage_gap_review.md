@@ -1,11 +1,11 @@
 # Coherence RTL Coverage Gap Review
 
-Generated from the Phase 1 source audit on 2026-12-01 22:05 +08.
+Generated from the Phase 1 source audit on 2026-12-04 14:24 +08.
 
-- Product RTL: **1053/1053** hit; **0** missed.
-- Testbench: **1807/1845** hit; **38** missed.
+- Product RTL: **1081/1081** hit; **0** missed.
+- Testbench: **1906/1944** hit; **38** missed.
 - Generated/Other: **0/0** hit; **0** missed.
-- All LCOV records: **2860/2898** hit; **38** missed; reconciliation: **PASS**.
+- All LCOV records: **2987/3025** hit; **38** missed; reconciliation: **PASS**.
 - RTL manifest / compiler source reconciliation: **18/18 files; PASS**.
 
 The detailed audit lists every uncovered Product RTL source line, review category, module-level raw coverage, native Verilator point coverage, checker mapping and remaining testpoints.

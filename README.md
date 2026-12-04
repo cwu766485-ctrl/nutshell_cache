@@ -4,6 +4,8 @@
 
 这是一个面向开源数字 IC 验证的双核 MESI Cache 子系统项目，包含双 L1D、共享 inclusive L2 与 Directory、AXI4 内存接口和 APB 性能 CSR。当前处于 **v1.3 Release Candidate**，发布门禁为 **OPEN**。八个数据集的 Raw 与 Adjusted 覆盖、当前源码指纹和逐点复核状态以[当前覆盖收敛报告](reports/final/final_coverage_report.md)为准。
 
+> **v1.3.2 覆盖率**：行 100%（1157/1157），分支 99.86%（709/710），FSM 100%，翻转 90.79%。口径、合法激励单独的结果和剩余点见 [v1.3.2 代码覆盖率](docs/coverage_v1.3.2.md)。下面的签核证据属于 v1.3，尚未按 v1.3.2 重新冻结。
+
 > **v1.3 签核证据入口**：[独立 RTL FSM 转移覆盖](docs/rtl_fsm_coverage.md) · [逐实例 RTL FSM 矩阵](reports/final/fsm_transition_matrix.csv) · [最终覆盖率审计报告](reports/final/final_coverage_report.md) · [最终回归汇总](reports/final/final_regression_summary.md) · [Toggle Waiver 清单](reports/final/coverage_waivers.csv) · [覆盖率构建隔离清单](reports/final/coverage_scope_manifest.json) · [仓库清理清单](reports/final/cleanup_manifest.csv) · [发布清单](reports/final/release_manifest.json) · [SHA256SUMS](reports/final/SHA256SUMS) · [CHANGELOG](CHANGELOG.md)
 
 > **`nutshell_v1.3.2_coverage_closure` 是本仓库最新的开发分支**，基于性能优化后的 RTL（critical-word-first、每核独立 grant 读口、L1 secondary read miss）。`nutshell_v*` 分支各对应一个版本。Picker/Toffee FIFO 和 NutShell Chisel 课程材料留在 [open_verif_learning](https://github.com/cwu766485-ctrl/open_verif_learning)。

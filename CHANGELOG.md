@@ -19,7 +19,8 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Added directed CPU-traffic races for both bugs; the PutM race hangs on the pre-fix RTL.
 - Split the white-box and fault-injection block of the subsystem testbench: its largest compile unit drops from 9.4 GB to 4.9 GB of memory.
 - `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
-- Coverage evidence under `reports/` predates these RTL changes and must be regenerated.
+- Added `scripts/coverage_union.py` and the [v1.3.2 coverage report](docs/coverage_v1.3.2.md): line 1157/1157, branch 709/710, FSM closed, toggle 32076/35328.
+- The frozen v1.3 release package in `reports/final/` (manifests, point matrix, checksums) has not been regenerated for v1.3.2.
 
 ## [v1.3-rc1] — 2026-12-01 (Release Candidate — `final-dv-signoff`)
 
