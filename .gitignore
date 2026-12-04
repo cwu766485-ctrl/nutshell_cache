@@ -141,3 +141,5 @@ reports/litmus/*
 reports/workloads/*
 !reports/workloads/trace_replay.json
 !reports/workloads/trace_replay.md
+!reports/release_v1.3.2/
+!reports/release_v1.3.2/**

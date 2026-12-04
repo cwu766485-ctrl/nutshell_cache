@@ -11,7 +11,7 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Isolated the coherence, per-instance FSM, and full-system CI campaigns following a runner shutdown.
 - Release review remains open. The current evidence is in the [coverage report](reports/final/final_coverage_report.md) and [regression summary](reports/final/final_regression_summary.md).
 
-## [v1.3.2] — unreleased (`nutshell_v1.3.2_coverage_closure`)
+## [v1.3.2] — 2026-12-04 (`nutshell_v1.3.2_coverage_closure`)
 
 - Moved to the standalone `nutshell_cache` repository; based on the performance-optimized v1.3 RTL.
 - Fixed a deadlock between an L2-victim eviction and the owner L1's Put of the same line (stale Put handling).
@@ -22,8 +22,8 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
 - Added `scripts/coverage_union.py` and the [v1.3.2 coverage report](docs/coverage_v1.3.2.md): line 1157/1157, branch 709/710, FSM closed, toggle 32806/35328.
 - Added random scoreboarded traffic for the AXI adapter and the L2 array, and an APB read-data check of every counter bit.
-- Grouped all 2522 unhit toggle points with reasons in the [toggle review](docs/toggle_review_v1.3.2.md): 2396 constant, 126 not exercised.
-- The frozen v1.3 release package in `reports/final/` (manifests, point matrix, checksums) has not been regenerated for v1.3.2.
+- Grouped all 2522 unhit toggle points with reasons in the [toggle review](docs/toggle_review_v1.3.2.md): 2396 constant, 126 not exercised; approved by the project owner on 2026-12-04.
+- Added the v1.3.2 release package in `reports/release_v1.3.2/`, checked by `scripts/release_check.py`. `reports/final/` remains the v1.3 evidence; its gate requires every dataset to close on its own and stays OPEN.
 
 ## [v1.3-rc1] — 2026-12-01 (Release Candidate — `final-dv-signoff`)
 

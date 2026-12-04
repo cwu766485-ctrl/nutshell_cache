@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Check the v1.3.2 release criteria and write reports/release_v1.3.2/.
+
+Criteria approved by the project owner on 2026-12-04:
+  * every RTL line is hit by at least one dataset;
+  * every branch is hit, except the approved unreachable outcome below;
+  * every unhit toggle point is in the approved list docs/toggle_review_v1.3.2.csv;
+  * the RTL-derived FSM gate is closed.
+All datasets must come from the committed sources: run `make
+coherence_coverage_audit coherence_rtl_fsm_gate` on a clean checkout first.
+CI evidence is read from GitHub for the tested commit (needs `gh`).
+"""
+import csv
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.getcwd())
+
+import coverage_union as cov  # noqa: E402
+from dv.coverage.rtl_coverage_dataset_manifest import source_fingerprint  # noqa: E402
+
+VERSION = "v1.3.2"
+OUT = "reports/release_v1.3.2"
+REPO = "cwu766485-ctrl/nutshell_cache"
+FSM_DIR = "reports/coherence/rtl_fsm"
+APPROVED_TOGGLES = "docs/toggle_review_v1.3.2.csv"
+APPROVED_BRANCHES = {("bus/axi/LineMemoryAxi4Adapter.sv", 368, "else")}
+SOURCES = ["rtl", "dv", "formal", "tests", "scripts", "Makefile"]
+
+
+def run(*command):
+    return subprocess.run(command, check=True, capture_output=True, text=True).stdout
+
+
+def union(load):
+    total = {}
+    for path in [cov.WHITEBOX, cov.NATURAL, cov.FSM, cov.AXI] + cov.BLOCKS:
+        for key, count in load(path).items():
+            total[key] = total.get(key, 0) + count
+    return total
+
+
+def toggle_rows(path):
+    # Line numbers are informative only.
+    with open(path, newline="") as stream:
+        return {(r["group"], r["class"], r["file"], r["signal"], r["edge"])
+                for r in csv.DictReader(stream)}
+
+
+def sha256(path):
+    with open(path, "rb") as stream:
+        return hashlib.sha256(stream.read()).hexdigest()
+
+
+def main():
+    errors = []
+    if run("git", "status", "--porcelain", "--", *SOURCES).strip():
+        errors.append("uncommitted changes in the verified sources")
+    commit = run("git", "log", "-1", "--format=%H", "--", *SOURCES).strip()
+    committed = int(run("git", "log", "-1", "--format=%ct", commit))
+    for path in [cov.WHITEBOX, cov.NATURAL, cov.FSM, cov.AXI] + cov.BLOCKS:
+        if os.path.getmtime(path) < committed:
+            errors.append(f"{path} is older than the tested commit")
+
+    lines = union(cov.lines)
+    branches = union(lambda path: cov.points(path, "v_branch"))
+    toggles = union(lambda path: cov.points(path, "v_toggle"))
+    errors += [f"line not hit: {key}" for key, count in lines.items() if not count]
+    open_branches = {(k[0], k[1], k[3]) for k, count in branches.items() if not count}
+    errors += [f"branch not hit or approved: {b}" for b in open_branches - APPROVED_BRANCHES]
+    with tempfile.TemporaryDirectory() as folder:
+        current = os.path.join(folder, "toggles.csv")
+        review = subprocess.run([sys.executable, "scripts/toggle_review.py", current],
+                                capture_output=True, text=True)
+        if review.returncode:
+            errors.append(review.stderr.strip())
+        unhit = toggle_rows(current)
+    errors += [f"toggle not hit or approved: {row}" for row in sorted(unhit - toggle_rows(APPROVED_TOGGLES))]
+
+    fingerprint = source_fingerprint()[0]
+    with open(f"{FSM_DIR}/summary.json") as stream:
+        fsm = json.load(stream)
+    with open(f"{FSM_DIR}/source_fingerprint.txt") as stream:
+        if stream.read().strip() != fingerprint:
+            errors.append("FSM results belong to other sources")
+    if fsm["status"] != "CLOSED":
+        errors.append("FSM gate is not closed")
+
+    runs = json.loads(run("gh", "run", "list", "--repo", REPO, "--commit", commit,
+                          "--json", "databaseId,conclusion,url"))
+    passed = [r for r in runs if r["conclusion"] == "success"]
+    if not passed:
+        errors.append(f"no successful CI run for {commit}")
+    if errors:
+        print("\n".join(errors[:40]))
+        sys.exit(f"{VERSION}: OPEN, {len(errors)} findings")
+
+    def ratio(points):
+        return {"hit": sum(count > 0 for count in points.values()), "total": len(points)}
+
+    shutil.rmtree(OUT, ignore_errors=True)
+    os.makedirs(OUT)
+    with open(f"{OUT}/coverage_summary.txt", "w") as stream:
+        stream.write(run(sys.executable, "scripts/coverage_union.py"))
+    shutil.copy(f"{FSM_DIR}/transition_matrix.csv", f"{OUT}/fsm_transition_matrix.csv")
+    shutil.copy(f"{FSM_DIR}/summary.md", f"{OUT}/fsm_summary.md")
+    manifest = {
+        "release": VERSION,
+        "status": "PASS",
+        "tested_commit": commit,
+        "source_fingerprint": fingerprint,
+        "ci_run": passed[0]["url"],
+        "coverage": {"line": ratio(lines), "branch": ratio(branches), "toggle": ratio(toggles),
+                     "fsm_native": fsm["native_fsm_clean"], "fsm_rtl_derived": fsm["status"]},
+        "approvals": {
+            "approved_by": "project owner", "date": "2026-12-04",
+            "unreachable_branches": [list(b) for b in sorted(APPROVED_BRANCHES)],
+            "toggle_list": APPROVED_TOGGLES,
+            "toggle_points": {kind: sum(row[1] == kind for row in unhit)
+                              for kind in ("constant", "open")},
+        },
+    }
+    with open(f"{OUT}/manifest.json", "w") as stream:
+        json.dump(manifest, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+    files = run("git", "ls-files", "rtl").split()
+    files += ["docs/coverage_v1.3.2.md", "docs/toggle_review_v1.3.2.md", APPROVED_TOGGLES]
+    files += [f"{OUT}/{name}" for name in sorted(os.listdir(OUT))]
+    with open(f"{OUT}/SHA256SUMS", "w") as stream:
+        stream.writelines(f"{sha256(path)}  {path}\n" for path in files)
+    print(json.dumps(manifest, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 # v1.3.2 代码覆盖率
 
-RTL 与 `da2a7d6` 相同。主子系统和 AXI 顶层在 `cb66e44` 上测量；`bus_blocks` 和 `shared_l2_directory_array` 两个模块在加入随机测试后重新测量。复现：先运行 `make coherence_coverage_audit` 和 `make coherence_rtl_fsm_gate`，再运行 `python3 scripts/coverage_union.py`。
+测量提交和源码指纹见[发布清单](../reports/release_v1.3.2/manifest.json)。复现：先运行 `make coherence_coverage_audit` 和 `make coherence_rtl_fsm_gate`，再运行 `python3 scripts/coverage_union.py`。发布判定由 `python3 scripts/release_check.py` 完成。
 
 ## 合集结果
 
@@ -36,4 +36,4 @@ AXI 顶层未命中的 155 行在主子系统数据集中全部命中。
 
 ## 翻转
 
-未命中的 2522 点已全部按组归类：2396 点恒定，126 点可翻转但未激励。除去恒定点为 32806/32932（99.62%）。各组理由见[翻转覆盖审查](toggle_review_v1.3.2.md)，待批准。
+未命中的 2522 点已全部按组归类：2396 点恒定，126 点可翻转但未激励。除去恒定点为 32806/32932（99.62%）。各组理由见[翻转覆盖审查](toggle_review_v1.3.2.md)，项目所有者于 2026-12-04 批准。

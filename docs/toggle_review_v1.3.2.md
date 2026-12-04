@@ -1,6 +1,6 @@
 # v1.3.2 翻转覆盖审查
 
-状态：**待项目所有者批准**。按组审查，不追求原始 100%。逐点清单见 [toggle_review_v1.3.2.csv](toggle_review_v1.3.2.csv)。
+状态：**项目所有者于 2026-12-04 批准**。按组审查，不追求原始 100%。逐点清单见 [toggle_review_v1.3.2.csv](toggle_review_v1.3.2.csv)。
 
 本页由 `python3 scripts/toggle_review.py docs/toggle_review_v1.3.2.csv` 的输出生成，数据范围是全部数据集的合集。脚本对每个未命中点匹配一条规则，有任何一点不匹配就报错退出。“恒定”的理由来自对 RTL 的人工阅读，没有逐点做形式证明。
 
