@@ -689,3 +689,87 @@ task automatic cov_payload_hit_under_miss(
     state_model_check_all();
   end
 endtask
+
+// Fill one eight-way L2 set from Core1 and report the line the next miss in
+// that set will evict (read from the array, never driven).
+task automatic evict_race_fill_l2(input logic [31:0] base, output logic [31:0] victim_line);
+  cov_gap_reset();
+  for (int way = 0; way < 8; way++)
+    expect_reference_word(1, base + (32'(way) << 15));
+  wait_l1_idle();
+  victim_line = {dut.l2_array.tag_array[base[6 +: 9]][dut.l2_array.replacement_ptr[base[6 +: 9]]],
+                 base[6 +: 9], 6'b0};
+endtask
+
+// Owner data written back to the L2 moves the replacement pointer past that
+// way, so preparing the victim line can make the L2 choose another one.
+task automatic evict_race_check_victim(input logic [31:0] victim_line);
+  wait_l1_idle();
+  if ({dut.l2_array.tag_array[victim_line[6 +: 9]][dut.l2_array.replacement_ptr[victim_line[6 +: 9]]],
+       victim_line[14:0]} !== victim_line)
+    $fatal(1, "eviction race setup: line %08x is not the next L2 victim", victim_line);
+endtask
+
+// One request per core, Core1 offered `skew` cycles after Core0 (negative:
+// before). cpu_access compares the whole state model as soon as its own
+// response returns, which is wrong while the other core still has a Put or
+// miss in flight, so this compares once everything has drained.
+task automatic evict_race_pair(
+  input integer skew, input logic [31:0] addr0, input logic write0,
+  input logic [63:0] data0, input logic [31:0] addr1
+);
+  logic [31:0] addr [0:1];
+  logic [63:0] expected [0:1];
+  logic write [0:1];
+  logic accepted [0:1];
+  logic completed [0:1];
+  integer start [0:1];
+  addr[0] = addr0; addr[1] = addr1;
+  write[0] = write0; write[1] = 1'b0;
+  start[0] = (skew < 0) ? -skew : 0;
+  start[1] = (skew > 0) ? skew : 0;
+  for (int core = 0; core < 2; core++) begin
+    accepted[core] = 1'b0;
+    completed[core] = 1'b0;
+    if (!write[core]) reference_get(addr[core], expected[core]);
+  end
+  for (int cycle = 0; !(completed[0] && completed[1]); cycle++) begin
+    if (cycle > 3000)
+      $fatal(1, "eviction race hung, skew=%0d accepted=%b%b completed=%b%b engine=%0d replace=%0d/%0d",
+             skew, accepted[1], accepted[0], completed[1], completed[0], dut.engine_state_q,
+             dut.l1_cluster.cores[1].replace_state_q, dut.l1_cluster.cores[0].replace_state_q);
+    @(negedge clock);
+    for (int core = 0; core < 2; core++) begin
+      cpu_req_valid[core] = !accepted[core] && (cycle >= start[core]);
+      cpu_req_addr[core] = addr[core];
+      cpu_req_write[core] = write[core];
+      cpu_req_wmask[core] = 8'hFF;
+      cpu_req_wdata[core] = data0;
+    end
+    @(posedge clock);
+    for (int core = 0; core < 2; core++) begin
+      if (cpu_req_valid[core] && cpu_req_ready[core]) accepted[core] = 1'b1;
+      if (!completed[core] && cpu_resp_valid[core] && cpu_resp_ready[core]) begin
+        if (cpu_resp_addr[core] !== addr[core] || cpu_resp_write[core] !== write[core])
+          $fatal(1, "eviction race response metadata mismatch core=%0d skew=%0d", core, skew);
+        if (write[core]) reference_write(addr[core], 8'hFF, data0);
+        else if (cpu_resp_rdata[core] !== expected[core])
+          $fatal(1, "eviction race data mismatch core=%0d skew=%0d got=%016x expected=%016x",
+                 core, skew, cpu_resp_rdata[core], expected[core]);
+        state_model_apply_cpu(core, addr[core], write[core]);
+        completed[core] = 1'b1;
+      end
+    end
+  end
+  @(negedge clock);
+  cpu_req_valid[0] = 1'b0;
+  cpu_req_valid[1] = 1'b0;
+  for (int drain = 0; (dut.monitor_directory_active_contexts != '0) || (dut.engine_state_q != 0) ||
+       (dut.l1_cluster.cores[0].replace_state_q != 0) ||
+       (dut.l1_cluster.cores[1].replace_state_q != 0); drain++) begin
+    if (drain > 500) $fatal(1, "eviction race left transactions in flight, skew=%0d", skew);
+    @(negedge clock);
+  end
+  wait_l1_idle();
+  state_model_check_all();
+endtask

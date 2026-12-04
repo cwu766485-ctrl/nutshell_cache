@@ -622,7 +622,8 @@ coherence_python_code_coverage_all: coherence_python_code_coverage coherence_axi
 # Collect isolated native coverage for the AXI subsystem and key blocks. Each
 # dataset stays separate because these tops elaborate different hierarchy and
 # run different testcases; never sum their percentages into the subsystem run.
-coherence_coverage_audit: coherence_regression
+# The gap review reads the Python functional-coverage summary.
+coherence_coverage_audit: coherence_regression coherence_python_coverage_close
 	@bash scripts/run_coherence_coverage_audit.sh $(COHERENCE_JOBS)
 	@PYTHONPATH=.:./dv python3 -m dv.coverage.coherence_gap_review
 	@PYTHONPATH=.:./dv python3 -m dv.coverage.coverage_raw_runs

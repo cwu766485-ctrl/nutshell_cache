@@ -16,6 +16,8 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Moved to the standalone `nutshell_cache` repository; based on the performance-optimized v1.3 RTL.
 - Fixed a deadlock between an L2-victim eviction and the owner L1's Put of the same line (stale Put handling).
 - Fixed a false protocol error when an L2-victim eviction invalidates a line whose Upgrade is still queued.
+- Added directed CPU-traffic races for both bugs; the PutM race hangs on the pre-fix RTL.
+- Split the white-box and fault-injection block of the subsystem testbench: its largest compile unit drops from 9.4 GB to 4.9 GB of memory.
 - `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
 - Coverage evidence under `reports/` predates these RTL changes and must be regenerated.
 
