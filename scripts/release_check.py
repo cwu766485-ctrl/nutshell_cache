@@ -84,6 +84,8 @@ def main():
     errors += [f"toggle not hit or approved: {row}" for row in sorted(unhit - toggle_rows(APPROVED_TOGGLES))]
 
     fingerprint = source_fingerprint()[0]
+    if not os.path.exists(f"{FSM_DIR}/summary.json"):
+        sys.exit(f"{VERSION}: OPEN, the FSM gate has not completed")
     with open(f"{FSM_DIR}/summary.json") as stream:
         fsm = json.load(stream)
     with open(f"{FSM_DIR}/source_fingerprint.txt") as stream:

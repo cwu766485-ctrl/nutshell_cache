@@ -14,14 +14,17 @@ flock 9
 # Invalidate summaries at the start so a failed build cannot leave a stale pass.
 rm -f "$out"/{summary.md,summary.json,transition_matrix.csv,source_fingerprint.txt}
 fingerprint=$(python3 -c 'from dv.coverage.rtl_coverage_dataset_manifest import source_fingerprint; print(source_fingerprint()[0])')
-flags=(--binary --timing --assert -DCOHERENCE_RTL_FSM_MONITOR +incdir+../dv/coverage/sv
-       -j "$jobs" -CFLAGS -O0 -Wno-fatal -Wno-BLKSEQ --unroll-count 10000)
+# Generate and compile separately: with --binary, Verilator stays resident while
+# g++ runs and merges the C++ into units that need up to 10 GB each.
+flags=(--cc --exe --main --timing --assert -DCOHERENCE_RTL_FSM_MONITOR +incdir+../dv/coverage/sv
+       -CFLAGS -O0 -Wno-fatal -Wno-BLKSEQ --unroll-count 10000)
 
 build() {
   local block="$1" top="$2" profile="$3"
   shift 3
-  if ! (cd rtl && verilator "${flags[@]}" "$@" --top-module "$top" \
-      --Mdir "../$out/${profile}_obj" -f "../dv/blocks/$block/filelist.f") \
+  if ! { (cd rtl && verilator "${flags[@]}" "$@" --top-module "$top" \
+      --Mdir "../$out/${profile}_obj" -f "../dv/blocks/$block/filelist.f") &&
+      make -j "$jobs" -C "$out/${profile}_obj" -f "V$top.mk"; } \
       >"$out/${profile}_build.log" 2>&1; then
     tail -100 "$out/${profile}_build.log"
     return 1
