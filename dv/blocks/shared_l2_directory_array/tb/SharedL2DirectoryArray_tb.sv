@@ -41,8 +41,7 @@ module SharedL2DirectoryArray_tb;
   logic line_rd_valid;
   logic line_rd_ready;
   logic [31:0] line_rd_addr;
-  // Block tests read lines in beat order; critical-word-first start is
-  // exercised by the subsystem and Python regressions.
+  // Directed tests read in beat order; the random test varies the start beat.
   logic [2:0] line_rd_start_beat = 3'd0;
   logic gnt_rd_valid [0:1] = '{1'b0, 1'b0};
   logic gnt_rd_ready [0:1];
@@ -217,6 +216,100 @@ module SharedL2DirectoryArray_tb;
     $display("PASS: L2 rejects inconsistent metadata, live invalidation and first-beat LAST");
   endtask
 
+  // Random fills, Directory updates, evictions and line reads over the whole
+  // 4-set x 2-way array, checked against a model of every entry.
+  task automatic test_random_array(input int operations);
+    logic valid [0:3][0:1], dirty [0:3][0:1], owner [0:3][0:1];
+    logic [31:0] addr [0:3][0:1];
+    directory_state_t state [0:3][0:1];
+    logic [1:0] sharers [0:3][0:1];
+    logic [63:0] base [0:3][0:1];
+    int newest [0:3];
+    int evictions, slot;
+    logic [1:0] set;
+    logic [2:0] start;
+    logic [31:0] fill;
+    reset_l2_case();
+    valid = '{default: 1'b0};
+    newest = '{default: 0};
+    evictions = 0;
+    for (int op = 0; op < operations; op++) begin
+      set = 2'($urandom);
+      if ($urandom_range(1) == 0) begin
+        // Fill a new line, evicting the older one when the set is full.
+        fill = {24'($urandom), set, 6'b0};
+        if ((valid[set][0] && (addr[set][0] == fill)) ||
+            (valid[set][1] && (addr[set][1] == fill))) continue;
+        lookup_addr = fill; alloc_addr = fill; #1;
+        if (lookup_hit) $fatal(1, "random L2: absent line %08x hit", fill);
+        slot = !valid[set][0] ? 0 : !valid[set][1] ? 1 : 1 - newest[set];
+        if (alloc_victim_valid != (valid[set][0] && valid[set][1]))
+          $fatal(1, "random L2: wrong victim request for set %0d", set);
+        if (alloc_victim_valid) begin
+          if ((alloc_victim_addr != addr[set][slot]) ||
+              (alloc_victim_dir_state != state[set][slot]) ||
+              (alloc_victim_sharers != sharers[set][slot]) ||
+              (alloc_victim_owner_id != owner[set][slot]) ||
+              (alloc_victim_dirty != dirty[set][slot]))
+            $fatal(1, "random L2: victim report mismatch %08x", alloc_victim_addr);
+          write_directory(addr[set][slot], DIR_I, 2'b00, 1'b0);
+          @(negedge clock); mark_clean_valid = 1; mark_clean_line_addr = addr[set][slot]; #1;
+          if (!mark_clean_ready) $fatal(1, "random L2: mark-clean not ready");
+          tick(); @(negedge clock); mark_clean_valid = 0;
+          entry_invalidate_valid = 1; entry_invalidate_line_addr = addr[set][slot]; #1;
+          if (!entry_invalidate_ready) $fatal(1, "random L2: invalidate not ready");
+          tick(); @(negedge clock); entry_invalidate_valid = 0;
+          lookup_addr = addr[set][slot]; #1;
+          if (lookup_hit) $fatal(1, "random L2: evicted line still hits");
+          evictions++;
+        end
+        addr[set][slot] = fill;
+        dirty[set][slot] = 1'($urandom);
+        base[set][slot] = {$urandom, $urandom};
+        write_line(fill, dirty[set][slot], base[set][slot]);
+        valid[set][slot] = 1'b1;
+        newest[set] = slot;
+        state[set][slot] = DIR_I; sharers[set][slot] = 2'b00; owner[set][slot] = 1'b0;
+      end else begin
+        slot = $urandom_range(1);
+        if (!valid[set][slot]) continue;
+      end
+      case ($urandom_range(2))
+        0: begin state[set][slot] = DIR_I; sharers[set][slot] = 2'b00; owner[set][slot] = 1'b0; end
+        1: begin state[set][slot] = DIR_S; sharers[set][slot] = 2'($urandom_range(3, 1)); owner[set][slot] = 1'b0; end
+        default: begin state[set][slot] = DIR_U; sharers[set][slot] = 2'b00; owner[set][slot] = 1'($urandom); end
+      endcase
+      write_directory(addr[set][slot], state[set][slot], sharers[set][slot], owner[set][slot]);
+      // Every resident entry must be intact after each operation.
+      for (int s = 0; s < 4; s++)
+        for (int w = 0; w < 2; w++)
+          if (valid[s][w]) begin
+            lookup_addr = addr[s][w]; #1;
+            if (!lookup_hit || (lookup_dir_state != state[s][w]) ||
+                (lookup_sharers != sharers[s][w]) || (lookup_owner_id != owner[s][w]))
+              $fatal(1, "random L2: entry %08x was disturbed", addr[s][w]);
+          end
+      start = 3'($urandom);
+      @(negedge clock);
+      line_rd_valid = 1; line_rd_addr = addr[set][slot]; line_rd_start_beat = start; #1;
+      if (!line_rd_ready || !line_rd_hit) $fatal(1, "random L2: resident line read missed");
+      tick(); @(negedge clock); line_rd_valid = 0; line_data_ready = 1;
+      for (int beat = 0; beat < 8; beat++) begin
+        #1;
+        if (!line_data_valid || (line_data_beat_idx != 3'(start + 3'(beat))) ||
+            (line_data != (base[set][slot] + 64'(line_data_beat_idx))) ||
+            (line_data_last != (beat == 7)))
+          $fatal(1, "random L2: read data mismatch %08x beat %0d", addr[set][slot], beat);
+        tick(); @(negedge clock);
+      end
+      line_data_ready = 0;
+    end
+    line_rd_start_beat = 3'd0;
+    if (protocol_error || (evictions == 0))
+      $fatal(1, "random L2: protocol_error=%b evictions=%0d", protocol_error, evictions);
+    $display("PASS: random L2 array traffic, %0d operations, %0d evictions", operations, evictions);
+  endtask
+
   initial begin
     lookup_addr = 0; dir_write_valid = 0; dir_write_line_addr = 0;
     dir_write_state = DIR_I; dir_write_sharers = 0; dir_write_owner_id = 0;
@@ -297,6 +390,7 @@ module SharedL2DirectoryArray_tb;
     if (protocol_error) $fatal(1, "unexpected L2 protocol_error");
 
     test_dual_grant_streams();
+    test_random_array(2000);
     test_rejected_l2_operations();
 
     // Reset, then send a skipped write beat and require a sticky protocol

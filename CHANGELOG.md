@@ -20,7 +20,9 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Split the white-box and fault-injection block of the subsystem testbench: its largest compile unit drops from 9.4 GB to 4.9 GB of memory.
 - Subsystem testbench builds generate and compile in separate steps; peak build memory with two jobs drops from over 12 GB to 4.2 GB.
 - `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
-- Added `scripts/coverage_union.py` and the [v1.3.2 coverage report](docs/coverage_v1.3.2.md): line 1157/1157, branch 709/710, FSM closed, toggle 32076/35328.
+- Added `scripts/coverage_union.py` and the [v1.3.2 coverage report](docs/coverage_v1.3.2.md): line 1157/1157, branch 709/710, FSM closed, toggle 32806/35328.
+- Added random scoreboarded traffic for the AXI adapter and the L2 array, and an APB read-data check of every counter bit.
+- Grouped all 2522 unhit toggle points with reasons in the [toggle review](docs/toggle_review_v1.3.2.md): 2396 constant, 126 not exercised.
 - The frozen v1.3 release package in `reports/final/` (manifests, point matrix, checksums) has not been regenerated for v1.3.2.
 
 ## [v1.3-rc1] — 2026-12-01 (Release Candidate — `final-dv-signoff`)

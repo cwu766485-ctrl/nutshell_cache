@@ -49,4 +49,7 @@
 
 `include "include/apb_csr_cases.svh"
 
+    test_csr_read_data_bits();
+    test_random_outstanding(600, 600);
+
 `include "include/invalid_response_cases.svh"

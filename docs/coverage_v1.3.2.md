@@ -1,6 +1,6 @@
 # v1.3.2 代码覆盖率
 
-测量提交 `cb66e44`（RTL 与 `da2a7d6` 相同）。复现：先运行 `make coherence_coverage_audit` 和 `make coherence_rtl_fsm_gate`，再运行 `python3 scripts/coverage_union.py`。
+RTL 与 `da2a7d6` 相同。主子系统和 AXI 顶层在 `cb66e44` 上测量；`bus_blocks` 和 `shared_l2_directory_array` 两个模块在加入随机测试后重新测量。复现：先运行 `make coherence_coverage_audit` 和 `make coherence_rtl_fsm_gate`，再运行 `python3 scripts/coverage_union.py`。
 
 ## 合集结果
 
@@ -8,7 +8,7 @@
 
 | 范围 | 行 | 分支 | 翻转 |
 | --- | ---: | ---: | ---: |
-| 全部数据集 | 1157/1157 (100%) | 709/710 (99.86%) | 32076/35328 (90.79%) |
+| 全部数据集 | 1157/1157 (100%) | 709/710 (99.86%) | 32806/35328 (92.86%) |
 | 主子系统（含白盒与故障注入）+ AXI 顶层 | 1157/1157 (100%) | 706/710 (99.44%) | 31408/34712 (90.48%) |
 | 仅合法激励（natural + AXI 顶层） | 1017/1157 (87.90%) | 637/710 (89.72%) | 31101/34712 (89.60%) |
 
@@ -30,10 +30,10 @@ AXI 顶层未命中的 155 行在主子系统数据集中全部命中。
 
 | 位置 | 情况 |
 | --- | --- |
-| `LineMemoryAxi4Adapter.sv:368` else | 所有数据集都未命中，结构上不可达，**待人工批准豁免**。该处要求 `wr_data_fire && wr_data_match_found`，而匹配时 `line_wr_data_ready` 已包含 `wr_data_count_q < 8`，所以 `if` 条件恒真。 |
+| `LineMemoryAxi4Adapter.sv:368` else | 所有数据集都未命中，结构上不可达，**豁免，项目所有者于 2026-12-04 批准**。该处要求 `wr_data_fire && wr_data_match_found`，而匹配时 `line_wr_data_ready` 已包含 `wr_data_count_q < 8`，所以 `if` 条件恒真。 |
 | `LineMemoryAxi4Adapter.sv:363` else、`:364` if | 由 `bus_blocks` 模块级测试命中（未知写 ID、错误的 beat/last）。 |
 | `SharedLineEngine.sv:195` 条件为假 | 由 `shared_line_engine` 模块级测试命中（过期 PutM）。子系统会在逐出期间阻塞同一行的请求，目前没有 CPU 流量能到达此处，按防御逻辑保留。 |
 
 ## 翻转
 
-未命中的翻转点尚未逐点审查。数量较大的几组是 64 字节对齐的行地址的低 6 位、性能计数器的高位，以及 AXI 适配器的槽位信号。
+未命中的 2522 点已全部按组归类：2396 点恒定，126 点可翻转但未激励。除去恒定点为 32806/32932（99.62%）。各组理由见[翻转覆盖审查](toggle_review_v1.3.2.md)，待批准。
