@@ -125,20 +125,24 @@ doctor:
 
 # Small subsystem-level directed MESI smoke test; does not run the legacy
 # single-L1 Python regression.
+# Generate and compile in separate steps: with --binary, Verilator keeps its
+# 3.7 GB resident while g++ compiles, which exhausts 16 GB CI runners.
 coherence_build:
 	@mkdir -p reports/coherence/obj_dir
-	@source $(ENV_SCRIPT); cd rtl && verilator --binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -j $(COHERENCE_JOBS) -CFLAGS -O0 -Wall -Wno-fatal -Wno-BLKSEQ -Wno-ENUMVALUE \
+	@source $(ENV_SCRIPT); cd rtl && verilator --cc --exe --main --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -CFLAGS -O0 -Wall -Wno-fatal -Wno-BLKSEQ -Wno-ENUMVALUE \
 	  --unroll-count 10000 --top-module CoherentCacheSubsystem_tb \
 	  --Mdir ../reports/coherence/obj_dir -f ../dv/blocks/coherent_cache_subsystem/filelist.f
+	@source $(ENV_SCRIPT); $(MAKE) -j $(COHERENCE_JOBS) -C reports/coherence/obj_dir -f VCoherentCacheSubsystem_tb.mk
 
 # FSM sampling omits the CPU illegal-state force block at compile time because
 # Verilator's FSM instrumentation does not reliably observe a state register
 # that is force-driven anywhere in the compiled testbench.
 coherence_fsm_build:
 	@mkdir -p reports/coherence/fsm_obj_dir
-	@source $(ENV_SCRIPT); cd rtl && verilator --binary --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -j $(COHERENCE_JOBS) -CFLAGS -O0 -Wall -Wno-fatal -Wno-BLKSEQ -Wno-ENUMVALUE \
+	@source $(ENV_SCRIPT); cd rtl && verilator --cc --exe --main --timing --assert --coverage-line --coverage-branch --coverage-toggle --coverage-fsm -CFLAGS -O0 -Wall -Wno-fatal -Wno-BLKSEQ -Wno-ENUMVALUE \
 	  -DCOHERENCE_COVERAGE_FSM_SAMPLE --unroll-count 10000 --top-module CoherentCacheSubsystem_tb \
 	  --Mdir ../reports/coherence/fsm_obj_dir -f ../dv/blocks/coherent_cache_subsystem/filelist.f
+	@source $(ENV_SCRIPT); $(MAKE) -j $(COHERENCE_JOBS) -C reports/coherence/fsm_obj_dir -f VCoherentCacheSubsystem_tb.mk
 
 coherence_fsm_coverage: coherence_fsm_build
 	@mkdir -p reports/coherence/fsm_coverage
