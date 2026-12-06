@@ -1,22 +1,23 @@
 # NutShell Cache RTL 架构
 
-适用 v1.3.2。参数、协议和时钟复位见 [规格](SPECIFICATION.md)。本页维护层级、存储和构建入口。[原 RTL 目录导航](../../rtl/README.md) 由发布 SHA256 冻结。
+适用 v1.3.2 及 **V1.4** Soft IP。参数、协议和时钟复位见 [规格](SPECIFICATION.md)，集成指南见 [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md)。[原 RTL 目录导航](../../rtl/README.md) 由发布 SHA256 冻结。
 
 ```text
-CoherentCacheAxiSubsystem
-├── CoherentCacheSubsystem (cache_core)
-│   ├── CpuMmioRouter
-│   ├── DualL1MesiCluster
-│   │   ├── 每核 MesiL1Controller → MesiL1SnoopArbiter
-│   │   ├── 每核 MesiL1Array 与 secondary/replacement 控制
-│   │   └── CoherenceRequestArbiter → CoherenceRequestArbiterCore
-│   ├── DirectoryMshrBank → 默认四个 DirectoryController
-│   ├── SharedL2DirectoryArray
-│   ├── SharedLineEngine
-│   ├── L2LineWriteArbiter
-│   └── MemoryRefillMshrBank
-├── LineMemoryAxi4Adapter
-└── CachePerformanceCsr
+NutShellCacheIpTop (V1.4 唯一对外 Soft IP Top)
+└── CoherentCacheAxiSubsystem (u_subsystem)
+    ├── CoherentCacheSubsystem (cache_core)
+    │   ├── CpuMmioRouter
+    │   ├── DualL1MesiCluster
+    │   │   ├── 每核 MesiL1Controller → MesiL1SnoopArbiter
+    │   │   ├── 每核 MesiL1Array (1× SramSpWrapper 4096×64) 与 secondary/replacement 控制
+    │   │   └── CoherenceRequestArbiter → CoherenceRequestArbiterCore
+    │   ├── DirectoryMshrBank → 默认四个 DirectoryController
+    │   ├── SharedL2DirectoryArray (8× SramSpWrapper 4096×64, Per-Way 仲裁)
+    │   ├── SharedLineEngine
+    │   ├── L2LineWriteArbiter
+    │   └── MemoryRefillMshrBank
+    ├── LineMemoryAxi4Adapter
+    └── CachePerformanceCsr
 ```
 
 | 模块 | 所有权、接口与竞争 |
@@ -40,7 +41,8 @@ CPU 经 MMIO 分流和 L1 tag lookup。命中由私有路径响应，miss 经 re
 
 ## 存储与构建
 
-- [L1 array](../../rtl/l1/MesiL1Array.sv) 保存每核 data、tag、valid、MESI 和 replacement pointer。
-- [共享 L2 array](../../rtl/l2/SharedL2DirectoryArray.sv) 保存 data、tag、valid、dirty、Directory state、sharers、owner 和 replacement pointer，提供每核 grant 读流。
-- Context、refill 追踪、AXI 槽与缓冲属于控制存储。宏与 banking 映射见 [v1.4 入口](../asic/README.md)。
-- [Coherence.files.f](../../rtl/Coherence.files.f) 是产品编译清单，路径以 RTL 目录为基准。[Cache.files.f](../../rtl/Cache.files.f) 对应 legacy 单 L1。运行 `make coherence_build` 或 `make coherence_axi_build`。 [12 个独立 Block](../../dv/blocks/README.md)
+- [L1 array](../../rtl/l1/MesiL1Array.sv) 数据存储经 [`SramSpWrapper`](../../rtl/sram/SramSpWrapper.sv) 映射为每核 1 个 `4096×64` 同步单端口 SRAM（`BYTE_WRITE=1`），Tag/Valid/MESI 与 replacement pointer 保留为可综合寄存器阵列。
+- [共享 L2 array](../../rtl/l2/SharedL2DirectoryArray.sv) 数据存储经 [`SramSpWrapper`](../../rtl/sram/SramSpWrapper.sv) 映射为 8 个 Per-Way `4096×64` 同步单端口 SRAM（`BYTE_WRITE=0`），Metadata 与目录状态保留为寄存器阵列，并维护 `line_wr_written_beats_q` 写后读保护。
+- [SRAM 适配层](../../rtl/sram/SramSpWrapper.sv) 支持编译宏切换 `SRAM_TECH_BEHAVIORAL`（默认）、`SRAM_TECH_FPGA_BRAM`（[FPGA BRAM](../../rtl/sram/SramSpFpgaBram.sv)）与 `SRAM_TECH_TSMC28`（[TSMC 28nm](../../rtl/sram/SramSpTsmc28.sv)，映射到 10 个 `TS1N28HPCPL2SVTB4096X64M4MWBASO` 宏）。
+- Context、refill 追踪、AXI 槽与缓冲属于控制存储。宏与综合状态见 [ASIC 入口](../asic/README.md)。
+- V1.4 Soft IP 规范编译清单为 [NutShellCacheIp.files.f](../../rtl/NutShellCacheIp.files.f)（搭配 `rtl/sram/sram_{behavioral,tsmc28,fpga_bram}.f`）；[Coherence.files.f](../../rtl/Coherence.files.f) 保留用于开源 DV/Formal 基线（`make coherence_build` / `make coherence_axi_build`）。[Cache.files.f](../../rtl/Cache.files.f) 对应 legacy 单 L1。 [独立块索引](../../dv/blocks/README.md)

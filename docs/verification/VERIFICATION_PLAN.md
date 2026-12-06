@@ -359,3 +359,14 @@ make COHERENCE_JOBS=2 coherence_coverage_audit
 make COHERENCE_JOBS=2 coherence_full_system_evidence_gate
 make COHERENCE_JOBS=2 coherence_full_system_replay_closure
 ```
+
+
+## V1.4 Soft IP 与 SRAM 抽象新增验证义务
+
+| Req ID | 验证目标 | 验证方式与脚本 | 验收准则 | 证据入口 |
+| --- | --- | --- | --- | --- |
+| `SRAM-01` | `SramSpWrapper` 1 周期同步读、`!en` 保持、字节写掩码及无复位契约 | `dv/blocks/sram_sp_wrapper/` 联合 Behavioral / FPGA BRAM / TSMC28 真实宏锁步比对（2000+ 随机操作） | 0 失配 | [vcs_regression_summary.csv](../../reports/v1.4/dv/vcs_regression_summary.csv) |
+| `SRAM-02` | `MesiL1Array` 4 客户端单端口仲裁与 1-word 停顿保持；`SharedL2DirectoryArray` Per-Way 仲裁与 `line_wr_written_beats_q` 写后读保护 | `MesiL1Array_tb`、`SharedL2DirectoryArray_tb`、`DualL1MesiCluster_tb`（VCS） | 全部定向抢占/重叠/反压测试通过 | [vcs_regression_summary.csv](../../reports/v1.4/dv/vcs_regression_summary.csv) |
+| `IPTOP-01` | 唯一对外顶层 `NutShellCacheIpTop` 端口、低有效复位 `rst_n`、AXI4/APB3/MMIO 与 3 种 SRAM 后端全系统互操作 | `dv/blocks/nutshell_cache_ip_top/`（VCS + SVA，Behavioral / FPGA BRAM / TSMC28） | 3/3 PASS，0 SVA 违例 | [vcs_regression_summary.csv](../../reports/v1.4/dv/vcs_regression_summary.csv) |
+| `VCF-01` | 仲裁器、APB3 CSR、AXI4 Adapter 与同步 SRAM 子系统（SWMR / Inclusion / No Fatal Error）形式化性质 | `bash scripts/run_v14_vc_formal.sh`（VC Formal V-2023.12-SP2） | 29 条断言 0 Falsified | [vc_formal_summary.md](../../reports/v1.4/formal/vc_formal_summary.md) |
+| `LINT-01` | Soft IP 顶层与 SRAM 包装器 RTL 质量、单时钟/单同步复位完整性 | `bash scripts/run_v14_spyglass.sh`（SpyGlass V-2023.12-SP1 `rtl_handoff`） | 6/6 目标 0 Fatal, 0 Error | [spyglass_audit_summary.md](../../reports/v1.4/spyglass/spyglass_audit_summary.md) |

@@ -3,9 +3,9 @@
 | 入口 | 内容 |
 | --- | --- |
 | [项目首页](../../README.md) | 当期概览、范围、快速开始和主要文档 |
-| [设计](../design/) | v1.3.2 规格、接口、RTL 层级、存储 |
-| [验证](../verification/) | DV 架构、统一 RTM、当前发布报告 |
-| [独立块](../../dv/blocks/README.md) | 12 个 testplan，各 Block README 保留定位和执行入口 |
+| [设计](../design/) | v1.3.2 / V1.4 规格、集成指南、RTL 层级、10×4096×64 SRAM 存储 |
+| [验证](../verification/) | DV 架构、统一 RTM、v1.3.2 覆盖与 V1.4 VCS/VCF/SpyGlass 签核报告 |
+| [独立块](../../dv/blocks/README.md) | 12 个基线 testplan + 3 个 V1.4 Soft IP / SRAM / Benchmark 块 |
 | [性能](../performance/) | 仿真计量、原始结果和优化 |
 | [缺陷案例](../case_studies/BUG_CASE_STUDIES.md) | 七个已记录缺陷及对应前后证据 |
 | [项目展示](../project/) | 一页纸与面试材料 |

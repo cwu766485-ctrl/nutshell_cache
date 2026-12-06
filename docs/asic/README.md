@@ -1,14 +1,15 @@
-# v1.4 ASIC 综合与 STA
+# ASIC 综合与 STA 状态 (V1.4 → V1.6)
 
-开发分支为 [nutshell_v1.4_asic_syn_sta](https://github.com/cwu766485-ctrl/nutshell_cache/tree/nutshell_v1.4_asic_syn_sta)，基线为 v1.3.2。以下记录计划与进入测量阶段的条件。
+开发分支为 [nutshell_v1.4_asic_syn_sta](https://github.com/cwu766485-ctrl/nutshell_cache/tree/nutshell_v1.4_asic_syn_sta)，基于 v1.3.2 功能冻结基线推进 Soft IP 准备与 28nm ASIC 参考实现。
 
-| 工作项 | 状态 | 需要的证据 |
-| --- | --- | --- |
-| SRAM 映射 | PLANNED | L1/L2 data、tag、状态与目录阵列的读写端口、字节写掩码、同步读延迟、同址读写语义、复位策略 |
-| Banking 与 grant ports | PLANNED | 两个 grant 读流、共享 fill/Snoop/writeback 的冲突矩阵，功能与周期变化在独立回归中检查 |
-| 综合准备 | PLANNED | RTL filelist、工具版本、库与宏视图、可重复脚本、black box 和 warning 清单 |
-| SDC / STA | PLANNED | 时钟、IO delay、uncertainty、角点、例外依据、时序覆盖与未约束路径审计 |
-| PPA 评估 | PLANNED | 配置、PVT、面积、功耗活动来源、Fmax 判定和可复现报告 |
-| ASIC 证据发布 | BLOCKED | 需要完成上述流程并由可公开证据支撑 |
+| 工作项 | 阶段 | 状态 | 已有或所需证据 |
+| --- | --- | --- | --- |
+| SRAM 映射 (`SramSpWrapper`, 10×`4096×64`) | V1.4 | **PASS** | `Behavioral` / `TSMC28` (`TS1N28HPCPL2SVTB4096X64M4MWBASO`) / `FPGA BRAM` 锁步比对 0 失配，[集成指南](../design/INTEGRATION_GUIDE.md) |
+| Banking 与同步端口仲裁 (L1 4-client + L2 Per-Way) | V1.4 | **PASS** | `MesiL1Array_tb` / `SharedL2DirectoryArray_tb` / `DualL1MesiCluster_tb` 全部通过，[VCS 汇总](../../reports/v1.4/dv/vcs_regression_summary.csv) |
+| Lint / CDC / RDC 审计 | V1.4 | **PASS** | SpyGlass `rtl_handoff` 6/6 目标 **0 Fatal, 0 Error**，[审计报告](../../reports/v1.4/spyglass/spyglass_audit_summary.md) |
+| 综合准备 (`NutShellCacheIpTop` + Filelists) | V1.4 | **PASS** | [`NutShellCacheIpTop`](../../rtl/top/NutShellCacheIpTop.sv)、[NutShellCacheIp.files.f](../../rtl/NutShellCacheIp.files.f)、[V1.4 签核报告](../../reports/release_v1.4/v1.4_signoff_report.md) |
+| 28nm DC 综合 & PrimeTime 多 Corner STA | V1.5 | **PLANNED** | SDC 时钟/IO 约束、TSMC 28nm `.db` 挂载、多 Corner 时序报告、未约束路径审计 |
+| Formality LEC & Power Analysis | V1.6 | **PLANNED** | RTL-vs-Netlist LEC 通过、SAIF/VCD 逻辑与 SRAM 功耗分析报告 |
+| PPA 评估与 ASIC 证据发布 | V1.5/V1.6 | **PLANNED** | 需完成 V1.5/V1.6 后以实测综合面积、Fmax 与功耗报告支撑（V1.4 不编造 PPA 数据） |
 
-PLANNED 表示待执行，IN_PROGRESS 表示已启动且有运行记录，MEASURED 表示有工具实际产物，PASS 表示满足写明的验收条件，BLOCKED 表示缺少可核实前提。老规划中的工艺假设与估算按历史读取。当前 v1.3.2 指标来自仿真。 [阵列与接口](../design/RTL_ARCHITECTURE.md) · [Benchmark 计量](../performance/BENCHMARK.md)
+`PLANNED` 表示待执行，`IN_PROGRESS` 表示已启动且有运行记录，`MEASURED` 表示有工具实际产物，`PASS` 表示满足验收条件，`BLOCKED` 表示缺少可核实前提。 [阵列与接口](../design/RTL_ARCHITECTURE.md) · [Benchmark 计量](../performance/BENCHMARK.md)

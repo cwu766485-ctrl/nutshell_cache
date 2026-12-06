@@ -4,6 +4,13 @@
 
 v1.3.2 由 `main` 与 Tag `v1.3.2_dv_release` 的发布快照承载。测试提交是 `35ab4963eb2e8b7ee5198028f94b2a5c76cc623c`，证据提交是 `0fae89a1d7f99d9eeaae5930292281291b023543`。 [发布 Manifest](release_v1.3.2/manifest.json) · [测试提交 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
+## V1.4 Soft IP 发布证据 (`nutshell_v1.4_asic_syn_sta`)
+
+- [V1.4 签核报告](release_v1.4/v1.4_signoff_report.md)：V1.4 10/10 清单闭环总览。
+- [VCS + SVA 回归汇总](v1.4/dv/vcs_regression_summary.csv)：30/30 PASS（含 Behavioral / FPGA BRAM / TSMC28 宏模型）。
+- [VC Formal FPV 汇总](v1.4/formal/vc_formal_summary.md)：5 个目标共 29 条断言 0 Falsified。
+- [SpyGlass Lint/CDC/RDC 审计](v1.4/spyglass/spyglass_audit_summary.md)：6/6 目标 0 Fatal, 0 Error。
+
 当前政策以源码点合集、FSM gate 和所有者明确批准的例外判断发布。源码指纹、Raw、Adjusted 和剩余点见维护版报告。FSM 冻结摘要内的旧文件名保留原始字节，正确矩阵直接从此页进入。 [维护版报告](../docs/verification/VERIFICATION_REPORT.md) · [FSM 摘要](release_v1.3.2/fsm_summary.md) · [FSM 矩阵](release_v1.3.2/fsm_transition_matrix.csv)
 
 从仓库根目录校验已有发布包。

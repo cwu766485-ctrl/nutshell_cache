@@ -147,6 +147,10 @@ reports/full_system/unresolved_gaps.md,ARCHIVE,reports/full_system/unresolved_ga
 reports/full_system/verification_summary.md,ARCHIVE,reports/full_system/verification_summary.md,retained and indexed in place
 reports/litmus/litmus_results.json,ARCHIVE,reports/litmus/litmus_results.json,retained and indexed in place
 reports/litmus/litmus_summary.md,ARCHIVE,reports/litmus/litmus_summary.md,retained and indexed in place
+,UPDATE,benchmarks/results/axi_top_benchmark_v3_v14_sram.csv,new documentation path
+,UPDATE,benchmarks/results/axi_top_benchmark_v3_v14_sram.json,new documentation path
+,UPDATE,benchmarks/results/v14_sram_benchmark.csv,new documentation path
+,UPDATE,benchmarks/results/v14_sram_benchmark.json,new documentation path
 ,ARCHIVE,docs/archive/archive_index.md,new documentation path
 ,ARCHIVE,docs/archive/consolidation/coherence_benchmark.md,new documentation path
 ,ARCHIVE,docs/archive/consolidation/coherence_benchmark_v3_results_2026-10-25.md,new documentation path
@@ -175,8 +179,11 @@ reports/litmus/litmus_summary.md,ARCHIVE,reports/litmus/litmus_summary.md,retain
 ,ARCHIVE,docs/archive/consolidation/upgrade_plan.md,new documentation path
 ,UPDATE,docs/asic/README.md,new documentation path
 ,UPDATE,docs/case_studies/BUG_CASE_STUDIES.md,new documentation path
+,UPDATE,docs/design/INTEGRATION_GUIDE.md,new documentation path
 ,UPDATE,docs/design/RTL_ARCHITECTURE.md,new documentation path
 ,UPDATE,docs/design/SPECIFICATION.md,new documentation path
+,UPDATE,docs/integration_guide.md,new documentation path
+,UPDATE,docs/ip_spec_v1.4.md,new documentation path
 ,UPDATE,docs/performance/BENCHMARK.md,new documentation path
 ,UPDATE,docs/performance/PERFORMANCE_OPTIMIZATION.md,new documentation path
 ,UPDATE,docs/project/INTERVIEW_DEEP_DIVE.md,new documentation path
@@ -184,4 +191,25 @@ reports/litmus/litmus_summary.md,ARCHIVE,reports/litmus/litmus_summary.md,retain
 ,UPDATE,docs/verification/DV_ARCHITECTURE.md,new documentation path
 ,UPDATE,docs/verification/VERIFICATION_PLAN.md,new documentation path
 ,UPDATE,docs/verification/VERIFICATION_REPORT.md,new documentation path
+,UPDATE,dv/blocks/nutshell_cache_ip_top/README.md,new documentation path
+,UPDATE,dv/blocks/nutshell_cache_ip_top/testplan.md,new documentation path
+,UPDATE,dv/blocks/sram_sp_wrapper/README.md,new documentation path
+,UPDATE,dv/blocks/sram_sp_wrapper/testplan.md,new documentation path
+,UPDATE,dv/blocks/v14_benchmark/README.md,new documentation path
+,UPDATE,dv/blocks/v14_benchmark/testplan.md,new documentation path
 ,UPDATE,reports/README.md,new documentation path
+,UPDATE,reports/release_v1.4/v1.4_signoff_report.md,new documentation path
+,UPDATE,reports/v1.4/dv/vcs_regression_summary.csv,new documentation path
+,UPDATE,reports/v1.4/formal/apb_csr.rpt,new documentation path
+,UPDATE,reports/v1.4/formal/arbiter_req.rpt,new documentation path
+,UPDATE,reports/v1.4/formal/arbiter_snoop.rpt,new documentation path
+,UPDATE,reports/v1.4/formal/axi4_adapter.rpt,new documentation path
+,UPDATE,reports/v1.4/formal/subsystem_swmr.rpt,new documentation path
+,UPDATE,reports/v1.4/formal/vc_formal_summary.md,new documentation path
+,UPDATE,reports/v1.4/spyglass/cdc_setup_check_summary.rpt,new documentation path
+,UPDATE,reports/v1.4/spyglass/cdc_verify_struct_summary.rpt,new documentation path
+,UPDATE,reports/v1.4/spyglass/clock_reset_integrity_summary.rpt,new documentation path
+,UPDATE,reports/v1.4/spyglass/lint_rtl_summary.rpt,new documentation path
+,UPDATE,reports/v1.4/spyglass/rdc_verify_struct_summary.rpt,new documentation path
+,UPDATE,reports/v1.4/spyglass/spyglass_audit_summary.md,new documentation path
+,UPDATE,reports/v1.4/spyglass/sram_wrapper_lint_summary.rpt,new documentation path

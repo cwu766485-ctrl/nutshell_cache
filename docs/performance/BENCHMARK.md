@@ -23,3 +23,19 @@ make coherence_benchmark_v4
 make COHERENCE_JOBS=2 coherence_benchmark_v3
 make coherence_hit_under_miss
 ```
+
+## V1.4 同步 SRAM 性能复测结果
+
+V1.4 将 L1/L2 数据阵列切换为 10× `4096×64` 单端口同步 SRAM (`SramSpWrapper`) 后，使用 VCS 原生基准测试（[`V14CacheBenchmark_tb`](../../dv/blocks/v14_benchmark/tb/V14CacheBenchmark_tb.sv)）与 5-seed AXI v3 流量复测结果如下（注：`V14CacheBenchmark_tb` 口径为 **accept-to-resp**，Warm L1 Hit `1.0` cycle 等价于含请求周期的 `2.0` cycles）：
+
+| 工作负载 | V1.3.2 基线 | V1.4 同步 SRAM | 原始数据 |
+| --- | ---: | ---: | --- |
+| `B01_warm_l1` (128 reads) | 2.0 cy inclusive | **1.0 cy** accept-to-resp (`263` cy) | [v14_sram_benchmark.csv](../../benchmarks/results/v14_sram_benchmark.csv) |
+| `B03_working_set_sweep` (32 / 64 / 256 / 512 KiB) | 2.0 / 11.0 / 11.0 / 26.0 cy | **1.0 / 10.0 / 10.0 / 25.0 cy** accept-to-resp | [v14_sram_benchmark.json](../../benchmarks/results/v14_sram_benchmark.json) |
+| `B06_dual_core_parallel_miss` (2/20/50/100 cy) | 1.62× / 1.88× / 1.93× / 1.95× | **1.47× / 1.63× / 1.76× / 1.85×** | [v14_sram_benchmark.csv](../../benchmarks/results/v14_sram_benchmark.csv) |
+| `B09_hit_under_miss` (`MEM_DELAY=50`) | 1.0 cy accept-to-resp | **1.0 cy** accept-to-resp | [v14_sram_benchmark.csv](../../benchmarks/results/v14_sram_benchmark.csv) |
+| `AXI Top v3` 5-seed 平均 (`ops/cycle` / `B/cycle`) | `0.0435` / `0.9686` | **`0.0407`** / **`0.9077`** (`peak_rd=2`) | [axi_top_benchmark_v3_v14_sram.csv](../../benchmarks/results/axi_top_benchmark_v3_v14_sram.csv) |
+
+```bash
+bash scripts/run_v14_benchmark.sh
+```

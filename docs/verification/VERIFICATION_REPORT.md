@@ -32,3 +32,16 @@ python3 scripts/release_check.py
 ```
 
 在发布 Tag 的独立 checkout 重跑发布流程，以保留当前冻结包。已有证据校验方式见 [发布证据导航](../../reports/README.md)。
+
+---
+
+## V1.4 Soft IP 签核与验证证据 (`nutshell_v1.4_asic_syn_sta`)
+
+在保留 v1.3.2 `main` 冻结证据的前提下，V1.4 在同步 SRAM 改造与 `NutShellCacheIpTop` 封装后完成了 Synopsys VCS+SVA、VC Formal 与 SpyGlass 全量回归与审计：
+
+| 审计/回归门禁 | 工具与范围 | 结果 | 权威报告 |
+| --- | --- | --- | --- |
+| VCS + SVA 全量回归 | VCS `V-2023.12-SP1`（11 Block + 7 Subsystem + 9 AXI + 3 `NutShellCacheIpTop` 后端） | **30/30 PASS**（0 失败） | [vcs_regression_summary.csv](../../reports/v1.4/dv/vcs_regression_summary.csv) |
+| VC Formal FPV | VC Static `V-2023.12-SP2`（5 个目标共 29 条断言） | **20 Proven, 9 Bounded (15–32), 0 Falsified** | [vc_formal_summary.md](../../reports/v1.4/formal/vc_formal_summary.md) |
+| SpyGlass Lint / CDC / RDC | SpyGlass `V-2023.12-SP1` `rtl_handoff`（6 个目标） | **6/6 PASS (0 Fatal, 0 Error)** | [spyglass_audit_summary.md](../../reports/v1.4/spyglass/spyglass_audit_summary.md) |
+| V1.4 综合签核报告 | 10/10 Checklist 闭环 | **PASSED / SIGNED OFF** | [v1.4_signoff_report.md](../../reports/release_v1.4/v1.4_signoff_report.md) |

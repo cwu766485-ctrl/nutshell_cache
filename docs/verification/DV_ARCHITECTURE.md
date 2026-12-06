@@ -52,3 +52,11 @@ data.
 The existing top-level product module is unchanged. The additional Python
 wrapper is a verification artifact and should remain separate from synthesis
 source manifests.
+
+## V1.4 Synopsys 商用验证与审计流程 (VCS / VC Formal / SpyGlass)
+
+在保留上述 v1.3.2 开源流程的同时，V1.4 Soft IP 在 Synopsys 工具链上增加了全量签核流程：
+
+- **VCS + SVA 全量回归** (`bash scripts/run_v14_vcs_regression.sh`)：覆盖 11 个 Block TB（含 `SramSpWrapper` 与真实 TSMC 28nm `TS1N28HPCPL2SVTB4096X64M4MWBASO` Verilog 宏的 2000 次随机锁步比对）、7 个 Subsystem + SVA 用例、9 个 AXI4 + SVA 用例，以及 3 个 [`NutShellCacheIpTop`](../../rtl/top/NutShellCacheIpTop.sv) 后端集成用例（Behavioral / FPGA BRAM / TSMC28）。
+- **VC Formal FPV** (`bash scripts/run_v14_vc_formal.sh`)：通过标准 IEEE 1800 SVA 包装器（[vcf_harnesses.sv](../../scripts/formal_vcf/vcf_harnesses.sv)）对仲裁器、APB3 CSR、AXI4 Master Adapter 及缩小几何子系统（含同步 `SramSpWrapper`）执行 FPV 证明与有界检验。
+- **SpyGlass Lint / CDC / RDC** (`bash scripts/run_v14_spyglass.sh`)：基于 `GuideWare/2023.12/block/rtl_handoff` 对 `NutShellCacheIpTop` 与 `SramSpWrapper` 执行 `lint_rtl`、`cdc_setup_check`、`cdc_verify_struct`、`clock_reset_integrity` 与 `rdc_verify_struct`。

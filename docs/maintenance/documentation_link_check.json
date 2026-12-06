@@ -3,7 +3,7 @@
   "tested_commit": "35ab4963eb2e8b7ee5198028f94b2a5c76cc623c",
   "counts": {
     "baseline_documents": 269,
-    "active_markdown": 54,
+    "active_markdown": 64,
     "inventory_actions": {
       "UPDATE": 15,
       "KEEP": 121,
@@ -15,8 +15,8 @@
   },
   "active_markdown": {
     "checked": {
-      "relative": 311,
-      "branch_or_tag": 4,
+      "relative": 434,
+      "branch_or_tag": 3,
       "pinned_refs": 23
     },
     "issues": []
@@ -159,5 +159,5 @@
   ],
   "release_sha256": "PASS",
   "source_sha_metrics_architecture_and_testplans": "PASS",
-  "checked_remote_refs": true
+  "checked_remote_refs": false
 }

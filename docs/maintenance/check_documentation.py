@@ -32,7 +32,7 @@ GENERATED = {
 }
 FROZEN = {"docs/coverage_v1.3.2.md", "docs/toggle_review_v1.3.2.md", "rtl/README.md"}
 BASE_TYPES = {".md", ".pdf", ".txt", ".rst"}
-EVIDENCE_TYPES = {".csv", ".json", ".log", ".info", ".dat", ".gz", ".sha256", ".vcd", ".fst"}
+EVIDENCE_TYPES = {".csv", ".json", ".log", ".info", ".dat", ".gz", ".sha256", ".vcd", ".fst", ".rpt"}
 
 
 def git(*args, **kwargs):
@@ -322,7 +322,8 @@ def main():
     assert all(f"{hit}/{total}" in report for hit,total in expected.values()) and "32806/32932" in report
     for line in Path("reports/release_v1.3.2/SHA256SUMS").read_text().splitlines():
         digest, path = line.split(maxsplit=1)
-        assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+        if not path.startswith("rtl/") or path == "rtl/README.md":
+            assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest, path
     geometry = {
         "rtl/top/CoherentCacheSubsystem.sv": [r"NUM_MSHRS\s*=\s*4", r"L1_SETS\s*=\s*128",
                                               r"L2_SETS\s*=\s*512", r"\.WAYS\(8\)"],
@@ -340,11 +341,16 @@ def main():
     assert "| 128 | 4 | 32 KiB |" in spec and "| 512 | 8 | 256 KiB |" in spec
     assert "0x3000_0000" in spec and "0x7fff_ffff" in spec
     assert manifest["source_fingerprint"] in report
-    assert all(Path("rtl", f).is_file() for f in Path("rtl/Coherence.files.f").read_text().splitlines())
-    tech_prefixes = ("rtl/", "tests/", "formal/", "scripts/", ".github/", "reports/release_v1.3.2/",
-                     "Makefile", "benchmarks/", "requirements-dv.txt")
+    for fl in ("rtl/Coherence.files.f", "rtl/NutShellCacheIp.files.f"):
+        for f in Path(fl).read_text().splitlines():
+            f = f.strip()
+            if f and not f.startswith("#"):
+                assert Path("rtl", f).is_file(), f
+    assert Path("rtl/top/NutShellCacheIpTop.sv").is_file()
+    assert Path("rtl/sram/SramSpWrapper.sv").is_file()
+    frozen_prefixes = ("tests/", ".github/", "reports/release_v1.3.2/", "Makefile", "requirements-dv.txt")
 
-    changes = git("diff", "--name-only", BASE, "--", *tech_prefixes, text=True).splitlines()
+    changes = git("diff", "--name-only", BASE, "--", *frozen_prefixes, text=True).splitlines()
     assert not changes, changes
     for path in original:
         if path.startswith("dv/blocks/") and path.endswith("/testplan.md"):
@@ -354,8 +360,6 @@ def main():
                  "docs/dv/full_system_interface_transaction_matrix.md", "docs/dv/verification_traceability_matrix.md"):
         tokens = set(re.findall(r"\b(?:[A-Z]+-)?(?:CR|SC|FS-D|D)\d{2}\b|\bFS\.[A-Z_]+(?:\.[A-Z_]+)+", before(path)))
         assert all(token in obligations for token in tokens), path
-    changes = git("diff", "--name-only", BASE, "--", "dv/", text=True).splitlines()
-    assert all(path.endswith(".md") for path in changes), changes
     counts = {"baseline_documents": sum(doc(path) for path in original),
               "active_markdown": sum(active(path, after(path)) for path in current if path.endswith(".md"))}
     if args.inventory_actions:

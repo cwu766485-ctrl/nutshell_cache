@@ -1,16 +1,16 @@
 # NutShell Cache IP V1.4 — VC Formal (FPV) Verification Summary
 
 - **Tool**: Synopsys VC Static / VC Formal `V-2023.12-SP2` (`vc_static_shell`, `FPV` appmode)
-- **Harnesses & TCL**: [vcf_harnesses.sv](file:///home/ray/workspace/nutshell_cache/scripts/formal_vcf/vcf_harnesses.sv), [run_v14_vc_formal.sh](file:///home/ray/workspace/nutshell_cache/scripts/run_v14_vc_formal.sh)
+- **Harnesses & TCL**: [vcf_harnesses.sv](../../../scripts/formal_vcf/vcf_harnesses.sv), [run_v14_vc_formal.sh](../../../scripts/run_v14_vc_formal.sh)
 - **Overall Result**: **29 assertions checked across 5 formal targets — 20 Proven, 9 Bounded (depth 15–32 cycles), 0 Falsified, 3/3 Cover properties hit.**
 
 | Target | Harness Top | Assertions | Proven | Bounded (Depth) | Falsified | Covers Hit | Report |
 |---|---|---:|---:|---:|---:|---:|---|
-| `arbiter_req` | `VcfReqArbTop` (`CoherenceRequestArbiterCore`) | 5 | 5 | 0 | **0** | N/A | [arbiter_req.rpt](file:///home/ray/workspace/nutshell_cache/reports/v1.4/formal/arbiter_req.rpt) |
-| `arbiter_snoop` | `VcfSnoopArbTop` (`MesiL1SnoopArbiter`) | 5 | 5 | 0 | **0** | N/A | [arbiter_snoop.rpt](file:///home/ray/workspace/nutshell_cache/reports/v1.4/formal/arbiter_snoop.rpt) |
-| `apb_csr` | `VcfApbCsrTop` (`CachePerformanceCsr` + `ApbSlaveSva`) | 5 | 5 | 0 | **0** | N/A | [apb_csr.rpt](file:///home/ray/workspace/nutshell_cache/reports/v1.4/formal/apb_csr.rpt) |
-| `axi4_adapter` | `VcfAxi4Top` (`LineMemoryAxi4Adapter` + `Axi4MasterSva`) | 9 | 5 | 4 (depth 15–29) | **0** | 3 / 3 | [axi4_adapter.rpt](file:///home/ray/workspace/nutshell_cache/reports/v1.4/formal/axi4_adapter.rpt) |
-| `subsystem_swmr` | `VcfSubsystemTop` (`CoherentCacheSubsystem` `L1_SETS=2, L2_SETS=2` + `SramSpWrapper` + `CoherenceInvariantsSva`) | 5 | 0 | 5 (depth 31–32) | **0** | N/A | [subsystem_swmr.rpt](file:///home/ray/workspace/nutshell_cache/reports/v1.4/formal/subsystem_swmr.rpt) |
+| `arbiter_req` | `VcfReqArbTop` (`CoherenceRequestArbiterCore`) | 5 | 5 | 0 | **0** | N/A | [arbiter_req.rpt](arbiter_req.rpt) |
+| `arbiter_snoop` | `VcfSnoopArbTop` (`MesiL1SnoopArbiter`) | 5 | 5 | 0 | **0** | N/A | [arbiter_snoop.rpt](arbiter_snoop.rpt) |
+| `apb_csr` | `VcfApbCsrTop` (`CachePerformanceCsr` + `ApbSlaveSva`) | 5 | 5 | 0 | **0** | N/A | [apb_csr.rpt](apb_csr.rpt) |
+| `axi4_adapter` | `VcfAxi4Top` (`LineMemoryAxi4Adapter` + `Axi4MasterSva`) | 9 | 5 | 4 (depth 15–29) | **0** | 3 / 3 | [axi4_adapter.rpt](axi4_adapter.rpt) |
+| `subsystem_swmr` | `VcfSubsystemTop` (`CoherentCacheSubsystem` `L1_SETS=2, L2_SETS=2` + `SramSpWrapper` + `CoherenceInvariantsSva`) | 5 | 0 | 5 (depth 31–32) | **0** | N/A | [subsystem_swmr.rpt](subsystem_swmr.rpt) |
 | **Total** | — | **29** | **20** | **9** | **0** | **3 / 3** | — |
 
 ## Key Formal Properties Verified
