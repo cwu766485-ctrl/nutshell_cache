@@ -94,9 +94,9 @@ module SharedL2DirectoryArray_tb;
   endtask
 
   task automatic test_dual_grant_streams;
-    localparam logic [31:0] ADDR [0:1] = '{32'hffff_ff80, 32'h0000_0080};
-    localparam logic [63:0] BASE [0:1] = '{64'hffff_ffff_ffff_fffa, 64'h5555_5555_aaaa_aaaa};
-    localparam logic [2:0] START [0:1] = '{3'd7, 3'd4};
+    logic [31:0] ADDR [0:1] = '{32'hffff_ff80, 32'h0000_0080};
+    logic [63:0] BASE [0:1] = '{64'hffff_ffff_ffff_fffa, 64'h5555_5555_aaaa_aaaa};
+    logic [2:0] START [0:1] = '{3'd7, 3'd4};
     int accepted [0:1];
     write_line(ADDR[0], 1'b0, BASE[0]);
     write_line(ADDR[1], 1'b0, BASE[1]);
@@ -214,6 +214,122 @@ module SharedL2DirectoryArray_tb;
       end
     end
     $display("PASS: L2 rejects inconsistent metadata, live invalidation and first-beat LAST");
+  endtask
+
+  // Verify per-way SRAM arbitration when both grant ports (and line_wr) target
+  // the exact same way bank, including backpressure hold during preemption.
+  task automatic test_same_way_sram_arbitration;
+    localparam logic [31:0] ADDR0 = 32'h0001_0000; // set 0, way 0
+    localparam logic [31:0] ADDR1 = 32'h0002_0040; // set 1, way 0 (same way bank!)
+    localparam logic [63:0] BASE0 = 64'h1111_2222_3333_0000;
+    localparam logic [63:0] BASE1 = 64'h4444_5555_6666_0000;
+    int got0, got1;
+    int cycles;
+    reset_l2_case();
+    write_line(ADDR0, 1'b0, BASE0);
+    write_line(ADDR1, 1'b0, BASE1);
+
+    // Concurrent same-way grant reads with staggered backpressure on core 0
+    @(negedge clock);
+    gnt_rd_valid = '{1'b1, 1'b1};
+    gnt_rd_addr  = '{ADDR0, ADDR1};
+    gnt_rd_start_beat = '{3'd2, 3'd5};
+    #1;
+    if (!gnt_rd_ready[0] || !gnt_rd_ready[1] || !gnt_rd_hit[0] || !gnt_rd_hit[1])
+      $fatal(1, "same-way grant reads not accepted");
+    tick();
+    @(negedge clock);
+    gnt_rd_valid = '{1'b0, 1'b0};
+    got0 = 0; got1 = 0; cycles = 0;
+    while ((got0 < 8 || got1 < 8) && cycles < 60) begin
+      // Hold core 0 for 3 cycles while core 1 preempts the same way bank
+      gnt_data_ready[0] = (cycles >= 3);
+      gnt_data_ready[1] = 1'b1;
+      #1;
+      if (gnt_data_valid[0]) begin
+        logic [2:0] exp_b0;
+        exp_b0 = 3'd2 + 3'(got0);
+        if (gnt_data_beat_idx[0] !== exp_b0 ||
+            gnt_data[0] !== (BASE0 + 64'(exp_b0)) ||
+            gnt_data_last[0] !== (got0 == 7))
+          $fatal(1, "same-way arb mismatch core0 got0=%0d beat=%0d data=%016h",
+                 got0, gnt_data_beat_idx[0], gnt_data[0]);
+        if (gnt_data_ready[0]) got0++;
+      end
+      if (gnt_data_valid[1]) begin
+        logic [2:0] exp_b1;
+        exp_b1 = 3'd5 + 3'(got1);
+        if (gnt_data_beat_idx[1] !== exp_b1 ||
+            gnt_data[1] !== (BASE1 + 64'(exp_b1)) ||
+            gnt_data_last[1] !== (got1 == 7))
+          $fatal(1, "same-way arb mismatch core1 got1=%0d beat=%0d data=%016h",
+                 got1, gnt_data_beat_idx[1], gnt_data[1]);
+        if (gnt_data_ready[1]) got1++;
+      end
+      tick();
+      @(negedge clock);
+      cycles++;
+    end
+    gnt_data_ready = '{1'b0, 1'b0};
+    if (got0 != 8 || got1 != 8)
+      $fatal(1, "same-way arb timeout got0=%0d got1=%0d", got0, got1);
+
+    // Concurrent line_wr + gnt_rd on the same line (owner-to-requester overlap)
+    reset_l2_case();
+    @(negedge clock);
+    line_wr_valid = 1'b1; line_wr_addr = ADDR0; line_wr_dirty = 1'b1;
+    line_wr_beat_idx = 3'd3; line_wr_data = BASE0 + 64'd3; line_wr_last = 1'b0;
+    #1;
+    if (!line_wr_ready) $fatal(1, "overlap write beat 0 not ready");
+    tick();
+    // Issue grant read starting at beat 3 while beats 4..7,0..2 are still writing
+    @(negedge clock);
+    line_wr_beat_idx = 3'd4; line_wr_data = BASE0 + 64'd4; line_wr_last = 1'b0;
+    gnt_rd_valid[0] = 1'b1; gnt_rd_addr[0] = ADDR0; gnt_rd_start_beat[0] = 3'd3;
+    #1;
+    if (!gnt_rd_ready[0] || !gnt_rd_hit[0]) $fatal(1, "overlap grant read not hit");
+    tick();
+    @(negedge clock);
+    gnt_rd_valid[0] = 1'b0;
+    got0 = 0;
+    for (int b = 5; b < 11; b++) begin
+      logic [2:0] wb;
+      wb = 3'(b % 8);
+      line_wr_valid = 1'b1; line_wr_beat_idx = wb;
+      line_wr_data = BASE0 + 64'(wb); line_wr_last = (wb == 3'd2);
+      gnt_data_ready[0] = 1'b1;
+      #1;
+      if (gnt_data_valid[0]) begin
+        logic [2:0] exp_b;
+        exp_b = 3'd3 + 3'(got0);
+        if (gnt_data[0] !== (BASE0 + 64'(exp_b)))
+          $fatal(1, "overlap stale data beat=%0d got=%016h exp=%016h",
+                 exp_b, gnt_data[0], BASE0 + 64'(exp_b));
+        got0++;
+      end
+      tick();
+      @(negedge clock);
+    end
+    line_wr_valid = 1'b0; line_wr_last = 1'b0;
+    cycles = 0;
+    while (got0 < 8 && cycles < 30) begin
+      gnt_data_ready[0] = 1'b1;
+      #1;
+      if (gnt_data_valid[0]) begin
+        logic [2:0] exp_b;
+        exp_b = 3'd3 + 3'(got0);
+        if (gnt_data[0] !== (BASE0 + 64'(exp_b)))
+          $fatal(1, "overlap drain mismatch beat=%0d got=%016h exp=%016h",
+                 exp_b, gnt_data[0], BASE0 + 64'(exp_b));
+        got0++;
+      end
+      tick();
+      @(negedge clock);
+      cycles++;
+    end
+    gnt_data_ready[0] = 1'b0;
+    if (got0 != 8) $fatal(1, "overlap grant read incomplete got0=%0d", got0);
+    $display("PASS: L2 per-way SRAM arbitration and owner-overlap hazard protection");
   endtask
 
   // Random fills, Directory updates, evictions and line reads over the whole
@@ -390,6 +506,7 @@ module SharedL2DirectoryArray_tb;
     if (protocol_error) $fatal(1, "unexpected L2 protocol_error");
 
     test_dual_grant_streams();
+    test_same_way_sram_arbitration();
     test_random_array(2000);
     test_rejected_l2_operations();
 

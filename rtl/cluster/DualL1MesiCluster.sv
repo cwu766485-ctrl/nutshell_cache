@@ -146,7 +146,14 @@ module DualL1MesiCluster #(
     logic lookup_hit;
     logic [1:0] lookup_way;
     mesi_state_t lookup_state;
-    logic [63:0] lookup_word;
+    logic array_cpu_data_rd_valid;
+    logic array_cpu_data_rd_ready;
+    logic [31:0] array_cpu_data_rd_addr;
+    logic [1:0] array_cpu_data_rd_way;
+    logic array_cpu_data_valid;
+    logic array_cpu_data_ready;
+    logic [63:0] array_cpu_data;
+    logic normal_read_hit;
     logic snoop_lookup_hit;
     mesi_state_t snoop_lookup_state;
     logic [1:0] allocation_way_q;
@@ -169,7 +176,6 @@ module DualL1MesiCluster #(
     logic [TXN_ID_WIDTH-1:0] ctrl_resp_txn_id;
     logic hit_resp_valid_q;
     logic [31:0] hit_resp_addr_q;
-    logic [63:0] hit_resp_data_q;
     logic [TXN_ID_WIDTH-1:0] hit_resp_txn_id_q;
     logic hit_bypass_started_q;
     logic [TXN_ID_WIDTH-1:0] hit_next_txn_id_q;
@@ -306,12 +312,16 @@ module DualL1MesiCluster #(
     // snoop_ready does not depend on CPU valid, and the controller's ready
     // may legally depend on its valid.
     logic direct_issue;
+    assign normal_read_hit = lookup_hit && !ctrl_cpu_req_write;
     assign direct_issue = (replace_state_q == REPLACE_IDLE) && !replay_pending_q &&
                           !snoop_active_q && !sec_busy &&
                           !(snoop_valid[core] && snoop_ready[core]) &&
-                          !request_needs_replace && !hit_under_miss_ready;
-    assign ctrl_cpu_req_valid = (replace_state_q == REPLACE_REPLAY) ||
-                                replay_pending_q ||
+                          !request_needs_replace && !hit_under_miss_ready &&
+                          (!(lookup_hit && !cpu_req_write[core]) ||
+                           array_cpu_data_rd_ready);
+    assign ctrl_cpu_req_valid = (((replace_state_q == REPLACE_REPLAY) ||
+                                  replay_pending_q) &&
+                                 (!normal_read_hit || array_cpu_data_rd_ready)) ||
                                 (cpu_req_valid[core] && direct_issue);
     // While a different *read* miss waits for its Directory grant, permit a
     // resident read hit to bypass the blocking miss FSM. One response slot
@@ -331,6 +341,7 @@ module DualL1MesiCluster #(
       (replace_state_q == REPLACE_IDLE) && !replay_pending_q && !snoop_active_q &&
       !sec_busy &&
       !snoop_valid[core] && lookup_hit && !cpu_req_write[core] &&
+      array_cpu_data_rd_ready &&
       (!hit_resp_valid_q || cpu_resp_ready[core]);
     // Secondary miss admission (see declarations).
     assign sec_busy = (sec_state_q != SEC_IDLE) || sec_resp_valid_q;
@@ -359,7 +370,8 @@ module DualL1MesiCluster #(
     assign cpu_req_ready[core] =
       ((replace_state_q == REPLACE_IDLE) && !replay_pending_q && !snoop_active_q &&
        !sec_busy &&
-       !(snoop_valid[core] && snoop_ready[core]) && ctrl_cpu_req_ready) ||
+       !(snoop_valid[core] && snoop_ready[core]) && ctrl_cpu_req_ready &&
+       (!(lookup_hit && !cpu_req_write[core]) || array_cpu_data_rd_ready)) ||
       hit_under_miss_ready || sec_ready;
     // A read hit needs an existing MESI copy. A write hit is silent only in
     // E/M; an S-state store requires a Directory Upgrade and counts as a miss.
@@ -393,10 +405,22 @@ module DualL1MesiCluster #(
                                    early_resp_valid_q ? early_resp_txn_id_q :
                                    sec_resp_valid_q ? sec_txn_q :
                                                       ctrl_resp_txn_id;
-    assign cpu_resp_rdata[core] = hit_resp_valid_q ? hit_resp_data_q :
+    assign cpu_resp_rdata[core] = hit_resp_valid_q ? array_cpu_data :
                                   early_resp_valid_q ? early_resp_data_q :
                                   sec_resp_valid_q ? sec_resp_data_q :
-                                                     lookup_word;
+                                                     array_cpu_data;
+    // Synchronous L1 SRAM data read launch & consume handshakes
+    assign array_cpu_data_rd_valid =
+      (ctrl_cpu_req_valid && ctrl_cpu_req_ready && normal_read_hit) ||
+      hit_under_miss_accept;
+    assign array_cpu_data_rd_addr =
+      hit_under_miss_accept ? cpu_req_addr[core] : ctrl_cpu_req_addr;
+    assign array_cpu_data_rd_way = lookup_way;
+    assign array_cpu_data_ready = array_cpu_data_valid && (
+      (hit_resp_valid_q && cpu_resp_ready[core]) ||
+      (!hit_resp_valid_q && !early_resp_valid_q && !sec_resp_valid_q &&
+       ctrl_resp_valid && !ctrl_resp_write && !early_resp_done_q &&
+       cpu_resp_ready[core]));
     // Once the early response was delivered, retire the controller's response
     // internally (no CPU handshake) so it returns to idle.
     assign ctrl_resp_ready = early_resp_done_q ?
@@ -569,7 +593,6 @@ module DualL1MesiCluster #(
         snoop_active_q <= 1'b0;
         hit_resp_valid_q <= 1'b0;
         hit_resp_addr_q <= '0;
-        hit_resp_data_q <= '0;
         hit_resp_txn_id_q <= '0;
         hit_bypass_started_q <= 1'b0;
         hit_next_txn_id_q <= '0;
@@ -602,7 +625,6 @@ module DualL1MesiCluster #(
         if (hit_under_miss_accept) begin
           hit_resp_valid_q <= 1'b1;
           hit_resp_addr_q <= cpu_req_addr[core];
-          hit_resp_data_q <= lookup_word;
           // Bypass responses advance through the ID space while skipping the
           // active miss ID, so outstanding transactions remain distinguishable.
           hit_resp_txn_id_q <= hit_alloc_txn_id_safe;
@@ -889,7 +911,13 @@ module DualL1MesiCluster #(
       .clock(clock), .reset(reset),
       .cpu_lookup_addr(lookup_addr), .cpu_lookup_hit(lookup_hit),
       .cpu_lookup_way(lookup_way), .cpu_lookup_state(lookup_state),
-      .cpu_lookup_word(lookup_word),
+      .cpu_data_rd_valid(array_cpu_data_rd_valid),
+      .cpu_data_rd_ready(array_cpu_data_rd_ready),
+      .cpu_data_rd_addr(array_cpu_data_rd_addr),
+      .cpu_data_rd_way(array_cpu_data_rd_way),
+      .cpu_data_valid(array_cpu_data_valid),
+      .cpu_data_ready(array_cpu_data_ready),
+      .cpu_data(array_cpu_data),
       .snoop_lookup_addr(snoop_line_addr[core]),
       .snoop_lookup_hit(snoop_lookup_hit),
       .snoop_lookup_way(),

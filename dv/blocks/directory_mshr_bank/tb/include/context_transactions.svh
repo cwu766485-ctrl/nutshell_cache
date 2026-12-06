@@ -204,16 +204,17 @@
     $display("PASS: Directory bank walks every line address bit through all four live contexts");
   endtask
 
+  localparam context_metadata_t INVALID = '{DIR_I, 2'b00, 1'b0};
+  localparam context_metadata_t SHARED_BOTH = '{DIR_S, 2'b11, 1'b0};
+  localparam context_metadata_t SHARED_0 = '{DIR_S, 2'b01, 1'b0};
+  localparam context_metadata_t SHARED_1 = '{DIR_S, 2'b10, 1'b0};
+  localparam context_metadata_t OWNER_0 = '{DIR_U, 2'b00, 1'b0};
+  localparam context_metadata_t OWNER_1 = '{DIR_U, 2'b00, 1'b1};
+  // The cases run as core 0. The address walk separately uses both sources.
+  localparam context_metadata_t MALFORMED = '{directory_state_t'(3), 2'b00, 1'b0};
+  localparam context_metadata_t BAD_SHARERS = '{DIR_I, 2'b11, 1'b0};
+
   task automatic test_context_transactions;
-    localparam context_metadata_t INVALID = '{DIR_I, 2'b00, 1'b0};
-    localparam context_metadata_t SHARED_BOTH = '{DIR_S, 2'b11, 1'b0};
-    localparam context_metadata_t SHARED_0 = '{DIR_S, 2'b01, 1'b0};
-    localparam context_metadata_t SHARED_1 = '{DIR_S, 2'b10, 1'b0};
-    localparam context_metadata_t OWNER_0 = '{DIR_U, 2'b00, 1'b0};
-    localparam context_metadata_t OWNER_1 = '{DIR_U, 2'b00, 1'b1};
-    // The cases run as core 0. The address walk separately uses both sources.
-    localparam context_metadata_t MALFORMED = '{directory_state_t'(3), 2'b00, 1'b0};
-    localparam context_metadata_t BAD_SHARERS = '{DIR_I, 2'b11, 1'b0};
     context_case_t cases [33] = '{
       '{REQ_GETS, SHARED_1, NO_SNOOP, 1, SHARED_BOTH, GRANT_DATA_S, 0},
       '{REQ_GETM, INVALID, NO_SNOOP, 1, OWNER_0, GRANT_DATA_M, 0},

@@ -100,12 +100,15 @@
       end
     end
 
+    // Drain any trailing writeback from the conflict loop before measuring
+    // concurrent dual-core cold misses across independent L1/L2 sets.
+    repeat (20) @(posedge clock);
     // Independent different-set misses should overlap in the memory refill path.
     fork
-      cpu_access(0, 1'b0, 32'h0000_6000, '0, 1'b1,
-                 expected_word(32'h0000_6000));
-      cpu_access(1, 1'b0, 32'h0000_7000, '0, 1'b1,
-                 expected_word(32'h0000_7000));
+      cpu_access(0, 1'b0, 32'h0000_6040, '0, 1'b1,
+                 expected_word(32'h0000_6040));
+      cpu_access(1, 1'b0, 32'h0000_7080, '0, 1'b1,
+                 expected_word(32'h0000_7080));
     join
 
     repeat (8) @(posedge clock);

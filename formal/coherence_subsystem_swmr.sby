@@ -21,13 +21,15 @@ cover: smtbmc bitwuzla
 
 [script]
 plugin -i slang
-read_slang -D FORMAL CoherenceProtocol.sv SharedLineEngine.sv MesiL1SnoopArbiter.sv MesiL1Controller.sv DirectoryController.sv DirectoryMshrBank.sv MesiL1Array.sv CoherenceRequestArbiterCore.sv CoherenceRequestArbiter.sv CpuMmioRouter.sv L2LineWriteArbiter.sv SharedL2DirectoryArray.sv CachePerformanceCsr.sv LineMemoryAxi4Adapter.sv MemoryRefillMshrBank.sv DualL1MesiCluster.sv CoherentCacheSubsystem.sv coherence_subsystem_swmr_harness.sv
+read_slang -D FORMAL CoherenceProtocol.sv SramSpBehavioral.sv SramSpWrapper.sv SharedLineEngine.sv MesiL1SnoopArbiter.sv MesiL1Controller.sv DirectoryController.sv DirectoryMshrBank.sv MesiL1Array.sv CoherenceRequestArbiterCore.sv CoherenceRequestArbiter.sv CpuMmioRouter.sv L2LineWriteArbiter.sv SharedL2DirectoryArray.sv CachePerformanceCsr.sv LineMemoryAxi4Adapter.sv MemoryRefillMshrBank.sv DualL1MesiCluster.sv CoherentCacheSubsystem.sv coherence_subsystem_swmr_harness.sv
 prep -top CoherenceSubsystemSwmrFormal
 memory_map
 opt_clean
 
 [files]
 rtl/common/CoherenceProtocol.sv
+rtl/sram/SramSpBehavioral.sv
+rtl/sram/SramSpWrapper.sv
 rtl/coherence/SharedLineEngine.sv
 rtl/l1/MesiL1SnoopArbiter.sv
 rtl/l1/MesiL1Controller.sv

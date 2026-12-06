@@ -1,6 +1,12 @@
 // 256 KiB, 8-way shared L2 tag/data and inclusive directory array.
 // The array intentionally does not evict a live directory entry by itself:
 // a full-set victim must first be back-invalidated by the subsystem controller.
+//
+// Data storage uses 8 single-port synchronous SRAMs (one per way, DEPTH = SETS*8,
+// address = {set, beat}) wrapped by SramSpWrapper. Each way bank arbitrates
+// between line_wr (highest priority) and round-robin readers {line_rd, gnt_rd[0],
+// gnt_rd[1]}. Each reader maintains a 1-word output hold register so backpressure
+// and same-way preemption never corrupt or drop a beat.
 module SharedL2DirectoryArray #(
   parameter int SETS = 512,
   parameter int WAYS = 8,
@@ -67,7 +73,7 @@ module SharedL2DirectoryArray #(
   input  logic [63:0] line_wr_data,
   input  logic line_wr_last,
 
-  // Serialized full-line read port for L1 grant/refill.
+  // Serialized full-line read port for L2 victim writeback.
   input  logic line_rd_valid,
   output logic line_rd_ready,
   /* verilator lint_off UNUSEDSIGNAL */
@@ -84,12 +90,14 @@ module SharedL2DirectoryArray #(
 
   // Per-core grant read ports: each L1's data grant streams from its own
   // port, so the two cores' grant streams overlap instead of serializing on
-  // the shared line engine. (SRAM mapping note: with one macro per way, two
-  // ports reading the same way conflict and need arbitration there.)
+  // the shared line engine. When both ports target the same way bank, the
+  // per-way arbiter grants them round-robin.
+  /* verilator lint_off UNUSEDSIGNAL */
   input  logic gnt_rd_valid [0:1],
   output logic gnt_rd_ready [0:1],
   input  logic [31:0] gnt_rd_addr [0:1],
   input  logic [2:0] gnt_rd_start_beat [0:1],
+  /* verilator lint_on UNUSEDSIGNAL */
   output logic gnt_rd_hit [0:1],
   output logic gnt_data_valid [0:1],
   input  logic gnt_data_ready [0:1],
@@ -102,6 +110,8 @@ module SharedL2DirectoryArray #(
   import coherence_protocol_pkg::*;
   localparam int SET_WIDTH = $clog2(SETS);
   localparam int WAY_WIDTH = $clog2(WAYS);
+  localparam int SRAM_DEPTH = SETS * 8;
+  localparam int SRAM_ADDR_W = SET_WIDTH + 3;
 
   logic valid_array [0:SETS-1][0:WAYS-1];
   logic [TAG_WIDTH-1:0] tag_array [0:SETS-1][0:WAYS-1];
@@ -109,8 +119,30 @@ module SharedL2DirectoryArray #(
   logic [1:0] sharer_array [0:SETS-1][0:WAYS-1];
   logic owner_array [0:SETS-1][0:WAYS-1];
   logic dirty_array [0:SETS-1][0:WAYS-1];
-  logic [63:0] data_array [0:SETS-1][0:WAYS-1][0:7];
   logic [WAY_WIDTH-1:0] replacement_ptr [0:SETS-1];
+
+  // Per-way synchronous SRAM bank signals
+  logic                  bank_en    [0:WAYS-1];
+  logic                  bank_we    [0:WAYS-1];
+  logic [SRAM_ADDR_W-1:0] bank_addr [0:WAYS-1];
+  logic [63:0]           bank_wdata [0:WAYS-1];
+  logic [63:0]           bank_rdata [0:WAYS-1];
+
+  for (genvar w = 0; w < WAYS; w = w + 1) begin : g_data_bank
+    SramSpWrapper #(
+      .DEPTH      (SRAM_DEPTH),
+      .DATA_WIDTH (64),
+      .BYTE_WRITE (0)
+    ) u_data_sram (
+      .clk   (clock),
+      .en    (bank_en[w]),
+      .we    (bank_we[w]),
+      .addr  (bank_addr[w]),
+      .wmask (8'hFF),
+      .wdata (bank_wdata[w]),
+      .rdata (bank_rdata[w])
+    );
+  end
 
   logic [SET_WIDTH-1:0] lookup_set, write_set, alloc_set, rd_set;
   logic [TAG_WIDTH-1:0] lookup_tag, write_tag, alloc_tag, rd_tag;
@@ -128,17 +160,62 @@ module SharedL2DirectoryArray #(
   logic [SET_WIDTH-1:0] clean_set;
   logic [TAG_WIDTH-1:0] clean_tag;
   logic [WAY_WIDTH-1:0] clean_way;
-  logic line_rd_busy_q;
-  logic [SET_WIDTH-1:0] line_rd_set_q;
-  logic [WAY_WIDTH-1:0] line_rd_way_q;
-  logic [2:0] line_rd_beat_q;
-  logic [2:0] line_rd_count_q;
+
+  // line_wr state
   logic line_wr_pending_q;
   logic [31:6] line_wr_addr_q;
+  logic [SET_WIDTH-1:0] line_wr_set_q;
   logic [WAY_WIDTH-1:0] line_wr_way_q;
   logic line_wr_dirty_q;
   logic [2:0] line_wr_expected_beat_q;
   logic [2:0] line_wr_count_q;
+  logic [7:0] line_wr_written_beats_q;
+  logic line_wr_sram_fire;
+  logic [WAY_WIDTH-1:0] line_wr_sram_way;
+
+  // Shared line_rd streamer state (reader 2)
+  logic line_rd_busy_q;
+  logic [SET_WIDTH-1:0] line_rd_set_q;
+  logic [WAY_WIDTH-1:0] line_rd_way_q;
+  logic [2:0] line_rd_issue_beat_q;
+  logic [3:0] line_rd_issue_count_q;
+  logic line_rd_out_valid_q;
+  logic [2:0] line_rd_out_beat_q;
+  logic [2:0] line_rd_out_count_q;
+  logic line_rd_fresh_q;
+  logic line_rd_hold_valid_q;
+  logic [63:0] line_rd_hold_q;
+  logic [WAY_WIDTH-1:0] line_rd_hit_way;
+  logic line_rd_want;
+  logic [WAY_WIDTH-1:0] line_rd_req_way;
+  logic [SRAM_ADDR_W-1:0] line_rd_req_sram_addr;
+  logic line_rd_grant;
+
+  // Per-core gnt_rd[0:1] streamer state (readers 0 and 1)
+  logic gnt_busy_q [0:1];
+  logic [SET_WIDTH-1:0] gnt_set_q [0:1];
+  logic [WAY_WIDTH-1:0] gnt_way_q [0:1];
+  logic [2:0] gnt_issue_beat_q [0:1];
+  logic [3:0] gnt_issue_count_q [0:1];
+  logic gnt_out_valid_q [0:1];
+  logic [2:0] gnt_out_beat_q [0:1];
+  logic [2:0] gnt_out_count_q [0:1];
+  logic gnt_fresh_q [0:1];
+  logic gnt_hold_valid_q [0:1];
+  logic [63:0] gnt_hold_q [0:1];
+  logic [SET_WIDTH-1:0] gnt_req_set [0:1];
+  logic [TAG_WIDTH-1:0] gnt_req_tag [0:1];
+  logic gnt_hit_comb [0:1];
+  logic [WAY_WIDTH-1:0] gnt_hit_way_comb [0:1];
+  logic gnt_want [0:1];
+  logic [WAY_WIDTH-1:0] gnt_req_way [0:1];
+  logic [SRAM_ADDR_W-1:0] gnt_req_sram_addr [0:1];
+  logic gnt_grant [0:1];
+
+  // Round-robin pointer across readers {0: gnt0, 1: gnt1, 2: line_rd}
+  logic [1:0] rd_arb_rr_q;
+  logic any_bank_conflict;
+
   integer i, j;
 
   always_comb begin
@@ -170,6 +247,7 @@ module SharedL2DirectoryArray #(
     line_wr_free_found = 1'b0;
     line_wr_way = replacement_ptr[line_wr_addr[6 +: SET_WIDTH]];
     line_rd_hit = 1'b0;
+    line_rd_hit_way = '0;
     invalidate_hit = 1'b0;
     invalidate_way = '0;
     clean_hit = 1'b0;
@@ -207,8 +285,10 @@ module SharedL2DirectoryArray #(
         line_wr_free_found = 1'b1;
         line_wr_way = WAY_WIDTH'(w);
       end
-      if (valid_array[rd_set][w] && tag_array[rd_set][w] == rd_tag)
+      if (valid_array[rd_set][w] && tag_array[rd_set][w] == rd_tag) begin
         line_rd_hit = 1'b1;
+        line_rd_hit_way = WAY_WIDTH'(w);
+      end
       if (valid_array[invalidate_set][w] &&
           tag_array[invalidate_set][w] == invalidate_tag) begin
         invalidate_hit = 1'b1;
@@ -256,27 +336,170 @@ module SharedL2DirectoryArray #(
     dir_write_ready = write_hit || write_free_found || (dir_write_state == DIR_I);
     entry_invalidate_ready = invalidate_hit;
     mark_clean_ready = clean_hit && !line_wr_pending_q;
-    line_wr_ready = line_wr_pending_q ? 1'b1 : (line_wr_hit || line_wr_free_found);
+
+    // Determine whether line_wr performs a valid SRAM write this cycle
+    line_wr_sram_fire = !reset && line_wr_valid && line_wr_ready &&
+      (!line_wr_pending_q ? (!line_wr_last && (line_wr_hit || line_wr_free_found)) :
+        ((line_wr_addr[31:6] == line_wr_addr_q[31:6]) &&
+         (line_wr_beat_idx == line_wr_expected_beat_q)));
+    line_wr_sram_way = line_wr_pending_q ? line_wr_way_q : line_wr_way;
+
+    // Shared line_rd port outputs and SRAM request
     line_rd_ready = !line_rd_busy_q;
-    line_data_valid = line_rd_busy_q;
-    line_data_beat_idx = line_rd_beat_q;
-    line_data = data_array[line_rd_set_q][line_rd_way_q][line_rd_beat_q];
-    line_data_last = (line_rd_count_q == 3'd7);
+    line_data_valid = line_rd_out_valid_q;
+    line_data_beat_idx = line_rd_out_beat_q;
+    line_data = line_rd_hold_valid_q ? line_rd_hold_q : bank_rdata[line_rd_way_q];
+    line_data_last = (line_rd_out_count_q == 3'd7);
+
+    if (!line_rd_busy_q) begin
+      line_rd_want = !reset && line_rd_valid && line_rd_hit;
+      line_rd_req_way = line_rd_hit_way;
+      line_rd_req_sram_addr = {rd_set, line_rd_start_beat};
+    end else begin
+      line_rd_want = !reset && (line_rd_issue_count_q < 4'd8) &&
+                     (!line_rd_out_valid_q ||
+                      (line_data_ready && (line_rd_out_count_q != 3'd7)));
+      line_rd_req_way = line_rd_way_q;
+      line_rd_req_sram_addr = {line_rd_set_q, line_rd_issue_beat_q};
+    end
+
+    // Per-core grant read port lookups, outputs, and SRAM requests
+    for (int gp = 0; gp < 2; gp++) begin
+      gnt_req_set[gp] = gnt_rd_addr[gp][6 +: SET_WIDTH];
+      gnt_req_tag[gp] = gnt_rd_addr[gp][6+SET_WIDTH +: TAG_WIDTH];
+      gnt_hit_comb[gp] = 1'b0;
+      gnt_hit_way_comb[gp] = '0;
+      for (int w = 0; w < WAYS; w++) begin
+        if (valid_array[gnt_req_set[gp]][w] &&
+            (tag_array[gnt_req_set[gp]][w] == gnt_req_tag[gp])) begin
+          gnt_hit_comb[gp] = 1'b1;
+          gnt_hit_way_comb[gp] = WAY_WIDTH'(w);
+        end
+      end
+      gnt_rd_ready[gp] = !gnt_busy_q[gp];
+      gnt_rd_hit[gp] = gnt_hit_comb[gp];
+      gnt_data_valid[gp] = gnt_out_valid_q[gp];
+      gnt_data_beat_idx[gp] = gnt_out_beat_q[gp];
+      gnt_data[gp] = gnt_hold_valid_q[gp] ? gnt_hold_q[gp] : bank_rdata[gnt_way_q[gp]];
+      gnt_data_last[gp] = (gnt_out_count_q[gp] == 3'd7);
+
+      if (!gnt_busy_q[gp]) begin
+        // Wait if an active line_wr on the same set/way hasn't written beat 0 yet
+        gnt_want[gp] = !reset && gnt_rd_valid[gp] && gnt_hit_comb[gp] &&
+          !(line_wr_pending_q && (gnt_req_set[gp] == line_wr_set_q) &&
+            (gnt_hit_way_comb[gp] == line_wr_way_q) &&
+            !line_wr_written_beats_q[gnt_rd_start_beat[gp]]);
+        gnt_req_way[gp] = gnt_hit_way_comb[gp];
+        gnt_req_sram_addr[gp] = {gnt_req_set[gp], gnt_rd_start_beat[gp]};
+      end else begin
+        gnt_want[gp] = !reset && (gnt_issue_count_q[gp] < 4'd8) &&
+          (!gnt_out_valid_q[gp] ||
+           (gnt_data_ready[gp] && (gnt_out_count_q[gp] != 3'd7))) &&
+          !(line_wr_pending_q && (gnt_set_q[gp] == line_wr_set_q) &&
+            (gnt_way_q[gp] == line_wr_way_q) &&
+            !line_wr_written_beats_q[gnt_issue_beat_q[gp]]);
+        gnt_req_way[gp] = gnt_way_q[gp];
+        gnt_req_sram_addr[gp] = {gnt_set_q[gp], gnt_issue_beat_q[gp]};
+      end
+    end
+
+    // Per-way SRAM bank arbitration
+    gnt_grant[0] = 1'b0;
+    gnt_grant[1] = 1'b0;
+    line_rd_grant = 1'b0;
+    any_bank_conflict = 1'b0;
+
+    for (int w = 0; w < WAYS; w++) begin
+      logic wr_w, g0_w, g1_w, lr_w;
+      int cnt_w;
+      wr_w = line_wr_sram_fire && (line_wr_sram_way == WAY_WIDTH'(w));
+      g0_w = gnt_want[0] && (gnt_req_way[0] == WAY_WIDTH'(w));
+      g1_w = gnt_want[1] && (gnt_req_way[1] == WAY_WIDTH'(w));
+      lr_w = line_rd_want && (line_rd_req_way == WAY_WIDTH'(w));
+      cnt_w = (g0_w ? 1 : 0) + (g1_w ? 1 : 0) + (lr_w ? 1 : 0);
+
+      bank_en[w] = 1'b0;
+      bank_we[w] = 1'b0;
+      bank_addr[w] = '0;
+      bank_wdata[w] = line_wr_data;
+
+      if (wr_w) begin
+        bank_en[w] = 1'b1;
+        bank_we[w] = 1'b1;
+        bank_addr[w] = {line_wr_addr[6 +: SET_WIDTH], line_wr_beat_idx};
+        if (cnt_w > 0) any_bank_conflict = 1'b1;
+      end else if (cnt_w > 0) begin
+        if (cnt_w > 1) any_bank_conflict = 1'b1;
+        bank_en[w] = 1'b1;
+        bank_we[w] = 1'b0;
+        case (rd_arb_rr_q)
+          2'd0: begin
+            if (g0_w) begin
+              bank_addr[w] = gnt_req_sram_addr[0];
+              gnt_grant[0] = 1'b1;
+            end else if (g1_w) begin
+              bank_addr[w] = gnt_req_sram_addr[1];
+              gnt_grant[1] = 1'b1;
+            end else begin
+              bank_addr[w] = line_rd_req_sram_addr;
+              line_rd_grant = 1'b1;
+            end
+          end
+          2'd1: begin
+            if (g1_w) begin
+              bank_addr[w] = gnt_req_sram_addr[1];
+              gnt_grant[1] = 1'b1;
+            end else if (lr_w) begin
+              bank_addr[w] = line_rd_req_sram_addr;
+              line_rd_grant = 1'b1;
+            end else begin
+              bank_addr[w] = gnt_req_sram_addr[0];
+              gnt_grant[0] = 1'b1;
+            end
+          end
+          default: begin
+            if (lr_w) begin
+              bank_addr[w] = line_rd_req_sram_addr;
+              line_rd_grant = 1'b1;
+            end else if (g0_w) begin
+              bank_addr[w] = gnt_req_sram_addr[0];
+              gnt_grant[0] = 1'b1;
+            end else begin
+              bank_addr[w] = gnt_req_sram_addr[1];
+              gnt_grant[1] = 1'b1;
+            end
+          end
+        endcase
+      end
+    end
   end
+
+  assign line_wr_ready = line_wr_pending_q ? 1'b1 : (line_wr_hit || line_wr_free_found);
 
   always_ff @(posedge clock) begin
     if (reset) begin
-      line_rd_busy_q <= 1'b0;
-      line_rd_set_q <= '0;
-      line_rd_way_q <= '0;
-      line_rd_beat_q <= '0;
-      line_rd_count_q <= '0;
       line_wr_pending_q <= 1'b0;
       line_wr_addr_q <= '0;
+      line_wr_set_q <= '0;
       line_wr_way_q <= '0;
       line_wr_dirty_q <= 1'b0;
       line_wr_expected_beat_q <= '0;
       line_wr_count_q <= '0;
+      line_wr_written_beats_q <= 8'd0;
+
+      line_rd_busy_q <= 1'b0;
+      line_rd_set_q <= '0;
+      line_rd_way_q <= '0;
+      line_rd_issue_beat_q <= '0;
+      line_rd_issue_count_q <= '0;
+      line_rd_out_valid_q <= 1'b0;
+      line_rd_out_beat_q <= '0;
+      line_rd_out_count_q <= '0;
+      line_rd_fresh_q <= 1'b0;
+      line_rd_hold_valid_q <= 1'b0;
+      line_rd_hold_q <= '0;
+
+      rd_arb_rr_q <= 2'd0;
       protocol_error <= 1'b0;
       for (i = 0; i < SETS; i = i + 1) begin
         replacement_ptr[i] <= '0;
@@ -290,6 +513,10 @@ module SharedL2DirectoryArray #(
         end
       end
     end else begin
+      if (any_bank_conflict) begin
+        rd_arb_rr_q <= (rd_arb_rr_q == 2'd2) ? 2'd0 : (rd_arb_rr_q + 2'd1);
+      end
+
       if (dir_write_valid && dir_write_ready) begin
         if (((dir_write_state == DIR_I) &&
              ((dir_write_sharers != 2'b00) || dir_write_owner_id)) ||
@@ -332,11 +559,13 @@ module SharedL2DirectoryArray #(
           end else begin
             line_wr_count_q <= 3'd1;
             line_wr_addr_q <= line_wr_addr[31:6];
+            line_wr_set_q <= line_wr_addr[6 +: SET_WIDTH];
             line_wr_way_q <= line_wr_hit ? line_wr_way :
                              line_wr_free_found ? line_wr_way : '0;
             line_wr_dirty_q <= line_wr_dirty;
             line_wr_expected_beat_q <= line_wr_beat_idx + 3'd1;
             line_wr_pending_q <= 1'b1;
+            line_wr_written_beats_q <= (8'd1 << line_wr_beat_idx);
             if (!line_wr_hit && !line_wr_free_found)
               protocol_error <= 1'b1;
             else if (!line_wr_hit) begin
@@ -356,92 +585,145 @@ module SharedL2DirectoryArray #(
         end else begin
           line_wr_expected_beat_q <= line_wr_beat_idx + 3'd1;
           line_wr_count_q <= line_wr_count_q + 3'd1;
-        end
-        if (!line_wr_pending_q ? !line_wr_last :
-            ((line_wr_addr[31:6] == line_wr_addr_q[31:6]) &&
-             (line_wr_beat_idx == line_wr_expected_beat_q))) begin
-          data_array[line_wr_addr[6 +: SET_WIDTH]]
-                    [line_wr_pending_q ? line_wr_way_q : line_wr_way]
-                    [line_wr_beat_idx] <= line_wr_data;
+          line_wr_written_beats_q <= line_wr_written_beats_q | (8'd1 << line_wr_beat_idx);
         end
         if (line_wr_pending_q && line_wr_last &&
             (line_wr_count_q == 3'd7)) begin
           line_wr_pending_q <= 1'b0;
-          dirty_array[line_wr_addr[6 +: SET_WIDTH]]
-                     [line_wr_pending_q ? line_wr_way_q : line_wr_way] <=
+          line_wr_written_beats_q <= 8'd0;
+          dirty_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way_q] <=
             line_wr_dirty_q;
           replacement_ptr[line_wr_addr[6 +: SET_WIDTH]] <=
-            (line_wr_pending_q ? line_wr_way_q : line_wr_way) + 1'b1;
+            line_wr_way_q + 1'b1;
         end
       end
 
-      if (line_rd_valid && line_rd_ready) begin
-        line_rd_busy_q <= line_rd_hit;
-        line_rd_set_q <= rd_set;
-        line_rd_beat_q <= line_rd_start_beat;
-        line_rd_count_q <= '0;
-        for (j = 0; j < WAYS; j = j + 1)
-          if (valid_array[rd_set][j] && tag_array[rd_set][j] == rd_tag)
-            line_rd_way_q <= WAY_WIDTH'(j);
-      end else if (line_data_valid && line_data_ready) begin
-        if (line_rd_count_q == 3'd7) begin
+      // Shared line_rd synchronous SRAM streamer
+      if (line_rd_out_valid_q && !line_data_ready && line_rd_fresh_q) begin
+        line_rd_hold_q <= bank_rdata[line_rd_way_q];
+        line_rd_hold_valid_q <= 1'b1;
+        line_rd_fresh_q <= 1'b0;
+      end
+
+      if (!line_rd_busy_q) begin
+        if (line_rd_valid && line_rd_ready && line_rd_hit) begin
+          line_rd_busy_q <= 1'b1;
+          line_rd_set_q <= rd_set;
+          line_rd_way_q <= line_rd_hit_way;
+          line_rd_hold_valid_q <= 1'b0;
+          if (line_rd_grant) begin
+            line_rd_issue_beat_q <= line_rd_start_beat + 3'd1;
+            line_rd_issue_count_q <= 4'd1;
+            line_rd_out_valid_q <= 1'b1;
+            line_rd_out_beat_q <= line_rd_start_beat;
+            line_rd_out_count_q <= 3'd0;
+            line_rd_fresh_q <= 1'b1;
+          end else begin
+            line_rd_issue_beat_q <= line_rd_start_beat;
+            line_rd_issue_count_q <= 4'd0;
+            line_rd_out_valid_q <= 1'b0;
+            line_rd_out_beat_q <= line_rd_start_beat;
+            line_rd_out_count_q <= 3'd0;
+            line_rd_fresh_q <= 1'b0;
+          end
+        end
+      end else begin
+        if (line_rd_out_valid_q && line_data_ready && (line_rd_out_count_q == 3'd7)) begin
           line_rd_busy_q <= 1'b0;
-          line_rd_beat_q <= '0;
-          line_rd_count_q <= '0;
-        end else begin
-          line_rd_beat_q <= line_rd_beat_q + 1'b1;
-          line_rd_count_q <= line_rd_count_q + 1'b1;
+          line_rd_out_valid_q <= 1'b0;
+          line_rd_fresh_q <= 1'b0;
+          line_rd_hold_valid_q <= 1'b0;
+          line_rd_issue_beat_q <= '0;
+          line_rd_issue_count_q <= '0;
+          line_rd_out_beat_q <= '0;
+          line_rd_out_count_q <= '0;
+        end else if (line_rd_grant) begin
+          line_rd_issue_beat_q <= line_rd_issue_beat_q + 3'd1;
+          line_rd_issue_count_q <= line_rd_issue_count_q + 4'd1;
+          line_rd_out_valid_q <= 1'b1;
+          line_rd_out_beat_q <= line_rd_issue_beat_q;
+          line_rd_out_count_q <= line_rd_issue_count_q[2:0];
+          line_rd_fresh_q <= 1'b1;
+          line_rd_hold_valid_q <= 1'b0;
+        end else if (line_rd_out_valid_q && line_data_ready) begin
+          line_rd_out_valid_q <= 1'b0;
+          line_rd_fresh_q <= 1'b0;
+          line_rd_hold_valid_q <= 1'b0;
         end
       end
     end
   end
 
   // ------------------------------------------------------------------
-  // Grant read ports (same wrap/count protocol as the shared line read).
+  // Grant read ports (same wrap/count protocol with synchronous SRAM).
   for (genvar gp = 0; gp < 2; gp++) begin : g_gnt_port
-    logic busy_q;
-    logic [SET_WIDTH-1:0] set_q;
-    logic [WAY_WIDTH-1:0] way_q;
-    logic [2:0] beat_q, count_q;
-    logic [SET_WIDTH-1:0] req_set;
-    logic [TAG_WIDTH-1:0] req_tag;
-    logic hit;
-    logic [WAY_WIDTH-1:0] hit_way;
-    always_comb begin
-      req_set = gnt_rd_addr[gp][6 +: SET_WIDTH];
-      req_tag = gnt_rd_addr[gp][6+SET_WIDTH +: TAG_WIDTH];
-      hit = 1'b0;
-      hit_way = '0;
-      for (int w = 0; w < WAYS; w++) begin
-        if (valid_array[req_set][w] && (tag_array[req_set][w] == req_tag)) begin
-          hit = 1'b1;
-          hit_way = WAY_WIDTH'(w);
-        end
-      end
-      gnt_rd_ready[gp] = !busy_q;
-      gnt_rd_hit[gp] = hit;
-      gnt_data_valid[gp] = busy_q;
-      gnt_data_beat_idx[gp] = beat_q;
-      gnt_data[gp] = data_array[set_q][way_q][beat_q];
-      gnt_data_last[gp] = (count_q == 3'd7);
-    end
     always_ff @(posedge clock) begin
       if (reset) begin
-        busy_q <= 1'b0;
-        set_q <= '0;
-        way_q <= '0;
-        beat_q <= '0;
-        count_q <= '0;
-      end else if (gnt_rd_valid[gp] && gnt_rd_ready[gp]) begin
-        busy_q <= hit;
-        set_q <= req_set;
-        way_q <= hit_way;
-        beat_q <= gnt_rd_start_beat[gp];
-        count_q <= '0;
-      end else if (gnt_data_valid[gp] && gnt_data_ready[gp]) begin
-        beat_q <= beat_q + 3'd1;
-        count_q <= count_q + 3'd1;
-        if (count_q == 3'd7) busy_q <= 1'b0;
+        gnt_busy_q[gp] <= 1'b0;
+        gnt_set_q[gp] <= '0;
+        gnt_way_q[gp] <= '0;
+        gnt_issue_beat_q[gp] <= '0;
+        gnt_issue_count_q[gp] <= '0;
+        gnt_out_valid_q[gp] <= 1'b0;
+        gnt_out_beat_q[gp] <= '0;
+        gnt_out_count_q[gp] <= '0;
+        gnt_fresh_q[gp] <= 1'b0;
+        gnt_hold_valid_q[gp] <= 1'b0;
+        gnt_hold_q[gp] <= '0;
+      end else begin
+        if (gnt_out_valid_q[gp] && !gnt_data_ready[gp] && gnt_fresh_q[gp]) begin
+          gnt_hold_q[gp] <= bank_rdata[gnt_way_q[gp]];
+          gnt_hold_valid_q[gp] <= 1'b1;
+          gnt_fresh_q[gp] <= 1'b0;
+        end
+
+        if (!gnt_busy_q[gp]) begin
+          if (gnt_rd_valid[gp] && gnt_rd_ready[gp] && gnt_hit_comb[gp]) begin
+            gnt_busy_q[gp] <= 1'b1;
+            gnt_set_q[gp] <= gnt_req_set[gp];
+            gnt_way_q[gp] <= gnt_hit_way_comb[gp];
+            gnt_hold_valid_q[gp] <= 1'b0;
+            if (gnt_grant[gp]) begin
+              gnt_issue_beat_q[gp] <= gnt_rd_start_beat[gp] + 3'd1;
+              gnt_issue_count_q[gp] <= 4'd1;
+              gnt_out_valid_q[gp] <= 1'b1;
+              gnt_out_beat_q[gp] <= gnt_rd_start_beat[gp];
+              gnt_out_count_q[gp] <= 3'd0;
+              gnt_fresh_q[gp] <= 1'b1;
+            end else begin
+              gnt_issue_beat_q[gp] <= gnt_rd_start_beat[gp];
+              gnt_issue_count_q[gp] <= 4'd0;
+              gnt_out_valid_q[gp] <= 1'b0;
+              gnt_out_beat_q[gp] <= gnt_rd_start_beat[gp];
+              gnt_out_count_q[gp] <= 3'd0;
+              gnt_fresh_q[gp] <= 1'b0;
+            end
+          end
+        end else begin
+          if (gnt_out_valid_q[gp] && gnt_data_ready[gp] &&
+              (gnt_out_count_q[gp] == 3'd7)) begin
+            gnt_busy_q[gp] <= 1'b0;
+            gnt_out_valid_q[gp] <= 1'b0;
+            gnt_fresh_q[gp] <= 1'b0;
+            gnt_hold_valid_q[gp] <= 1'b0;
+            gnt_issue_beat_q[gp] <= '0;
+            gnt_issue_count_q[gp] <= '0;
+            gnt_out_beat_q[gp] <= '0;
+            gnt_out_count_q[gp] <= '0;
+          end else if (gnt_grant[gp]) begin
+            gnt_issue_beat_q[gp] <= gnt_issue_beat_q[gp] + 3'd1;
+            gnt_issue_count_q[gp] <= gnt_issue_count_q[gp] + 4'd1;
+            gnt_out_valid_q[gp] <= 1'b1;
+            gnt_out_beat_q[gp] <= gnt_issue_beat_q[gp];
+            gnt_out_count_q[gp] <= gnt_issue_count_q[gp][2:0];
+            gnt_fresh_q[gp] <= 1'b1;
+            gnt_hold_valid_q[gp] <= 1'b0;
+          end else if (gnt_out_valid_q[gp] && gnt_data_ready[gp]) begin
+            gnt_out_valid_q[gp] <= 1'b0;
+            gnt_fresh_q[gp] <= 1'b0;
+            gnt_hold_valid_q[gp] <= 1'b0;
+          end
+        end
       end
     end
   end

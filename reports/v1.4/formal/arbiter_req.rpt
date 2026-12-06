@@ -1,0 +1,35 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 5
+     - # proven       : 5
+
+   > Vacuity
+     - # found        : 5
+     - # non_vacuous  : 5
+
+   > Constraint
+     - # found        : 3
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 5
+     [  0] proven                                  -  VcfReqArbTop.a_no_dual_ready
+     [  1] proven                   (non_vacuous)  -  VcfReqArbTop.a_ready_0_implies
+     [  2] proven                   (non_vacuous)  -  VcfReqArbTop.a_ready_1_implies
+     [  3] proven                   (non_vacuous)  -  VcfReqArbTop.a_rr_fairness
+     [  4] proven                                  -  VcfReqArbTop.a_valid_match
+
+   > Constraint
+     # Constraint: 3
+     [  5] constrained              (non_vacuous)  -  VcfReqArbTop.m_hold0
+     [  6] constrained              (non_vacuous)  -  VcfReqArbTop.m_hold1
+     [  7] constrained                             -  constant_7 - reset==0
+
+
+

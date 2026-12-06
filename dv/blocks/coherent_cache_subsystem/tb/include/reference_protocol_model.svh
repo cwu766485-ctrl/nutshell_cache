@@ -79,9 +79,9 @@
   );
     begin
       if (core == 0)
-        data = dut.l1_cluster.cores[0].l1_array.data_array[set_idx][way][beat];
+        data = dut.l1_cluster.cores[0].l1_array.u_data_sram.g_beh.u_sram.mem[{set_idx[6:0], way[1:0], beat[2:0]}];
       else
-        data = dut.l1_cluster.cores[1].l1_array.data_array[set_idx][way][beat];
+        data = dut.l1_cluster.cores[1].l1_array.u_data_sram.g_beh.u_sram.mem[{set_idx[6:0], way[1:0], beat[2:0]}];
     end
   endtask
 

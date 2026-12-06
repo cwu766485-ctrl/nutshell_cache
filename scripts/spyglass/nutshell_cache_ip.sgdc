@@ -1,0 +1,27 @@
+# SpyGlass Design Constraints for NutShell Cache IP (V1.4)
+
+current_design NutShellCacheIpTop
+
+# Single synchronous clock (800 MHz target -> 1.25 ns)
+clock -name "NutShellCacheIpTop.clk" -period 1.25 -edge {0 0.625}
+
+# Single synchronous active-low reset
+reset -name "NutShellCacheIpTop.rst_n" -value 0 -sync
+
+# All top-level inputs synchronous to clk
+input -name {cpu0_req_valid cpu0_req_addr cpu0_req_write cpu0_req_wmask cpu0_req_wdata cpu0_resp_ready} -clock "NutShellCacheIpTop.clk"
+input -name {cpu1_req_valid cpu1_req_addr cpu1_req_write cpu1_req_wmask cpu1_req_wdata cpu1_resp_ready} -clock "NutShellCacheIpTop.clk"
+input -name {mmio_req_ready mmio_resp_valid mmio_resp_rdata} -clock "NutShellCacheIpTop.clk"
+input -name {s_apb_psel s_apb_penable s_apb_pwrite s_apb_paddr s_apb_pwdata} -clock "NutShellCacheIpTop.clk"
+input -name {m_axi_arready m_axi_rid m_axi_rdata m_axi_rresp m_axi_rlast m_axi_rvalid} -clock "NutShellCacheIpTop.clk"
+input -name {m_axi_awready m_axi_wready m_axi_bid m_axi_bresp m_axi_bvalid} -clock "NutShellCacheIpTop.clk"
+
+# All top-level outputs synchronous to clk
+output -name {cpu0_req_ready cpu0_resp_valid cpu0_resp_addr cpu0_resp_write cpu0_resp_rdata cpu0_resp_txn_id} -clock "NutShellCacheIpTop.clk"
+output -name {cpu1_req_ready cpu1_resp_valid cpu1_resp_addr cpu1_resp_write cpu1_resp_rdata cpu1_resp_txn_id} -clock "NutShellCacheIpTop.clk"
+output -name {mmio_req_valid mmio_req_addr mmio_req_size mmio_req_write mmio_req_wmask mmio_req_wdata mmio_resp_ready} -clock "NutShellCacheIpTop.clk"
+output -name {s_apb_pready s_apb_prdata s_apb_pslverr} -clock "NutShellCacheIpTop.clk"
+output -name {m_axi_arid m_axi_araddr m_axi_arlen m_axi_arsize m_axi_arburst m_axi_arlock m_axi_arcache m_axi_arprot m_axi_arqos m_axi_arregion m_axi_arvalid m_axi_rready} -clock "NutShellCacheIpTop.clk"
+output -name {m_axi_awid m_axi_awaddr m_axi_awlen m_axi_awsize m_axi_awburst m_axi_awlock m_axi_awcache m_axi_awprot m_axi_awqos m_axi_awregion m_axi_awvalid} -clock "NutShellCacheIpTop.clk"
+output -name {m_axi_wdata m_axi_wstrb m_axi_wlast m_axi_wvalid m_axi_bready} -clock "NutShellCacheIpTop.clk"
+output -name {fatal_error protocol_error error_status} -clock "NutShellCacheIpTop.clk"

@@ -56,7 +56,7 @@ package coherence_protocol_pkg;
   function automatic logic [ADDR_WIDTH-1:0] line_align(
     input logic [ADDR_WIDTH-1:0] addr
   );
-    line_align = addr - (addr % LINE_BYTES);
+    line_align = {addr[ADDR_WIDTH-1:6], 6'b0};
   endfunction
 
   function automatic logic [1:0] core_bit(input logic core_id);

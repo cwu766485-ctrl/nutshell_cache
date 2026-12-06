@@ -1,0 +1,8 @@
+# SpyGlass Audit Waiver File (AWL) for NutShell Cache IP V1.4
+# Only strictly justified architectural waivers are listed here.
+
+# SharedLineEngine retains a legacy dir_grant_* path whose dir_grant_valid is
+# intentionally tied to 1'b0 in CoherentCacheSubsystem (grant_data is served by
+# per-core L2 grant ports since V1.2 Round 5). Consequently, the clock-enable
+# of grant_dst_q / grant_addr_q / grant_txn_q is legitimately constant 0.
+waive -rule "Ar_syncrst_setupcheck01" -file "*SharedLineEngine.sv" -comment "Legacy SharedLineEngine grant registers are intentionally tied off in CoherentCacheSubsystem (per-core L2 grant ports used instead)."

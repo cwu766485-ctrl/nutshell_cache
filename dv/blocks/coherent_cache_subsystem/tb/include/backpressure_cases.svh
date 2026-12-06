@@ -29,9 +29,8 @@
       if (!dut.mem_fill_writer_active_q ||
           (dut.mem_fill_writer_beat_q != 3'd0) || cpu_resp_valid[0])
         $fatal(1, "stalled L2 fill did not hold its buffered line and block CPU completion");
-      // Some simulator versions retain a forced value on optimized array ports;
-      // explicitly restore READY for portable behavior.
-      force dut.l2_array.line_wr_ready = 1'b1;
+      // Restore normal array backpressure handling after verifying MSHR decoupling.
+      release dut.l2_array.line_wr_ready;
       coverage_mark("backpressure.mem_refill", "I", "0", "GetS", "none", "E", "memory", 8);
       $display("PASS: refill MSHR absorbs the memory line while the L2 fill port is stalled");
     end else begin

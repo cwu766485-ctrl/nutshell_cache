@@ -5,7 +5,7 @@
 // This file is included at module scope in CoherentCacheSubsystem_tb.sv
 // before scenario_sequence.svh.
 
-task automatic cov_gap_reset;
+task cov_gap_reset;
   if (clock !== 1'b0)
     @(negedge clock);
   reset = 1'b1;
@@ -23,7 +23,7 @@ task automatic cov_gap_reset;
   reset = 1'b0;
 endtask
 
-task automatic cov_force_controller_request(
+task cov_force_controller_request(
   input integer core,
   input logic valid,
   input logic hit,
@@ -51,7 +51,7 @@ task automatic cov_force_controller_request(
   end
 endtask
 
-task automatic cov_force_controller_dir_ready(input integer core, input logic ready);
+task cov_force_controller_dir_ready(input integer core, input logic ready);
   begin
     if (core == 0)
       force dut.l1_cluster.cores[0].l1_controller.dir_req_ready = ready;
@@ -60,7 +60,7 @@ task automatic cov_force_controller_dir_ready(input integer core, input logic re
   end
 endtask
 
-task automatic cov_force_controller_grant(
+task cov_force_controller_grant(
   input integer core,
   input logic valid,
   input grant_opcode_t opcode,
@@ -79,7 +79,7 @@ task automatic cov_force_controller_grant(
   end
 endtask
 
-task automatic cov_release_controller_inputs(input integer core);
+task cov_release_controller_inputs(input integer core);
   begin
     if (core == 0) begin
       release dut.l1_cluster.cores[0].l1_controller.cpu_req_valid;
@@ -109,7 +109,7 @@ task automatic cov_release_controller_inputs(input integer core);
   end
 endtask
 
-task automatic cov_release_controller_request(input integer core);
+task cov_release_controller_request(input integer core);
   begin
     if (core == 0) begin
       release dut.l1_cluster.cores[0].l1_controller.cpu_req_valid;
@@ -129,7 +129,7 @@ task automatic cov_release_controller_request(input integer core);
   end
 endtask
 
-task automatic cov_expect_controller_state(
+task cov_expect_controller_state(
   input integer core,
   input logic [2:0] expected_state,
   input string case_name
@@ -146,7 +146,7 @@ task automatic cov_expect_controller_state(
   end
 endtask
 
-task automatic cov_reset_controller_state(input integer core, input string case_name);
+task cov_reset_controller_state(input integer core, input string case_name);
   begin
     reset = 1'b1;
     @(posedge clock);
@@ -157,7 +157,7 @@ task automatic cov_reset_controller_state(input integer core, input string case_
   end
 endtask
 
-task automatic cov_controller_reset_path(input integer core, input logic [2:0] target_state);
+task cov_controller_reset_path(input integer core, input logic [2:0] target_state);
   logic [31:0] test_addr;
   begin
     test_addr = 32'h0700_0000 + 32'(core) * 32'h0001_0000 +
@@ -225,7 +225,7 @@ task automatic cov_controller_reset_path(input integer core, input logic [2:0] t
   end
 endtask
 
-task automatic cov_issue_directory_request(
+task cov_issue_directory_request(
   input request_opcode_t opcode,
   input directory_state_t lookup_state,
   input logic [1:0] lookup_sharers,
@@ -262,7 +262,7 @@ task automatic cov_issue_directory_request(
   end
 endtask
 
-task automatic cov_expect_directory_error(
+task cov_expect_directory_error(
   input logic [3:0] expected_code,
   input string case_name
 );
@@ -284,7 +284,7 @@ task automatic cov_expect_directory_error(
   end
 endtask
 
-task automatic cov_expect_directory_context_error(
+task cov_expect_directory_context_error(
   input integer context_idx,
   input logic [3:0] expected_code,
   input logic [TXN_ID_WIDTH-1:0] expected_txn_id,
@@ -354,7 +354,7 @@ task automatic cov_expect_directory_context_error(
   end
 endtask
 
-task automatic cov_expect_directory_context_txn(
+task cov_expect_directory_context_txn(
   input integer context_idx,
   input logic [TXN_ID_WIDTH-1:0] expected_txn_id,
   input string case_name
@@ -383,7 +383,7 @@ task automatic cov_expect_directory_context_txn(
   end
 endtask
 
-task automatic cov_wait_directory_snoop(
+task cov_wait_directory_snoop(
   input logic expected_must_be_data,
   input logic expected_opcode,
   input string case_name
@@ -424,7 +424,7 @@ task automatic cov_wait_directory_snoop(
   end
 endtask
 
-task automatic cov_start_clean_victim_snoop(
+task cov_start_clean_victim_snoop(
   input logic [TXN_ID_WIDTH-1:0] txn_id
 );
   begin
@@ -477,7 +477,7 @@ task automatic cov_start_clean_victim_snoop(
   end
 endtask
 
-task automatic cov_secondary_miss_pair(
+task cov_secondary_miss_pair(
   input integer core,
   input logic [31:0] primary_addr,
   input logic [31:0] secondary_addr,
@@ -580,7 +580,7 @@ task automatic cov_secondary_miss_pair(
   end
 endtask
 
-task automatic cov_l2_set_index_fill(input logic [31:0] set_bits);
+task cov_l2_set_index_fill(input logic [31:0] set_bits);
   logic [31:0] request_addr;
   logic [63:0] read_data;
   logic victim_seen;
@@ -610,7 +610,7 @@ task automatic cov_l2_set_index_fill(input logic [31:0] set_bits);
   end
 endtask
 
-task automatic cov_payload_hit_under_miss(
+task cov_payload_hit_under_miss(
   input integer core,
   input logic [31:0] hit_addr,
   input logic [31:0] miss_addr,
@@ -692,7 +692,7 @@ endtask
 
 // Fill one eight-way L2 set from Core1 and report the line the next miss in
 // that set will evict (read from the array, never driven).
-task automatic evict_race_fill_l2(input logic [31:0] base, output logic [31:0] victim_line);
+task evict_race_fill_l2(input logic [31:0] base, output logic [31:0] victim_line);
   cov_gap_reset();
   for (int way = 0; way < 8; way++)
     expect_reference_word(1, base + (32'(way) << 15));
@@ -703,7 +703,7 @@ endtask
 
 // Owner data written back to the L2 moves the replacement pointer past that
 // way, so preparing the victim line can make the L2 choose another one.
-task automatic evict_race_check_victim(input logic [31:0] victim_line);
+task evict_race_check_victim(input logic [31:0] victim_line);
   wait_l1_idle();
   if ({dut.l2_array.tag_array[victim_line[6 +: 9]][dut.l2_array.replacement_ptr[victim_line[6 +: 9]]],
        victim_line[14:0]} !== victim_line)
@@ -714,7 +714,7 @@ endtask
 // before). cpu_access compares the whole state model as soon as its own
 // response returns, which is wrong while the other core still has a Put or
 // miss in flight, so this compares once everything has drained.
-task automatic evict_race_pair(
+task evict_race_pair(
   input integer skew, input logic [31:0] addr0, input logic write0,
   input logic [63:0] data0, input logic [31:0] addr1
 );

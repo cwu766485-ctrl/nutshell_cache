@@ -589,6 +589,7 @@ module CoherentCacheSubsystem #(
   assign monitor_dir_snoop_target = dir_snoop_target;
   assign monitor_dir_snoop_txn_id = dir_snoop_txn_id;
 
+`ifndef SYNTHESIS
   always_ff @(posedge clock) begin
     if (!reset && victim_snoop_active)
       assert (!dir_snoop_inflight_q)
@@ -625,6 +626,7 @@ module CoherentCacheSubsystem #(
         else $error("owner-data snoop overlapped the shared L2 fill writer");
     end
   end
+`endif
 
   assign dir_xfer_start_ready = (engine_state_q == ENGINE_IDLE) &&
                                 !mem_fill_writer_active_q &&
@@ -854,12 +856,6 @@ module CoherentCacheSubsystem #(
                        mem_mshr_alloc_found;
     mem_rd_req_addr = engine_addr_q;
     mem_rd_req_txn_id = TXN_ID_WIDTH'(mem_mshr_alloc_sel);
-    // Drain responses for transactions that were already issued, even after a
-    // fatal protocol error. Blocking these ready signals can strand an AXI
-    // response and feeds the fatal status back into the MSHR/Snoop arbitration
-    // network. Fatal status still blocks admission of new requests below.
-    mem_rd_data_ready = !reset;
-    mem_wr_rsp_ready = !reset;
 
     mem_wr_req_valid = !reset &&
                        !fatal_error &&
@@ -874,6 +870,11 @@ module CoherentCacheSubsystem #(
     mem_wr_data_last = l2_line_data_last;
     mem_wr_data_txn_id = engine_txn_q;
   end
+
+  // Continuous assigns so testbench force/release on these ready signals
+  // immediately restores normal flow in IEEE 1800 simulators.
+  assign mem_rd_data_ready = !reset;
+  assign mem_wr_rsp_ready = !reset;
 
   always_comb begin : route_victim_metadata_ops
     l2_entry_invalidate_valid =

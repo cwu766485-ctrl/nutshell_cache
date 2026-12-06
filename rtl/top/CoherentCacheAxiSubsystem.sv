@@ -4,7 +4,9 @@
 module CoherentCacheAxiSubsystem #(
   parameter int TXN_ID_WIDTH = coherence_protocol_pkg::TXN_ID_WIDTH,
   parameter int AXI_MAX_OUTSTANDING = 4,
-  parameter int NUM_MSHRS = AXI_MAX_OUTSTANDING
+  parameter int NUM_MSHRS = AXI_MAX_OUTSTANDING,
+  parameter int L1_SETS = 128,
+  parameter int L2_SETS = 512
 ) (
   input logic clock,
   input logic reset,
@@ -126,7 +128,8 @@ module CoherentCacheAxiSubsystem #(
   /* verilator lint_off PINCONNECTEMPTY */
   /* verilator lint_off PINMISSING */
   CoherentCacheSubsystem #(
-    .TXN_ID_WIDTH(TXN_ID_WIDTH), .NUM_MSHRS(NUM_MSHRS)
+    .TXN_ID_WIDTH(TXN_ID_WIDTH), .NUM_MSHRS(NUM_MSHRS),
+    .L1_SETS(L1_SETS), .L2_SETS(L2_SETS)
   ) cache_core (
     .clock(clock), .reset(reset),
     .external_fatal_error(axi_adapter_protocol_error),

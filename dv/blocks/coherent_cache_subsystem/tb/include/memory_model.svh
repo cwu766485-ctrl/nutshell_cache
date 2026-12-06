@@ -74,7 +74,7 @@
     mmio_resp_rdata = mmio_response_data_q;
   end
 
-  always_ff @(posedge clock) begin : backing_memory_model
+  always @(posedge clock) begin : backing_memory_model
     integer write_slot;
     integer free_read_slot;
     if (reset) begin

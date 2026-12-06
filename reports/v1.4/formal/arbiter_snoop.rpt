@@ -1,0 +1,26 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 5
+     - # proven       : 5
+
+   > Vacuity
+     - # found        : 5
+     - # non_vacuous  : 5
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 5
+     [  0] proven                   (non_vacuous)  -  VcfSnoopArbTop.a_cpu_lock_blocks_same_snoop
+     [  1] proven                   (non_vacuous)  -  VcfSnoopArbTop.a_cpu_needs_idle
+     [  2] proven                   (non_vacuous)  -  VcfSnoopArbTop.a_diff_line_both_ready
+     [  3] proven                   (non_vacuous)  -  VcfSnoopArbTop.a_same_line_snoop_wins
+     [  4] proven                   (non_vacuous)  -  VcfSnoopArbTop.a_snoop_needs_idle
+
+
+

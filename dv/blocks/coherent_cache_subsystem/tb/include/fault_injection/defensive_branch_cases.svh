@@ -699,7 +699,7 @@ begin : cov_l1_snoop_and_array_branch_closure
   cpu_access(0, line_addr, 1'b0, 8'h00, 64'b0, store_rd_result);
   if (dut.l1_cluster.cores[0].l1_array.state_array[1][0] != MESI_E)
     $fatal(1, "single-core read refill did not allocate MESI_E");
-  if (store_rd_result !== dut.l1_cluster.cores[0].l1_array.data_array[1][0][0])
+  if (store_rd_result !== dut.l1_cluster.cores[0].l1_array.u_data_sram.g_beh.u_sram.mem[{7'd1, 2'd0, 3'd0}])
     $fatal(1, "refilled E line data did not match the CPU response");
 
   // Exercise the array's E->M store path using the allocated way from the
@@ -725,11 +725,11 @@ begin : cov_l1_snoop_and_array_branch_closure
   release dut.l1_cluster.cores[0].l1_array.cpu_store_wmask;
   release dut.l1_cluster.cores[0].l1_array.cpu_store_wdata;
   if (dut.l1_cluster.cores[0].l1_array.state_array[1][array_way] != MESI_M ||
-      dut.l1_cluster.cores[0].l1_array.data_array[1][array_way][0] != store_data ||
+      dut.l1_cluster.cores[0].l1_array.u_data_sram.g_beh.u_sram.mem[{7'd1, array_way, 3'd0}] != store_data ||
       dut.l1_cluster.cores[0].l1_array.protocol_error)
     $fatal(1, "E-state array store failed: state=%0d data=%h expected=%h protocol_error=%0b",
            dut.l1_cluster.cores[0].l1_array.state_array[1][array_way],
-           dut.l1_cluster.cores[0].l1_array.data_array[1][array_way][0],
+           dut.l1_cluster.cores[0].l1_array.u_data_sram.g_beh.u_sram.mem[{7'd1, array_way, 3'd0}],
            store_data,
            dut.l1_cluster.cores[0].l1_array.protocol_error);
 
@@ -762,7 +762,7 @@ begin : cov_l1_snoop_and_array_branch_closure
   release dut.l1_cluster.cores[0].l1_array.snoop_meta_write_state;
   if (dut.l1_cluster.cores[0].l1_array.valid_array[1][array_way] ||
       dut.l1_cluster.cores[0].l1_array.state_array[1][array_way] != MESI_I ||
-      dut.l1_cluster.cores[0].l1_array.data_array[1][array_way][0] != store_data ||
+      dut.l1_cluster.cores[0].l1_array.u_data_sram.g_beh.u_sram.mem[{7'd1, array_way, 3'd0}] != store_data ||
       dut.l1_cluster.cores[0].l1_array.protocol_error)
     $fatal(1, "same-line invalidate did not retain priority over E->M store");
 

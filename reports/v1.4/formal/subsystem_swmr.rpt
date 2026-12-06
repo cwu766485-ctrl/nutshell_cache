@@ -1,0 +1,29 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 5
+     - # inconclusive : 5
+
+   > Constraint
+     - # found        : 1
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 5
+     [  0] inconclusive(depth=32)                  -  VcfSubsystemTop.u_invariants.a_dir_owner_of_exclusive
+     [  1] inconclusive(depth=31)                  -  VcfSubsystemTop.u_invariants.a_dir_tracks_copy
+     [  2] inconclusive(depth=31)                  -  VcfSubsystemTop.u_invariants.a_inclusion
+     [  3] inconclusive(depth=31)                  -  VcfSubsystemTop.u_invariants.a_swmr
+     [  4] inconclusive(depth=31)                  -  VcfSubsystemTop.a_no_fatal_error
+
+   > Constraint
+     # Constraint: 1
+     [  5] constrained                             -  constant_5 - reset==0
+
+
+

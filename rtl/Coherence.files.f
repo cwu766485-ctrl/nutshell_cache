@@ -1,4 +1,6 @@
 common/CoherenceProtocol.sv
+sram/SramSpBehavioral.sv
+sram/SramSpWrapper.sv
 coherence/SharedLineEngine.sv
 l1/MesiL1SnoopArbiter.sv
 l1/MesiL1Controller.sv
@@ -16,3 +18,4 @@ bus/axi/MemoryRefillMshrBank.sv
 cluster/DualL1MesiCluster.sv
 top/CoherentCacheSubsystem.sv
 top/CoherentCacheAxiSubsystem.sv
+top/NutShellCacheIpTop.sv

@@ -1,10 +1,12 @@
-# NutShell MESI Cache Subsystem (v1.3.2)
+# NutShell MESI Cache Subsystem (V1.4 Soft IP)
 
 [![Cache CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml/badge.svg?branch=nutshell_v1.3.2_coverage_closure)](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml?query=branch%3Anutshell_v1.3.2_coverage_closure)
 
-这是一个面向开源数字 IC 验证的双核 MESI Cache 子系统项目，包含双 L1D、共享 inclusive L2 与 Directory、AXI4 内存接口和 APB 性能 CSR。当前版本为 **v1.3.2**，覆盖率和验证结论以 [v1.3.2 代码覆盖率](docs/coverage_v1.3.2.md)为准。
+这是一个面向 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP（Dual-Core Directory-Based MESI Coherent Cache Subsystem），包含双 32 KiB 4-way L1D、共享 256 KiB 8-way inclusive L2 与 Directory、AXI4 内存接口和 APB3 性能 CSR。当前最新版本为 **V1.4 (Soft IP Preparation & SRAM Abstraction)**，规范集成顶层为 [`NutShellCacheIpTop`](rtl/top/NutShellCacheIpTop.sv)。
 
-> **v1.3.2 覆盖率**：行 100%（1157/1157），分支 99.86%（709/710），FSM 100%，翻转 92.86%（除去恒定位为 99.62%，见[翻转审查](docs/toggle_review_v1.3.2.md)）。口径、合法激励单独的结果和剩余点见 [v1.3.2 代码覆盖率](docs/coverage_v1.3.2.md)。发布包见 [reports/release_v1.3.2](reports/release_v1.3.2/manifest.json)。下面的签核证据属于 v1.3。
+> **V1.4 Soft IP 交付入口**：[IP 规格说明书](docs/ip_spec_v1.4.md) · [SoC 集成指南](docs/integration_guide.md) · [V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [VCS 30/30 回归汇总](reports/v1.4/dv/vcs_regression_summary.csv) · [VC Formal 汇总](reports/v1.4/formal/vc_formal_summary.md) · [SpyGlass Lint/CDC/RDC 审计](reports/v1.4/spyglass/spyglass_audit_summary.md) · [CHANGELOG](CHANGELOG.md)
+
+> **v1.3.2 功能冻结与覆盖率基线**：行 100%（1157/1157），分支 99.86%（709/710），FSM 100%，翻转 92.86%（除去恒定位为 99.62%，见[翻转审查](docs/toggle_review_v1.3.2.md)）。口径与剩余点见 [v1.3.2 代码覆盖率](docs/coverage_v1.3.2.md)，发布包见 [reports/release_v1.3.2](reports/release_v1.3.2/manifest.json)。下面的历史签核证据属于 v1.3。
 
 > **v1.3 签核证据入口**：[独立 RTL FSM 转移覆盖](docs/rtl_fsm_coverage.md) · [逐实例 RTL FSM 矩阵](reports/final/fsm_transition_matrix.csv) · [最终覆盖率审计报告](reports/final/final_coverage_report.md) · [最终回归汇总](reports/final/final_regression_summary.md) · [Toggle Waiver 清单](reports/final/coverage_waivers.csv) · [覆盖率构建隔离清单](reports/final/coverage_scope_manifest.json) · [仓库清理清单](reports/final/cleanup_manifest.csv) · [发布清单](reports/final/release_manifest.json) · [SHA256SUMS](reports/final/SHA256SUMS) · [CHANGELOG](CHANGELOG.md)
 

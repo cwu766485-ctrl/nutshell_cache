@@ -2,6 +2,16 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
+## [v1.4] — 2026-12-06 (Soft IP Preparation, SRAM Abstraction & Lint/CDC/RDC)
+
+- Added canonical flat external Soft IP top [`NutShellCacheIpTop`](rtl/top/NutShellCacheIpTop.sv) (`clk`, active-low synchronous `rst_n`, `cpu0_*`/`cpu1_*`, `mmio_*`, full AMBA AXI4 `m_axi_*`, AMBA APB3 `s_apb_*`, `fatal_error`/`protocol_error`/`error_status`) and `rtl/NutShellCacheIp.files.f`.
+- Added technology-independent single-port synchronous SRAM wrapper layer (`rtl/sram/SramSpWrapper.sv`, `SramSpBehavioral.sv`, `SramSpTsmc28.sv`, `SramSpFpgaBram.sv`) mapping the 320 KiB L1+L2 data arrays onto 10 × `4096x64` macros (`TS1N28HPCPL2SVTB4096X64M4MWBASO` for TSMC 28nm HPC+).
+- Converted `MesiL1Array` and `SharedL2DirectoryArray` data storage from flip-flops to synchronous `SramSpWrapper` banks with 4-client single-port arbitration, 1-word stall hold registers, and L2 per-beat `line_wr_written_beats_q` owner-overlap hazard protection while preserving zero-penalty 2-cycle L1 read hits.
+- Fixed `CachePerformanceCsr.sv` `count2` return-width lint (`W416`), added `ifndef SYNTHESIS` guards for simulation assertions in `CoherentCacheSubsystem.sv`, and cleaned `line_align` width handling in `CoherenceProtocol.sv`.
+- Verified **30/30 PASS** in Synopsys VCS + SVA (`scripts/run_v14_vcs_regression.sh`) across Behavioral, FPGA BRAM, and real TSMC 28nm Verilog macro models; **0 falsified** across 5 VC Formal FPV targets (`reports/v1.4/formal/vc_formal_summary.md`); **0 Fatal / 0 Error** across 6 SpyGlass Lint/CDC/RDC goals (`reports/v1.4/spyglass/spyglass_audit_summary.md`).
+- Re-measured V1.4 synchronous SRAM performance benchmarks (`benchmarks/results/v14_sram_benchmark.{json,csv}` and `axi_top_benchmark_v3_v14_sram.{json,csv}`).
+- Added [IP Specification v1.4](docs/ip_spec_v1.4.md), [Integration Guide](docs/integration_guide.md), and [V1.4 Sign-Off Report](reports/release_v1.4/v1.4_signoff_report.md).
+
 ## [v1.3 integration RC] — 2026-12-02
 
 - Added checked AXI response reordering, dirty writeback and refill overlap, response cancellation on reset, all-set replacement, and APB/MMIO address and data sweeps.

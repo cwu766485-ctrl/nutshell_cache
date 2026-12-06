@@ -7,6 +7,7 @@
 `include "include/legal/backpressure_cases.svh"
 // Each of these blocks becomes one C++ coroutine under Verilator. One block around all
 // of them needed over 9 GB to compile, so every file has its own.
+`ifndef COHERENCE_NATURAL_ONLY_BUILD
 if (!$test$plusargs("natural_only")) begin : cov_directory_cases
 `include "include/whitebox/directory_cases.svh"
 end
@@ -25,3 +26,4 @@ end
 if (!$test$plusargs("natural_only")) begin : cov_reset_in_state_cases
 `include "include/reset/reset_in_state_cases.svh"
 end
+`endif
