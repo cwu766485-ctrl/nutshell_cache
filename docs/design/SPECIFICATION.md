@@ -1,6 +1,6 @@
 # NutShell Cache 产品规格
 
-适用 v1.3.2（`main` 基线）与 **V1.4**（`nutshell_v1.4_soft_ip` Soft IP 交付版）。SPEC ID 对应维护版验证计划。 [发布清单](../../reports/release_v1.3.2/manifest.json) · [V1.4 签核报告](../../reports/release_v1.4/v1.4_signoff_report.md) · [协议定义](../../rtl/common/CoherenceProtocol.sv) · [验证计划](../verification/VERIFICATION_PLAN.md) · [集成指南](INTEGRATION_GUIDE.md)
+适用 v1.3.2（`main` 基线）与 **V1.4**（`nutshell_v1.4_soft_ip_preparation` Soft IP 交付版）。SPEC ID 对应维护版验证计划。 [发布清单](../../reports/release_v1.3.2/manifest.json) · [V1.4 签核报告](../../reports/release_v1.4/v1.4_signoff_report.md) · [协议定义](../../rtl/common/CoherenceProtocol.sv) · [验证计划](../verification/VERIFICATION_PLAN.md) · [集成指南](INTEGRATION_GUIDE.md)
 
 ## SPEC-GEO · 产品、几何与地址
 

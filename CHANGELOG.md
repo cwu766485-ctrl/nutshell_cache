@@ -2,7 +2,7 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
-## [v1.4] — 2026-12-06 (`nutshell_v1.4_soft_ip`, Soft IP Preparation & SRAM Abstraction)
+## [v1.4] — 2026-12-06 (`nutshell_v1.4_soft_ip_preparation`, Soft IP Preparation & SRAM Abstraction)
 
 - Added canonical flat external Soft IP top [`NutShellCacheIpTop`](rtl/top/NutShellCacheIpTop.sv) (`clk`, active-low synchronous `rst_n`, `cpu0_*`/`cpu1_*`, `mmio_*`, full AMBA AXI4 `m_axi_*`, AMBA APB3 `s_apb_*`, `fatal_error`/`protocol_error`/`error_status`) and `rtl/NutShellCacheIp.files.f`.
 - Added technology-independent single-port synchronous SRAM wrapper layer (`rtl/sram/SramSpWrapper.sv`, `SramSpBehavioral.sv`, `SramSpTsmc28.sv`, `SramSpFpgaBram.sv`) mapping the 320 KiB L1+L2 data arrays onto 10 × `4096x64` macros (`TS1N28HPCPL2SVTB4096X64M4MWBASO` for TSMC 28nm HPC+).

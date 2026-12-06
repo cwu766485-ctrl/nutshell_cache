@@ -4,7 +4,7 @@
 
 v1.3.2 由 `main` 与 Tag `v1.3.2_dv_release` 的发布快照承载。测试提交是 `35ab4963eb2e8b7ee5198028f94b2a5c76cc623c`，证据提交是 `0fae89a1d7f99d9eeaae5930292281291b023543`。 [发布 Manifest](release_v1.3.2/manifest.json) · [测试提交 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
-## V1.4 Soft IP 发布证据 (`nutshell_v1.4_soft_ip`)
+## V1.4 Soft IP 发布证据 (`nutshell_v1.4_soft_ip_preparation`)
 
 - [V1.4 签核报告](release_v1.4/v1.4_signoff_report.md)：V1.4 10/10 清单闭环总览。
 - [VCS + SVA 回归汇总](v1.4/dv/vcs_regression_summary.csv)：30/30 PASS（含 Behavioral / FPGA BRAM / TSMC28 宏模型）。

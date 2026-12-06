@@ -1,6 +1,6 @@
 # ASIC 综合与 STA 状态 (V1.4 → V1.6)
 
-V1.4 Soft IP 准备与 SRAM 抽象分支为 [nutshell_v1.4_soft_ip](https://github.com/cwu766485-ctrl/nutshell_cache/tree/nutshell_v1.4_soft_ip)（基于 v1.3.2 功能冻结基线）；28nm DC 综合与 PrimeTime 多 Corner STA 属于 **V1.5** 阶段工作（后续在 V1.5 推进）。
+V1.4 Soft IP 准备与 SRAM 抽象分支为 [nutshell_v1.4_soft_ip_preparation](https://github.com/cwu766485-ctrl/nutshell_cache/tree/nutshell_v1.4_soft_ip_preparation)（基于 v1.3.2 功能冻结基线）；28nm DC 综合与 PrimeTime 多 Corner STA 属于 **V1.5** 阶段工作（在 `nutshell_v1.5_asic_syn_sta` 分支推进）。
 
 | 工作项 | 阶段 | 状态 | 已有或所需证据 |
 | --- | --- | --- | --- |
