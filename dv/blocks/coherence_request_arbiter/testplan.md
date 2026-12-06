@@ -1,5 +1,7 @@
 # CoherenceRequestArbiter Testplan
 
+适用 v1.3.2。维护入口涵盖 双核仲裁、保持 offer 和 payload 路由。运行 `make COHERENCE_JOBS=2 coherence_request_arbiter`。下面保留已有 Test ID 和检查器映射。历史单块覆盖数据按其原配置阅读。 [Filelist](filelist.f) · [Testbench](tb/)
+
 ## DUT and RTL dependencies
 
 - DUT: `CoherenceRequestArbiter`.

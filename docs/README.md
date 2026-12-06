@@ -1,25 +1,14 @@
-# Documentation Index
+# NutShell Cache 文档索引
 
-## Design
+当前维护版本为 v1.3.2。
 
-- [Cache and coherence architecture](cache.md)
-- [RTL architecture](rtl_architecture.md)
-- [Test plan to coverage matrix](testplan_to_coverage_matrix.md)
-- [Bug case studies](bug_case_studies.md)
-
-## Verification
-
-- [DV documentation](dv/README.md)
-- [Final verification report](dv/final_verification_report.md)
-- [v1.3 Final coverage authenticity report](../reports/final/final_coverage_report.md)
-- [v1.3 Final frozen regression summary](../reports/final/final_regression_summary.md)
-- [v1.3 Toggle waiver review CSV](../reports/final/coverage_waivers.csv)
-- [v1.3 Release manifest](../reports/final/release_manifest.json)
-- [Coverage gap review](coherence_coverage_gap_review.md)
-- [Release verification status](../reports/final/verification_signoff.md)
-
-## Results and history
-
-- [Benchmark method](coherence_benchmark.md)
-- [Release documents](releases/)
-- [Archived documents](archive/README.md)
+| 主题 | 维护入口 |
+| --- | --- |
+| 产品与 RTL | [产品规格](design/SPECIFICATION.md) · [架构](design/RTL_ARCHITECTURE.md) |
+| 验证与追溯 | [DV 架构](verification/DV_ARCHITECTURE.md) · [验证计划](verification/VERIFICATION_PLAN.md) · [验证报告](verification/VERIFICATION_REPORT.md) · [DV 目录入口](../dv/README.md) |
+| 性能 | [Benchmark](performance/BENCHMARK.md) · [优化演进](performance/PERFORMANCE_OPTIMIZATION.md) |
+| 缺陷复盘 | [Bug case studies](case_studies/BUG_CASE_STUDIES.md) |
+| 项目展示 | [项目一页纸](project/PROJECT_SUMMARY.md) · [面试深挖](project/INTERVIEW_DEEP_DIVE.md) |
+| 发布与历史 | [发布证据](../reports/README.md) · [历史索引](archive/archive_index.md) · [变更记录](../CHANGELOG.md) |
+| 后续实现 | [v1.4 ASIC 入口](asic/README.md) |
+| 文档维护 | [目录与职责](maintenance/final_documentation_structure.md) · [审计报告](maintenance/document_audit_report.md) |

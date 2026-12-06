@@ -1,5 +1,7 @@
 # MesiL1Array Testplan
 
+适用 v1.3.2。维护入口涵盖 Tag/way lookup、写掩码、refill 和 Snoop 数据流。运行 `make COHERENCE_JOBS=2 coherence_l1_array`。下面保留已有 Test ID 和检查器映射。历史单块覆盖数据按其原配置阅读。 [Filelist](filelist.f) · [Testbench](tb/)
+
 ## DUT and RTL dependencies
 
 - DUT: `MesiL1Array`.

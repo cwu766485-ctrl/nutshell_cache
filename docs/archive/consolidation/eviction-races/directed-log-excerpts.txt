@@ -1,0 +1,10 @@
+Pre-fix: racetb_old/r.log
+SKEW -2 victim=0a030800
+DBG 3272 eng=0 rep=0 acc=1 op=0 addr=0a040800 victim=00000000 stale=0
+DBG 3274 eng=12 rep=2 acc=1 op=5 addr=0a030800 victim=0a030800 stale=0
+DBG 3275 eng=12 rep=3 acc=0 op=0 addr=0a034800 victim=0a030800 stale=0
+[62725000] %Fatal: coverage_gap_tasks.svh:738: Assertion failed in CoherentCacheSubsystem_tb.evict_race_pair.unnamedblk34: eviction race hung, skew=-2 accepted=11 completed=00 engine=12 replace=0/3
+
+Post-fix: racetb/r.log
+PASS: L2 victim eviction overtakes the owner's PutM without deadlock or data loss
+PASS: an Upgrade overtaken by an L2 victim eviction completes as GetM

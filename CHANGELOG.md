@@ -2,21 +2,12 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
-## [v1.3 integration RC] — 2026-12-02
-
-- Added checked AXI response reordering, dirty writeback and refill overlap, response cancellation on reset, all-set replacement, and APB/MMIO address and data sweeps.
-- Exercised permission and error routing through every Directory MSHR context.
-- Refreshed the eight independent coverage datasets and bound structural proof proposals to canonical point IDs.
-- Restored the original educational Cache package alongside the MESI Cache project.
-- Isolated the coherence, per-instance FSM, and full-system CI campaigns following a runner shutdown.
-- Release review remains open. The current evidence is in the [coverage report](reports/final/final_coverage_report.md) and [regression summary](reports/final/final_regression_summary.md).
-
-## [v1.3.2] — 2026-12-04 (`nutshell_v1.3.2_coverage_closure`)
+## [v1.3.2] — 2026-12-04 (`v1.3.2_dv_release`)
 
 - Moved to the standalone `nutshell_cache` repository; based on the performance-optimized v1.3 RTL.
 - Fixed a deadlock between an L2-victim eviction and the owner L1's Put of the same line (stale Put handling).
 - Fixed a false protocol error when an L2-victim eviction invalidates a line whose Upgrade is still queued.
-- Added directed CPU-traffic races for both bugs; the PutM race hangs on the pre-fix RTL.
+- Added [directed CPU-traffic races](docs/case_studies/BUG_CASE_STUDIES.md) for both bugs; the PutM race hangs on the pre-fix RTL.
 - Split the white-box and fault-injection block of the subsystem testbench: its largest compile unit drops from 9.4 GB to 4.9 GB of memory.
 - Subsystem testbench builds generate and compile in separate steps; peak build memory with two jobs drops from over 12 GB to 4.2 GB.
 - `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
@@ -24,6 +15,15 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Added random scoreboarded traffic for the AXI adapter and the L2 array, and an APB read-data check of every counter bit.
 - Grouped all 2522 unhit toggle points with reasons in the [toggle review](docs/toggle_review_v1.3.2.md): 2396 constant, 126 not exercised; approved by the project owner on 2026-12-04.
 - Added the v1.3.2 release package in `reports/release_v1.3.2/`, checked by `scripts/release_check.py`. `reports/final/` remains the v1.3 evidence; its gate requires every dataset to close on its own and stays OPEN.
+
+## [v1.3 integration RC] — 2026-12-02
+
+- Added checked AXI response reordering, dirty writeback and refill overlap, response cancellation on reset, all-set replacement, and APB/MMIO address and data sweeps.
+- Exercised permission and error routing through every Directory MSHR context.
+- Refreshed the eight independent coverage datasets and bound structural proof proposals to canonical point IDs.
+- Restored the original educational Cache package alongside the MESI Cache project.
+- Isolated the coherence, per-instance FSM, and full-system CI campaigns following a runner shutdown.
+- Release review remains open. Historical evidence is in the [coverage report](reports/final/final_coverage_report.md) and [regression summary](reports/final/final_regression_summary.md).
 
 ## [v1.3-rc1] — 2026-12-01 (Release Candidate — `final-dv-signoff`)
 

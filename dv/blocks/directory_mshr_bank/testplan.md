@@ -1,5 +1,7 @@
 # DirectoryMshrBank Testplan
 
+适用 v1.3.2。维护入口涵盖 四 Context、仲裁、offer 反压、事务关联、复位取消。运行 `make COHERENCE_JOBS=2 coherence_directory_mshr_bank`。下面保留已有 Test ID 和检查器映射。历史单块覆盖数据按其原配置阅读。 [Filelist](filelist.f) · [Testbench](tb/)
+
 ## DUT and RTL dependencies
 
 - **DUT:** `DirectoryMshrBank` with the `DirectoryController` contexts it schedules.
