@@ -2,7 +2,7 @@
 
 [![Cache CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml/badge.svg?branch=main)](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml?query=branch%3Amain)
 
-面向数字 IC 设计与 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP。**v1.3.2** 为 `main` 分支功能冻结与 DV 覆盖率闭环稳定基线；**v1.4**（`nutshell_v1.4_asic_syn_sta`）完成 Soft IP 顶层封装、工艺无关 10×4096×64 同步 SRAM 抽象、VCS+SVA 全量回归、VC Formal FPV 与 SpyGlass Lint/CDC/RDC 审计。[V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [v1.3.2 发布清单](reports/release_v1.3.2/manifest.json) · [冻结测试 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
+面向数字 IC 设计与 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP。**v1.3.2** 为 `main` 分支功能冻结与 DV 覆盖率闭环稳定基线；**v1.4**（`nutshell_v1.4_soft_ip`）完成 Soft IP 顶层封装、工艺无关 10×4096×64 同步 SRAM 抽象、VCS+SVA 全量回归、VC Formal FPV 与 SpyGlass Lint/CDC/RDC 审计。[V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [v1.3.2 发布清单](reports/release_v1.3.2/manifest.json) · [冻结测试 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
 ## 架构
 

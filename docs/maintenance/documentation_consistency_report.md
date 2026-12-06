@@ -2,7 +2,7 @@
 
 - 发布清单绑定 35ab4963eb2e8b7ee5198028f94b2a5c76cc623c。该 tested commit 是 0fae89a 发布证据的祖先，两者的 RTL 树相同。工具核对 Manifest、Raw/Adjusted 数值、FSM 状态和源码指纹。
 - RTL 核对了 128×4 L1、512×8 L2、64 B line、4 位 ID、四个 Context 和 AXI 槽、MMIO 窗口和 AXI burst 常量。`rtl/Coherence.files.f` 与 `rtl/NutShellCacheIp.files.f` 全部路径存在。
-- V1.4 在 `nutshell_v1.4_asic_syn_sta` 分支新增 `NutShellCacheIpTop` 与 `SramSpWrapper`（10×`4096×64`），对应 `rtl/` 源文件按 V1.4 变更；`reports/release_v1.3.2/SHA256SUMS` 中全部非 `rtl/` 冻结发布证据与 `rtl/README.md` 保持 100% 字节一致。
+- V1.4 在 `nutshell_v1.4_soft_ip` 分支新增 `NutShellCacheIpTop` 与 `SramSpWrapper`（10×`4096×64`），对应 `rtl/` 源文件按 V1.4 变更；`reports/release_v1.3.2/SHA256SUMS` 中全部非 `rtl/` 冻结发布证据与 `rtl/README.md` 保持 100% 字节一致。
 - 建立 12 个独立 Block Testplan 的逐文件保留检查，原有正文、ID 和 checker 映射完整保留。四个合并的全系统/历史计划检查 ID 集合。文档命令从 Makefile 核对目标。
 - GitHub refs 验证了 main、v1.4 和两个 v1.3.2 Tag，首页 CI badge 指向 main。历史 Tag 和 Product RTL、验证源码、Formal property、Makefile 及 CI 均保持基线。
 - v1.3.2 SHA256 清单全部通过。冻结 FSM 摘要原来链接到 transition_matrix.csv，其维护版入口已改用 fsm_transition_matrix.csv，摘要字节保持不变。

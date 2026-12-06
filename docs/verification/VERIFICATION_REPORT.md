@@ -35,7 +35,7 @@ python3 scripts/release_check.py
 
 ---
 
-## V1.4 Soft IP 签核与验证证据 (`nutshell_v1.4_asic_syn_sta`)
+## V1.4 Soft IP 签核与验证证据 (`nutshell_v1.4_soft_ip`)
 
 在保留 v1.3.2 `main` 冻结证据的前提下，V1.4 在同步 SRAM 改造与 `NutShellCacheIpTop` 封装后完成了 Synopsys VCS+SVA、VC Formal 与 SpyGlass 全量回归与审计：
 

@@ -276,7 +276,7 @@ def main():
     parser.add_argument("--online", action="store_true")
     args = parser.parse_args()
     original, current = gitfiles()
-    heads = {"main", "nutshell_v1.4_asic_syn_sta", "docs/final-consolidation"}
+    heads = {"main", "nutshell_v1.4_soft_ip", "nutshell_v1.4_asic_syn_sta", "docs/final-consolidation"}
     tags = {"v1.0_mesi_baseline", "v1.1_integration", "v1.2_performance", "v1.3_performance",
             "v1.3.2", "v1.3.2_dv_release"}
     if args.online:

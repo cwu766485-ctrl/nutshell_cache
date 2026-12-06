@@ -1,6 +1,6 @@
 # NutShell Cache 文档索引
 
-当前维护版本为 v1.3.2（`main` 稳定基线）与 **V1.4**（`nutshell_v1.4_asic_syn_sta` Soft IP 交付版）。
+当前维护版本为 v1.3.2（`main` 稳定基线）与 **V1.4**（`nutshell_v1.4_soft_ip` Soft IP 交付版）。
 
 | 主题 | 维护入口 |
 | --- | --- |
