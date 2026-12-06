@@ -1,10 +1,3 @@
-# MesiL1SnoopArbiter Verification
+# MesiL1SnoopArbiter 验证
 
-- **DUT:** `MesiL1SnoopArbiter`
-- **RTL dependencies:** `rtl/l1/MesiL1SnoopArbiter.sv`
-- **Testbench:** `tb/MesiL1SnoopArbiter_tb.sv`
-- **Filelist:** `filelist.f`; paths are resolved from `rtl/` by the named Make target.
-- **Run:** `make coherence_snoop_arbiter`
-- **Testplan:** [testplan.md](testplan.md)
-
-Shared Agents, Reference Models, Scoreboard, Checkers and Coverage remain single-source under `dv/`; this block directory contains no copied verification components.
+[维护版 Testplan](testplan.md) 记录 DUT、依赖、接口、场景与 checker/coverage 映射。运行 `make COHERENCE_JOBS=2 coherence_snoop_arbiter`。 [Filelist](filelist.f) · [Testbench](tb/)

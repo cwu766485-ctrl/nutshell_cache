@@ -2,7 +2,7 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
-## [v1.4] — 2026-12-06 (Soft IP Preparation, SRAM Abstraction & Lint/CDC/RDC)
+## [v1.4] — 2026-12-06 (`nutshell_v1.4_asic_syn_sta`, Soft IP Preparation & SRAM Abstraction)
 
 - Added canonical flat external Soft IP top [`NutShellCacheIpTop`](rtl/top/NutShellCacheIpTop.sv) (`clk`, active-low synchronous `rst_n`, `cpu0_*`/`cpu1_*`, `mmio_*`, full AMBA AXI4 `m_axi_*`, AMBA APB3 `s_apb_*`, `fatal_error`/`protocol_error`/`error_status`) and `rtl/NutShellCacheIp.files.f`.
 - Added technology-independent single-port synchronous SRAM wrapper layer (`rtl/sram/SramSpWrapper.sv`, `SramSpBehavioral.sv`, `SramSpTsmc28.sv`, `SramSpFpgaBram.sv`) mapping the 320 KiB L1+L2 data arrays onto 10 × `4096x64` macros (`TS1N28HPCPL2SVTB4096X64M4MWBASO` for TSMC 28nm HPC+).
@@ -10,7 +10,21 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Fixed `CachePerformanceCsr.sv` `count2` return-width lint (`W416`), added `ifndef SYNTHESIS` guards for simulation assertions in `CoherentCacheSubsystem.sv`, and cleaned `line_align` width handling in `CoherenceProtocol.sv`.
 - Verified **30/30 PASS** in Synopsys VCS + SVA (`scripts/run_v14_vcs_regression.sh`) across Behavioral, FPGA BRAM, and real TSMC 28nm Verilog macro models; **0 falsified** across 5 VC Formal FPV targets (`reports/v1.4/formal/vc_formal_summary.md`); **0 Fatal / 0 Error** across 6 SpyGlass Lint/CDC/RDC goals (`reports/v1.4/spyglass/spyglass_audit_summary.md`).
 - Re-measured V1.4 synchronous SRAM performance benchmarks (`benchmarks/results/v14_sram_benchmark.{json,csv}` and `axi_top_benchmark_v3_v14_sram.{json,csv}`).
-- Added [IP Specification v1.4](docs/ip_spec_v1.4.md), [Integration Guide](docs/integration_guide.md), and [V1.4 Sign-Off Report](reports/release_v1.4/v1.4_signoff_report.md).
+- Consolidated V1.4 & v1.3.2 documentation under `docs/` with [Specification](docs/design/SPECIFICATION.md), [Integration Guide](docs/design/INTEGRATION_GUIDE.md), and [V1.4 Sign-Off Report](reports/release_v1.4/v1.4_signoff_report.md).
+
+## [v1.3.2] — 2026-12-04 (`v1.3.2_dv_release`)
+
+- Moved to the standalone `nutshell_cache` repository; based on the performance-optimized v1.3 RTL.
+- Fixed a deadlock between an L2-victim eviction and the owner L1's Put of the same line (stale Put handling).
+- Fixed a false protocol error when an L2-victim eviction invalidates a line whose Upgrade is still queued.
+- Added [directed CPU-traffic races](docs/case_studies/BUG_CASE_STUDIES.md) for both bugs; the PutM race hangs on the pre-fix RTL.
+- Split the white-box and fault-injection block of the subsystem testbench: its largest compile unit drops from 9.4 GB to 4.9 GB of memory.
+- Subsystem testbench builds generate and compile in separate steps; peak build memory with two jobs drops from over 12 GB to 4.2 GB.
+- `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
+- Added `scripts/coverage_union.py` and the [v1.3.2 coverage report](docs/coverage_v1.3.2.md): line 1157/1157, branch 709/710, FSM closed, toggle 32806/35328.
+- Added random scoreboarded traffic for the AXI adapter and the L2 array, and an APB read-data check of every counter bit.
+- Grouped all 2522 unhit toggle points with reasons in the [toggle review](docs/toggle_review_v1.3.2.md): 2396 constant, 126 not exercised; approved by the project owner on 2026-12-04.
+- Added the v1.3.2 release package in `reports/release_v1.3.2/`, checked by `scripts/release_check.py`. `reports/final/` remains the v1.3 evidence; its gate requires every dataset to close on its own and stays OPEN.
 
 ## [v1.3 integration RC] — 2026-12-02
 
@@ -19,21 +33,7 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Refreshed the eight independent coverage datasets and bound structural proof proposals to canonical point IDs.
 - Restored the original educational Cache package alongside the MESI Cache project.
 - Isolated the coherence, per-instance FSM, and full-system CI campaigns following a runner shutdown.
-- Release review remains open. The current evidence is in the [coverage report](reports/final/final_coverage_report.md) and [regression summary](reports/final/final_regression_summary.md).
-
-## [v1.3.2] — 2026-12-04 (`nutshell_v1.3.2_coverage_closure`)
-
-- Moved to the standalone `nutshell_cache` repository; based on the performance-optimized v1.3 RTL.
-- Fixed a deadlock between an L2-victim eviction and the owner L1's Put of the same line (stale Put handling).
-- Fixed a false protocol error when an L2-victim eviction invalidates a line whose Upgrade is still queued.
-- Added directed CPU-traffic races for both bugs; the PutM race hangs on the pre-fix RTL.
-- Split the white-box and fault-injection block of the subsystem testbench: its largest compile unit drops from 9.4 GB to 4.9 GB of memory.
-- Subsystem testbench builds generate and compile in separate steps; peak build memory with two jobs drops from over 12 GB to 4.2 GB.
-- `coherence_dense_set_stress` raised to 50 seeds x 400 operations, which reproduces both bugs on v1.3.
-- Added `scripts/coverage_union.py` and the [v1.3.2 coverage report](docs/coverage_v1.3.2.md): line 1157/1157, branch 709/710, FSM closed, toggle 32806/35328.
-- Added random scoreboarded traffic for the AXI adapter and the L2 array, and an APB read-data check of every counter bit.
-- Grouped all 2522 unhit toggle points with reasons in the [toggle review](docs/toggle_review_v1.3.2.md): 2396 constant, 126 not exercised; approved by the project owner on 2026-12-04.
-- Added the v1.3.2 release package in `reports/release_v1.3.2/`, checked by `scripts/release_check.py`. `reports/final/` remains the v1.3 evidence; its gate requires every dataset to close on its own and stays OPEN.
+- Release review remains open. Historical evidence is in the [coverage report](reports/final/final_coverage_report.md) and [regression summary](reports/final/final_regression_summary.md).
 
 ## [v1.3-rc1] — 2026-12-01 (Release Candidate — `final-dv-signoff`)
 

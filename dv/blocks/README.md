@@ -1,19 +1,18 @@
 # Block-Centric Verification
 
-This directory groups each existing independent SystemVerilog bench with the DUT block it verifies. Each block has `tb/`, an independent `filelist.f`, a `README.md` and `testplan.md`. The filelist paths are resolved from `rtl/` by the existing Make target.
+适用 v1.3.2。12 个独立 SV Block / Subsystem 入口各保留一份主要 Testplan。Make 从 RTL 目录解析 filelist。
 
-| DUT / existing bench | Directory | Make target |
-|---|---|---|
-| MesiL1Array | `mesi_l1_array/` | `make coherence_l1_array` |
-| MesiL1Controller | `mesi_l1_controller/` | `make coherence_l1_controller` |
-| MesiL1SnoopArbiter | `mesi_l1_snoop_arbiter/` | `make coherence_snoop_arbiter` |
-| DirectoryController | `directory_controller/` | `make coherence_directory` |
-| DirectoryMshrBank | `directory_mshr_bank/` | `make coherence_directory_mshr_bank` |
-| SharedL2DirectoryArray | `shared_l2_directory_array/` | `make coherence_l2_array` |
-| CoherenceRequestArbiter | `coherence_request_arbiter/` | `make coherence_request_arbiter` |
-| LineMemoryAxi4Adapter + CachePerformanceCsr | `bus_blocks/` | `make coherence_bus_blocks` |
-| DualL1MesiCluster | `dual_l1_mesi_cluster/` | `make coherence_cluster` |
-| CoherentCacheSubsystem | `coherent_cache_subsystem/` | `make coherence_build` |
-| CoherentCacheAxiSubsystem | `coherent_cache_axi_subsystem/` | `make coherence_axi_e2e` |
-
-Legacy single-L1 Python/Toffee tests remain under `tests/l1/` with their existing imports and Make/pytest entry points; they are not part of the new MESI block directories. No standalone bench is created for modules that did not already have one; their plan marks integration-only evidence.
+| DUT | Plan | Make target |
+| --- | --- | --- |
+| LineMemoryAxi4Adapter / CachePerformanceCsr | [bus_blocks](bus_blocks/testplan.md) | `make coherence_bus_blocks` |
+| CoherenceRequestArbiter | [coherence_request_arbiter](coherence_request_arbiter/testplan.md) | `make coherence_request_arbiter` |
+| CoherentCacheAxiSubsystem | [coherent_cache_axi_subsystem](coherent_cache_axi_subsystem/testplan.md) | `make coherence_axi_e2e` |
+| CoherentCacheSubsystem | [coherent_cache_subsystem](coherent_cache_subsystem/testplan.md) | `make coherence_regression` |
+| DirectoryController | [directory_controller](directory_controller/testplan.md) | `make coherence_directory` |
+| DirectoryMshrBank | [directory_mshr_bank](directory_mshr_bank/testplan.md) | `make coherence_directory_mshr_bank` |
+| DualL1MesiCluster | [dual_l1_mesi_cluster](dual_l1_mesi_cluster/testplan.md) | `make coherence_cluster` |
+| MesiL1Array | [mesi_l1_array](mesi_l1_array/testplan.md) | `make coherence_l1_array` |
+| MesiL1Controller | [mesi_l1_controller](mesi_l1_controller/testplan.md) | `make coherence_l1_controller` |
+| MesiL1SnoopArbiter | [mesi_l1_snoop_arbiter](mesi_l1_snoop_arbiter/testplan.md) | `make coherence_snoop_arbiter` |
+| SharedL2DirectoryArray | [shared_l2_directory_array](shared_l2_directory_array/testplan.md) | `make coherence_l2_array` |
+| SharedLineEngine | [shared_line_engine](shared_line_engine/testplan.md) | `make coherence_shared_line_engine` |

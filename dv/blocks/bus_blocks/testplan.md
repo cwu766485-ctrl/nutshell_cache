@@ -1,5 +1,7 @@
 # LineMemoryAxi4Adapter + CachePerformanceCsr Testplan
 
+适用 v1.3.2。维护入口涵盖 五通道、ID 与 burst、APB bit 读回及随机 checker。运行 `make COHERENCE_JOBS=2 coherence_bus_blocks`。下面保留已有 Test ID 和检查器映射。历史单块覆盖数据按其原配置阅读。 [Filelist](filelist.f) · [Testbench](tb/)
+
 ## DUT and RTL dependencies
 
 - DUT: `LineMemoryAxi4Adapter + CachePerformanceCsr`.

@@ -1,5 +1,7 @@
 # SharedLineEngine Testplan
 
+适用 v1.3.2。维护入口涵盖 refill、PutM、victim、传输背压与防御分支。运行 `make COHERENCE_JOBS=2 coherence_shared_line_engine`。下面保留已有 Test ID 和检查器映射。历史单块覆盖数据按其原配置阅读。 [Filelist](filelist.f) · [Testbench](tb/)
+
 ## DUT and RTL dependencies
 
 - DUT: `rtl/coherence/SharedLineEngine.sv`.
