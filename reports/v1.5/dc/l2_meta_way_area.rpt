@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : L2MetaWayArray_SETS512_TAG_WIDTH17
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 12:11:18 2026
+****************************************
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp7t40p140ssg0p81v125c (File: /home/ray/pdk/TSMC28/standard_cell_rvt/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn28hpcplusbwp7t40p140_180a/tcbn28hpcplusbwp7t40p140ssg0p81v125c.db)
+
+Number of ports:                          289
+Number of nets:                        114742
+Number of cells:                       114495
+Number of combinational cells:         102207
+Number of sequential cells:             12288
+Number of macros/black boxes:               0
+Number of buf/inv:                      13034
+Number of references:                      49
+
+Combinational area:              47843.012536
+Buf/Inv area:                     2806.327946
+Noncombinational area:           20471.808105
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 68314.820641
+Total area:                 undefined
+1

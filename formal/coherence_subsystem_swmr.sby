@@ -21,7 +21,7 @@ cover: smtbmc bitwuzla
 
 [script]
 plugin -i slang
-read_slang -D FORMAL CoherenceProtocol.sv SramSpBehavioral.sv SramSpWrapper.sv SharedLineEngine.sv MesiL1SnoopArbiter.sv MesiL1Controller.sv DirectoryController.sv DirectoryMshrBank.sv MesiL1Array.sv CoherenceRequestArbiterCore.sv CoherenceRequestArbiter.sv CpuMmioRouter.sv L2LineWriteArbiter.sv SharedL2DirectoryArray.sv CachePerformanceCsr.sv LineMemoryAxi4Adapter.sv MemoryRefillMshrBank.sv DualL1MesiCluster.sv CoherentCacheSubsystem.sv coherence_subsystem_swmr_harness.sv
+read_slang -D FORMAL CoherenceProtocol.sv SramSpBehavioral.sv SramSpWrapper.sv SharedLineEngine.sv MesiL1SnoopArbiter.sv MesiL1Controller.sv DirectoryController.sv DirectoryMshrBank.sv MesiL1Array.sv CoherenceRequestArbiterCore.sv CoherenceRequestArbiter.sv CpuMmioRouter.sv L2LineWriteArbiter.sv L2MetaWayArray.sv SharedL2DirectoryArray.sv CachePerformanceCsr.sv LineMemoryAxi4Adapter.sv MemoryRefillMshrBank.sv DualL1MesiCluster.sv CoherentCacheSubsystem.sv coherence_subsystem_swmr_harness.sv
 prep -top CoherenceSubsystemSwmrFormal
 memory_map
 opt_clean
@@ -40,6 +40,7 @@ rtl/interconnect/CoherenceRequestArbiterCore.sv
 rtl/interconnect/CoherenceRequestArbiter.sv
 rtl/interconnect/CpuMmioRouter.sv
 rtl/interconnect/L2LineWriteArbiter.sv
+rtl/l2/L2MetaWayArray.sv
 rtl/l2/SharedL2DirectoryArray.sv
 rtl/bus/apb/CachePerformanceCsr.sv
 rtl/bus/axi/LineMemoryAxi4Adapter.sv

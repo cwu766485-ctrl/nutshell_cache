@@ -1,0 +1,57 @@
+****************************************
+Report : qor
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Mon Dec  7 17:34:31 2026
+****************************************
+
+  Timing Path Group 'clk' (max_delay/setup)
+  ---------------------------------------------
+  Levels of Logic:                           23
+  Critical Path Length:                    2.69
+  Critical Path Slack:                     0.39
+  Total Negative Slack:                    0.00
+  No. of Violating Paths:                     0
+  ---------------------------------------------
+
+  Timing Path Group 'clk' (min_delay/hold)
+  ---------------------------------------------
+  Levels of Logic:                            2
+  Critical Path Length:                    0.15
+  Critical Path Slack:                    -0.02
+  Total Negative Slack:                   -2.64
+  No. of Violating Paths:                   150
+  ---------------------------------------------
+
+  Area
+  ---------------------------------------------
+  Net Interconnect area:                   0.00
+  Total cell area:                   1313130.75
+  Design Area:                       1313130.75
+  ---------------------------------------------
+
+
+  Cell & Pin Count
+  ---------------------------------------------
+  Pin Count:                            4946547
+  Hierarchical Cell Count:                   51
+  Hierarchical Port Count:                19124
+  Leaf Cell Count:                      1117275
+  ---------------------------------------------
+
+
+  Design Rule Violations
+  ---------------------------------------------
+  Total No. of Pins in Design:          4946547
+  max_capacitance Count:                    155
+  min_capacitance Count:                     35
+  max_fanout Count:                        1636
+  max_transition Count:                  505231
+  max_capacitance Cost:                    0.83
+  min_capacitance Cost:                    0.01
+  max_fanout Cost:                    235056.00
+  max_transition Cost:                 17892.05
+  Total DRC Cost:                     252948.88
+  ---------------------------------------------
+
+1

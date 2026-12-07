@@ -1,0 +1,95 @@
+ 
+****************************************
+Report : area
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 14:26:54 2026
+****************************************
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp7t40p140ssg0p81v125c (File: /home/ray/pdk/TSMC28/standard_cell_rvt/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn28hpcplusbwp7t40p140_180a/tcbn28hpcplusbwp7t40p140ssg0p81v125c.db)
+    TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c (File: /tmp/nutshell_v15_sram_db/TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c.db)
+
+Number of ports:                        20123
+Number of nets:                       1133826
+Number of cells:                      1117326
+Number of combinational cells:         987112
+Number of sequential cells:            130153
+Number of macros/black boxes:              10
+Number of buf/inv:                     118634
+Number of references:                       9
+
+Combinational area:             464770.787271
+Buf/Inv area:                    25706.183510
+Noncombinational area:          216834.899117
+Macro/Black Box area:           631997.617188
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:               1313603.303576
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area                  Local cell area
+                                  ---------------------  ------------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-       Noncombi-    Black-
+                                  Total         Total    national     national     boxes        Design
+--------------------------------  ------------  -------  -----------  -----------  -----------  ---------------------------------------------------------------------------------------------
+NutShellCacheIpTop                1313603.3036    100.0       3.8220       0.0000       0.0000  NutShellCacheIpTop
+u_subsystem                       1313599.4816    100.0       1.6660       0.0000       0.0000  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512
+u_subsystem/cache_core            1306013.9875     99.4    1038.1140     163.2680       0.0000  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512
+u_subsystem/cache_core/directory_controller    1621.3120     0.1    477.5540    258.2300      0.0000 DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9
+u_subsystem/cache_core/directory_controller/contexts[0].context_i     226.4780     0.0    126.5180     99.9600      0.0000 DirectoryController_TXN_ID_WIDTH4_3
+u_subsystem/cache_core/directory_controller/contexts[1].context_i     226.3800     0.0    126.4200     99.9600      0.0000 DirectoryController_TXN_ID_WIDTH4_2
+u_subsystem/cache_core/directory_controller/contexts[2].context_i     226.2820     0.0    126.3220     99.9600      0.0000 DirectoryController_TXN_ID_WIDTH4_1
+u_subsystem/cache_core/directory_controller/contexts[3].context_i     206.3880     0.0    113.0920     93.2960      0.0000 DirectoryController_TXN_ID_WIDTH4_0
+u_subsystem/cache_core/l1_cluster  237764.7646     18.1    1418.9420    1362.7880       0.0000  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128
+u_subsystem/cache_core/l1_cluster/cores[0].l1_array  117022.8323     8.9  34305.1945  19515.5241      0.0000 MesiL1Array_SETS128_WAYS4_TAG_WIDTH19
+u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram   63202.1137     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1
+u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram   63202.1137     4.8      2.3520      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8
+u_subsystem/cache_core/l1_cluster/cores[0].l1_controller     451.7800     0.0    166.8940    219.9120      0.0000 MesiL1Controller_TXN_ID_WIDTH4_1
+u_subsystem/cache_core/l1_cluster/cores[0].l1_controller/req_snoop_arbiter      64.9740     0.0     64.9740      0.0000      0.0000 MesiL1SnoopArbiter_1
+u_subsystem/cache_core/l1_cluster/cores[1].l1_array  117022.8323     8.9  34305.1945  19515.5241      0.0000 MesiL1Array_SETS128_WAYS4_TAG_WIDTH19
+u_subsystem/cache_core/l1_cluster/cores[1].l1_array/u_data_sram   63202.1137     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1
+u_subsystem/cache_core/l1_cluster/cores[1].l1_array/u_data_sram/g_tsmc28.u_sram   63202.1137     4.8      2.3520      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8
+u_subsystem/cache_core/l1_cluster/cores[1].l1_controller     452.1720     0.0    166.7960    219.9120      0.0000 MesiL1Controller_TXN_ID_WIDTH4_0
+u_subsystem/cache_core/l1_cluster/cores[1].l1_controller/req_snoop_arbiter      65.4640     0.0     65.4640      0.0000      0.0000 MesiL1SnoopArbiter_0
+u_subsystem/cache_core/l1_cluster/request_arbiter      33.4180     0.0      0.0000      0.0000      0.0000 CoherenceRequestArbiter_TXN_ID_WIDTH4
+u_subsystem/cache_core/l1_cluster/request_arbiter/core      33.4180     0.0     28.4200      4.9980      0.0000 CoherenceRequestArbiterCore_TXN_ID_WIDTH4
+u_subsystem/cache_core/l2_array   1059449.0189     80.7    4207.3360    3118.7520       0.0000  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_data_bank[0].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7
+u_subsystem/cache_core/l2_array/g_data_bank[0].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7
+u_subsystem/cache_core/l2_array/g_data_bank[1].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6
+u_subsystem/cache_core/l2_array/g_data_bank[1].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6
+u_subsystem/cache_core/l2_array/g_data_bank[2].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5
+u_subsystem/cache_core/l2_array/g_data_bank[2].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5
+u_subsystem/cache_core/l2_array/g_data_bank[3].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4
+u_subsystem/cache_core/l2_array/g_data_bank[3].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4
+u_subsystem/cache_core/l2_array/g_data_bank[4].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3
+u_subsystem/cache_core/l2_array/g_data_bank[4].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3
+u_subsystem/cache_core/l2_array/g_data_bank[5].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2
+u_subsystem/cache_core/l2_array/g_data_bank[5].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2
+u_subsystem/cache_core/l2_array/g_data_bank[6].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1
+u_subsystem/cache_core/l2_array/g_data_bank[6].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1
+u_subsystem/cache_core/l2_array/g_data_bank[7].u_data_sram   63200.5457     4.8      0.0000      0.0000      0.0000 SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0
+u_subsystem/cache_core/l2_array/g_data_bank[7].u_data_sram/g_tsmc28.u_sram   63200.5457     4.8      0.7840      0.0000  63199.7617 SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0
+u_subsystem/cache_core/l2_array/g_meta_way[0].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_meta_way[1].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_meta_way[2].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_meta_way[3].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_meta_way[4].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_meta_way[5].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_meta_way[6].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_array/g_meta_way[7].u_meta_way   68314.8206     5.2  47843.0125  20471.8081      0.0000 L2MetaWayArray_SETS512_TAG_WIDTH17
+u_subsystem/cache_core/l2_line_write_arbiter     105.3500     0.0    105.3500      0.0000      0.0000 L2LineWriteArbiter
+u_subsystem/cache_core/memory_refill_mshr_bank    5128.5360     0.4   1473.3320   3655.2040      0.0000 MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2
+u_subsystem/cache_core/mmio_router     482.8460     0.0     286.2580     196.5880       0.0000  CpuMmioRouter_TXN_ID_WIDTH4
+u_subsystem/cache_core/shared_line_engine     260.7780     0.0    132.4960    128.2820      0.0000 SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2
+u_subsystem/memory_adapter           6744.3600      0.5    2755.9560    3988.4040       0.0000  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4
+u_subsystem/performance_csr           839.4680      0.1     519.5960     319.8720       0.0000  CachePerformanceCsr
+--------------------------------  ------------  -------  -----------  -----------  -----------  ---------------------------------------------------------------------------------------------
+Total                                                    464770.7873  216834.8991  631997.6172
+
+1

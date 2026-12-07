@@ -1,0 +1,132 @@
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 14:27:22 2026
+****************************************
+
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp7t40p140ssg0p81v125c (File: /home/ray/pdk/TSMC28/standard_cell_rvt/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn28hpcplusbwp7t40p140_180a/tcbn28hpcplusbwp7t40p140ssg0p81v125c.db)
+    TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c (File: /tmp/nutshell_v15_sram_db/TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c.db)
+
+
+Operating Conditions: ssg0p81v125c   Library: tcbn28hpcplusbwp7t40p140ssg0p81v125c
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+NutShellCacheIpTop     ZeroWireload      tcbn28hpcplusbwp7t40p140ssg0p81v125c
+CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+CachePerformanceCsr    ZeroWireload      tcbn28hpcplusbwp7t40p140ssg0p81v125c
+CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+L2LineWriteArbiter     ZeroWireload      tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+MesiL1SnoopArbiter_1   ZeroWireload      tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+MesiL1SnoopArbiter_0   ZeroWireload      tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+
+Global Operating Voltage = 0.81 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+NutShellCacheIpTop                        2.021  115.467 1.91e+07  136.590 100.0
+  u_subsystem (CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512)    2.004  115.344 1.91e+07  136.446  99.9
+    performance_csr (CachePerformanceCsr) 7.80e-04    0.169 1.38e+04    0.184   0.1
+    memory_adapter (LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4) 3.24e-02    2.108 7.94e+04    2.220   1.6
+    cache_core (CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512)    1.972  113.069 1.90e+07  134.046  98.1
+      shared_line_engine (SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2) 1.14e-03 6.85e-02 3.08e+03 7.27e-02   0.1
+      memory_refill_mshr_bank (MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2) 1.07e-02    1.929 6.96e+04    2.009   1.5
+      l2_array (SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17)    1.573   88.695 1.52e+07  105.501  77.2
+        g_data_bank[7].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0) 8.35e-04 3.57e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0) 8.35e-04 3.57e-02 1.20e+06    1.240   0.9
+        g_data_bank[6].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+        g_data_bank[5].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2) 8.35e-04 3.56e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2) 8.35e-04 3.56e-02 1.20e+06    1.240   0.9
+        g_data_bank[4].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+        g_data_bank[3].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4) 8.35e-04 3.56e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4) 8.35e-04 3.56e-02 1.20e+06    1.240   0.9
+        g_data_bank[2].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+        g_data_bank[1].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6) 8.35e-04 3.56e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6) 8.35e-04 3.56e-02 1.20e+06    1.240   0.9
+        g_data_bank[0].u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+          g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7) 8.78e-04 3.56e-02 1.20e+06    1.240   0.9
+        g_meta_way[7].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+        g_meta_way[6].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+        g_meta_way[5].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+        g_meta_way[4].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+        g_meta_way[3].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+        g_meta_way[2].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+        g_meta_way[1].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+        g_meta_way[0].u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17)    0.192   10.849 6.90e+05   11.732   8.6
+      l2_line_write_arbiter (L2LineWriteArbiter) 2.45e-06 3.24e-05 1.03e+03 1.06e-03   0.0
+      directory_controller (DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9) 5.91e-03    0.347 1.83e+04    0.371   0.3
+        contexts[3].context_i (DirectoryController_TXN_ID_WIDTH4_0) 4.22e-04 4.94e-02 2.38e+03 5.22e-02   0.0
+        contexts[2].context_i (DirectoryController_TXN_ID_WIDTH4_1) 4.68e-04 5.30e-02 2.65e+03 5.61e-02   0.0
+        contexts[1].context_i (DirectoryController_TXN_ID_WIDTH4_2) 6.03e-04 5.31e-02 2.67e+03 5.63e-02   0.0
+        contexts[0].context_i (DirectoryController_TXN_ID_WIDTH4_3) 1.18e-03 5.35e-02 2.71e+03 5.74e-02   0.0
+      l1_cluster (DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128)    0.294   21.848 3.66e+06   25.800  18.9
+        request_arbiter (CoherenceRequestArbiter_TXN_ID_WIDTH4) 7.14e-04 3.06e-03  627.174 4.40e-03   0.0
+          core (CoherenceRequestArbiterCore_TXN_ID_WIDTH4) 7.14e-04 3.06e-03  627.174 4.40e-03   0.0
+        cores[1].l1_array (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)    0.138   10.435 1.81e+06   12.381   9.1
+          u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1) 3.11e-04 3.56e-02 1.20e+06    1.239   0.9
+            g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8) 3.11e-04 3.56e-02 1.20e+06    1.239   0.9
+        cores[1].l1_controller (MesiL1Controller_TXN_ID_WIDTH4_0) 2.10e-03    0.118 5.51e+03    0.126   0.1
+          req_snoop_arbiter (MesiL1SnoopArbiter_0) 5.69e-04 1.13e-03  740.478 2.44e-03   0.0
+        cores[0].l1_array (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)    0.138   10.435 1.81e+06   12.381   9.1
+          u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1) 3.11e-04 3.56e-02 1.20e+06    1.239   0.9
+            g_tsmc28.u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8) 3.11e-04 3.56e-02 1.20e+06    1.239   0.9
+        cores[0].l1_controller (MesiL1Controller_TXN_ID_WIDTH4_1) 2.14e-03    0.118 5.52e+03    0.126   0.1
+          req_snoop_arbiter (MesiL1SnoopArbiter_1) 5.82e-04 1.15e-03  743.284 2.48e-03   0.0
+      mmio_router (CpuMmioRouter_TXN_ID_WIDTH4) 9.15e-02    0.110 7.98e+03    0.209   0.2
+1

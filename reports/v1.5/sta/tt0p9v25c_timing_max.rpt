@@ -1,0 +1,1203 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-nosplit
+	-slack_lesser_than 100.00
+	-max_paths 15
+	-sort_by slack
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Mon Dec  7 17:36:03 2026
+****************************************
+
+
+  Startpoint: cpu1_req_addr[8] (input port clocked by clk)
+  Endpoint: cpu0_req_ready (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu1_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U702/Z (MUX2D1BWP7T40P140)                                                           0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2429/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U636/ZN (IND2D1BWP7T40P140)                                                          0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U868/ZN (MOAI22D1BWP7T40P140)                                                        0.02       1.56 r
+  u_subsystem/cache_core/l1_cluster/U72/ZN (OAI31D1BWP7T40P140)                                                          0.03       1.59 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U146/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U147/Z (OA211D1BWP7T40P140)                 0.05       1.65 r
+  u_subsystem/cache_core/l1_cluster/U640/ZN (ND4D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U114/ZN (ND3D1BWP7T40P140)                                                           0.02       1.69 r
+  u_subsystem/cache_core/mmio_router/U16/ZN (ND4D1BWP7T40P140)                                                           0.03       1.73 f
+  u_subsystem/cache_core/mmio_router/U17/ZN (AOI211D1BWP7T40P140)                                                        0.07       1.80 r
+  u_subsystem/cache_core/mmio_router/U371/ZN (ND2D1BWP7T40P140)                                                          0.04       1.84 f
+  u_subsystem/cache_core/mmio_router/U373/ZN (AOI211D4BWP7T40P140)                                                       0.15       1.99 r
+  cpu0_req_ready (out)                                                                                                   0.00       1.99 r
+  data arrival time                                                                                                                 1.99
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  output external delay                                                                                                 -0.80       3.08
+  data required time                                                                                                                3.08
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.08
+  data arrival time                                                                                                                -1.99
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.09
+
+
+  Startpoint: cpu1_req_addr[8] (input port clocked by clk)
+  Endpoint: cpu1_req_ready (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu1_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U702/Z (MUX2D1BWP7T40P140)                                                           0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2429/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U636/ZN (IND2D1BWP7T40P140)                                                          0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U868/ZN (MOAI22D1BWP7T40P140)                                                        0.02       1.56 r
+  u_subsystem/cache_core/l1_cluster/U72/ZN (OAI31D1BWP7T40P140)                                                          0.03       1.59 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U146/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U147/Z (OA211D1BWP7T40P140)                 0.05       1.65 r
+  u_subsystem/cache_core/l1_cluster/U640/ZN (ND4D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U114/ZN (ND3D1BWP7T40P140)                                                           0.02       1.69 r
+  u_subsystem/cache_core/mmio_router/U16/ZN (ND4D1BWP7T40P140)                                                           0.03       1.73 f
+  u_subsystem/cache_core/mmio_router/U47/ZN (INVD1BWP7T40P140)                                                           0.02       1.75 r
+  u_subsystem/cache_core/mmio_router/U48/Z (OA21D1BWP7T40P140)                                                           0.04       1.78 r
+  u_subsystem/cache_core/mmio_router/U374/ZN (ND2D1BWP7T40P140)                                                          0.02       1.80 f
+  u_subsystem/cache_core/mmio_router/U376/ZN (AOI211D4BWP7T40P140)                                                       0.15       1.95 r
+  cpu1_req_ready (out)                                                                                                   0.00       1.95 r
+  data arrival time                                                                                                                 1.95
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  output external delay                                                                                                 -0.80       3.08
+  data required time                                                                                                                3.08
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.08
+  data arrival time                                                                                                                -1.95
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.13
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/hit_count_q_reg_31_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U53/ZN (IND2D1BWP7T40P140)                                                           0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U55/ZN (OAI211D0BWP7T40P140)                                                         0.02       1.57 r
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.03       1.60 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.04       1.66 r
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.67 f
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.01       1.69 r
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.05       1.75 r
+  u_subsystem/performance_csr/U510/ZN (INVD1BWP7T40P140)                                                                 0.04       1.80 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U68/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.81 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U50/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.83 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U47/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.85 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U43/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.87 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U40/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.88 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U36/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.90 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U33/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.92 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U29/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.94 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U26/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.96 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U22/ZN (ND2OPTPAD4BWP7T40P140)                                        0.01       1.97 f
+  u_subsystem/performance_csr/U509/ZN (INVD1BWP7T40P140)                                                                 0.02       1.98 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U19/CO (HA1D4BWP7T40P140)                                             0.03       2.01 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.03 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.06 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.08 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.13 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.18 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.20 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.23 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.25 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.30 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.35 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U4/CO (HA1D4BWP7T40P140)                                              0.02       2.37 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U3/CO (HA1D4BWP7T40P140)                                              0.02       2.40 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U2/CO (HA1D4BWP7T40P140)                                              0.03       2.42 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U1/Z (XOR2OPTND6BWP7T40P140)                                          0.02       2.44 r
+  u_subsystem/performance_csr/U82/ZN (INR2D1BWP7T40P140)                                                                 0.02       2.46 r
+  u_subsystem/performance_csr/hit_count_q_reg_31_/D (DFQD1BWP7T40P140)                                                   0.00       2.46 r
+  data arrival time                                                                                                                 2.46
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/hit_count_q_reg_31_/CP (DFQD1BWP7T40P140)                                                             3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.46
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.41
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/miss_count_q_reg_31_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U1844/ZN (IND2D1BWP7T40P140)                                                         0.03       1.55 r
+  u_subsystem/cache_core/l1_cluster/U2172/ZN (ND2D1BWP7T40P140)                                                          0.01       1.56 f
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.02       1.59 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.03       1.61 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.03       1.64 f
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.65 r
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.69 r
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3172/ZN (NR3D0BWP7T40P140)                                                          0.06       1.77 r
+  u_subsystem/performance_csr/U511/ZN (INVD1BWP7T40P140)                                                                 0.05       1.82 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U70/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.84 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U45/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.86 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U42/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.87 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U38/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.89 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U35/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.91 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U31/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.93 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U28/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.94 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U24/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.96 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U21/ZN (NR2OPTPAD4BWP7T40P140)                                        0.01       1.98 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U19/CO (HA1D4BWP7T40P140)                                             0.02       2.00 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.02 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.05 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.07 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.12 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.17 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.19 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.22 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.24 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.29 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.34 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U4/CO (HA1D4BWP7T40P140)                                              0.02       2.36 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U3/CO (HA1D4BWP7T40P140)                                              0.02       2.39 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U2/CO (HA1D4BWP7T40P140)                                              0.03       2.41 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U1/Z (XOR2OPTND6BWP7T40P140)                                          0.02       2.43 r
+  u_subsystem/performance_csr/U545/ZN (INR2D1BWP7T40P140)                                                                0.02       2.45 r
+  u_subsystem/performance_csr/miss_count_q_reg_31_/D (DFQD1BWP7T40P140)                                                  0.00       2.45 r
+  data arrival time                                                                                                                 2.45
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/miss_count_q_reg_31_/CP (DFQD1BWP7T40P140)                                                            3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.45
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.42
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/hit_count_q_reg_30_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U53/ZN (IND2D1BWP7T40P140)                                                           0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U55/ZN (OAI211D0BWP7T40P140)                                                         0.02       1.57 r
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.03       1.60 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.04       1.66 r
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.67 f
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.01       1.69 r
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.05       1.75 r
+  u_subsystem/performance_csr/U510/ZN (INVD1BWP7T40P140)                                                                 0.04       1.80 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U68/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.81 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U50/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.83 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U47/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.85 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U43/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.87 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U40/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.88 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U36/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.90 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U33/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.92 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U29/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.94 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U26/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.96 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U22/ZN (ND2OPTPAD4BWP7T40P140)                                        0.01       1.97 f
+  u_subsystem/performance_csr/U509/ZN (INVD1BWP7T40P140)                                                                 0.02       1.98 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U19/CO (HA1D4BWP7T40P140)                                             0.03       2.01 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.03 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.06 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.08 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.13 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.18 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.20 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.23 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.25 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.30 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.35 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U4/CO (HA1D4BWP7T40P140)                                              0.02       2.37 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U3/CO (HA1D4BWP7T40P140)                                              0.02       2.40 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U2/S (HA1D4BWP7T40P140)                                               0.03       2.42 r
+  u_subsystem/performance_csr/U514/ZN (INR2D1BWP7T40P140)                                                                0.02       2.44 r
+  u_subsystem/performance_csr/hit_count_q_reg_30_/D (DFQD1BWP7T40P140)                                                   0.00       2.44 r
+  data arrival time                                                                                                                 2.44
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/hit_count_q_reg_30_/CP (DFQD1BWP7T40P140)                                                             3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.44
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.43
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/miss_count_q_reg_30_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U1844/ZN (IND2D1BWP7T40P140)                                                         0.03       1.55 r
+  u_subsystem/cache_core/l1_cluster/U2172/ZN (ND2D1BWP7T40P140)                                                          0.01       1.56 f
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.02       1.59 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.03       1.61 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.03       1.64 f
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.65 r
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.69 r
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3172/ZN (NR3D0BWP7T40P140)                                                          0.06       1.77 r
+  u_subsystem/performance_csr/U511/ZN (INVD1BWP7T40P140)                                                                 0.05       1.82 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U70/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.84 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U45/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.86 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U42/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.87 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U38/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.89 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U35/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.91 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U31/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.93 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U28/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.94 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U24/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.96 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U21/ZN (NR2OPTPAD4BWP7T40P140)                                        0.01       1.98 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U19/CO (HA1D4BWP7T40P140)                                             0.02       2.00 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.02 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.05 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.07 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.12 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.17 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.19 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.22 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.24 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.29 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.34 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U4/CO (HA1D4BWP7T40P140)                                              0.02       2.36 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U3/CO (HA1D4BWP7T40P140)                                              0.02       2.39 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U2/S (HA1D4BWP7T40P140)                                               0.03       2.41 r
+  u_subsystem/performance_csr/U546/ZN (INR2D1BWP7T40P140)                                                                0.02       2.43 r
+  u_subsystem/performance_csr/miss_count_q_reg_30_/D (DFQD1BWP7T40P140)                                                  0.00       2.43 r
+  data arrival time                                                                                                                 2.43
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/miss_count_q_reg_30_/CP (DFQD1BWP7T40P140)                                                            3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.43
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.43
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/hit_count_q_reg_29_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U53/ZN (IND2D1BWP7T40P140)                                                           0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U55/ZN (OAI211D0BWP7T40P140)                                                         0.02       1.57 r
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.03       1.60 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.04       1.66 r
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.67 f
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.01       1.69 r
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.05       1.75 r
+  u_subsystem/performance_csr/U510/ZN (INVD1BWP7T40P140)                                                                 0.04       1.80 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U68/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.81 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U50/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.83 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U47/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.85 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U43/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.87 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U40/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.88 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U36/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.90 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U33/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.92 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U29/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.94 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U26/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.96 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U22/ZN (ND2OPTPAD4BWP7T40P140)                                        0.01       1.97 f
+  u_subsystem/performance_csr/U509/ZN (INVD1BWP7T40P140)                                                                 0.02       1.98 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U19/CO (HA1D4BWP7T40P140)                                             0.03       2.01 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.03 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.06 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.08 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.13 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.18 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.20 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.23 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.25 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.30 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.35 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U4/CO (HA1D4BWP7T40P140)                                              0.02       2.37 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U3/S (HA1D4BWP7T40P140)                                               0.03       2.40 r
+  u_subsystem/performance_csr/U515/ZN (INR2D1BWP7T40P140)                                                                0.02       2.42 r
+  u_subsystem/performance_csr/hit_count_q_reg_29_/D (DFQD1BWP7T40P140)                                                   0.00       2.42 r
+  data arrival time                                                                                                                 2.42
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/hit_count_q_reg_29_/CP (DFQD1BWP7T40P140)                                                             3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.42
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.45
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/miss_count_q_reg_29_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U1844/ZN (IND2D1BWP7T40P140)                                                         0.03       1.55 r
+  u_subsystem/cache_core/l1_cluster/U2172/ZN (ND2D1BWP7T40P140)                                                          0.01       1.56 f
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.02       1.59 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.03       1.61 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.03       1.64 f
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.65 r
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.69 r
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3172/ZN (NR3D0BWP7T40P140)                                                          0.06       1.77 r
+  u_subsystem/performance_csr/U511/ZN (INVD1BWP7T40P140)                                                                 0.05       1.82 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U70/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.84 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U45/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.86 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U42/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.87 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U38/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.89 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U35/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.91 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U31/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.93 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U28/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.94 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U24/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.96 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U21/ZN (NR2OPTPAD4BWP7T40P140)                                        0.01       1.98 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U19/CO (HA1D4BWP7T40P140)                                             0.02       2.00 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.02 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.05 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.07 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.12 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.17 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.19 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.22 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.24 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.29 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.34 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U4/CO (HA1D4BWP7T40P140)                                              0.02       2.36 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U3/S (HA1D4BWP7T40P140)                                               0.03       2.39 r
+  u_subsystem/performance_csr/U547/ZN (INR2D1BWP7T40P140)                                                                0.02       2.41 r
+  u_subsystem/performance_csr/miss_count_q_reg_29_/D (DFQD1BWP7T40P140)                                                  0.00       2.41 r
+  data arrival time                                                                                                                 2.41
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/miss_count_q_reg_29_/CP (DFQD1BWP7T40P140)                                                            3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.41
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.46
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/hit_count_q_reg_28_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U53/ZN (IND2D1BWP7T40P140)                                                           0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U55/ZN (OAI211D0BWP7T40P140)                                                         0.02       1.57 r
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.03       1.60 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.04       1.66 r
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.67 f
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.01       1.69 r
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.05       1.75 r
+  u_subsystem/performance_csr/U510/ZN (INVD1BWP7T40P140)                                                                 0.04       1.80 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U68/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.81 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U50/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.83 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U47/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.85 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U43/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.87 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U40/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.88 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U36/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.90 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U33/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.92 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U29/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.94 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U26/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.96 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U22/ZN (ND2OPTPAD4BWP7T40P140)                                        0.01       1.97 f
+  u_subsystem/performance_csr/U509/ZN (INVD1BWP7T40P140)                                                                 0.02       1.98 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U19/CO (HA1D4BWP7T40P140)                                             0.03       2.01 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.03 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.06 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.08 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.13 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.18 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.20 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.23 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.25 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.30 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.35 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U4/S (HA1D4BWP7T40P140)                                               0.03       2.37 r
+  u_subsystem/performance_csr/U516/ZN (INR2D1BWP7T40P140)                                                                0.02       2.39 r
+  u_subsystem/performance_csr/hit_count_q_reg_28_/D (DFQD1BWP7T40P140)                                                   0.00       2.39 r
+  data arrival time                                                                                                                 2.39
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/hit_count_q_reg_28_/CP (DFQD1BWP7T40P140)                                                             3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.39
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.48
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/miss_count_q_reg_28_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U1844/ZN (IND2D1BWP7T40P140)                                                         0.03       1.55 r
+  u_subsystem/cache_core/l1_cluster/U2172/ZN (ND2D1BWP7T40P140)                                                          0.01       1.56 f
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.02       1.59 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.03       1.61 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.03       1.64 f
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.65 r
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.69 r
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3172/ZN (NR3D0BWP7T40P140)                                                          0.06       1.77 r
+  u_subsystem/performance_csr/U511/ZN (INVD1BWP7T40P140)                                                                 0.05       1.82 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U70/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.84 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U45/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.86 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U42/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.87 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U38/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.89 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U35/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.91 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U31/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.93 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U28/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.94 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U24/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.96 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U21/ZN (NR2OPTPAD4BWP7T40P140)                                        0.01       1.98 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U19/CO (HA1D4BWP7T40P140)                                             0.02       2.00 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.02 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.05 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.07 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.12 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.17 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.19 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.22 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.24 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.29 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U5/CO (HA1D4BWP7T40P140)                                              0.02       2.34 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U4/S (HA1D4BWP7T40P140)                                               0.03       2.37 r
+  u_subsystem/performance_csr/U548/ZN (INR2D1BWP7T40P140)                                                                0.02       2.39 r
+  u_subsystem/performance_csr/miss_count_q_reg_28_/D (DFQD1BWP7T40P140)                                                  0.00       2.39 r
+  data arrival time                                                                                                                 2.39
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/miss_count_q_reg_28_/CP (DFQD1BWP7T40P140)                                                            3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.39
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.48
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/hit_count_q_reg_27_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U53/ZN (IND2D1BWP7T40P140)                                                           0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U55/ZN (OAI211D0BWP7T40P140)                                                         0.02       1.57 r
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.03       1.60 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.04       1.66 r
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.67 f
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.01       1.69 r
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.05       1.75 r
+  u_subsystem/performance_csr/U510/ZN (INVD1BWP7T40P140)                                                                 0.04       1.80 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U68/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.81 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U50/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.83 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U47/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.85 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U43/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.87 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U40/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.88 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U36/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.90 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U33/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.92 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U29/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.94 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U26/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.96 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U22/ZN (ND2OPTPAD4BWP7T40P140)                                        0.01       1.97 f
+  u_subsystem/performance_csr/U509/ZN (INVD1BWP7T40P140)                                                                 0.02       1.98 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U19/CO (HA1D4BWP7T40P140)                                             0.03       2.01 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.03 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.06 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.08 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.13 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.18 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.20 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.23 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.25 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.30 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U5/S (HA1D4BWP7T40P140)                                               0.03       2.35 r
+  u_subsystem/performance_csr/U517/ZN (INR2D1BWP7T40P140)                                                                0.02       2.37 r
+  u_subsystem/performance_csr/hit_count_q_reg_27_/D (DFQD1BWP7T40P140)                                                   0.00       2.37 r
+  data arrival time                                                                                                                 2.37
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/hit_count_q_reg_27_/CP (DFQD1BWP7T40P140)                                                             3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.37
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.50
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/miss_count_q_reg_27_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U1844/ZN (IND2D1BWP7T40P140)                                                         0.03       1.55 r
+  u_subsystem/cache_core/l1_cluster/U2172/ZN (ND2D1BWP7T40P140)                                                          0.01       1.56 f
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.02       1.59 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.03       1.61 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.03       1.64 f
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.65 r
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.69 r
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3172/ZN (NR3D0BWP7T40P140)                                                          0.06       1.77 r
+  u_subsystem/performance_csr/U511/ZN (INVD1BWP7T40P140)                                                                 0.05       1.82 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U70/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.84 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U45/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.86 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U42/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.87 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U38/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.89 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U35/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.91 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U31/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.93 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U28/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.94 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U24/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.96 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U21/ZN (NR2OPTPAD4BWP7T40P140)                                        0.01       1.98 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U19/CO (HA1D4BWP7T40P140)                                             0.02       2.00 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.02 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.05 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.07 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.12 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.17 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.19 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.22 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.24 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.29 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U6/CO (HA1D4BWP7T40P140)                                              0.02       2.32 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U5/S (HA1D4BWP7T40P140)                                               0.03       2.34 r
+  u_subsystem/performance_csr/U549/ZN (INR2D1BWP7T40P140)                                                                0.02       2.36 r
+  u_subsystem/performance_csr/miss_count_q_reg_27_/D (DFQD1BWP7T40P140)                                                  0.00       2.36 r
+  data arrival time                                                                                                                 2.36
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/miss_count_q_reg_27_/CP (DFQD1BWP7T40P140)                                                            3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.36
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.51
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/hit_count_q_reg_26_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U53/ZN (IND2D1BWP7T40P140)                                                           0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U55/ZN (OAI211D0BWP7T40P140)                                                         0.02       1.57 r
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.03       1.60 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.04       1.66 r
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.67 f
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.01       1.69 r
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.05       1.75 r
+  u_subsystem/performance_csr/U510/ZN (INVD1BWP7T40P140)                                                                 0.04       1.80 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U68/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.81 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U50/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.83 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U47/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.85 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U43/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.87 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U40/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.88 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U36/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.90 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U33/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.92 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U29/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.94 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U26/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.96 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U22/ZN (ND2OPTPAD4BWP7T40P140)                                        0.01       1.97 f
+  u_subsystem/performance_csr/U509/ZN (INVD1BWP7T40P140)                                                                 0.02       1.98 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U19/CO (HA1D4BWP7T40P140)                                             0.03       2.01 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.03 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.06 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.08 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.13 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.18 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.20 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.23 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.25 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.30 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U6/S (HA1D4BWP7T40P140)                                               0.03       2.33 r
+  u_subsystem/performance_csr/U518/ZN (INR2D1BWP7T40P140)                                                                0.02       2.34 r
+  u_subsystem/performance_csr/hit_count_q_reg_26_/D (DFQD1BWP7T40P140)                                                   0.00       2.34 r
+  data arrival time                                                                                                                 2.34
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/hit_count_q_reg_26_/CP (DFQD1BWP7T40P140)                                                             3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.34
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.52
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/miss_count_q_reg_26_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U1844/ZN (IND2D1BWP7T40P140)                                                         0.03       1.55 r
+  u_subsystem/cache_core/l1_cluster/U2172/ZN (ND2D1BWP7T40P140)                                                          0.01       1.56 f
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.02       1.59 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.03       1.61 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.03       1.64 f
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.65 r
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.02       1.67 f
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.69 r
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3172/ZN (NR3D0BWP7T40P140)                                                          0.06       1.77 r
+  u_subsystem/performance_csr/U511/ZN (INVD1BWP7T40P140)                                                                 0.05       1.82 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U70/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.84 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U45/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.86 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U42/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.87 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U38/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.89 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U35/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.91 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U31/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.93 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U28/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.94 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U24/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.96 f
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U21/ZN (NR2OPTPAD4BWP7T40P140)                                        0.01       1.98 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U19/CO (HA1D4BWP7T40P140)                                             0.02       2.00 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.02 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.05 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.07 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.12 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.17 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.19 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.22 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.24 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U7/CO (HA1D4BWP7T40P140)                                              0.02       2.29 r
+  u_subsystem/performance_csr/DP_OP_44J11_123_7325_U6/S (HA1D4BWP7T40P140)                                               0.03       2.32 r
+  u_subsystem/performance_csr/U550/ZN (INR2D1BWP7T40P140)                                                                0.02       2.34 r
+  u_subsystem/performance_csr/miss_count_q_reg_26_/D (DFQD1BWP7T40P140)                                                  0.00       2.34 r
+  data arrival time                                                                                                                 2.34
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/miss_count_q_reg_26_/CP (DFQD1BWP7T40P140)                                                            3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.34
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.53
+
+
+  Startpoint: cpu0_req_addr[8] (input port clocked by clk)
+  Endpoint: u_subsystem/performance_csr/hit_count_q_reg_25_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                  Incr       Path
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                  0.00       0.00
+  clock network delay (ideal)                                                                                            0.00       0.00
+  input external delay                                                                                                   0.80       0.80 f
+  cpu0_req_addr[8] (in)                                                                                                  0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U1107/Z (MUX2D1BWP7T40P140)                                                          0.07       0.87 f
+  u_subsystem/cache_core/l1_cluster/U2425/Z (MUX2D1BWP7T40P140)                                                          0.04       0.91 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20198/ZN (INVD1BWP7T40P140)                                       0.02       0.92 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U19646/ZN (ND3D1BWP7T40P140)                                       0.08       1.01 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U18080/ZN (NR2D1BWP7T40P140)                                       0.15       1.15 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17845/Z (CKBD1BWP7T40P140)                                        0.08       1.24 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62670/ZN (AOI22D1BWP7T40P140)                                     0.04       1.27 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62671/ZN (ND4D1BWP7T40P140)                                       0.02       1.30 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62682/ZN (NR4D0BWP7T40P140)                                       0.01       1.31 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62746/ZN (ND4D1BWP7T40P140)                                       0.01       1.32 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62748/ZN (OAI221D1BWP7T40P140)                                    0.03       1.36 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U20631/ZN (NR3D0BWP7T40P140)                                       0.02       1.38 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62921/ZN (OAI211D0BWP7T40P140)                                    0.03       1.41 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U62922/Z (AO21D1BWP7T40P140)                                       0.04       1.45 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63612/ZN (NR4D0BWP7T40P140)                                       0.03       1.48 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63613/ZN (INR3D0BWP7T40P140)                                      0.02       1.50 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U63614/ZN (INVD1BWP7T40P140)                                       0.03       1.52 r
+  u_subsystem/cache_core/l1_cluster/U53/ZN (IND2D1BWP7T40P140)                                                           0.02       1.54 f
+  u_subsystem/cache_core/l1_cluster/U55/ZN (OAI211D0BWP7T40P140)                                                         0.02       1.57 r
+  u_subsystem/cache_core/l1_cluster/U2177/ZN (OAI21D1BWP7T40P140)                                                        0.03       1.60 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U144/ZN (ND4D1BWP7T40P140)                  0.02       1.61 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/req_snoop_arbiter/U145/Z (OA211D1BWP7T40P140)                 0.04       1.66 r
+  u_subsystem/cache_core/l1_cluster/U365/ZN (IND2D1BWP7T40P140)                                                          0.01       1.67 f
+  u_subsystem/cache_core/l1_cluster/U426/ZN (ND2D1BWP7T40P140)                                                           0.01       1.69 r
+  u_subsystem/cache_core/l1_cluster/U6/ZN (ND2D1BWP7T40P140)                                                             0.02       1.71 f
+  u_subsystem/cache_core/l1_cluster/U3111/ZN (NR4D1BWP7T40P140)                                                          0.05       1.75 r
+  u_subsystem/performance_csr/U510/ZN (INVD1BWP7T40P140)                                                                 0.04       1.80 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U68/ZN (OAI21OPTBD12BWP7T40P140)                                      0.02       1.81 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U50/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.83 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U47/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.85 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U43/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.87 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U40/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.88 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U36/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.90 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U33/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.92 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U29/ZN (ND2OPTPAD4BWP7T40P140)                                        0.02       1.94 f
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U26/ZN (NR2OPTPAD4BWP7T40P140)                                        0.02       1.96 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U22/ZN (ND2OPTPAD4BWP7T40P140)                                        0.01       1.97 f
+  u_subsystem/performance_csr/U509/ZN (INVD1BWP7T40P140)                                                                 0.02       1.98 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U19/CO (HA1D4BWP7T40P140)                                             0.03       2.01 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U18/CO (HA1D4BWP7T40P140)                                             0.02       2.03 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U17/CO (HA1D4BWP7T40P140)                                             0.02       2.06 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U16/CO (HA1D4BWP7T40P140)                                             0.02       2.08 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U15/CO (HA1D4BWP7T40P140)                                             0.02       2.10 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U14/CO (HA1D4BWP7T40P140)                                             0.02       2.13 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U13/CO (HA1D4BWP7T40P140)                                             0.02       2.15 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U12/CO (HA1D4BWP7T40P140)                                             0.02       2.18 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U11/CO (HA1D4BWP7T40P140)                                             0.02       2.20 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U10/CO (HA1D4BWP7T40P140)                                             0.02       2.23 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U9/CO (HA1D4BWP7T40P140)                                              0.02       2.25 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U8/CO (HA1D4BWP7T40P140)                                              0.02       2.27 r
+  u_subsystem/performance_csr/DP_OP_43J11_122_7325_U7/S (HA1D4BWP7T40P140)                                               0.03       2.30 r
+  u_subsystem/performance_csr/U519/ZN (INR2D1BWP7T40P140)                                                                0.02       2.32 r
+  u_subsystem/performance_csr/hit_count_q_reg_25_/D (DFQD1BWP7T40P140)                                                   0.00       2.32 r
+  data arrival time                                                                                                                 2.32
+
+  clock clk (rise edge)                                                                                                  4.00       4.00
+  clock network delay (ideal)                                                                                            0.00       4.00
+  clock reconvergence pessimism                                                                                          0.00       4.00
+  clock uncertainty                                                                                                     -0.12       3.88
+  u_subsystem/performance_csr/hit_count_q_reg_25_/CP (DFQD1BWP7T40P140)                                                             3.88 r
+  library setup time                                                                                                    -0.01       3.87
+  data required time                                                                                                                3.87
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                3.87
+  data arrival time                                                                                                                -2.32
+  ---------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                       1.55
+
+Warning: report_timing has satisfied the max_paths criteria. There are 131531 further endpoints which have paths of interest with slack less than   100.00 that were not considered when generating this report. (UITE-502)
+
+1

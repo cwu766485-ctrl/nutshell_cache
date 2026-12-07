@@ -113,13 +113,56 @@ module SharedL2DirectoryArray #(
   localparam int SRAM_DEPTH = SETS * 8;
   localparam int SRAM_ADDR_W = SET_WIDTH + 3;
 
+`ifndef SYNTHESIS
   logic valid_array [0:SETS-1][0:WAYS-1];
   logic [TAG_WIDTH-1:0] tag_array [0:SETS-1][0:WAYS-1];
   directory_state_t dir_state_array [0:SETS-1][0:WAYS-1];
   logic [1:0] sharer_array [0:SETS-1][0:WAYS-1];
   logic owner_array [0:SETS-1][0:WAYS-1];
   logic dirty_array [0:SETS-1][0:WAYS-1];
+`endif
   logic [WAY_WIDTH-1:0] replacement_ptr [0:SETS-1];
+
+  // Per-way metadata array signals
+  logic [SET_WIDTH-1:0] lookup_set, write_set, alloc_set, rd_set;
+  logic [TAG_WIDTH-1:0] lookup_tag, write_tag, alloc_tag, rd_tag;
+  logic [SET_WIDTH-1:0] invalidate_set, clean_set;
+  logic [TAG_WIDTH-1:0] invalidate_tag, clean_tag;
+  logic [SET_WIDTH-1:0] meta_line_wr_set;
+  logic [TAG_WIDTH-1:0] meta_line_wr_tag;
+  logic [SET_WIDTH-1:0] meta_gnt_set [0:1];
+  logic [TAG_WIDTH-1:0] meta_gnt_tag [0:1];
+
+  logic [WAYS-1:0]               way_lookup_hit;
+  logic [WAYS-1:0][1:0]          way_lookup_dir;
+  logic [WAYS-1:0][1:0]          way_lookup_sharers;
+  logic [WAYS-1:0]               way_lookup_owner;
+  logic [WAYS-1:0]               way_write_hit;
+  logic [WAYS-1:0]               way_write_free;
+  logic [WAYS-1:0]               way_alloc_hit;
+  logic [WAYS-1:0]               way_alloc_free;
+  logic [WAYS-1:0]               way_victim_valid;
+  logic [WAYS-1:0][TAG_WIDTH-1:0] way_victim_tag;
+  logic [WAYS-1:0][1:0]          way_victim_dir;
+  logic [WAYS-1:0][1:0]          way_victim_sharers;
+  logic [WAYS-1:0]               way_victim_owner;
+  logic [WAYS-1:0]               way_victim_dirty;
+  logic [WAYS-1:0]      way_line_wr_hit;
+  logic [WAYS-1:0]      way_line_wr_free;
+  logic [WAYS-1:0]      way_rd_hit;
+  logic [WAYS-1:0]      way_inv_hit;
+  logic [WAYS-1:0]      way_inv_bad;
+  logic [WAYS-1:0]      way_clean_hit;
+  logic [WAYS-1:0]      way_gnt0_hit;
+  logic [WAYS-1:0]      way_gnt1_hit;
+
+  logic                 way_dir_wr_en      [0:WAYS-1];
+  logic                 way_inv_en         [0:WAYS-1];
+  logic                 way_clean_en       [0:WAYS-1];
+  logic                 way_line_alloc_en  [0:WAYS-1];
+  logic                 way_line_dirty_en  [0:WAYS-1];
+  logic                 dir_write_bad;
+  logic                 line_wr_dirty_q;
 
   // Per-way synchronous SRAM bank signals
   logic                  bank_en    [0:WAYS-1];
@@ -127,6 +170,76 @@ module SharedL2DirectoryArray #(
   logic [SRAM_ADDR_W-1:0] bank_addr [0:WAYS-1];
   logic [63:0]           bank_wdata [0:WAYS-1];
   logic [63:0]           bank_rdata [0:WAYS-1];
+
+  for (genvar w = 0; w < WAYS; w = w + 1) begin : g_meta_way
+    L2MetaWayArray #(
+      .SETS      (SETS),
+      .TAG_WIDTH (TAG_WIDTH)
+    ) u_meta_way (
+      .clock                  (clock),
+      .reset                  (reset),
+      .lookup_set             (lookup_set),
+      .lookup_tag             (lookup_tag),
+      .write_set              (write_set),
+      .write_tag              (write_tag),
+      .alloc_set              (alloc_set),
+      .alloc_tag              (alloc_tag),
+      .line_wr_set            (meta_line_wr_set),
+      .line_wr_tag            (meta_line_wr_tag),
+      .rd_set                 (rd_set),
+      .rd_tag                 (rd_tag),
+      .inv_set                (invalidate_set),
+      .inv_tag                (invalidate_tag),
+      .clean_set              (clean_set),
+      .clean_tag              (clean_tag),
+      .gnt0_set               (meta_gnt_set[0]),
+      .gnt0_tag               (meta_gnt_tag[0]),
+      .gnt1_set               (meta_gnt_set[1]),
+      .gnt1_tag               (meta_gnt_tag[1]),
+      .lookup_hit             (way_lookup_hit[w]),
+      .lookup_dir_state       (way_lookup_dir[w]),
+      .lookup_sharers         (way_lookup_sharers[w]),
+      .lookup_owner_id        (way_lookup_owner[w]),
+      .write_hit              (way_write_hit[w]),
+      .write_free             (way_write_free[w]),
+      .alloc_hit              (way_alloc_hit[w]),
+      .alloc_free             (way_alloc_free[w]),
+      .alloc_victim_valid     (way_victim_valid[w]),
+      .alloc_victim_tag       (way_victim_tag[w]),
+      .alloc_victim_dir_state (way_victim_dir[w]),
+      .alloc_victim_sharers   (way_victim_sharers[w]),
+      .alloc_victim_owner_id  (way_victim_owner[w]),
+      .alloc_victim_dirty     (way_victim_dirty[w]),
+      .line_wr_hit            (way_line_wr_hit[w]),
+      .line_wr_free           (way_line_wr_free[w]),
+      .rd_hit                 (way_rd_hit[w]),
+      .inv_hit                (way_inv_hit[w]),
+      .inv_bad                (way_inv_bad[w]),
+      .clean_hit              (way_clean_hit[w]),
+      .gnt0_hit               (way_gnt0_hit[w]),
+      .gnt1_hit               (way_gnt1_hit[w]),
+      .dir_wr_en              (way_dir_wr_en[w]),
+      .dir_write_state        (dir_write_state),
+      .dir_write_sharers      (dir_write_sharers),
+      .dir_write_owner_id     (dir_write_owner_id),
+      .inv_en                 (way_inv_en[w]),
+      .clean_en               (way_clean_en[w]),
+      .line_alloc_en          (way_line_alloc_en[w]),
+      .line_dirty_en          (way_line_dirty_en[w]),
+      .line_dirty_val         (line_wr_dirty_q)
+    );
+
+`ifndef SYNTHESIS
+    for (genvar gs = 0; gs < SETS; gs = gs + 1) begin : g_dbg_set
+      assign valid_array[gs][w]     = u_meta_way.valid_q[gs];
+      assign tag_array[gs][w]       = u_meta_way.tag_q[gs];
+      assign dir_state_array[gs][w] = u_meta_way.dir_state_q[gs];
+      assign sharer_array[gs][w]    = u_meta_way.sharer_q[gs];
+      assign owner_array[gs][w]     = u_meta_way.owner_q[gs];
+      assign dirty_array[gs][w]     = u_meta_way.dirty_q[gs];
+    end
+`endif
+  end
 
   for (genvar w = 0; w < WAYS; w = w + 1) begin : g_data_bank
     SramSpWrapper #(
@@ -144,8 +257,6 @@ module SharedL2DirectoryArray #(
     );
   end
 
-  logic [SET_WIDTH-1:0] lookup_set, write_set, alloc_set, rd_set;
-  logic [TAG_WIDTH-1:0] lookup_tag, write_tag, alloc_tag, rd_tag;
   logic write_hit, write_free_found;
   logic [WAY_WIDTH-1:0] write_way;
   logic alloc_hit, alloc_free_found;
@@ -153,12 +264,8 @@ module SharedL2DirectoryArray #(
   logic line_wr_hit, line_wr_free_found;
   logic [WAY_WIDTH-1:0] line_wr_way;
   logic invalidate_hit;
-  logic [SET_WIDTH-1:0] invalidate_set;
-  logic [TAG_WIDTH-1:0] invalidate_tag;
   logic [WAY_WIDTH-1:0] invalidate_way;
   logic clean_hit;
-  logic [SET_WIDTH-1:0] clean_set;
-  logic [TAG_WIDTH-1:0] clean_tag;
   logic [WAY_WIDTH-1:0] clean_way;
 
   // line_wr state
@@ -166,7 +273,6 @@ module SharedL2DirectoryArray #(
   logic [31:6] line_wr_addr_q;
   logic [SET_WIDTH-1:0] line_wr_set_q;
   logic [WAY_WIDTH-1:0] line_wr_way_q;
-  logic line_wr_dirty_q;
   logic [2:0] line_wr_expected_beat_q;
   logic [2:0] line_wr_count_q;
   logic [7:0] line_wr_written_beats_q;
@@ -218,19 +324,26 @@ module SharedL2DirectoryArray #(
 
   integer i, j;
 
+  assign lookup_set       = lookup_addr[6 +: SET_WIDTH];
+  assign write_set        = dir_write_line_addr[6 +: SET_WIDTH];
+  assign alloc_set        = alloc_addr[6 +: SET_WIDTH];
+  assign rd_set           = line_rd_addr[6 +: SET_WIDTH];
+  assign invalidate_set   = entry_invalidate_line_addr[6 +: SET_WIDTH];
+  assign clean_set        = mark_clean_line_addr[6 +: SET_WIDTH];
+  assign lookup_tag       = lookup_addr[6+SET_WIDTH +: TAG_WIDTH];
+  assign write_tag        = dir_write_line_addr[6+SET_WIDTH +: TAG_WIDTH];
+  assign alloc_tag        = alloc_addr[6+SET_WIDTH +: TAG_WIDTH];
+  assign rd_tag           = line_rd_addr[6+SET_WIDTH +: TAG_WIDTH];
+  assign invalidate_tag   = entry_invalidate_line_addr[6+SET_WIDTH +: TAG_WIDTH];
+  assign clean_tag        = mark_clean_line_addr[6+SET_WIDTH +: TAG_WIDTH];
+  assign meta_line_wr_set = line_wr_addr[6 +: SET_WIDTH];
+  assign meta_line_wr_tag = line_wr_addr[6+SET_WIDTH +: TAG_WIDTH];
+  assign meta_gnt_set[0]  = gnt_rd_addr[0][6 +: SET_WIDTH];
+  assign meta_gnt_tag[0]  = gnt_rd_addr[0][6+SET_WIDTH +: TAG_WIDTH];
+  assign meta_gnt_set[1]  = gnt_rd_addr[1][6 +: SET_WIDTH];
+  assign meta_gnt_tag[1]  = gnt_rd_addr[1][6+SET_WIDTH +: TAG_WIDTH];
+
   always_comb begin
-    lookup_set = lookup_addr[6 +: SET_WIDTH];
-    write_set = dir_write_line_addr[6 +: SET_WIDTH];
-    alloc_set = alloc_addr[6 +: SET_WIDTH];
-    rd_set = line_rd_addr[6 +: SET_WIDTH];
-    invalidate_set = entry_invalidate_line_addr[6 +: SET_WIDTH];
-    clean_set = mark_clean_line_addr[6 +: SET_WIDTH];
-    lookup_tag = lookup_addr[6+SET_WIDTH +: TAG_WIDTH];
-    write_tag = dir_write_line_addr[6+SET_WIDTH +: TAG_WIDTH];
-    alloc_tag = alloc_addr[6+SET_WIDTH +: TAG_WIDTH];
-    rd_tag = line_rd_addr[6+SET_WIDTH +: TAG_WIDTH];
-    invalidate_tag = entry_invalidate_line_addr[6+SET_WIDTH +: TAG_WIDTH];
-    clean_tag = mark_clean_line_addr[6+SET_WIDTH +: TAG_WIDTH];
 
     lookup_hit = 1'b0;
     lookup_way = '0;
@@ -254,81 +367,76 @@ module SharedL2DirectoryArray #(
     clean_way = '0;
 
     for (integer w = 0; w < WAYS; w = w + 1) begin
-      if (valid_array[lookup_set][w] && tag_array[lookup_set][w] == lookup_tag) begin
+      if (way_lookup_hit[w]) begin
         lookup_hit = 1'b1;
         lookup_way = WAY_WIDTH'(w);
-        lookup_dir_state = dir_state_array[lookup_set][w];
-        lookup_sharers = sharer_array[lookup_set][w];
-        lookup_owner_id = owner_array[lookup_set][w];
+        lookup_dir_state = directory_state_t'(way_lookup_dir[w]);
+        lookup_sharers = way_lookup_sharers[w];
+        lookup_owner_id = way_lookup_owner[w];
       end
-      if (valid_array[write_set][w] && tag_array[write_set][w] == write_tag) begin
+      if (way_write_hit[w]) begin
         write_hit = 1'b1;
         write_way = WAY_WIDTH'(w);
       end
-      if (!valid_array[write_set][w]) begin
+      if (way_write_free[w]) begin
         write_free_found = 1'b1;
         write_way = WAY_WIDTH'(w);
       end
-      if (valid_array[alloc_set][w] && tag_array[alloc_set][w] == alloc_tag)
+      if (way_alloc_hit[w])
         alloc_hit = 1'b1;
-      if (!valid_array[alloc_set][w]) begin
+      if (way_alloc_free[w]) begin
         alloc_free_found = 1'b1;
         alloc_free_way = WAY_WIDTH'(w);
       end
-      if (valid_array[line_wr_addr[6 +: SET_WIDTH]][w] &&
-          tag_array[line_wr_addr[6 +: SET_WIDTH]][w] ==
-            line_wr_addr[6+SET_WIDTH +: TAG_WIDTH]) begin
+      if (way_line_wr_hit[w]) begin
         line_wr_hit = 1'b1;
         line_wr_way = WAY_WIDTH'(w);
       end
-      if (!valid_array[line_wr_addr[6 +: SET_WIDTH]][w]) begin
+      if (way_line_wr_free[w]) begin
         line_wr_free_found = 1'b1;
         line_wr_way = WAY_WIDTH'(w);
       end
-      if (valid_array[rd_set][w] && tag_array[rd_set][w] == rd_tag) begin
+      if (way_rd_hit[w]) begin
         line_rd_hit = 1'b1;
         line_rd_hit_way = WAY_WIDTH'(w);
       end
-      if (valid_array[invalidate_set][w] &&
-          tag_array[invalidate_set][w] == invalidate_tag) begin
+      if (way_inv_hit[w]) begin
         invalidate_hit = 1'b1;
         invalidate_way = WAY_WIDTH'(w);
       end
-      if (valid_array[clean_set][w] && tag_array[clean_set][w] == clean_tag) begin
+      if (way_clean_hit[w]) begin
         clean_hit = 1'b1;
         clean_way = WAY_WIDTH'(w);
       end
     end
     for (integer w = 0; w < WAYS; w = w + 1)
-      if (valid_array[write_set][w] && tag_array[write_set][w] == write_tag)
+      if (way_write_hit[w])
         write_way = WAY_WIDTH'(w);
     for (integer w = 0; w < WAYS; w = w + 1)
-      if (valid_array[line_wr_addr[6 +: SET_WIDTH]][w] &&
-          tag_array[line_wr_addr[6 +: SET_WIDTH]][w] ==
-            line_wr_addr[6+SET_WIDTH +: TAG_WIDTH])
+      if (way_line_wr_hit[w])
         line_wr_way = WAY_WIDTH'(w);
     if (!alloc_hit && !alloc_free_found)
       alloc_way = replacement_ptr[alloc_set];
     else if (alloc_hit) begin
       alloc_way = '0;
       for (integer w = 0; w < WAYS; w = w + 1)
-        if (valid_array[alloc_set][w] && tag_array[alloc_set][w] == alloc_tag)
+        if (way_alloc_hit[w])
           alloc_way = WAY_WIDTH'(w);
     end else
       alloc_way = alloc_free_way;
 
     alloc_victim_valid = !alloc_hit && !alloc_free_found &&
-                         valid_array[alloc_set][replacement_ptr[alloc_set]];
+                         way_victim_valid[replacement_ptr[alloc_set]];
     alloc_victim_addr = alloc_victim_valid ?
-      {tag_array[alloc_set][replacement_ptr[alloc_set]], alloc_set, 6'b0} : 32'b0;
+      {way_victim_tag[replacement_ptr[alloc_set]], alloc_set, 6'b0} : 32'b0;
     alloc_victim_dir_state = alloc_victim_valid ?
-      dir_state_array[alloc_set][replacement_ptr[alloc_set]] : DIR_I;
+      directory_state_t'(way_victim_dir[replacement_ptr[alloc_set]]) : DIR_I;
     alloc_victim_sharers = alloc_victim_valid ?
-      sharer_array[alloc_set][replacement_ptr[alloc_set]] : 2'b00;
+      way_victim_sharers[replacement_ptr[alloc_set]] : 2'b00;
     alloc_victim_owner_id = alloc_victim_valid ?
-      owner_array[alloc_set][replacement_ptr[alloc_set]] : 1'b0;
+      way_victim_owner[replacement_ptr[alloc_set]] : 1'b0;
     alloc_victim_dirty = alloc_victim_valid ?
-      dirty_array[alloc_set][replacement_ptr[alloc_set]] : 1'b0;
+      way_victim_dirty[replacement_ptr[alloc_set]] : 1'b0;
 
     // Clearing the Directory state of an absent line is accepted and dropped:
     // it is the commit of a stale Put whose line an L2-victim eviction removed
@@ -370,8 +478,7 @@ module SharedL2DirectoryArray #(
       gnt_hit_comb[gp] = 1'b0;
       gnt_hit_way_comb[gp] = '0;
       for (int w = 0; w < WAYS; w++) begin
-        if (valid_array[gnt_req_set[gp]][w] &&
-            (tag_array[gnt_req_set[gp]][w] == gnt_req_tag[gp])) begin
+        if ((gp == 0) ? way_gnt0_hit[w] : way_gnt1_hit[w]) begin
           gnt_hit_comb[gp] = 1'b1;
           gnt_hit_way_comb[gp] = WAY_WIDTH'(w);
         end
@@ -401,6 +508,30 @@ module SharedL2DirectoryArray #(
         gnt_req_way[gp] = gnt_way_q[gp];
         gnt_req_sram_addr[gp] = {gnt_set_q[gp], gnt_issue_beat_q[gp]};
       end
+    end
+
+    // Per-way metadata write enables
+    dir_write_bad = ((dir_write_state == DIR_I) &&
+                     ((dir_write_sharers != 2'b00) || dir_write_owner_id)) ||
+                    ((dir_write_state == DIR_S) &&
+                     ((dir_write_sharers == 2'b00) || dir_write_owner_id)) ||
+                    ((dir_write_state == DIR_U) && (dir_write_sharers != 2'b00));
+    for (int w = 0; w < WAYS; w++) begin
+      way_dir_wr_en[w]     = !reset && dir_write_valid && dir_write_ready && !dir_write_bad &&
+                             (write_hit || (dir_write_state != DIR_I)) &&
+                             (write_way == WAY_WIDTH'(w));
+      way_inv_en[w]        = !reset && entry_invalidate_valid && entry_invalidate_ready &&
+                             !way_inv_bad[w] && (invalidate_way == WAY_WIDTH'(w));
+      way_clean_en[w]      = !reset && mark_clean_valid && mark_clean_ready &&
+                             (clean_way == WAY_WIDTH'(w));
+      way_line_alloc_en[w] = !reset && line_wr_valid && line_wr_ready &&
+                             !line_wr_pending_q && !line_wr_last &&
+                             !line_wr_hit && line_wr_free_found &&
+                             (line_wr_way == WAY_WIDTH'(w));
+      way_line_dirty_en[w] = !reset && line_wr_valid && line_wr_ready &&
+                             line_wr_pending_q && line_wr_last &&
+                             (line_wr_count_q == 3'd7) &&
+                             (line_wr_way_q == WAY_WIDTH'(w));
     end
 
     // Per-way SRAM bank arbitration
@@ -503,52 +634,20 @@ module SharedL2DirectoryArray #(
       protocol_error <= 1'b0;
       for (i = 0; i < SETS; i = i + 1) begin
         replacement_ptr[i] <= '0;
-        for (j = 0; j < WAYS; j = j + 1) begin
-          valid_array[i][j] <= 1'b0;
-          tag_array[i][j] <= '0;
-          dir_state_array[i][j] <= DIR_I;
-          sharer_array[i][j] <= 2'b00;
-          owner_array[i][j] <= 1'b0;
-          dirty_array[i][j] <= 1'b0;
-        end
       end
     end else begin
       if (any_bank_conflict) begin
         rd_arb_rr_q <= (rd_arb_rr_q == 2'd2) ? 2'd0 : (rd_arb_rr_q + 2'd1);
       end
 
-      if (dir_write_valid && dir_write_ready) begin
-        if (((dir_write_state == DIR_I) &&
-             ((dir_write_sharers != 2'b00) || dir_write_owner_id)) ||
-            ((dir_write_state == DIR_S) &&
-             ((dir_write_sharers == 2'b00) || dir_write_owner_id)) ||
-            ((dir_write_state == DIR_U) && (dir_write_sharers != 2'b00))) begin
-          protocol_error <= 1'b1;
-        end else if (write_hit || (dir_write_state != DIR_I)) begin
-          valid_array[write_set][write_way] <= 1'b1;
-          tag_array[write_set][write_way] <= write_tag;
-          dir_state_array[write_set][write_way] <= dir_write_state;
-          sharer_array[write_set][write_way] <= dir_write_sharers;
-          owner_array[write_set][write_way] <= dir_write_owner_id;
-        end
+      if (dir_write_valid && dir_write_ready && dir_write_bad) begin
+        protocol_error <= 1'b1;
       end
 
-      if (entry_invalidate_valid && entry_invalidate_ready) begin
-        if ((dir_state_array[invalidate_set][invalidate_way] != DIR_I) ||
-            (sharer_array[invalidate_set][invalidate_way] != 2'b00) ||
-            dirty_array[invalidate_set][invalidate_way]) begin
-          protocol_error <= 1'b1;
-        end else begin
-          valid_array[invalidate_set][invalidate_way] <= 1'b0;
-          dir_state_array[invalidate_set][invalidate_way] <= DIR_I;
-          sharer_array[invalidate_set][invalidate_way] <= 2'b00;
-          owner_array[invalidate_set][invalidate_way] <= 1'b0;
-          dirty_array[invalidate_set][invalidate_way] <= 1'b0;
-        end
+      if (entry_invalidate_valid && entry_invalidate_ready &&
+          way_inv_bad[invalidate_way]) begin
+        protocol_error <= 1'b1;
       end
-
-      if (mark_clean_valid && mark_clean_ready)
-        dirty_array[clean_set][clean_way] <= 1'b0;
 
       // Line writes may start at any beat (owner data streams the
       // requester's critical word first) and wrap; the eighth beat is LAST.
@@ -568,15 +667,6 @@ module SharedL2DirectoryArray #(
             line_wr_written_beats_q <= (8'd1 << line_wr_beat_idx);
             if (!line_wr_hit && !line_wr_free_found)
               protocol_error <= 1'b1;
-            else if (!line_wr_hit) begin
-              valid_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way] <= 1'b1;
-              tag_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way] <=
-                line_wr_addr[6+SET_WIDTH +: TAG_WIDTH];
-              dir_state_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way] <= DIR_I;
-              sharer_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way] <= 2'b00;
-              owner_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way] <= 1'b0;
-              dirty_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way] <= 1'b0;
-            end
           end
         end else if ((line_wr_addr[31:6] != line_wr_addr_q[31:6]) ||
                      (line_wr_beat_idx != line_wr_expected_beat_q) ||
@@ -591,8 +681,6 @@ module SharedL2DirectoryArray #(
             (line_wr_count_q == 3'd7)) begin
           line_wr_pending_q <= 1'b0;
           line_wr_written_beats_q <= 8'd0;
-          dirty_array[line_wr_addr[6 +: SET_WIDTH]][line_wr_way_q] <=
-            line_wr_dirty_q;
           replacement_ptr[line_wr_addr[6 +: SET_WIDTH]] <=
             line_wr_way_q + 1'b1;
         end

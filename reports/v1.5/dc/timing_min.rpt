@@ -1,0 +1,767 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 10
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 14:27:20 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: ssg0p81v125c   Library: tcbn28hpcplusbwp7t40p140ssg0p81v125c
+Wire Load Model Mode: segmented
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                                                                                                                                                                                 Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[0]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[0]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[0] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17491/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[0] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[0] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[0] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[1]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[1]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[1] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17490/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[1] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[1] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[1] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[2]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[2]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[2] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U20990/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[2] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[2] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[2] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[3]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[3]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[3] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17488/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[3] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[3] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[3] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[4]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[4]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[4] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17487/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[4] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[4] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[4] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[5]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[5]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[5] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17486/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[5] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[5] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[5] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[6]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[6]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[6]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[6] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17485/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[6] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[6] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[6] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[7]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[7]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[7]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[7] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17484/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[7] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[7] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[7] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[8]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[8]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[8]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[8] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17483/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[8] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[8] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[8] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[9]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiterCore_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  L2MetaWayArray_SETS512_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryController_TXN_ID_WIDTH4_3 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherenceRequestArbiter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Array_SETS128_WAYS4_TAG_WIDTH19 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_0 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MesiL1Controller_TXN_ID_WIDTH4_1 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CpuMmioRouter_TXN_ID_WIDTH4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CachePerformanceCsr ZeroWireload         tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  NutShellCacheIpTop ZeroWireload          tcbn28hpcplusbwp7t40p140ssg0p81v125c
+  CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 ZeroWireload tcbn28hpcplusbwp7t40p140ssg0p81v125c
+
+  Point                                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[9]/CP (DFQD1BWP7T40P140)                                                                                    0.00 #     0.00 r
+  u_subsystem/cache_core/l1_cluster/cores[0].store_wdata_q_reg[9]/Q (DFQD1BWP7T40P140)                                                                                     0.09       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/cpu_store_wdata[9] (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19)                                                           0.00       0.09 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/U17482/Z (AO22D1BWP7T40P140)                                                                                         0.04       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/wdata[9] (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1)                                              0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/wdata[9] (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8)      0.00       0.13 r
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/D[9] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                 0.00       0.13 r
+  data arrival time                                                                                                                                                                   0.13
+
+  clock clk (rise edge)                                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                                              0.00       0.00
+  clock uncertainty                                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores[0].l1_array/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                                  0.00       0.05 r
+  library hold time                                                                                                                                                        0.10       0.15
+  data required time                                                                                                                                                                  0.15
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                                  0.15
+  data arrival time                                                                                                                                                                  -0.13
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                                   -0.03
+
+
+1

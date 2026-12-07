@@ -1,0 +1,466 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-nosplit
+	-slack_lesser_than 0.00
+	-max_paths 15
+	-sort_by slack
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Mon Dec  7 17:39:11 2026
+****************************************
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_issue_beat_q_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_issue_beat_q_reg_2_/CP (DFQD1BWP7T40P140)                                                    0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_issue_beat_q_reg_2_/Q (DFQD1BWP7T40P140)                                                     0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U7143/ZN (ND2D1BWP7T40P140)                                                                          0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17073/ZN (ND3D1BWP7T40P140)                                                                         0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[2] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_issue_beat_q_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_issue_beat_q_reg_2_/CP (DFQD1BWP7T40P140)                                                    0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_issue_beat_q_reg_2_/Q (DFQD1BWP7T40P140)                                                     0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U7143/ZN (ND2D1BWP7T40P140)                                                                          0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17073/ZN (ND3D1BWP7T40P140)                                                                         0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[2] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/resp_addr_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/resp_addr_q_reg_3_/CP (DFQD2BWP7T40P140)                                                        0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/resp_addr_q_reg_3_/Q (DFQD2BWP7T40P140)                                                         0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17077/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.07 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17079/ZN (ND3D1BWP7T40P140)                                                                         0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[0] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/resp_addr_q_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/resp_addr_q_reg_4_/CP (DFQD1BWP7T40P140)                                                        0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/resp_addr_q_reg_4_/Q (DFQD1BWP7T40P140)                                                         0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17074/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.07 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17076/ZN (ND3D1BWP7T40P140)                                                                         0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[1] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/resp_addr_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/resp_addr_q_reg_3_/CP (DFQD1BWP7T40P140)                                                        0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/resp_addr_q_reg_3_/Q (DFQD1BWP7T40P140)                                                         0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17077/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.07 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17079/ZN (ND3D1BWP7T40P140)                                                                         0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[0] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/resp_addr_q_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/resp_addr_q_reg_4_/CP (DFQD1BWP7T40P140)                                                        0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/resp_addr_q_reg_4_/Q (DFQD1BWP7T40P140)                                                         0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17074/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.07 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17076/ZN (ND3D1BWP7T40P140)                                                                         0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[1] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_way_q_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_way_q_reg_1_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_way_q_reg_1_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17065/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17066/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[4] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_way_q_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_way_q_reg_1_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_way_q_reg_1_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17065/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17066/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[4] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_3_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_3_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17053/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17054/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[8] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_0_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_0_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17062/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17063/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[5] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_0_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_0_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17062/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17063/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[5] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_2_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_2_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17056/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17057/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[7] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_2_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_2_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17056/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17057/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[7] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_1_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/line_rd_set_q_reg_1_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17059/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U17060/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[6] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+
+  Startpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                                                                                                                    Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_1_/CP (DFQD1BWP7T40P140)                                                           0.00       0.00 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/line_rd_set_q_reg_1_/Q (DFQD1BWP7T40P140)                                                            0.05       0.05 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17059/ZN (AOI22D1BWP7T40P140)                                                                       0.01       0.06 f
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/U17060/ZN (OAI211D1BWP7T40P140)                                                                      0.01       0.08 r
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/A[6] (TS1N28HPCPL2SVTB4096X64M4MWBASO)                 0.00       0.08 r
+  data arrival time                                                                                                                                                   0.08
+
+  clock clk (rise edge)                                                                                                                                    0.00       0.00
+  clock network delay (ideal)                                                                                                                              0.00       0.00
+  clock reconvergence pessimism                                                                                                                            0.00       0.00
+  clock uncertainty                                                                                                                                        0.05       0.05
+  u_subsystem/cache_core/l1_cluster/cores_0__l1_array/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro/CLK (TS1N28HPCPL2SVTB4096X64M4MWBASO)                             0.05 r
+  library hold time                                                                                                                                        0.09       0.14
+  data required time                                                                                                                                                  0.14
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                                                  0.14
+  data arrival time                                                                                                                                                  -0.08
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                                                                                   -0.06
+
+Warning: report_timing has satisfied the max_paths criteria. There are 875 further endpoints which have paths of interest with slack less than     0.00 that were not considered when generating this report. (UITE-502)
+
+1

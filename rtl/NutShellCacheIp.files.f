@@ -14,6 +14,7 @@ interconnect/CoherenceRequestArbiterCore.sv
 interconnect/CoherenceRequestArbiter.sv
 interconnect/CpuMmioRouter.sv
 interconnect/L2LineWriteArbiter.sv
+l2/L2MetaWayArray.sv
 l2/SharedL2DirectoryArray.sv
 bus/apb/CachePerformanceCsr.sv
 bus/axi/LineMemoryAxi4Adapter.sv
