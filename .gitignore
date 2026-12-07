@@ -109,6 +109,7 @@ reports/v1.5/*
 !reports/v1.5/dc/*.rpt
 !reports/v1.5/sta/
 !reports/v1.5/sta/*.rpt
+!reports/v1.5/sta/*.csv
 reports/v1.5/sta/*_all_violators.rpt
 !reports/v1.4/
 reports/v1.4/*

@@ -9,16 +9,20 @@ set IO_DELAY [expr {0.20 * $CLK_PERIOD}]
 
 create_clock -name clk -period $CLK_PERIOD [get_ports clk]
 
+set is_pt [expr {[info exists ::synopsys_program_name] && $::synopsys_program_name eq "pt_shell"}]
+
 set_ideal_network     [get_ports {clk rst_n}]
-if {[info commands set_dont_touch_network] ne ""} {
+if {!$is_pt} {
   set_dont_touch_network [get_ports {clk rst_n}]
 }
 
 set reset_nets [get_nets -quiet {reset_sync u_subsystem/reset}]
 if {[sizeof_collection $reset_nets] > 0} {
-  set_ideal_network      $reset_nets
-  if {[info commands set_dont_touch_network] ne ""} {
+  if {!$is_pt} {
+    set_ideal_network      $reset_nets
     set_dont_touch_network $reset_nets
+  } else {
+    set_ideal_network -no_propagate $reset_nets
   }
 }
 

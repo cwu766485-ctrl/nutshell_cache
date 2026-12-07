@@ -1,8 +1,8 @@
-# NutShell 双核 MESI Cache (V1.4 Soft IP)
+# NutShell 双核 MESI Cache (V1.5 28nm ASIC Syn & STA)
 
 [![Cache CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml/badge.svg?branch=main)](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml?query=branch%3Amain)
 
-面向数字 IC 设计与 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP。**v1.3.2** 为 `main` 分支功能冻结与 DV 覆盖率闭环稳定基线；**v1.4**（`nutshell_v1.4_soft_ip_preparation`）完成 Soft IP 顶层封装、工艺无关 10×4096×64 同步 SRAM 抽象、VCS+SVA 全量回归、VC Formal FPV 与 SpyGlass Lint/CDC/RDC 审计。[V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [v1.3.2 发布清单](reports/release_v1.3.2/manifest.json) · [冻结测试 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
+面向数字 IC 设计与 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP。**v1.3.2** 为 `main` 分支功能冻结与 DV 覆盖率闭环稳定基线；**v1.4**（`nutshell_v1.4_soft_ip_preparation`）完成 Soft IP 顶层封装、工艺无关 10×4096×64 同步 SRAM 抽象、VCS+SVA 全量回归、VC Formal FPV 与 SpyGlass Lint/CDC/RDC 审计；**v1.5**（`nutshell_v1.5_asic_syn_sta`）完成 TSMC 28nm HPC+ 三阶段自底向上 DC 综合与 5-Corner PrimeTime 250 MHz STA 签核（Gate 1–9 全部闭合）。[V1.5 签核报告](reports/v1.5/v1.5_syn_sta_report.md) · [V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [v1.3.2 发布清单](reports/release_v1.3.2/manifest.json) · [冻结测试 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
 ## 架构
 
@@ -22,6 +22,7 @@ flowchart LR
 
 | 阶段 / 口径 | 范围与结果 | 权威报告 |
 | --- | --- | --- |
+| **V1.5 28nm DC 综合 & 5-Corner STA** | **Gate 1–9 PASS**：总面积 `1.314 mm²`（10× SRAM `48.11%`，0 Latch / 0 GTECH / 0 Unconstrained）；`250 MHz`（`4.00 ns`）5/5 Corner Setup 0 违例（最差 `-40°C` 余量 `+0.39 ns`） | [V1.5 签核报告](reports/v1.5/v1.5_syn_sta_report.md) · [工艺库清单](reports/v1.5/v1.5_library_manifest.md) · [频率扫描](reports/v1.5/sta/frequency_sweep.csv) |
 | **V1.4 VCS + SVA 回归** | **30/30 PASS**（11 Block + 7 Subsystem + 9 AXI + 3 `NutShellCacheIpTop` 含 Behavioral / FPGA BRAM / TSMC28 真实宏） | [VCS 回归汇总](reports/v1.4/dv/vcs_regression_summary.csv) |
 | **V1.4 VC Formal (FPV)** | 5 个目标共 **29 条断言 0 Falsified**（20 Proven，9 Bounded 深度 15–32） | [VC Formal 汇总](reports/v1.4/formal/vc_formal_summary.md) |
 | **V1.4 SpyGlass 审计** | `lint_rtl` / `cdc_setup_check` / `cdc_verify_struct` / `clock_reset_integrity` / `rdc_verify_struct` / `SramSpWrapper` **6/6 目标 0 Fatal, 0 Error** | [SpyGlass 审计](reports/v1.4/spyglass/spyglass_audit_summary.md) |
@@ -30,6 +31,7 @@ flowchart LR
 
 ## 性能样本
 
+- **V1.5 250 MHz（`4.00 ns`）实测物理延迟（Pre-layout STA）**：基于 V1.4 同步 SRAM 周期数与 V1.5 5-Corner 签核频率，Warm L1 Hit 为 **`4.0 ns`**（accept-to-resp 1 cy / req-to-resp 2 cy = `8.0 ns`），L1 Miss / L2 Hit（10 cy）为 **`40.0 ns`**，512 KiB 工作集（25 cy）为 **`100.0 ns`**。
 - **V1.4 同步 SRAM 复测**：Warm L1 Hit 保持 **1.0 cycle accept-to-resp**（含请求沿 2.0 cycles，零惩罚），`Hit-under-Miss` 为 `1.0` cycle，双核冷缺失并行加速比在 100 cy 内存延迟下达 **1.85×**，5-seed AXI v3 均达到 `peak_read_outstanding = 2`。
 - **v1.3.2 寄存器阵列基线**：warm L1 平均 2 cycles，64/256 KiB 工作集 11 cycles，512 KiB 工作集 26 cycles、1.882 B/cycle。 [测量配置和原始数据](docs/performance/BENCHMARK.md)
 
@@ -38,6 +40,12 @@ flowchart LR
 V1.4 Synopsys 流程（VCS / VC Formal / SpyGlass）及开源 Verilator / Python / SymbiYosys 基线流程均保留在根目录脚本与 Makefile 中：
 
 ```bash
+# V1.5 TSMC 28nm HPC+ DC 综合与 PrimeTime 5-Corner STA / 频率扫描
+bash scripts/run_v15_build_sram_dbs.sh
+bash scripts/run_v15_dc_synth.sh
+bash scripts/run_v15_pt_sta.sh
+bash scripts/run_v15_pt_freq_sweep.sh
+
 # V1.4 Soft IP 验证、形式验证、基准与 SpyGlass 审计
 bash scripts/run_v14_vcs_regression.sh
 bash scripts/run_v14_vc_formal.sh
@@ -56,4 +64,4 @@ make coherence_rtl_fsm_gate
 - [设计、DV、性能与维护总览](docs/README.md) · [项目一页纸](docs/project/PROJECT_SUMMARY.md) · [并发缺陷案例](docs/case_studies/BUG_CASE_STUDIES.md)
 - [发布校验与历史证据](reports/README.md) · [变更记录](CHANGELOG.md) · [项目来源和许可证](NOTICE.md)
 
-当前边界是双核数据缓存子系统与已定义的 LSU/AXI4/APB3/MMIO 握手。V1.4 已完成 Soft IP 封装、SRAM 抽象与 Lint/CDC/RDC 签核；28nm DC 综合、PrimeTime 多 Corner STA、Formality LEC 与功耗分析属于 V1.5/V1.6 阶段工作。 [ASIC 文档](docs/asic/README.md)
+当前边界是双核数据缓存子系统与已定义的 LSU/AXI4/APB3/MMIO 握手。V1.4 已完成 Soft IP 封装、SRAM 抽象与 Lint/CDC/RDC 签核；V1.5 已完成 Pre-layout 28nm DC 综合、5-Corner PrimeTime 250 MHz STA 与 Gate 1–9 收口；Formality LEC 与功耗分析属于下一阶段 V1.6 工作。 [ASIC 文档](docs/asic/README.md)
