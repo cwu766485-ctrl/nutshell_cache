@@ -4,7 +4,7 @@
 
 面向数字 IC 设计与 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP。**v1.3.2** 为 `main` 分支功能冻结与 DV 覆盖率闭环稳定基线；**v1.4**（`nutshell_v1.4_soft_ip_preparation`）完成 Soft IP 顶层封装、工艺无关 10×4096×64 同步 SRAM 抽象、VCS+SVA 全量回归、VC Formal FPV 与 SpyGlass Lint/CDC/RDC 审计；**v1.5**（`nutshell_v1.5_asic_syn_sta`）完成 TSMC 28nm HPC+ 三阶段自底向上 DC 综合与 5-Corner PrimeTime 250 MHz STA 签核；**v1.6**（`nutshell_v1.6_asic_lec_power`）完成 Formality 三阶段 LEC、8 场景 GLS SAIF PrimeTime PX 功耗分析与安全时钟门控优化（`tt0p9v25c` 总功耗下降 **88.0%–92.1%**）及全量重新签核。[V1.6 签核报告](reports/v1.6/v1.6_lec_power_report.md) · [V1.5 签核报告](reports/v1.5/v1.5_syn_sta_report.md) · [V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [v1.3.2 发布清单](reports/release_v1.3.2/manifest.json) · [冻结测试 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
-V1.6 开源 DV 使用同步 SRAM Behavioral 后端。[覆盖收敛入口与实测证据](reports/v16_dv/README.md)
+V1.6 开源 DV 使用同步 SRAM Behavioral 后端。历史 126 个 Toggle 点中已实测命中 88 个，15 个 Verilator 定向及种子 Profile 通过，Release Gate 仍为 OPEN。[覆盖收敛入口与实测证据](reports/v16_dv/README.md)
 
 ## 架构
 
