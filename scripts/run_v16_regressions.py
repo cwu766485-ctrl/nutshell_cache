@@ -55,7 +55,8 @@ def main() -> int:
             # Legacy Make entry points write some tracked report and benchmark
             # files. Save those exact checkout bytes, even for local edits.
             tracked = subprocess.check_output(
-                ["git", "ls-files", "-z", "reports", "benchmarks/results", "docs/coverage_audit_phase1"],
+                ["git", "ls-files", "-z", "reports/full_system", "reports/litmus",
+                 "benchmarks/results", "docs/coverage_audit_phase1"],
                 cwd=ROOT,
             ).decode().strip("\0").split("\0")
             saved = {ROOT / name: (ROOT / name).read_bytes()
