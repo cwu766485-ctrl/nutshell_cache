@@ -195,6 +195,6 @@ async def test_hit_under_miss_response_backpressure(coherent_env):
     else:
         pytest.fail("miss response was lost behind a stalled hit response")
     assert (int(dut.cpu_resp_addr.value) & 0xFFFFFFFF) == (miss_addr & ~0x3F)
-    assert int(dut.cpu_resp_rdata.value) == memory.word(miss_addr, 0)
+    assert (int(dut.cpu_resp_rdata.value) & ((1 << 64) - 1)) == memory.word(miss_addr, 0)
     assert (int(dut.cpu_resp_txn_id.value) & 0x7) == ((held[3] - 1) & 0x7)
     assert int(dut.protocol_error.value) == 0

@@ -2,7 +2,7 @@
 
 ## CPU response stability under backpressure
 
-The V1.6 Behavioral SRAM build reproduces a failure in [`a_cpu_resp_hold`](../../dv/sva/l1_cluster_sva.sv). On the cycle after an unaccepted valid response, at least one of valid, address, direction, data or transaction ID changes. The assertion reproduces on Core 1 in `test_coherence_benchmark_v3` at Verilator time 51553 and on Core 0 in the message-passing blocking litmus at time 921. The hit-under-miss response backpressure test also reports a failure and warrants separate triage. The benchmark run was repeated independently.
+The V1.6 Behavioral SRAM build reproduces a failure in [`a_cpu_resp_hold`](../../dv/sva/l1_cluster_sva.sv). On the cycle after an unaccepted valid response, at least one of valid, address, direction, data or transaction ID changes. The assertion reproduces on Core 1 in `test_coherence_benchmark_v3` at Verilator time 51553 and on Core 0 in the message-passing blocking litmus at time 921. The benchmark and litmus each reproduced when run alone. An independent hit-under-miss checker failure came from comparing the entire packed two-core response bus against a single Core 0 word. The checker now compares the Core 0 lane.
 
 ```sh
 source scripts/env.sh
