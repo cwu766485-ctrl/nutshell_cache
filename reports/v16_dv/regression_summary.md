@@ -35,3 +35,17 @@
 | `axi_seed_219540062` | natural | PASS |
 | `axi_existing_directed` | mixed | PASS |
 | `shared_line_engine` | mixed | PASS |
+
+## Independently executed diagnostics
+
+| Run | Outcome |
+| --- | --- |
+| V1.6 integrated system with the existing Picker-generated Verilator wrapper | 62 passed, 8 failed, 1 skipped |
+| AXI/APB/MMIO cross suite | 16 passed, 5 failed |
+| Standalone controlled-failure replay | 1 passed |
+| SVA benchmark V3 and blocking MP litmus | Reproduced the CPU response hold assertion on both cores in separate tests |
+| Hit-under-miss response backpressure | Passed after the CPU Checker selected the correct packed data lane |
+| Component SBY on the same product RTL | 7 obligations passed in the prior verified run. Latest-fingerprint campaign in progress |
+| Full stress, native FSM / RTL-derived FSM and system formal | Launched. Final status pending at this evidence snapshot |
+
+The direct integrated suite used the existing Picker-generated wrapper with identical product RTL. Its raw functional and cross observations are in [functional_gap_matrix.csv](functional_gap_matrix.csv). Faults and failed checkers are described in [rtl_findings.md](rtl_findings.md).

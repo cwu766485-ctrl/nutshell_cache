@@ -15,9 +15,16 @@ The standalone engine fixture exercises bit 28 with the legacy port enabled. Its
 
 ## LSU byte-offset address registers
 
-The three registers in each core are `hit_resp_addr_q`, `sec_addr_q` and `early_resp_addr_q` in [DualL1MesiCluster](../../rtl/cluster/DualL1MesiCluster.sv). Their update paths respectively capture an accepted LSU address, capture a secondary accepted LSU address, and copy `pending_cpu_addr_q` from an accepted LSU address. Reset initializes all three to zero.
+The three registers in each core are `hit_resp_addr_q`, `sec_addr_q` and `early_resp_addr_q` in [DualL1MesiCluster](../../rtl/cluster/DualL1MesiCluster.sv). The hit-under-miss and secondary registers capture accepted LSU request addresses. Early restart copies `ctrl_resp_addr` from [MesiL1Controller](../../rtl/l1/MesiL1Controller.sv), which returns an accepted controller request address. During replacement replay the controller receives `pending_cpu_addr_q`, which was captured on the original LSU handshake.
 
-[MesiL1Array](../../rtl/l1/MesiL1Array.sv) describes word selection using bits [5:3] and excludes the low byte offsets from its 64-bit word lookup. The public [interface specification](../../docs/design/SPECIFICATION.md#spec-io--接口与时序契约) documents 32-bit addresses and byte masks without explicitly constraining the accepted address bits [2:0]. Consequently the old 36 rows remain open until the LSU integration contract establishes alignment or a checked legal LSU test exercises byte addresses on these three paths. The checked V1.6 word-index sweep covers the legal [5:3] selection and preserves the 36 separate historical obligations.
+[MesiL1Array](../../rtl/l1/MesiL1Array.sv) describes word selection using bits [5:3] and excludes the low byte offsets from its 64-bit word lookup. The public [interface specification](../../docs/design/SPECIFICATION.md#spec-io--接口与时序契约) documents 32-bit addresses and byte masks without explicitly constraining the accepted address bits [2:0]. Consequently the old 36 rows remain open until the LSU integration contract establishes alignment or a checked legal LSU test exercises byte addresses on these three paths. The checked V1.6 word-index sweep covers the legal [5:3] selection.
+
+The [LSU proof bind](evidence/lsu_alignment.sv) and [Yosys recipe](evidence/lsu_alignment.ys) establish by temporal induction that both cores' three address offsets remain zero after a sampled reset, on the assumption that every valid LSU request has address bits [2:0] equal to zero. The proof uses the production cluster, primary controller and request arbiter. L1 array outputs are unconstrained through blackboxing, so the property does not rely on SRAM data or any particular array response. The proof also checks the pending LSU and primary controller response address offsets. The alignment assumption still requires independent contract review across all applicable datasets.
+
+```sh
+source scripts/env.sh
+yosys -s reports/v16_dv/evidence/lsu_alignment.ys
+```
 
 ## AXI line transaction constants
 

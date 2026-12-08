@@ -1,6 +1,6 @@
 # V1.6 DV Coverage Closure
 
-Release gate **OPEN**. Source fingerprint `82da4ce8775c3280f85f5e1a89320ad89ea8338650e688915937529ff809f64d`.
+Release gate **OPEN**. Source fingerprint `e70239e6d713078e381083ced20c01f920c51fe3fd33771688924101b60a0374`.
 
 ## Historical 126 toggle points
 

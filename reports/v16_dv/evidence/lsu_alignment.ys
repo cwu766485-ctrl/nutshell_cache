@@ -1,0 +1,6 @@
+plugin -i slang
+read_slang --top DualL1MesiCluster --blackboxed-module MesiL1Array rtl/common/CoherenceProtocol.sv rtl/l1/MesiL1SnoopArbiter.sv rtl/l1/MesiL1Controller.sv rtl/l1/MesiL1Array.sv rtl/sram/SramSpBehavioral.sv rtl/sram/SramSpWrapper.sv rtl/interconnect/CoherenceRequestArbiterCore.sv rtl/interconnect/CoherenceRequestArbiter.sv rtl/cluster/DualL1MesiCluster.sv reports/v16_dv/evidence/lsu_alignment.sv
+prep -top DualL1MesiCluster -flatten
+chformal -lower
+opt
+sat -ignore_unknown_cells -set-assumes -prove-asserts -tempinduct -seq 2 -maxsteps 10 -verify
