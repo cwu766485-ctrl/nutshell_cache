@@ -33,13 +33,14 @@ PROFILES = {
     "shared_line_engine": ("SharedLineEngine_tb", "mixed", "grant address, payload, backpressure and fault checks"),
 }
 CAMPAIGNS = (
-    "doctor", "coherence_coverage_audit", "coherence_python_sva",
+    "doctor", "coherence_v16_block_audit", "coherence_coverage_audit", "coherence_python_sva",
     "coherence_formal", "coherence_formal_system", "coherence_rtl_fsm_gate",
     "coherence_verify", "coherence_full_system_coverage",
     "coherence_full_system_cross_closure", "coherence_full_system_stress",
     "coherence_full_system_evidence_gate", "coherence_full_system_replay_closure",
     "coherence_hit_under_miss", "coherence_python_litmus",
 )
+BLOCK_DATASET_IDS = {meta["id"] for meta in inventory.DATASET_META.values()} - {"main_subsystem"}
 HISTORICAL_PROFILES = {
     "apb-counter-high": {"v16_counter_boundary"},
     "axi-response-bit0": {"v16_axi_decerr"},
@@ -242,13 +243,17 @@ def generate() -> dict:
 
     release_manifest = {}
     release_rows = []
-    if campaign_status["coherence_coverage_audit"] == "PASS":
-        required = {p.relative_to(ROOT).as_posix() for dat, info, _ in raw.DATASETS.values() for p in (dat, info)}
-        if valid_result(campaign_records["coherence_coverage_audit"], before, required):
-            release_manifest = inventory.build_manifest()
+    for campaign, ids in (("coherence_coverage_audit", None), ("coherence_v16_block_audit", BLOCK_DATASET_IDS)):
+        if campaign_status[campaign] != "PASS":
+            continue
+        required = {p.relative_to(ROOT).as_posix()
+                    for label, (dat, info, _) in raw.DATASETS.items()
+                    if ids is None or inventory.DATASET_META[label]["id"] in ids for p in (dat, info)}
+        if valid_result(campaign_records[campaign], before, required):
+            release_manifest = inventory.build_manifest(ids)
             release_rows = legacy.current_point_inventory(release_manifest)
-        else:
-            campaign_status["coherence_coverage_audit"] = "OPEN"
+            break
+        campaign_status[campaign] = "OPEN"
 
     decisions = read_json(OUT / "review_decisions.json").get("decisions", {})
     # Only explicitly mapped targeted toggle obligations can close a zero in
@@ -344,7 +349,7 @@ def generate() -> dict:
     for row in metric_rows:
         lines.append(f"| {row['dataset']} | {row['metric']} | {row['raw_hit']}/{row['raw_total']} | "
                      f"{row['adjusted_hit']}/{row['adjusted_total']} | {row['open']} |")
-    if not metric_rows:
+    if len(release_manifest.get("datasets", {})) != len(raw.DATASETS):
         lines += ["", "The current fingerprint has no complete, attested eight-dataset audit."]
     lines += ["", "Per-profile raw counts and checksums are in the release manifest. A profile's zero counts are "
               "diagnostic; required release point decisions apply to the official datasets and historical obligations.",

@@ -268,36 +268,39 @@
 
   task automatic check_v16_core1_stale_put;
     localparam logic [31:0] BASE = 32'h0a00_0800;
-    localparam logic [31:0] REPLACE = (BASE ^ 32'h2000) + 32'h0100_0000;
     localparam logic [31:0] CONFLICT = BASE + 8 * 32'h8000;
     localparam logic [63:0] DIRTY = 64'hd1e7_aaaa_4321_0000;
-    localparam logic [31:0] LAST_WAY = BASE + 7 * 32'h8000;
-    localparam logic [63:0] LAST_DIRTY = 64'hd1e7_bbbb_4321_0007;
     bit observed;
     observed = 0;
     // Mirror the subsystem race with Core 1 as the dirty owner. Sweep the
     // phase because independent AXI refill handshakes can move the race.
     for (int skew = -8; skew < 40 && !observed; skew++) begin
       bit eviction_done, replacement_done;
+      logic [31:0] victim, replacement;
       reset_axi_case();
       for (int way = 0; way < 8; way++)
         cpu_access(0, 1'b0, BASE + 32'(way) * 32'h8000, '0, 1'b1,
                    cold_word(BASE + 32'(way) * 32'h8000));
-      // A dirty owner transfer on the last way advances L2 replacement to
-      // BASE. A clean transfer may be satisfied from L2 without a write.
-      cpu_access(0, 1'b1, LAST_WAY, LAST_DIRTY, 1'b0, '0);
-      cpu_access(1, 1'b1, BASE + 16, DIRTY, 1'b0, '0);
-      cpu_access(1, 1'b0, LAST_WAY, '0, 1'b1, LAST_DIRTY);
-      for (int way = 1; way < 3; way++)
-        cpu_access(1, 1'b0, BASE ^ (32'(way) << 13), '0, 1'b1, cold_word(BASE ^ (32'(way) << 13)));
-      // The LSU may return its critical word before L2's final streamed
-      // write and the directory commit. Start the race from drained traffic.
+      // Retire Core 0's clean copies by filling the same L1 set from another
+      // L2 set. The selected L2 victim can then be acquired without peer data.
+      for (int way = 0; way < 4; way++)
+        cpu_access(0, 1'b0, 32'h1400_2800 + 32'(way) * 32'h8000, '0, 1'b1,
+                   cold_word(32'h1400_2800 + 32'(way) * 32'h8000));
       repeat (40) @(negedge clock);
-      if (dut.cache_core.l2_array.replacement_ptr[BASE[14:6]] !== 3'd0 ||
-          dut.cache_core.l1_cluster.cores[1].l1_array.replacement_ptr[BASE[12:6]] !== 2'd0)
-        $fatal(1, "Core 1 PutM race setup did not select BASE as both victims (L1=%0d L2=%0d)",
-               dut.cache_core.l1_cluster.cores[1].l1_array.replacement_ptr[BASE[12:6]],
-               dut.cache_core.l2_array.replacement_ptr[BASE[14:6]]);
+      victim = {dut.cache_core.l2_array.tag_array[BASE[14:6]][
+                  dut.cache_core.l2_array.replacement_ptr[BASE[14:6]]], BASE[14:0]};
+      replacement = (victim ^ 32'h2000) + 32'h0100_0000;
+      cpu_access(1, 1'b1, victim + 16, DIRTY, 1'b0, '0);
+      for (int way = 1; way < 4; way++)
+        cpu_access(1, 1'b0, victim ^ (32'(way) << 13), '0, 1'b1,
+                   cold_word(victim ^ (32'(way) << 13)));
+      // Early restart can precede the final streamed write and commit.
+      repeat (40) @(negedge clock);
+      if ({dut.cache_core.l2_array.tag_array[BASE[14:6]][
+             dut.cache_core.l2_array.replacement_ptr[BASE[14:6]]], BASE[14:0]} !== victim ||
+          {dut.cache_core.l1_cluster.cores[1].l1_array.tag_array[BASE[12:6]][
+             dut.cache_core.l1_cluster.cores[1].l1_array.replacement_ptr[BASE[12:6]]], BASE[12:0]} !== victim)
+        $fatal(1, "Core 1 PutM race setup did not select %08x as both victims", victim);
       eviction_done = 0;
       replacement_done = 0;
       fork
@@ -308,7 +311,7 @@
         end
         begin
           repeat ((skew < 0) ? -skew : 0) @(negedge clock);
-          cpu_access(1, 1'b0, REPLACE, '0, 1'b1, cold_word(REPLACE));
+          cpu_access(1, 1'b0, replacement, '0, 1'b1, cold_word(replacement));
           replacement_done = 1;
         end
         begin
@@ -319,8 +322,8 @@
           end
         end
       join
-      cpu_access(0, 1'b0, BASE + 16, '0, 1'b1, DIRTY);
-      cpu_access(1, 1'b0, BASE + 16, '0, 1'b1, DIRTY);
+      cpu_access(0, 1'b0, victim + 16, '0, 1'b1, DIRTY);
+      cpu_access(1, 1'b0, victim + 16, '0, 1'b1, DIRTY);
     end
     if (!observed) $fatal(1, "No phase reached Core 1 stale Put recovery");
     $display("PASS: V16 core 1 stale Put replay preserved the dirty word");

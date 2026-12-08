@@ -11,10 +11,13 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from dv.coverage.v16_release import CAMPAIGNS, ROOT, RUN, files_attestation, fingerprint, read_json, valid_result, write_json
+from dv.coverage.v16_release import BLOCK_DATASET_IDS, CAMPAIGNS, ROOT, RUN, files_attestation, fingerprint, read_json, valid_result, write_json
 from dv.coverage.coverage_raw_runs import DATASETS
+from dv.coverage.rtl_coverage_dataset_manifest import DATASET_META
 
 ARTIFACTS = {
+    "coherence_v16_block_audit": [p for label, (dat, info, _) in DATASETS.items()
+                                  if DATASET_META[label]["id"] in BLOCK_DATASET_IDS for p in (dat, info)],
     "coherence_coverage_audit": [p for dat, info, _ in DATASETS.values() for p in (dat, info)],
     "coherence_rtl_fsm_gate": [ROOT / f"reports/coherence/rtl_fsm/{name}" for name in
                               ("summary.json", "transition_matrix.csv", "source_fingerprint.txt")],

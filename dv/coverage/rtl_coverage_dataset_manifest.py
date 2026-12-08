@@ -296,7 +296,7 @@ def _dataset_definition_fingerprint(meta: dict, tool_versions: dict, compiled: l
     return sha256_bytes(json.dumps(definition, sort_keys=True, separators=(",", ":")).encode("utf-8"))
 
 
-def build_manifest() -> dict:
+def build_manifest(dataset_ids: set[str] | None = None) -> dict:
     product = audit.read_manifest()
     source_fp, source_hashes = source_fingerprint()
     rtl_hashes = {name: source_hashes[name] for name in sorted(product)}
@@ -309,6 +309,8 @@ def build_manifest() -> dict:
     datasets = {}
     for label, (dat, info, scope) in raw.DATASETS.items():
         meta = DATASET_META[label]
+        if dataset_ids is not None and meta["id"] not in dataset_ids:
+            continue
         if not dat.is_file() or not info.is_file():
             raise FileNotFoundError(f"Missing raw coverage dataset for {label}: {dat} or {info}")
         compiled, compiled_sha = _compiled_sources(label, meta["id"], meta["top"], meta["filelist"])

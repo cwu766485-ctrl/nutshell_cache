@@ -684,3 +684,7 @@ coherence_v16_release_gate:
 .PHONY: coherence_v16_release_regression
 coherence_v16_release_regression:
 	@source $(ENV_SCRIPT); PYTHONPATH=. python3 scripts/run_v16_regressions.py --jobs $(COHERENCE_JOBS)
+
+.PHONY: coherence_v16_block_audit
+coherence_v16_block_audit:
+	@bash scripts/run_coherence_coverage_audit.sh $(COHERENCE_JOBS)
