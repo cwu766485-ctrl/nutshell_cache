@@ -6,13 +6,13 @@
       dir_grant_ready = 1'b1;
       dir_grant_dst = 1'b1;
       dir_grant_has_data = 1'b1;
-      dir_grant_addr = 32'h0000_8247;
+      dir_grant_addr = 32'h1000_8247;
       dir_grant_txn_id = TXN_ID_WIDTH'(6);
       l2_line_rd_valid = 1'b1;
       l2_line_rd_ready = 1'b0;
       @(posedge clock);
       #1;
-      if (engine_state_q !== ENGINE_GRANT_READ || grant_addr_q !== 32'h0000_8240 ||
+      if (engine_state_q !== ENGINE_GRANT_READ || grant_addr_q !== 32'h1000_8240 ||
           grant_txn_q !== TXN_ID_WIDTH'(6) || !grant_dst_q)
         $fatal(1, "accepted grant did not latch into ENGINE_GRANT_READ");
       repeat (3) begin

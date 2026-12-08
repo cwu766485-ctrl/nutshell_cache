@@ -29,6 +29,7 @@
   logic hold_write_data = 1'b0;
   logic hold_write_response = 1'b0;
   logic [TXN_ID_WIDTH-1:0] last_accepted_ar_id_q, first_returned_r_id_q;
+  logic [1:0] injected_response = 2'b10;
   logic inject_read_slverr = 1'b0;
   logic inject_write_slverr = 1'b0;
   logic inject_early_rlast = 1'b0;
@@ -81,11 +82,11 @@
     axi_rvalid = r_hold_valid_q;
     axi_rid = r_hold_id_q ^ (inject_wrong_rid ? (TXN_ID_WIDTH'(1) << (TXN_ID_WIDTH-1)) : '0);
     axi_rdata = r_hold_data_q;
-    axi_rresp = (inject_read_slverr && r_hold_beat_q == 3'd2) ? 2'b10 : 2'b00;
+    axi_rresp = (inject_read_slverr && r_hold_beat_q == 3'd2) ? injected_response : 2'b00;
     axi_rlast = (r_hold_beat_q == 3'd7) || (inject_early_rlast && r_hold_beat_q == 3'd2);
     axi_bvalid = b_hold_valid_q;
     axi_bid = b_hold_id_q ^ (inject_wrong_bid ? (TXN_ID_WIDTH'(1) << (TXN_ID_WIDTH-1)) : '0);
-    axi_bresp = inject_write_slverr ? 2'b10 : 2'b00;
+    axi_bresp = inject_write_slverr ? injected_response : 2'b00;
   end
 
   always_ff @(posedge clock) begin : axi_memory_model

@@ -8,6 +8,7 @@
     hold_write_data = 1'b0;
     hold_write_response = 1'b0;
     for (int core = 0; core < 2; core++) cpu_latency_count_q[core] = 0;
+    injected_response = 2'b10;
     inject_read_slverr = 1'b0;
     inject_write_slverr = 1'b0;
     inject_early_rlast = 1'b0;
@@ -139,25 +140,25 @@
     $display("PASS: AXI reset cancels two issued reads and permits fresh refills");
   endtask
 
-  task automatic expect_memory_slverr(input bit writeback);
+  task automatic expect_memory_error(input bit writeback, input logic [1:0] response = 2'b10);
     bit errored_beat_seen;
     errored_beat_seen = 1'b0;
     for (int cycle = 0; cycle < 500; cycle++) begin
       @(posedge clock);
       if (cpu_resp_valid[0] || cpu_resp_valid[1])
         $fatal(1, "Faulted AXI transaction fabricated a CPU completion");
-      if (writeback ? (axi_bvalid && axi_bready && axi_bresp == 2'b10) :
-                      (axi_rvalid && axi_rready && axi_rresp == 2'b10))
+      if (writeback ? (axi_bvalid && axi_bready && axi_bresp == response) :
+                      (axi_rvalid && axi_rready && axi_rresp == response))
         errored_beat_seen = 1'b1;
       @(negedge clock);
       if (fatal_error) begin
         if (!errored_beat_seen || !memory_adapter_error || axi_adapter_protocol_error ||
             memory_adapter_protocol_error)
-          $fatal(1, "AXI SLVERR was not classified as a memory error");
+          $fatal(1, "AXI response %0h was not classified as a memory error", response);
         return;
       end
     end
-    $fatal(1, "AXI SLVERR did not enter fail-stop");
+    $fatal(1, "AXI response %0h did not enter fail-stop", response);
   endtask
 
   task automatic check_owner_retry(input bit owner, input bit dirty);
@@ -417,9 +418,10 @@
 `include "include/writeback_payload_case.svh"
 `include "include/address_and_mmio_sweeps.svh"
 
-  task automatic check_axi_write_fault(input bit wrong_id);
+  task automatic check_axi_write_fault(input bit wrong_id, input logic [1:0] response = 2'b10);
     localparam logic [31:0] VICTIM_BASE = 32'h0003_8000;
     reset_axi_case();
+    injected_response = response;
     inject_write_slverr = !wrong_id;
     inject_wrong_bid = wrong_id;
     for (int line_idx = 0; line_idx < 8; line_idx++)
@@ -441,7 +443,7 @@
       if (!fault_seen || !fatal_error || !axi_adapter_protocol_error || memory_adapter_error)
         $fatal(1, "Unknown AXI BID was not classified as an adapter protocol error");
     end else begin
-      expect_memory_slverr(1'b1);
+      expect_memory_error(1'b1, response);
     end
     if (accepted_aw_count_q != 1 || accepted_w_beat_count_q != 8 || returned_b_count_q != 1)
       $fatal(1, "Faulted victim writeback did not deliver one complete AW/W/B transaction");
@@ -450,30 +452,35 @@
     if (wrong_id)
       $display("PASS: AXI unknown BID fails closed and recovers after reset");
     else
-      $display("PASS: AXI B SLVERR fails closed and recovers after reset");
+      $display("PASS: AXI B error response %0h fails closed and recovers after reset", response);
   endtask
 
-  task automatic run_axi_coverage_cases;
+  task automatic check_axi_read_fault(input logic [1:0] response);
     localparam logic [31:0] COLD_LINE = 32'h0002_4018;
-    check_parallel_refills_and_reset();
-    for (int core = 0; core < 2; core++)
-      for (int dirty = 0; dirty < 2; dirty++)
-        check_owner_retry(1'(core), 1'(dirty));
     reset_axi_case();
+    injected_response = response;
 
     inject_read_slverr = 1'b1;
     issue_cpu_request(0, 1'b0, COLD_LINE, '0);
-    expect_memory_slverr(1'b0);
+    expect_memory_error(1'b0, response);
     for (int cycle = 0; cycle < 100 && returned_r_beat_count_q != 8; cycle++) begin
       @(negedge clock);
       if (cpu_resp_valid[0] || cpu_resp_valid[1])
-        $fatal(1, "AXI R drain fabricated a CPU response after SLVERR");
+        $fatal(1, "AXI R drain fabricated a CPU response after a memory response error");
     end
     if (returned_r_beat_count_q != 8 || accepted_ar_count_q != 1)
       $fatal(1, "AXI adapter did not drain the errored R burst to RLAST");
     reset_axi_case();
     cpu_access(0, 1'b0, COLD_LINE, '0, 1'b1, cold_word(COLD_LINE));
-    $display("PASS: AXI R SLVERR fails closed, drains the burst and recovers after reset");
+    $display("PASS: AXI R error response %0h fails closed, drains the burst and recovers", response);
+  endtask
+
+  task automatic run_axi_coverage_cases;
+    check_parallel_refills_and_reset();
+    for (int core = 0; core < 2; core++)
+      for (int dirty = 0; dirty < 2; dirty++)
+        check_owner_retry(1'(core), 1'(dirty));
+    check_axi_read_fault(2'b10);
 
     check_axi_write_fault(1'b0);
     check_axi_write_fault(1'b1);

@@ -203,3 +203,8 @@ reports/workloads/*
 !reports/workloads/trace_replay.md
 !reports/release_v1.3.2/
 !reports/release_v1.3.2/**
+
+# V1.6 reproducible DV outputs are isolated from frozen release evidence.
+!reports/v16_dv/
+!reports/v16_dv/*
+reports/v16_dv/run/

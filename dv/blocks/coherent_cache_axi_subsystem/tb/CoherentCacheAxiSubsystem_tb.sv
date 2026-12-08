@@ -10,6 +10,8 @@ module CoherentCacheAxiSubsystem_tb;
 
 `include "include/coverage_directed.svh"
 
+`include "include/v16_coverage_cases.svh"
+
 `include "include/benchmark_sequence.svh"
 
 `include "include/response_backpressure.svh"

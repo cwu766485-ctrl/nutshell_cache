@@ -57,6 +57,40 @@
     @(negedge clock);
     reset = 1'b0;
 
+    if ($test$plusargs("v16_counter_boundary")) begin
+      check_apb_hit_counter_boundary();
+      $finish;
+    end
+    if ($test$plusargs("v16_axi_decerr")) begin
+      check_axi_read_fault(2'b11);
+      check_axi_write_fault(1'b0, 2'b11);
+      $finish;
+    end
+    if ($test$plusargs("v16_secondary_grant_fault")) begin
+      for (int core = 0; core < 2; core++) check_v16_secondary_grant_fault(core);
+      $finish;
+    end
+    if ($test$plusargs("v16_fault_status")) begin
+      check_v16_fault_status();
+      $finish;
+    end
+    if ($test$plusargs("v16_core1_stale_put")) begin
+      check_v16_core1_stale_put();
+      $finish;
+    end
+    if ($test$plusargs("v16_replacement_fault")) begin
+      check_v16_replacement_fault();
+      $finish;
+    end
+    if ($test$plusargs("v16_secondary_writeback")) begin
+      check_v16_secondary_writeback();
+      $finish;
+    end
+    if ($test$plusargs("v16_checked_addresses")) begin
+      check_v16_grant_word_and_bit28();
+      $finish;
+    end
+
     if ($test$plusargs("coverage_directed")) begin
       run_axi_coverage_cases();
       $finish;

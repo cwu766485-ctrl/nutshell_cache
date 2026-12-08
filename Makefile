@@ -670,3 +670,17 @@ coherence_rtl_fsm_coverage:
 # Optional sign-off gate for the independently measured FSM inventory.
 coherence_rtl_fsm_gate:
 	@bash scripts/run_rtl_fsm_coverage.sh $(COHERENCE_JOBS) --require-closure
+
+.PHONY: coherence_v16_targeted_coverage coherence_v16_coverage_report coherence_v16_release_gate
+coherence_v16_targeted_coverage:
+	@bash scripts/run_v16_targeted_coverage.sh $(COHERENCE_JOBS)
+
+coherence_v16_coverage_report:
+	@source $(ENV_SCRIPT); PYTHONPATH=. python3 -m dv.coverage.v16_release
+
+coherence_v16_release_gate:
+	@source $(ENV_SCRIPT); PYTHONPATH=. python3 -m dv.coverage.v16_release --check
+
+.PHONY: coherence_v16_release_regression
+coherence_v16_release_regression:
+	@source $(ENV_SCRIPT); PYTHONPATH=. python3 scripts/run_v16_regressions.py --jobs $(COHERENCE_JOBS)
