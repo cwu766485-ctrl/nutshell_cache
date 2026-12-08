@@ -1,0 +1,577 @@
+**************************************************
+Report         : black_boxes
+
+Reference      : r:/WORK/MesiL1Array_SETS128_WAYS4_TAG_WIDTH19
+Implementation : i:/WORK/MesiL1Array_SETS128_WAYS4_TAG_WIDTH19
+Version        : V-2023.12-SP3
+Date           : Tue Dec  8 09:52:55 2026
+**************************************************
+Information: Reporting black boxes for current reference and implementation designs. (FM-184)
+
+ ___________________________________________________
+|                                                   |
+|  Legend:                                          |
+|           Black Box Attributes                    |
+|              s = Set with set_black_box command   |
+|              i = Module read with -interface_only |
+|              u = Unresolved design module         |
+|              e = Empty design module              |
+|              * = Unlinked design module           |
+|             ut = Unread tech cells pins           |
+|              L = Linked to non-black box design   |
+|             cp = Cutpoint blackbox                |
+|             ir = Internal rounded blackbox        |
+|              f = Formality Power Model            |
+|              m = Technology Macro cell (.db)      |
+|___________________________________________________|
+
+
+##################################################################
+####    TECH LIBRARY - i:/TS1N28HPCPL2SVTB4096X64M4MWBASO_SSG0P81V125C
+##################################################################
+Type  Design Name
+----  ----------
+m      TS1N28HPCPL2SVTB4096X64M4MWBASO
+
+       Instances : 1 of 1
+       ------------------------
+       i:/WORK/MesiL1Array_SETS128_WAYS4_TAG_WIDTH19/u_data_sram/g_tsmc28_u_sram/g_4096x64_u_macro
+
+m      TS1N28HPCPL2SVTB4096X64M4MWBASO#PWR_FM_BBOX
+
+       Instances : 1 of 1
+       ------------------------
+       i:/TS1N28HPCPL2SVTB4096X64M4MWBASO_SSG0P81V125C/TS1N28HPCPL2SVTB4096X64M4MWBASO#PWR/pwrBB
+
+m      TS1N28HPCPL2SVTB4096X64M4MWBASO#UPF_FM_BBOX
+
+       Instances : 1 of 1
+       ------------------------
+       i:/TS1N28HPCPL2SVTB4096X64M4MWBASO_SSG0P81V125C/TS1N28HPCPL2SVTB4096X64M4MWBASO#UPF/pwrBB
+
+
+
+##################################################################
+####    TECH LIBRARY - i:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C
+##################################################################
+Type  Design Name
+----  ----------
+m *    ANTENNABWP7T40P140
+
+       Instances : 0
+
+m      ANTENNABWP7T40P140#PWR_FM_BBOX
+
+       Instances : 1 of 1
+       ------------------------
+       i:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C/ANTENNABWP7T40P140#PWR/pwrBB
+
+m *    BOUNDARY_LEFTBWP7T40P140
+
+       Instances : 0
+
+m *    BOUNDARY_LEFTBWP7T40P140#PWR
+
+       Instances : 0
+
+m *    BOUNDARY_RIGHTBWP7T40P140
+
+       Instances : 0
+
+m *    BOUNDARY_RIGHTBWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP16BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP16BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP32BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP32BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP4BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP4BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP64BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP64BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP8BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP8BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL16BWP7T40P140
+
+       Instances : 0
+
+m *    FILL16BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL2BWP7T40P140
+
+       Instances : 0
+
+m *    FILL2BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL32BWP7T40P140
+
+       Instances : 0
+
+m *    FILL32BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL3BWP7T40P140
+
+       Instances : 0
+
+m *    FILL3BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL4BWP7T40P140
+
+       Instances : 0
+
+m *    FILL4BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL64BWP7T40P140
+
+       Instances : 0
+
+m *    FILL64BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL8BWP7T40P140
+
+       Instances : 0
+
+m *    FILL8BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    GDCAP10BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP10BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP12BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP12BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP2BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP2BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP3BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP3BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP4BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP4BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAPBWP7T30P140
+
+       Instances : 0
+
+m *    GDCAPBWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL10BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL10BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL12BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL12BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL2BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL2BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL3BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL3BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL4BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL4BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILLBWP7T30P140
+
+       Instances : 0
+
+m *    GFILLBWP7T30P140#PWR
+
+       Instances : 0
+
+e      SNPS_BUSHOLD
+
+       Instances : 2 of 2
+       ------------------------
+       i:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C/BHDBWP7T40P140/C0
+       i:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C/BHDBWP7T40P140#PWR/C2
+
+m *    TAPCELLBWP7T40P140
+
+       Instances : 0
+
+m *    TAPCELLBWP7T40P140#PWR
+
+       Instances : 0
+
+
+
+##################################################################
+####    DESIGN LIBRARY - r:/WORK
+##################################################################
+Type  Design Name
+----  ----------
+e *    MesiL1Array
+
+       Instances : 0
+
+e *    SramSpTsmc28
+
+       Instances : 0
+
+e *    SramSpWrapper
+
+       Instances : 0
+
+
+
+##################################################################
+####    TECH LIBRARY - r:/TS1N28HPCPL2SVTB4096X64M4MWBASO_SSG0P81V125C
+##################################################################
+Type  Design Name
+----  ----------
+m      TS1N28HPCPL2SVTB4096X64M4MWBASO
+
+       Instances : 1 of 1
+       ------------------------
+       r:/WORK/MesiL1Array_SETS128_WAYS4_TAG_WIDTH19/u_data_sram/g_tsmc28.u_sram/g_4096x64.u_macro
+
+m      TS1N28HPCPL2SVTB4096X64M4MWBASO#PWR_FM_BBOX
+
+       Instances : 1 of 1
+       ------------------------
+       r:/TS1N28HPCPL2SVTB4096X64M4MWBASO_SSG0P81V125C/TS1N28HPCPL2SVTB4096X64M4MWBASO#PWR/pwrBB
+
+m      TS1N28HPCPL2SVTB4096X64M4MWBASO#UPF_FM_BBOX
+
+       Instances : 1 of 1
+       ------------------------
+       r:/TS1N28HPCPL2SVTB4096X64M4MWBASO_SSG0P81V125C/TS1N28HPCPL2SVTB4096X64M4MWBASO#UPF/pwrBB
+
+
+
+##################################################################
+####    TECH LIBRARY - r:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C
+##################################################################
+Type  Design Name
+----  ----------
+m *    ANTENNABWP7T40P140
+
+       Instances : 0
+
+m      ANTENNABWP7T40P140#PWR_FM_BBOX
+
+       Instances : 1 of 1
+       ------------------------
+       r:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C/ANTENNABWP7T40P140#PWR/pwrBB
+
+m *    BOUNDARY_LEFTBWP7T40P140
+
+       Instances : 0
+
+m *    BOUNDARY_LEFTBWP7T40P140#PWR
+
+       Instances : 0
+
+m *    BOUNDARY_RIGHTBWP7T40P140
+
+       Instances : 0
+
+m *    BOUNDARY_RIGHTBWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP16BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP16BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP32BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP32BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP4BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP4BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP64BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP64BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    DCAP8BWP7T40P140
+
+       Instances : 0
+
+m *    DCAP8BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL16BWP7T40P140
+
+       Instances : 0
+
+m *    FILL16BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL2BWP7T40P140
+
+       Instances : 0
+
+m *    FILL2BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL32BWP7T40P140
+
+       Instances : 0
+
+m *    FILL32BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL3BWP7T40P140
+
+       Instances : 0
+
+m *    FILL3BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL4BWP7T40P140
+
+       Instances : 0
+
+m *    FILL4BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL64BWP7T40P140
+
+       Instances : 0
+
+m *    FILL64BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    FILL8BWP7T40P140
+
+       Instances : 0
+
+m *    FILL8BWP7T40P140#PWR
+
+       Instances : 0
+
+m *    GDCAP10BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP10BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP12BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP12BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP2BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP2BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP3BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP3BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAP4BWP7T30P140
+
+       Instances : 0
+
+m *    GDCAP4BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GDCAPBWP7T30P140
+
+       Instances : 0
+
+m *    GDCAPBWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL10BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL10BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL12BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL12BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL2BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL2BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL3BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL3BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILL4BWP7T30P140
+
+       Instances : 0
+
+m *    GFILL4BWP7T30P140#PWR
+
+       Instances : 0
+
+m *    GFILLBWP7T30P140
+
+       Instances : 0
+
+m *    GFILLBWP7T30P140#PWR
+
+       Instances : 0
+
+e      SNPS_BUSHOLD
+
+       Instances : 2 of 2
+       ------------------------
+       r:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C/BHDBWP7T40P140/C0
+       r:/TCBN28HPCPLUSBWP7T40P140SSG0P81V125C/BHDBWP7T40P140#PWR/C2
+
+m *    TAPCELLBWP7T40P140
+
+       Instances : 0
+
+m *    TAPCELLBWP7T40P140#PWR
+
+       Instances : 0
+
+
+1

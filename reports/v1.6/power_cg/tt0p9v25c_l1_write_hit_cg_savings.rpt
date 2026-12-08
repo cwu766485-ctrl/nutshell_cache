@@ -1,0 +1,31 @@
+****************************************
+Report : Clock Gate Savings
+	power_mode: Averaged
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Mon Dec  7 23:42:52 2026
+****************************************
+
+------------------------------------------------------------------------------------
+Clock: clk
+  + Clock Toggle Rate: 0.499349
+  + Number of Registers: 130153
+      + Number of Un-gated Registers: 455 (0.3 %)
+      + Number of Gated Registers: 129698 (99.7 %)
+  + Number of Clock Gates: 6416
+  + Max Number of Clock Gate Stage: 1
+  + Average Clock Toggle Rate at Registers: 0.0142385
+  + Average Register Gating Efficiency (savings with respect to root clock): 97.1%
+------------------------------------------------------------------------------------
+Toggle Savings                       Number of       % of
+Distribution                         Registers       Registers
+---------------------------------------------------------------------------
+100%                                 126148          96.9%
+80% - 100%                           0               0.0%
+60% - 80%                            442             0.3%
+40% - 60%                            0               0.0%
+20% - 40%                            0               0.0%
+0% - 20%                             0               0.0%
+0%                                   3563            2.7%
+------------------------------------------------------------------------------------
+1

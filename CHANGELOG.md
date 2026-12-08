@@ -2,6 +2,13 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
+## [v1.6] — 2026-12-08 (`nutshell_v1.6_asic_lec_power`, Formality LEC & PrimeTime PX Power Signoff)
+
+- Added 3-stage compositional Synopsys Formality LEC flow (`scripts/asic/fm_lec_{l2_meta_way,l1_array,top}.tcl`, `scripts/run_v16_fm_lec.sh`) and 10× `TS1N28HPCPL2SVTB4096X64M4MWBASO` black-box pin/tie-off auditor (`scripts/audit_sram_blackbox.py`), passing both V1.5 Baseline and V1.6 Clock-Gated netlists (`0` failing, `0` aborted).
+- Added 8-workload cache/coherence power testbench (`dv/blocks/v16_power_workloads/tb/V16PowerWorkload_tb.sv`), zero-delay GLS SAIF + `vcd2saif` generator (`scripts/run_v16_power_saif.sh`), and PrimeTime PX averaged-mode profiler (`scripts/asic/pt_px_power.tcl`, `scripts/run_v16_pt_px.sh`, `scripts/parse_v16_power.py`) achieving `100.00%` net/cell SAIF annotation (`1,121,599 / 1,121,599` nets).
+- Added cycle-identical enable guards in `rtl/bus/apb/CachePerformanceCsr.sv` and 3-stage clock-gated DC synthesis (`scripts/asic/dc_synth_cg*.tcl`, `scripts/run_v16_cg_opt.sh`): inserted `6,416` ICGs gating `129,698 / 130,153` (`99.65%`) registers while explicitly excluding `DirectoryController`, `MesiL1SnoopArbiter`, and `CoherenceRequestArbiter` instances (`8` cells). Reduced `tt0p9v25c` (`250 MHz`) total power by **`87.96%–92.11%`** (`idle`: `101.80 → 8.03 mW`; `mixed_random`: `105.40 → 12.40 mW`) and cell area by `5.08%` (`1,313,603 → 1,246,849 μm²`).
+- Re-signed off Post-CG Formality LEC, 5-Corner `250 MHz` PrimeTime STA (`0` Setup violations across all 5 corners, [scripts/run_v16_pt_sta_cg.sh](scripts/run_v16_pt_sta_cg.sh)), and VCS+SVA `30/30 PASS` regression, consolidated in [V1.6 LEC & Power Report](reports/v1.6/v1.6_lec_power_report.md).
+
 ## [v1.4] — 2026-12-06 (`nutshell_v1.4_soft_ip_preparation`, Soft IP Preparation & SRAM Abstraction)
 
 - Added canonical flat external Soft IP top [`NutShellCacheIpTop`](rtl/top/NutShellCacheIpTop.sv) (`clk`, active-low synchronous `rst_n`, `cpu0_*`/`cpu1_*`, `mmio_*`, full AMBA AXI4 `m_axi_*`, AMBA APB3 `s_apb_*`, `fatal_error`/`protocol_error`/`error_status`) and `rtl/NutShellCacheIp.files.f`.

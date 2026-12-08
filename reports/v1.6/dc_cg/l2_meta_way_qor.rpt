@@ -1,0 +1,86 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'L2MetaWayArray_SETS512_TAG_WIDTH17' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : qor
+Design : L2MetaWayArray_SETS512_TAG_WIDTH17
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 21:33:20 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               2.00
+  Critical Path Length:          0.91
+  Critical Path Slack:           0.25
+  Critical Path Clk Period:      2.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:        624
+  Hierarchical Port Count:       2496
+  Leaf Cell Count:             100122
+  Buf/Inv Cell Count:            7295
+  Buf Cell Count:                2545
+  Inv Cell Count:                4750
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     87210
+  Sequential Cell Count:        12912
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    40194.308679
+  Noncombinational Area: 21389.088123
+  Buf/Inv Area:           1681.287975
+  Total Buffer Area:           748.23
+  Total Inverter Area:         933.06
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:             61583.396802
+  Design Area:           61583.396802
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        100369
+  Nets With Violations:            36
+  Max Trans Violations:             1
+  Max Cap Violations:               1
+  Max Fanout Violations:           36
+  -----------------------------------
+
+
+  Hostname: LAPTOP-KNBVGAN8
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                  109.11
+  Logic Optimization:                 38.19
+  Mapping Optimization:              119.39
+  -----------------------------------------
+  Overall Compile Time:             1071.31
+  Overall Compile Wall Clock Time:  1082.73
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

@@ -1,8 +1,8 @@
-# NutShell 双核 MESI Cache (V1.5 28nm ASIC Syn & STA)
+# NutShell 双核 MESI Cache (V1.6 28nm ASIC LEC & Power)
 
 [![Cache CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml/badge.svg?branch=main)](https://github.com/cwu766485-ctrl/nutshell_cache/actions/workflows/coherence.yml?query=branch%3Amain)
 
-面向数字 IC 设计与 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP。**v1.3.2** 为 `main` 分支功能冻结与 DV 覆盖率闭环稳定基线；**v1.4**（`nutshell_v1.4_soft_ip_preparation`）完成 Soft IP 顶层封装、工艺无关 10×4096×64 同步 SRAM 抽象、VCS+SVA 全量回归、VC Formal FPV 与 SpyGlass Lint/CDC/RDC 审计；**v1.5**（`nutshell_v1.5_asic_syn_sta`）完成 TSMC 28nm HPC+ 三阶段自底向上 DC 综合与 5-Corner PrimeTime 250 MHz STA 签核（Gate 1–9 全部闭合）。[V1.5 签核报告](reports/v1.5/v1.5_syn_sta_report.md) · [V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [v1.3.2 发布清单](reports/release_v1.3.2/manifest.json) · [冻结测试 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
+面向数字 IC 设计与 ASIC/FPGA 集成的双核目录式 MESI 一致性缓存子系统 Soft IP。**v1.3.2** 为 `main` 分支功能冻结与 DV 覆盖率闭环稳定基线；**v1.4**（`nutshell_v1.4_soft_ip_preparation`）完成 Soft IP 顶层封装、工艺无关 10×4096×64 同步 SRAM 抽象、VCS+SVA 全量回归、VC Formal FPV 与 SpyGlass Lint/CDC/RDC 审计；**v1.5**（`nutshell_v1.5_asic_syn_sta`）完成 TSMC 28nm HPC+ 三阶段自底向上 DC 综合与 5-Corner PrimeTime 250 MHz STA 签核；**v1.6**（`nutshell_v1.6_asic_lec_power`）完成 Formality 三阶段 LEC、8 场景 GLS SAIF PrimeTime PX 功耗分析与安全时钟门控优化（`tt0p9v25c` 总功耗下降 **88.0%–92.1%**）及全量重新签核。[V1.6 签核报告](reports/v1.6/v1.6_lec_power_report.md) · [V1.5 签核报告](reports/v1.5/v1.5_syn_sta_report.md) · [V1.4 签核报告](reports/release_v1.4/v1.4_signoff_report.md) · [v1.3.2 发布清单](reports/release_v1.3.2/manifest.json) · [冻结测试 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
 ## 架构
 
@@ -22,6 +22,7 @@ flowchart LR
 
 | 阶段 / 口径 | 范围与结果 | 权威报告 |
 | --- | --- | --- |
+| **V1.6 Formality LEC & PT PX 功耗** | **Gate 1–9 PASS**：Baseline & Post-CG 三阶段 LEC 0 Failing（10× SRAM 审计 PASS）；8 场景 GLS SAIF `100.00%` 标注；6,416 ICG（`99.65%` FF，排除 Directory/Snoop），`tt0p9v25c` 总功耗 **`8.03–12.80 mW`**（`-87.96% ~ -92.11%`），5-Corner `250 MHz` STA + 30/30 VCS 复签全通 | [V1.6 签核报告](reports/v1.6/v1.6_lec_power_report.md) · [功耗对比](reports/v1.6/power/cg_ab_comparison.csv) · [门控分解](reports/v1.6/power_cg/cg_hier_breakdown.csv) |
 | **V1.5 28nm DC 综合 & 5-Corner STA** | **Gate 1–9 PASS**：总面积 `1.314 mm²`（10× SRAM `48.11%`，0 Latch / 0 GTECH / 0 Unconstrained）；`250 MHz`（`4.00 ns`）5/5 Corner Setup 0 违例（最差 `-40°C` 余量 `+0.39 ns`） | [V1.5 签核报告](reports/v1.5/v1.5_syn_sta_report.md) · [工艺库清单](reports/v1.5/v1.5_library_manifest.md) · [频率扫描](reports/v1.5/sta/frequency_sweep.csv) |
 | **V1.4 VCS + SVA 回归** | **30/30 PASS**（11 Block + 7 Subsystem + 9 AXI + 3 `NutShellCacheIpTop` 含 Behavioral / FPGA BRAM / TSMC28 真实宏） | [VCS 回归汇总](reports/v1.4/dv/vcs_regression_summary.csv) |
 | **V1.4 VC Formal (FPV)** | 5 个目标共 **29 条断言 0 Falsified**（20 Proven，9 Bounded 深度 15–32） | [VC Formal 汇总](reports/v1.4/formal/vc_formal_summary.md) |
@@ -40,6 +41,13 @@ flowchart LR
 V1.4 Synopsys 流程（VCS / VC Formal / SpyGlass）及开源 Verilator / Python / SymbiYosys 基线流程均保留在根目录脚本与 Makefile 中：
 
 ```bash
+# V1.6 Formality LEC、8 场景 GLS SAIF/PT PX 功耗分析与时钟门控优化复签
+bash scripts/run_v16_fm_lec.sh
+bash scripts/run_v16_power_saif.sh
+bash scripts/run_v16_pt_px.sh
+bash scripts/run_v16_cg_opt.sh
+bash scripts/run_v16_pt_sta_cg.sh
+
 # V1.5 TSMC 28nm HPC+ DC 综合与 PrimeTime 5-Corner STA / 频率扫描
 bash scripts/run_v15_build_sram_dbs.sh
 bash scripts/run_v15_dc_synth.sh
@@ -64,4 +72,4 @@ make coherence_rtl_fsm_gate
 - [设计、DV、性能与维护总览](docs/README.md) · [项目一页纸](docs/project/PROJECT_SUMMARY.md) · [并发缺陷案例](docs/case_studies/BUG_CASE_STUDIES.md)
 - [发布校验与历史证据](reports/README.md) · [变更记录](CHANGELOG.md) · [项目来源和许可证](NOTICE.md)
 
-当前边界是双核数据缓存子系统与已定义的 LSU/AXI4/APB3/MMIO 握手。V1.4 已完成 Soft IP 封装、SRAM 抽象与 Lint/CDC/RDC 签核；V1.5 已完成 Pre-layout 28nm DC 综合、5-Corner PrimeTime 250 MHz STA 与 Gate 1–9 收口；Formality LEC 与功耗分析属于下一阶段 V1.6 工作。 [ASIC 文档](docs/asic/README.md)
+当前边界是双核数据缓存子系统与已定义的 LSU/AXI4/APB3/MMIO 握手。V1.4 已完成 Soft IP 封装、SRAM 抽象与 Lint/CDC/RDC 签核；V1.5 已完成 Pre-layout 28nm DC 综合与 5-Corner PrimeTime 250 MHz STA；V1.6 已完成 Formality LEC、8 场景 PrimeTime PX 功耗签核与安全时钟门控优化（Pre-layout 口径）。 [ASIC 文档](docs/asic/README.md)

@@ -1,0 +1,2888 @@
+**************************************************
+Report         : unmatched_points
+
+Reference      : r:/WORK/NutShellCacheIpTop
+Implementation : i:/WORK/NutShellCacheIpTop
+Version        : V-2023.12-SP3
+Date           : Tue Dec  8 10:08:32 2026
+**************************************************
+
+1424 Unmatched points (0 reference, 1424 implementation):
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/clk_gate_gnt_txn_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/clk_gate_gnt_txn_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/clk_gate_owner_stream_line_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/clk_gate_owner_stream_line_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/directory_controller/clk_gate_line_addr_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/directory_controller/clk_gate_line_addr_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/directory_controller/clk_gate_line_addr_q_reg_2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/directory_controller/clk_gate_line_addr_q_reg_3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__early_resp_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__early_resp_data_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__early_resp_data_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__early_resp_txn_id_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__hit_resp_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__hit_resp_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__pending_cpu_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__replace_line_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__replace_line_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__sec_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__sec_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__sec_resp_data_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__sec_resp_data_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__store_wdata_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__store_wdata_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_0__store_wmask_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__early_resp_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__early_resp_data_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__early_resp_data_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__early_resp_txn_id_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__hit_resp_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__hit_resp_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__pending_cpu_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__replace_line_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__replace_line_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__sec_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__sec_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__sec_resp_data_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__sec_resp_data_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__store_wdata_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__store_wdata_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/clk_gate_cores_1__store_wmask_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_cpu_rd_hold_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_cpu_rd_hold_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_line_rd_hold_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_line_rd_hold_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_line_rd_issue_beat_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_line_rd_set_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_refill_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_refill_expected_beat_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_114_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_12_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_27_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_41_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_56_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_70_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_85_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_replacement_ptr_reg_99_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_0__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_103__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_106__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_110__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_114__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_118__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_122__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_126__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_12__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_16__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_20__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_24__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_28__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_32__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_36__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_40__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_44__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_48__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_4__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_52__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_56__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_60__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_64__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_68__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_72__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_75__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_79__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_83__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_87__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_8__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_91__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_95__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_state_array_reg_99__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_0__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_0__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_0__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_0__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_100__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_100__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_100__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_100__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_101__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_101__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_101__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_101__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_102__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_102__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_102__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_102__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_103__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_103__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_103__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_103__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_104__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_104__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_104__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_104__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_105__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_105__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_105__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_105__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_106__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_106__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_106__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_106__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_107__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_107__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_107__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_107__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_108__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_108__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_108__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_108__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_109__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_109__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_109__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_109__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_10__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_10__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_10__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_10__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_110__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_110__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_110__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_110__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_111__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_111__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_111__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_111__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_112__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_112__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_112__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_112__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_113__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_113__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_113__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_113__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_114__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_114__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_114__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_114__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_115__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_115__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_115__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_115__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_116__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_116__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_116__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_116__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_117__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_117__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_117__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_117__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_118__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_118__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_118__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_118__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_119__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_119__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_119__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_119__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_11__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_11__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_11__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_11__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_120__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_120__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_120__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_120__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_121__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_121__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_121__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_121__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_122__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_122__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_122__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_122__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_123__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_123__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_123__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_123__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_124__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_124__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_124__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_124__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_125__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_125__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_125__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_125__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_126__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_126__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_126__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_126__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_127__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_127__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_127__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_127__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_12__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_12__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_12__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_12__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_13__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_13__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_13__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_13__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_14__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_14__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_14__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_14__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_15__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_15__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_15__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_15__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_16__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_16__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_16__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_16__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_17__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_17__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_17__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_17__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_18__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_18__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_18__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_18__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_19__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_19__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_19__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_19__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_1__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_1__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_1__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_1__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_20__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_20__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_20__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_20__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_21__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_21__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_21__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_21__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_22__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_22__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_22__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_22__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_23__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_23__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_23__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_23__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_24__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_24__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_24__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_24__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_25__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_25__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_25__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_25__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_26__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_26__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_26__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_26__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_27__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_27__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_27__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_27__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_28__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_28__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_28__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_28__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_29__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_29__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_29__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_29__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_2__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_2__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_2__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_2__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_30__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_30__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_30__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_30__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_31__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_31__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_31__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_31__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_32__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_32__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_32__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_32__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_33__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_33__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_33__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_33__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_34__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_34__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_34__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_34__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_35__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_35__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_35__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_35__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_36__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_36__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_36__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_36__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_37__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_37__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_37__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_37__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_38__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_38__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_38__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_38__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_39__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_39__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_39__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_39__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_3__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_3__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_3__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_3__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_40__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_40__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_40__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_40__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_41__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_41__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_41__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_41__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_42__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_42__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_42__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_42__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_43__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_43__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_43__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_43__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_44__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_44__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_44__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_44__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_45__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_45__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_45__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_45__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_46__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_46__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_46__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_46__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_47__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_47__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_47__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_47__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_48__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_48__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_48__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_48__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_49__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_49__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_49__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_49__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_4__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_4__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_4__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_4__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_50__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_50__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_50__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_50__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_51__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_51__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_51__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_51__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_52__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_52__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_52__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_52__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_53__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_53__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_53__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_53__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_54__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_54__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_54__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_54__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_55__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_55__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_55__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_55__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_56__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_56__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_56__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_56__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_57__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_57__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_57__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_57__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_58__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_58__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_58__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_58__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_59__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_59__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_59__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_59__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_5__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_5__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_5__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_5__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_60__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_60__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_60__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_60__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_61__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_61__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_61__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_61__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_62__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_62__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_62__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_62__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_63__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_63__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_63__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_63__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_64__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_64__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_64__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_64__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_65__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_65__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_65__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_65__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_66__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_66__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_66__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_66__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_67__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_67__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_67__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_67__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_68__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_68__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_68__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_68__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_69__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_69__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_69__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_69__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_6__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_6__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_6__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_6__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_70__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_70__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_70__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_70__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_71__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_71__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_71__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_71__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_72__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_72__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_72__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_72__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_73__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_73__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_73__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_73__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_74__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_74__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_74__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_74__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_75__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_75__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_75__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_75__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_76__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_76__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_76__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_76__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_77__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_77__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_77__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_77__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_78__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_78__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_78__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_78__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_79__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_79__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_79__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_79__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_7__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_7__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_7__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_7__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_80__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_80__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_80__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_80__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_81__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_81__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_81__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_81__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_82__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_82__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_82__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_82__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_83__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_83__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_83__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_83__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_84__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_84__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_84__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_84__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_85__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_85__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_85__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_85__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_86__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_86__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_86__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_86__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_87__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_87__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_87__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_87__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_88__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_88__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_88__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_88__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_89__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_89__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_89__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_89__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_8__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_8__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_8__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_8__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_90__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_90__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_90__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_90__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_91__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_91__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_91__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_91__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_92__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_92__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_92__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_92__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_93__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_93__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_93__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_93__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_94__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_94__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_94__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_94__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_95__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_95__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_95__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_95__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_96__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_96__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_96__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_96__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_97__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_97__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_97__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_97__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_98__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_98__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_98__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_98__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_99__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_99__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_99__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_99__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_9__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_9__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_9__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_tag_array_reg_9__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_104_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_112_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_11_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_120_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_19_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_27_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_35_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_42_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_50_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_58_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_66_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_73_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_81_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_89_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_array/clk_gate_valid_array_reg_97_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/clk_gate_cpu_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/clk_gate_refill_expected_beat_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/clk_gate_resp_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/clk_gate_snoop_txn_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_0__l1_controller/clk_gate_txn_counter_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_cpu_rd_hold_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_cpu_rd_hold_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_line_rd_hold_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_line_rd_hold_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_line_rd_issue_beat_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_line_rd_set_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_refill_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_refill_expected_beat_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_114_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_12_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_27_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_41_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_56_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_70_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_85_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_replacement_ptr_reg_99_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_0__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_103__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_106__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_110__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_114__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_118__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_122__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_126__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_12__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_16__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_20__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_24__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_28__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_32__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_36__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_40__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_44__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_48__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_4__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_52__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_56__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_60__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_64__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_68__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_72__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_75__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_79__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_83__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_87__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_8__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_91__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_95__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_state_array_reg_99__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_0__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_0__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_0__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_0__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_100__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_100__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_100__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_100__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_101__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_101__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_101__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_101__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_102__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_102__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_102__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_102__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_103__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_103__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_103__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_103__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_104__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_104__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_104__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_104__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_105__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_105__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_105__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_105__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_106__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_106__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_106__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_106__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_107__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_107__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_107__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_107__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_108__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_108__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_108__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_108__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_109__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_109__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_109__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_109__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_10__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_10__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_10__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_10__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_110__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_110__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_110__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_110__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_111__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_111__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_111__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_111__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_112__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_112__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_112__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_112__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_113__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_113__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_113__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_113__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_114__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_114__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_114__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_114__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_115__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_115__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_115__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_115__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_116__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_116__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_116__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_116__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_117__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_117__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_117__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_117__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_118__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_118__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_118__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_118__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_119__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_119__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_119__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_119__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_11__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_11__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_11__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_11__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_120__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_120__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_120__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_120__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_121__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_121__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_121__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_121__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_122__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_122__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_122__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_122__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_123__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_123__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_123__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_123__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_124__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_124__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_124__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_124__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_125__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_125__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_125__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_125__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_126__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_126__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_126__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_126__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_127__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_127__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_127__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_127__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_12__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_12__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_12__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_12__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_13__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_13__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_13__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_13__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_14__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_14__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_14__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_14__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_15__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_15__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_15__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_15__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_16__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_16__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_16__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_16__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_17__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_17__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_17__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_17__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_18__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_18__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_18__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_18__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_19__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_19__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_19__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_19__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_1__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_1__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_1__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_1__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_20__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_20__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_20__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_20__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_21__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_21__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_21__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_21__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_22__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_22__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_22__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_22__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_23__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_23__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_23__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_23__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_24__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_24__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_24__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_24__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_25__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_25__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_25__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_25__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_26__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_26__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_26__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_26__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_27__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_27__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_27__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_27__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_28__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_28__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_28__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_28__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_29__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_29__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_29__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_29__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_2__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_2__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_2__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_2__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_30__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_30__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_30__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_30__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_31__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_31__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_31__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_31__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_32__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_32__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_32__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_32__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_33__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_33__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_33__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_33__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_34__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_34__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_34__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_34__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_35__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_35__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_35__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_35__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_36__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_36__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_36__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_36__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_37__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_37__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_37__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_37__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_38__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_38__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_38__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_38__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_39__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_39__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_39__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_39__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_3__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_3__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_3__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_3__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_40__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_40__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_40__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_40__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_41__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_41__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_41__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_41__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_42__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_42__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_42__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_42__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_43__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_43__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_43__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_43__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_44__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_44__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_44__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_44__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_45__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_45__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_45__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_45__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_46__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_46__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_46__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_46__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_47__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_47__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_47__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_47__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_48__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_48__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_48__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_48__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_49__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_49__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_49__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_49__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_4__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_4__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_4__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_4__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_50__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_50__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_50__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_50__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_51__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_51__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_51__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_51__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_52__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_52__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_52__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_52__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_53__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_53__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_53__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_53__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_54__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_54__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_54__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_54__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_55__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_55__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_55__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_55__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_56__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_56__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_56__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_56__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_57__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_57__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_57__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_57__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_58__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_58__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_58__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_58__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_59__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_59__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_59__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_59__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_5__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_5__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_5__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_5__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_60__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_60__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_60__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_60__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_61__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_61__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_61__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_61__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_62__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_62__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_62__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_62__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_63__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_63__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_63__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_63__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_64__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_64__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_64__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_64__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_65__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_65__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_65__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_65__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_66__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_66__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_66__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_66__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_67__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_67__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_67__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_67__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_68__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_68__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_68__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_68__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_69__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_69__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_69__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_69__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_6__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_6__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_6__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_6__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_70__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_70__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_70__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_70__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_71__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_71__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_71__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_71__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_72__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_72__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_72__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_72__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_73__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_73__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_73__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_73__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_74__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_74__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_74__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_74__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_75__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_75__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_75__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_75__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_76__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_76__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_76__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_76__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_77__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_77__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_77__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_77__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_78__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_78__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_78__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_78__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_79__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_79__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_79__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_79__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_7__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_7__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_7__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_7__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_80__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_80__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_80__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_80__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_81__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_81__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_81__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_81__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_82__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_82__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_82__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_82__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_83__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_83__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_83__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_83__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_84__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_84__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_84__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_84__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_85__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_85__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_85__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_85__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_86__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_86__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_86__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_86__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_87__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_87__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_87__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_87__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_88__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_88__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_88__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_88__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_89__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_89__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_89__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_89__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_8__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_8__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_8__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_8__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_90__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_90__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_90__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_90__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_91__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_91__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_91__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_91__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_92__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_92__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_92__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_92__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_93__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_93__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_93__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_93__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_94__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_94__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_94__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_94__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_95__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_95__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_95__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_95__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_96__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_96__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_96__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_96__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_97__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_97__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_97__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_97__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_98__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_98__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_98__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_98__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_99__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_99__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_99__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_99__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_9__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_9__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_9__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_tag_array_reg_9__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_104_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_112_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_11_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_120_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_19_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_27_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_35_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_42_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_50_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_58_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_66_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_73_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_81_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_89_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_array/clk_gate_valid_array_reg_97_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/clk_gate_cpu_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/clk_gate_refill_expected_beat_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/clk_gate_resp_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/clk_gate_snoop_txn_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/clk_gate_txn_counter_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_hold_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_hold_q_reg_0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_hold_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_hold_q_reg_1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_issue_beat_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_issue_beat_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_set_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_gnt_set_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_line_rd_hold_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_line_rd_hold_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_line_rd_issue_beat_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_line_rd_set_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_line_wr_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_line_wr_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_line_wr_written_beats_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_104_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_114_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_125_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_136_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_146_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_157_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_168_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_178_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_189_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_18_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_200_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_210_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_221_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_232_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_242_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_253_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_264_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_274_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_285_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_296_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_29_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_306_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_317_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_328_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_338_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_349_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_359_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_369_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_380_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_390_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_400_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_40_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_411_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_421_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_431_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_442_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_452_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_462_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_473_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_483_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_493_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_504_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_50_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_61_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_72_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_82_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_8_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/l2_array/clk_gate_replacement_ptr_reg_93_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_addr_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_addr_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_addr_q_reg_2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_addr_q_reg_3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_0__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_1__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_2__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/memory_refill_mshr_bank/clk_gate_mem_mshr_data_q_reg_3__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/mmio_router/clk_gate_mmio_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/mmio_router/clk_gate_mmio_txn_counter_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/mmio_router/clk_gate_mmio_wdata_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/mmio_router/clk_gate_mmio_wdata_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/shared_line_engine/clk_gate_engine_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/shared_line_engine/clk_gate_engine_addr_q_reg_0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/cache_core/shared_line_engine/clk_gate_victim_addr_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_rd_beat_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_rd_id_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_rd_id_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_rd_id_q_reg_2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_rd_id_q_reg_3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_count_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_0__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_1__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_2__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__0__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__1__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__2__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__3__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__4_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__4__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__5_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__5__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__6_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__6__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__7_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_data_q_reg_3__7__0/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_id_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_id_q_reg_1_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_id_q_reg_2_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_id_q_reg_3_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_w_sent_count_q_reg_0_/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/memory_adapter/clk_gate_wr_w_tail_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/performance_csr/clk_gate_access_cycle_count_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/performance_csr/clk_gate_completed_access_count_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/performance_csr/clk_gate_dirty_writeback_count_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/performance_csr/clk_gate_hit_count_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/performance_csr/clk_gate_miss_count_q_reg/latch
+
+  Impl LATCG      i:/WORK/NutShellCacheIpTop/u_subsystem/performance_csr/clk_gate_snoop_count_q_reg/latch
+
+ [BBNet: multiply-driven net
+  BBox:  black-box
+  BBPin: black-box pin
+  Block: hierarchical block
+  BlPin: hierarchical block pin
+  Cut:   cut-point
+  DFF:   non-constant DFF register
+  DFF0:  constant 0 DFF register
+  DFF1:  constant 1 DFF register
+  DFFX:  constant X DFF register
+  DFF0X: constrained 0X DFF register
+  DFF1X: constrained 1X DFF register
+  LAT:   non-constant latch register
+  LAT0:  constant 0 latch register
+  LAT1:  constant 1 latch register
+  LATX:  constant X latch register
+  LAT0X: constrained 0X latch register
+  LAT1X: constrained 1X latch register
+  LATCG: clock-gating latch register
+  TLA:   transparent latch register
+  TLA0X: transparent constrained 0X latch register
+  TLA1X: transparent constrained 1X latch register
+  Loop:  cycle break point
+  Net:   matchable net
+  Port:  primary (top-level) port
+  Und:   undriven signal cut-point
+  Unk:   unknown signal cut-point]
+
+1

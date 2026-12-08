@@ -1,0 +1,9 @@
+workload,cycles,hits,misses,snoops,dirty_wb,inflight_cycles,completed_ops,axi_ar,axi_aw
+idle,499,0,0,0,0,0,0,0,0
+l1_read_hit,384,256,0,0,0,256,256,0,0
+l1_write_hit,384,256,0,0,0,256,256,0,0
+l1_miss_l2_hit,1920,0,128,0,0,1664,128,0,0
+dram_refill,1952,0,64,0,0,2304,64,64,0
+dirty_writeback,1469,0,24,3,19,1421,24,19,19
+mesi_ping_pong,2988,4,124,124,0,2732,128,0,0
+mixed_random,3009,86,106,21,14,3765,192,67,14

@@ -1,0 +1,33 @@
+****************************************
+Report : Averaged Power
+	-nosplit
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Mon Dec  7 23:55:11 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network              0.0110 4.203e-04 7.805e-04    0.0122 ( 9.94%)  i
+register                8.333e-05 3.782e-06    0.0152    0.0153 (12.44%)  
+combinational           5.893e-05 1.373e-04    0.0193    0.0195 (15.89%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                  5.677e-03 1.026e-06    0.0702    0.0759 (61.73%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 5.624e-04   ( 0.46%)
+  Cell Internal Power  =    0.0168   (13.70%)
+  Cell Leakage Power   =    0.1056   (85.85%)
+                         ---------
+Total Power            =    0.1230  (100.00%)
+
+1

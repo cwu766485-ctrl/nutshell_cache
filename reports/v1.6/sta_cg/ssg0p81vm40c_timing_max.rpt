@@ -1,0 +1,1013 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-nosplit
+	-slack_lesser_than 100.00
+	-max_paths 15
+	-sort_by slack
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Tue Dec  8 09:46:57 2026
+****************************************
+
+
+  Startpoint: cpu1_req_addr[6] (input port clocked by clk)
+  Endpoint: cpu1_req_ready (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                 Incr       Path
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                 0.00       0.00
+  clock network delay (ideal)                                                                                           0.00       0.00
+  input external delay                                                                                                  0.80       0.80 f
+  cpu1_req_addr[6] (in)                                                                                                 0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U437/Z (MUX2D1BWP7T40P140)                                                          0.11       0.91 f
+  u_subsystem/cache_core/l1_cluster/U1410/Z (MUX2D1BWP7T40P140)                                                         0.06       0.96 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9649/ZN (INVD1BWP7T40P140)                                       0.03       0.99 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9678/ZN (ND3D1BWP7T40P140)                                       0.12       1.11 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9716/ZN (NR2D1BWP7T40P140)                                       0.24       1.35 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U7324/Z (CKBD1BWP7T40P140)                                        0.15       1.50 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42143/ZN (AOI22D1BWP7T40P140)                                    0.06       1.56 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42144/ZN (ND4D1BWP7T40P140)                                      0.05       1.60 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42145/ZN (NR4D0BWP7T40P140)                                      0.02       1.63 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42146/ZN (ND4D1BWP7T40P140)                                      0.02       1.65 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42232/ZN (OAI22D1BWP7T40P140)                                    0.03       1.68 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42233/ZN (AOI221D1BWP7T40P140)                                   0.06       1.73 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42234/ZN (ND4D1BWP7T40P140)                                      0.05       1.79 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42235/ZN (NR4D0BWP7T40P140)                                      0.06       1.85 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9163/ZN (ND3D1BWP7T40P140)                                       0.04       1.89 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9150/ZN (ND2D1BWP7T40P140)                                       0.05       1.94 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U58168/ZN (INVD1BWP7T40P140)                                      0.02       1.96 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U58169/ZN (IND3D1BWP7T40P140)                                     0.04       2.00 r
+  u_subsystem/cache_core/l1_cluster/U124/ZN (IND2D1BWP7T40P140)                                                         0.03       2.03 f
+  u_subsystem/cache_core/l1_cluster/U1126/ZN (NR2D1BWP7T40P140)                                                         0.02       2.06 r
+  u_subsystem/cache_core/l1_cluster/U37/ZN (OAI22D1BWP7T40P140)                                                         0.03       2.09 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U147/ZN (ND4D1BWP7T40P140)                 0.02       2.11 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U1/Z (OA211D1BWP7T40P140)                  0.07       2.18 r
+  u_subsystem/cache_core/l1_cluster/U36/ZN (IND2D1BWP7T40P140)                                                          0.02       2.20 f
+  u_subsystem/cache_core/l1_cluster/U35/ZN (IND2D1BWP7T40P140)                                                          0.02       2.23 r
+  u_subsystem/cache_core/mmio_router/U19/ZN (IND3D1BWP7T40P140)                                                         0.04       2.27 f
+  u_subsystem/cache_core/mmio_router/U20/ZN (IND3D1BWP7T40P140)                                                         0.07       2.34 f
+  u_subsystem/cache_core/mmio_router/U4/ZN (NR2D4BWP7T40P140)                                                           0.17       2.51 r
+  u_subsystem/cache_core/mmio_router/U3/ZN (INVD1BWP7T40P140)                                                           0.06       2.57 f
+  u_subsystem/cache_core/mmio_router/U369/ZN (AOI221D4BWP7T40P140)                                                      0.17       2.74 r
+  cpu1_req_ready (out)                                                                                                  0.00       2.74 r
+  data arrival time                                                                                                                2.74
+
+  clock clk (rise edge)                                                                                                 4.00       4.00
+  clock network delay (ideal)                                                                                           0.00       4.00
+  clock reconvergence pessimism                                                                                         0.00       4.00
+  clock uncertainty                                                                                                    -0.12       3.88
+  output external delay                                                                                                -0.80       3.08
+  data required time                                                                                                               3.08
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                               3.08
+  data arrival time                                                                                                               -2.74
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                      0.34
+
+
+  Startpoint: cpu1_req_addr[6] (input port clocked by clk)
+  Endpoint: cpu0_req_ready (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                                                                                 Incr       Path
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                 0.00       0.00
+  clock network delay (ideal)                                                                                           0.00       0.00
+  input external delay                                                                                                  0.80       0.80 f
+  cpu1_req_addr[6] (in)                                                                                                 0.00       0.80 f
+  u_subsystem/cache_core/l1_cluster/U437/Z (MUX2D1BWP7T40P140)                                                          0.11       0.91 f
+  u_subsystem/cache_core/l1_cluster/U1410/Z (MUX2D1BWP7T40P140)                                                         0.06       0.96 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9649/ZN (INVD1BWP7T40P140)                                       0.03       0.99 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9678/ZN (ND3D1BWP7T40P140)                                       0.12       1.11 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9716/ZN (NR2D1BWP7T40P140)                                       0.24       1.35 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U7324/Z (CKBD1BWP7T40P140)                                        0.15       1.50 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42143/ZN (AOI22D1BWP7T40P140)                                    0.06       1.56 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42144/ZN (ND4D1BWP7T40P140)                                      0.05       1.60 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42145/ZN (NR4D0BWP7T40P140)                                      0.02       1.63 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42146/ZN (ND4D1BWP7T40P140)                                      0.02       1.65 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42232/ZN (OAI22D1BWP7T40P140)                                    0.03       1.68 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42233/ZN (AOI221D1BWP7T40P140)                                   0.06       1.73 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42234/ZN (ND4D1BWP7T40P140)                                      0.05       1.79 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U42235/ZN (NR4D0BWP7T40P140)                                      0.06       1.85 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9163/ZN (ND3D1BWP7T40P140)                                       0.04       1.89 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U9150/ZN (ND2D1BWP7T40P140)                                       0.05       1.94 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U58168/ZN (INVD1BWP7T40P140)                                      0.02       1.96 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_array/U58169/ZN (IND3D1BWP7T40P140)                                     0.04       2.00 r
+  u_subsystem/cache_core/l1_cluster/U124/ZN (IND2D1BWP7T40P140)                                                         0.03       2.03 f
+  u_subsystem/cache_core/l1_cluster/U1126/ZN (NR2D1BWP7T40P140)                                                         0.02       2.06 r
+  u_subsystem/cache_core/l1_cluster/U37/ZN (OAI22D1BWP7T40P140)                                                         0.03       2.09 f
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U147/ZN (ND4D1BWP7T40P140)                 0.02       2.11 r
+  u_subsystem/cache_core/l1_cluster/cores_1__l1_controller/req_snoop_arbiter/U1/Z (OA211D1BWP7T40P140)                  0.07       2.18 r
+  u_subsystem/cache_core/l1_cluster/U36/ZN (IND2D1BWP7T40P140)                                                          0.02       2.20 f
+  u_subsystem/cache_core/l1_cluster/U35/ZN (IND2D1BWP7T40P140)                                                          0.02       2.23 r
+  u_subsystem/cache_core/mmio_router/U19/ZN (IND3D1BWP7T40P140)                                                         0.04       2.27 f
+  u_subsystem/cache_core/mmio_router/U20/ZN (IND3D1BWP7T40P140)                                                         0.07       2.34 f
+  u_subsystem/cache_core/mmio_router/U4/ZN (NR2D4BWP7T40P140)                                                           0.17       2.51 r
+  u_subsystem/cache_core/mmio_router/U367/ZN (AOI221D4BWP7T40P140)                                                      0.20       2.71 f
+  cpu0_req_ready (out)                                                                                                  0.00       2.71 f
+  data arrival time                                                                                                                2.71
+
+  clock clk (rise edge)                                                                                                 4.00       4.00
+  clock network delay (ideal)                                                                                           0.00       4.00
+  clock reconvergence pessimism                                                                                         0.00       4.00
+  clock uncertainty                                                                                                    -0.12       3.88
+  output external delay                                                                                                -0.80       3.08
+  data required time                                                                                                               3.08
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                               3.08
+  data arrival time                                                                                                               -2.71
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                      0.37
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_208_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                            Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                            0.00       0.00
+  clock network delay (ideal)                                                                                                      0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                           0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                            0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                     0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                      0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                     0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                         0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                           0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                            0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                          0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                        0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                            0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                           0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                        0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                     0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                    0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                      0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                         0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                           0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                            0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                            0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                            0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                            0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                          0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                          0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                            0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                            0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                            0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                          0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                            0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                          0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                         0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                            0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                            0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                       0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                   0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                      0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                       0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                    0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                 0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                            0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                           0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_208_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                           2.86
+
+  clock clk (rise edge)                                                                                                            4.00       4.00
+  clock network delay (ideal)                                                                                                      0.00       4.00
+  clock reconvergence pessimism                                                                                                    0.00       4.00
+  clock uncertainty                                                                                                               -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_208_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                         -0.56       3.32
+  data required time                                                                                                                          3.32
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                          3.32
+  data arrival time                                                                                                                          -2.86
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                 0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_106_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                               Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                               0.00       0.00
+  clock network delay (ideal)                                                                                                         0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                              0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                               0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                        0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                         0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                        0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                            0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                              0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                               0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                             0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                           0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                               0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                              0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                           0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                        0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                       0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                         0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                            0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                              0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                   0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                               0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                               0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                               0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                               0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                             0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                             0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                               0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                               0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                               0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                             0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                               0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                             0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                            0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                               0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                               0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                          0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                      0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                         0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                          0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                       0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                    0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                               0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                              0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_106_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                              2.86
+
+  clock clk (rise edge)                                                                                                               4.00       4.00
+  clock network delay (ideal)                                                                                                         0.00       4.00
+  clock reconvergence pessimism                                                                                                       0.00       4.00
+  clock uncertainty                                                                                                                  -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_106_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                            -0.56       3.32
+  data required time                                                                                                                             3.32
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                             3.32
+  data arrival time                                                                                                                             -2.86
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                    0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_224_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                            Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                            0.00       0.00
+  clock network delay (ideal)                                                                                                      0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                           0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                            0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                     0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                      0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                     0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                         0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                           0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                            0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                          0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                        0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                            0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                           0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                        0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                     0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                    0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                      0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                         0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                           0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                            0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                            0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                            0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                            0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                          0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                          0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                            0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                            0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                            0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                          0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                            0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                          0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                         0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                            0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                            0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                       0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                   0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                      0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                       0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                    0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                 0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                            0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                           0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_224_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                           2.86
+
+  clock clk (rise edge)                                                                                                            4.00       4.00
+  clock network delay (ideal)                                                                                                      0.00       4.00
+  clock reconvergence pessimism                                                                                                    0.00       4.00
+  clock uncertainty                                                                                                               -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_224_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                         -0.56       3.32
+  data required time                                                                                                                          3.32
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                          3.32
+  data arrival time                                                                                                                          -2.86
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                 0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_122_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                               Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                               0.00       0.00
+  clock network delay (ideal)                                                                                                         0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                              0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                               0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                        0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                         0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                        0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                            0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                              0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                               0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                             0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                           0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                               0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                              0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                           0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                        0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                       0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                         0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                            0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                              0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                   0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                               0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                               0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                               0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                               0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                             0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                             0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                               0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                               0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                               0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                             0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                               0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                             0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                            0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                               0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                               0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                          0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                      0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                         0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                          0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                       0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                    0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                               0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                              0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_122_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                              2.86
+
+  clock clk (rise edge)                                                                                                               4.00       4.00
+  clock network delay (ideal)                                                                                                         0.00       4.00
+  clock reconvergence pessimism                                                                                                       0.00       4.00
+  clock uncertainty                                                                                                                  -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_122_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                            -0.56       3.32
+  data required time                                                                                                                             3.32
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                             3.32
+  data arrival time                                                                                                                             -2.86
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                    0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_138_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                               Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                               0.00       0.00
+  clock network delay (ideal)                                                                                                         0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                              0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                               0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                        0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                         0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                        0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                            0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                              0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                               0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                             0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                           0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                               0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                              0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                           0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                        0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                       0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                         0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                            0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                              0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                   0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                               0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                               0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                               0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                               0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                             0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                             0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                               0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                               0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                               0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                             0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                               0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                             0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                            0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                               0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                               0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                          0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                      0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                         0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                          0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                       0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                    0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                               0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                              0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_138_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                              2.86
+
+  clock clk (rise edge)                                                                                                               4.00       4.00
+  clock network delay (ideal)                                                                                                         0.00       4.00
+  clock reconvergence pessimism                                                                                                       0.00       4.00
+  clock uncertainty                                                                                                                  -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_138_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                            -0.56       3.32
+  data required time                                                                                                                             3.32
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                             3.32
+  data arrival time                                                                                                                             -2.86
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                    0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_240_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                            Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                            0.00       0.00
+  clock network delay (ideal)                                                                                                      0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                           0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                            0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                     0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                      0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                     0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                         0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                           0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                            0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                          0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                        0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                            0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                           0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                        0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                     0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                    0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                      0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                         0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                           0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                            0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                            0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                            0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                            0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                          0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                          0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                            0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                            0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                            0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                          0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                            0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                          0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                         0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                            0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                            0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                       0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                   0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                      0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                       0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                    0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                 0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                            0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                           0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_240_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                           2.86
+
+  clock clk (rise edge)                                                                                                            4.00       4.00
+  clock network delay (ideal)                                                                                                      0.00       4.00
+  clock reconvergence pessimism                                                                                                    0.00       4.00
+  clock uncertainty                                                                                                               -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_240_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                         -0.56       3.32
+  data required time                                                                                                                          3.32
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                          3.32
+  data arrival time                                                                                                                          -2.86
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                 0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_256_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                            Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                            0.00       0.00
+  clock network delay (ideal)                                                                                                      0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                           0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                            0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                     0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                      0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                     0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                         0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                           0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                            0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                          0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                        0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                            0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                           0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                        0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                     0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                    0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                      0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                         0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                           0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                            0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                            0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                            0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                            0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                          0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                          0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                            0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                            0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                            0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                          0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                            0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                          0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                         0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                            0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                            0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                       0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                   0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                      0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                       0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                    0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                 0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                            0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                           0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_256_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                           2.86
+
+  clock clk (rise edge)                                                                                                            4.00       4.00
+  clock network delay (ideal)                                                                                                      0.00       4.00
+  clock reconvergence pessimism                                                                                                    0.00       4.00
+  clock uncertainty                                                                                                               -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_256_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                         -0.56       3.32
+  data required time                                                                                                                          3.32
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                          3.32
+  data arrival time                                                                                                                          -2.86
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                 0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_154_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                               Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                               0.00       0.00
+  clock network delay (ideal)                                                                                                         0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                              0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                               0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                        0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                         0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                        0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                            0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                              0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                               0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                             0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                           0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                               0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                              0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                           0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                        0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                       0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                         0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                            0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                              0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                   0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                               0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                               0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                               0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                               0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                             0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                             0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                               0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                               0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                               0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                             0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                               0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                             0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                            0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                               0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                               0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                          0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                      0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                         0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                          0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                       0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                    0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                               0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                              0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_154_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                              2.86
+
+  clock clk (rise edge)                                                                                                               4.00       4.00
+  clock network delay (ideal)                                                                                                         0.00       4.00
+  clock reconvergence pessimism                                                                                                       0.00       4.00
+  clock uncertainty                                                                                                                  -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_154_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                            -0.56       3.32
+  data required time                                                                                                                             3.32
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                             3.32
+  data arrival time                                                                                                                             -2.86
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                    0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_272_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                            Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                            0.00       0.00
+  clock network delay (ideal)                                                                                                      0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                           0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                            0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                     0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                      0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                     0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                         0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                           0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                            0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                          0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                        0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                            0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                           0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                        0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                     0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                    0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                      0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                         0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                           0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                            0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                            0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                            0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                            0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                          0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                          0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                            0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                            0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                            0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                          0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                            0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                          0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                         0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                            0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                            0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                       0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                   0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                      0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                       0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                    0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                 0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                            0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                           0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_272_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                           2.86
+
+  clock clk (rise edge)                                                                                                            4.00       4.00
+  clock network delay (ideal)                                                                                                      0.00       4.00
+  clock reconvergence pessimism                                                                                                    0.00       4.00
+  clock uncertainty                                                                                                               -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_272_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                         -0.56       3.32
+  data required time                                                                                                                          3.32
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                          3.32
+  data arrival time                                                                                                                          -2.86
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                 0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_170_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                               Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                               0.00       0.00
+  clock network delay (ideal)                                                                                                         0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                              0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                               0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                        0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                         0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                        0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                            0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                              0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                               0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                             0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                           0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                               0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                              0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                           0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                        0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                       0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                         0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                            0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                              0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                   0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                               0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                               0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                               0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                               0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                             0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                             0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                               0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                               0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                               0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                             0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                               0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                             0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                            0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                               0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                               0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                          0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                      0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                         0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                          0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                       0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                    0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                               0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                              0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_170_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                              2.86
+
+  clock clk (rise edge)                                                                                                               4.00       4.00
+  clock network delay (ideal)                                                                                                         0.00       4.00
+  clock reconvergence pessimism                                                                                                       0.00       4.00
+  clock uncertainty                                                                                                                  -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_170_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                            -0.56       3.32
+  data required time                                                                                                                             3.32
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                             3.32
+  data arrival time                                                                                                                             -2.86
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                    0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_288_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                            Incr       Path
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                            0.00       0.00
+  clock network delay (ideal)                                                                                                      0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                           0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                            0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                     0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                      0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                     0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                         0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                           0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                            0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                          0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                        0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                            0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                           0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                        0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                     0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                    0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                      0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                         0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                           0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                            0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                            0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                            0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                            0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                          0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                          0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                            0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                            0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                            0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                          0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                            0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                          0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                         0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                            0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                            0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                       0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                   0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                      0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                       0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                    0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                 0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                            0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                           0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_288_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                           2.86
+
+  clock clk (rise edge)                                                                                                            4.00       4.00
+  clock network delay (ideal)                                                                                                      0.00       4.00
+  clock reconvergence pessimism                                                                                                    0.00       4.00
+  clock uncertainty                                                                                                               -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_sharer_q_reg_288_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                         -0.56       3.32
+  data required time                                                                                                                          3.32
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                          3.32
+  data arrival time                                                                                                                          -2.86
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                 0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_186_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                               Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                               0.00       0.00
+  clock network delay (ideal)                                                                                                         0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                              0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                               0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                        0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                         0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                        0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                            0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                              0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                               0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                             0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                           0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                               0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                              0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                           0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                        0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                       0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                         0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                            0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                              0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                   0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                               0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                               0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                               0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                               0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                             0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                             0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                               0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                               0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                               0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                             0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                               0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                             0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                            0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                               0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                               0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                          0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                      0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                         0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                          0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                       0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                    0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                               0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                              0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_186_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                              2.86
+
+  clock clk (rise edge)                                                                                                               4.00       4.00
+  clock network delay (ideal)                                                                                                         0.00       4.00
+  clock reconvergence pessimism                                                                                                       0.00       4.00
+  clock uncertainty                                                                                                                  -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_186_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                            -0.56       3.32
+  data required time                                                                                                                             3.32
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                             3.32
+  data arrival time                                                                                                                             -2.86
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                    0.46
+
+
+  Startpoint: u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_410_/latch (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: max
+
+  Point                                                                                                                               Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                                               0.00       0.00
+  clock network delay (ideal)                                                                                                         0.00       0.00
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/CP (DFQD1BWP7T40P140)                              0.00       0.00 r
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/state_q_reg_3_/Q (DFQD1BWP7T40P140)                               0.12       0.12 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U5/Z (DEL025D1BWP7T40P140)                                        0.04       0.16 f
+  u_subsystem/cache_core/directory_controller/contexts_1__context_i/U44/ZN (NR4D1BWP7T40P140)                                         0.05       0.21 r
+  u_subsystem/cache_core/directory_controller/U14/ZN (AOI22OPTPBD1BWP7T40P140)                                                        0.04       0.26 f
+  u_subsystem/cache_core/directory_controller/U104/ZN (AOI22D2BWP7T40P140)                                                            0.05       0.31 r
+  u_subsystem/cache_core/directory_controller/U100/ZN (NR2D2BWP7T40P140)                                                              0.02       0.32 f
+  u_subsystem/cache_core/directory_controller/U59/ZN (ND2D1BWP7T40P140)                                                               0.02       0.34 r
+  u_subsystem/cache_core/directory_controller/U196/ZN (IND2D2BWP7T40P140)                                                             0.02       0.36 f
+  u_subsystem/cache_core/directory_controller/U197/ZN (AOI221D1BWP7T40P140)                                                           0.06       0.43 r
+  u_subsystem/cache_core/directory_controller/U94/ZN (NR2D1BWP7T40P140)                                                               0.03       0.46 f
+  u_subsystem/cache_core/directory_controller/U199/ZN (ND2D2BWP7T40P140)                                                              0.02       0.48 r
+  u_subsystem/cache_core/directory_controller/U205/ZN (OAI211D1BWP7T40P140)                                                           0.04       0.52 f
+  u_subsystem/cache_core/directory_controller/U89/ZN (OAI22OPTPBD1BWP7T40P140)                                                        0.05       0.57 r
+  u_subsystem/cache_core/directory_controller/U206/ZN (AOI22OPTPBD2BWP7T40P140)                                                       0.04       0.61 f
+  u_subsystem/cache_core/directory_controller/U273/ZN (NR2OPTPAD2BWP7T40P140)                                                         0.05       0.66 r
+  u_subsystem/cache_core/directory_controller/U903/ZN (AOI22D1BWP7T40P140)                                                            0.04       0.70 f
+  u_subsystem/cache_core/directory_controller/U904/ZN (ND2D1BWP7T40P140)                                                              0.02       0.72 r
+  u_subsystem/cache_core/U599/Z (MUX2D1BWP7T40P140)                                                                                   0.10       0.83 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22339/ZN (INVD1BWP7T40P140)                                               0.05       0.87 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U22332/ZN (NR2D1BWP7T40P140)                                               0.08       0.96 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U28947/ZN (ND2D1BWP7T40P140)                                               0.09       1.04 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U29055/ZN (NR2D1BWP7T40P140)                                               0.19       1.23 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U47346/Z (DEL025D1BWP7T40P140)                                             0.13       1.36 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52195/ZN (AOI22D1BWP7T40P140)                                             0.05       1.41 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52196/ZN (ND4D1BWP7T40P140)                                               0.05       1.46 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52202/ZN (NR4D0BWP7T40P140)                                               0.02       1.48 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52224/ZN (ND4D1BWP7T40P140)                                               0.02       1.49 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52310/ZN (AOI22D1BWP7T40P140)                                             0.03       1.52 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52311/ZN (ND2D1BWP7T40P140)                                               0.04       1.56 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52313/ZN (OAI22D1BWP7T40P140)                                             0.03       1.59 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U52314/ZN (AOI221D1BWP7T40P140)                                            0.06       1.64 r
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53005/ZN (ND4D1BWP7T40P140)                                               0.05       1.69 f
+  u_subsystem/cache_core/l2_array/g_meta_way_1__u_meta_way/U53006/ZN (NR4D0BWP7T40P140)                                               0.07       1.76 r
+  u_subsystem/cache_core/l2_array/U102/ZN (INVD1BWP7T40P140)                                                                          0.03       1.79 f
+  u_subsystem/cache_core/l2_array/U5635/ZN (AOI221D1BWP7T40P140)                                                                      0.06       1.85 r
+  u_subsystem/cache_core/l2_array/U91/ZN (OAI21D1BWP7T40P140)                                                                         0.03       1.88 f
+  u_subsystem/cache_core/l2_array/U49/ZN (INR2D1BWP7T40P140)                                                                          0.03       1.91 f
+  u_subsystem/cache_core/l2_array/U5636/ZN (OAI21D2BWP7T40P140)                                                                       0.04       1.95 r
+  u_subsystem/cache_core/l2_array/U5889/ZN (NR3OPTPAD1BWP7T40P140)                                                                    0.04       1.99 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U22284/ZN (INVD4BWP7T40P140)                                               0.02       2.01 r
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/U21881/ZN (IND4D1BWP7T40P140)                                              0.85       2.86 f
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_410_/latch/E (CKLNQD1BWP7T40P140)                 0.00       2.86 f
+  data arrival time                                                                                                                              2.86
+
+  clock clk (rise edge)                                                                                                               4.00       4.00
+  clock network delay (ideal)                                                                                                         0.00       4.00
+  clock reconvergence pessimism                                                                                                       0.00       4.00
+  clock uncertainty                                                                                                                  -0.12       3.88
+  u_subsystem/cache_core/l2_array/g_meta_way_0__u_meta_way/clk_gate_dir_state_q_reg_410_/latch/CP (CKLNQD1BWP7T40P140)                           3.88 r
+  clock gating setup time                                                                                                            -0.56       3.32
+  data required time                                                                                                                             3.32
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                                             3.32
+  data arrival time                                                                                                                             -2.86
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                                                    0.46
+
+Warning: report_timing has satisfied the max_paths criteria. There are 137947 further endpoints which have paths of interest with slack less than   100.00 that were not considered when generating this report. (UITE-502)
+
+1

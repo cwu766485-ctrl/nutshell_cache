@@ -49,14 +49,19 @@ module CachePerformanceCsr (
       access_cycle_count_q <= '0;
       completed_access_count_q <= '0;
     end else begin
-      hit_count_q <= hit_count_q + count2(hit_event);
-      miss_count_q <= miss_count_q + count2(miss_event);
-      snoop_count_q <= snoop_count_q + count2(snoop_event);
-      dirty_writeback_count_q <= dirty_writeback_count_q +
-                                 count1(dirty_writeback_event);
-      access_cycle_count_q <= access_cycle_count_q + count2(cache_inflight);
-      completed_access_count_q <= completed_access_count_q +
-                                  count2(access_complete_event);
+      if (|hit_event)
+        hit_count_q <= hit_count_q + count2(hit_event);
+      if (|miss_event)
+        miss_count_q <= miss_count_q + count2(miss_event);
+      if (|snoop_event)
+        snoop_count_q <= snoop_count_q + count2(snoop_event);
+      if (dirty_writeback_event)
+        dirty_writeback_count_q <= dirty_writeback_count_q + 32'd1;
+      if (|cache_inflight)
+        access_cycle_count_q <= access_cycle_count_q + count2(cache_inflight);
+      if (|access_complete_event)
+        completed_access_count_q <= completed_access_count_q +
+                                    count2(access_complete_event);
     end
   end
 

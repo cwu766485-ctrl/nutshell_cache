@@ -1,0 +1,33 @@
+ 
+****************************************
+Report : reference
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 22:33:16 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+CKND2D4BWP7T40P140 tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.882000       1     0.882000
+CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512 1246845.214906       1 1246845.214906 b, h, n
+INVD1BWP7T40P140   tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.196000       1     0.196000
+INVD2BWP7T40P140   tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.294000       1     0.294000
+NR4D0BWP7T40P140   tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.490000       2     0.980000
+OR2D2BWP7T40P140   tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.490000       1     0.490000
+OR3D2BWP7T40P140   tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.588000       1     0.588000
+TIEHBWP7T40P140    tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.196000       1     0.196000
+TIELBWP7T40P140    tcbn28hpcplusbwp7t40p140ssg0p81v125c     0.196000       1     0.196000
+-----------------------------------------------------------------------------
+Total 9 references                                  1246849.036906
+1

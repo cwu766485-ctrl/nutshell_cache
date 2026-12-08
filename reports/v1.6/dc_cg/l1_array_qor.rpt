@@ -1,0 +1,85 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : MesiL1Array_SETS128_WAYS4_TAG_WIDTH19
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 21:46:45 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              12.00
+  Critical Path Length:          1.07
+  Critical Path Slack:           0.01
+  Critical Path Clk Period:      2.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.02
+  Total Hold Violation:         -0.23
+  No. of Hold Violations:       12.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:        579
+  Hierarchical Port Count:       2610
+  Leaf Cell Count:              71778
+  Buf/Inv Cell Count:            3593
+  Buf Cell Count:                1822
+  Inv Cell Count:                1771
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     59486
+  Sequential Cell Count:        12292
+  Macro Count:                      1
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    28357.672457
+  Noncombinational Area: 20363.812117
+  Buf/Inv Area:            933.351986
+  Total Buffer Area:           584.08
+  Total Inverter Area:         349.27
+  Macro/Black Box Area:  63199.761719
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            111921.246293
+  Design Area:          111921.246293
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         72213
+  Nets With Violations:            27
+  Max Trans Violations:            19
+  Max Cap Violations:              19
+  Max Fanout Violations:           27
+  -----------------------------------
+
+
+  Hostname: LAPTOP-KNBVGAN8
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                  124.01
+  Logic Optimization:                 26.62
+  Mapping Optimization:               83.39
+  -----------------------------------------
+  Overall Compile Time:              837.23
+  Overall Compile Wall Clock Time:   783.75
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.02  TNS: 0.23  Number of Violating Paths: 12
+
+  --------------------------------------------------------------------
+
+
+1

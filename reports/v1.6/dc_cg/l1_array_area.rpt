@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : MesiL1Array_SETS128_WAYS4_TAG_WIDTH19
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 21:46:45 2026
+****************************************
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp7t40p140ssg0p81v125c (File: /home/ray/pdk/TSMC28/standard_cell_rvt/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn28hpcplusbwp7t40p140_180a/tcbn28hpcplusbwp7t40p140ssg0p81v125c.db)
+    TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c (File: /tmp/nutshell_v15_sram_db/TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c.db)
+
+Number of ports:                         3219
+Number of nets:                         74823
+Number of cells:                        72357
+Number of combinational cells:          59486
+Number of sequential cells:             12291
+Number of macros/black boxes:               1
+Number of buf/inv:                       3593
+Number of references:                     634
+
+Combinational area:              28357.672457
+Buf/Inv area:                      933.351986
+Noncombinational area:           20363.812117
+Macro/Black Box area:            63199.761719
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                111921.246293
+Total area:                 undefined
+1

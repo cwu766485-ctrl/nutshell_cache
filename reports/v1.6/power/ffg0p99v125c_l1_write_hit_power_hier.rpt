@@ -1,0 +1,67 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+	-nosplit
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Mon Dec  7 21:09:15 2026
+****************************************
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+NutShellCacheIpTop                       0.156 1.85e-04    0.109    0.265 100.0
+  u_subsystem (CoherentCacheAxiSubsystem_TXN_ID_WIDTH4_AXI_MAX_OUTSTANDING4_NUM_MSHRS4_L1_SETS128_L2_SETS512)    0.156 1.85e-04    0.109    0.265 100.0
+    cache_core (CoherentCacheSubsystem_TXN_ID_WIDTH4_NUM_MSHRS4_L1_SETS128_L2_SETS512)    0.153 1.78e-04    0.109    0.261  98.6
+      directory_controller (DirectoryMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_L2_SET_INDEX_WIDTH9) 4.58e-04 5.26e-07 1.10e-04 5.68e-04   0.2
+        contexts_3__context_i (DirectoryController_TXN_ID_WIDTH4_0) 6.56e-05    0.000 1.43e-05 7.99e-05   0.0
+        contexts_2__context_i (DirectoryController_TXN_ID_WIDTH4_1) 7.03e-05    0.000 1.56e-05 8.58e-05   0.0
+        contexts_1__context_i (DirectoryController_TXN_ID_WIDTH4_2) 7.02e-05    0.000 1.59e-05 8.61e-05   0.0
+        contexts_0__context_i (DirectoryController_TXN_ID_WIDTH4_3) 7.02e-05    0.000 1.58e-05 8.60e-05   0.0
+      memory_refill_mshr_bank (MemoryRefillMshrBank_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2) 2.57e-03    0.000 4.19e-04 2.99e-03   1.1
+      l1_cluster (DualL1MesiCluster_TXN_ID_WIDTH4_L1_SETS128) 3.17e-02 1.38e-04 2.13e-02 5.31e-02  20.1
+        request_arbiter (CoherenceRequestArbiter_TXN_ID_WIDTH4) 3.78e-06 5.94e-07 3.89e-06 8.26e-06   0.0
+          core (CoherenceRequestArbiterCore_TXN_ID_WIDTH4) 3.78e-06 5.94e-07 3.89e-06 8.26e-06   0.0
+        cores_1__l1_controller (MesiL1Controller_TXN_ID_WIDTH4_0) 1.71e-04 1.69e-05 3.40e-05 2.22e-04   0.1
+          req_snoop_arbiter (MesiL1SnoopArbiter_0) 9.84e-07 3.77e-07 5.01e-06 6.37e-06   0.0
+        cores_1__l1_array (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19) 1.52e-02 2.33e-05 1.05e-02 2.57e-02   9.7
+          u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1) 1.44e-03 1.31e-06 7.02e-03 8.46e-03   3.2
+            g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8) 1.44e-03 1.31e-06 7.02e-03 8.46e-03   3.2
+        cores_0__l1_controller (MesiL1Controller_TXN_ID_WIDTH4_1) 1.71e-04 1.69e-05 3.45e-05 2.22e-04   0.1
+          req_snoop_arbiter (MesiL1SnoopArbiter_1) 1.15e-06 3.96e-07 5.48e-06 7.02e-06   0.0
+        cores_0__l1_array (MesiL1Array_SETS128_WAYS4_TAG_WIDTH19) 1.52e-02 2.29e-05 1.05e-02 2.57e-02   9.7
+          u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1) 1.44e-03 1.31e-06 7.02e-03 8.46e-03   3.2
+            g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE1_ADDR_WIDTH12_MASK_WIDTH8) 1.44e-03 1.31e-06 7.02e-03 8.46e-03   3.2
+      l2_line_write_arbiter (L2LineWriteArbiter)    0.000    0.000 6.53e-06 6.53e-06   0.0
+      l2_array (SharedL2DirectoryArray_SETS512_WAYS8_TAG_WIDTH17)    0.117 7.45e-07 8.67e-02    0.204  77.0
+        g_data_bank_1__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_6) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_6) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_data_bank_2__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_5) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_5) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_data_bank_3__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_4) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_4) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_meta_way_6__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.75e-03 1.81e-02   6.8
+        g_data_bank_4__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_3) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_3) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_data_bank_5__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_2) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_2) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_data_bank_6__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_1) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_1) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_meta_way_3__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.75e-03 1.81e-02   6.8
+        g_data_bank_7__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_0) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_0) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_meta_way_0__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.75e-03 1.81e-02   6.8
+        g_meta_way_7__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.77e-03 1.82e-02   6.9
+        g_meta_way_4__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.75e-03 1.81e-02   6.8
+        g_meta_way_1__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.75e-03 1.81e-02   6.8
+        g_meta_way_5__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.75e-03 1.81e-02   6.8
+        g_data_bank_0__u_data_sram (SramSpWrapper_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_7) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+          g_tsmc28_u_sram (SramSpTsmc28_DEPTH4096_DATA_WIDTH64_BYTE_WRITE0_ADDR_WIDTH12_MASK_WIDTH8_7) 2.06e-05    0.000 7.02e-03 7.04e-03   2.7
+        g_meta_way_2__u_meta_way (L2MetaWayArray_SETS512_TAG_WIDTH17) 1.44e-02    0.000 3.75e-03 1.81e-02   6.8
+      mmio_router (CpuMmioRouter_TXN_ID_WIDTH4) 1.42e-04 3.79e-05 4.75e-05 2.27e-04   0.1
+      shared_line_engine (SharedLineEngine_TXN_ID_WIDTH4_NUM_MSHRS4_MSHR_ID_WIDTH2) 9.02e-05    0.000 1.84e-05 1.09e-04   0.0
+    performance_csr (CachePerformanceCsr) 2.35e-04 6.87e-06 8.28e-05 3.25e-04   0.1
+    memory_adapter (LineMemoryAxi4Adapter_ID_WIDTH4_MAX_OUTSTANDING4) 2.80e-03    0.000 4.61e-04 3.26e-03   1.2
+1

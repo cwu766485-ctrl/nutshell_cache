@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP1
+Date   : Mon Dec  7 22:32:54 2026
+****************************************
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp7t40p140ssg0p81v125c (File: /home/ray/pdk/TSMC28/standard_cell_rvt/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn28hpcplusbwp7t40p140_180a/tcbn28hpcplusbwp7t40p140ssg0p81v125c.db)
+    TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c (File: /tmp/nutshell_v15_sram_db/TS1N28HPCPL2SVTB4096X64M4MWBASO_ssg0p81v125c.db)
+
+Number of ports:                        45787
+Number of nets:                       1017585
+Number of cells:                       981848
+Number of combinational cells:         838802
+Number of sequential cells:            136569
+Number of macros/black boxes:              10
+Number of buf/inv:                      68221
+Number of references:                       9
+
+Combinational area:             388584.608418
+Buf/Inv area:                    15895.207760
+Noncombinational area:          226266.811301
+Macro/Black Box area:           631997.617188
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:               1246849.036906
+Total area:                 undefined
+1

@@ -4,6 +4,16 @@
 
 v1.3.2 由 `main` 与 Tag `v1.3.2_dv_release` 的发布快照承载。测试提交是 `35ab4963eb2e8b7ee5198028f94b2a5c76cc623c`，证据提交是 `0fae89a1d7f99d9eeaae5930292281291b023543`。 [发布 Manifest](release_v1.3.2/manifest.json) · [测试提交 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
+## V1.6 Formality LEC & PrimeTime PX 功耗签核 (`nutshell_v1.6_asic_lec_power`)
+
+- [V1.6 LEC 与功耗签核报告](v1.6/v1.6_lec_power_report.md)：V1.6 Gate 1–9 闭环报告（Formality LEC、8 场景 GLS SAIF PrimeTime PX、3×3 模块分解、安全时钟门控优化与 5-Corner STA/VCS 复签）。
+- [时钟门控前后功耗对比](v1.6/power/cg_ab_comparison.csv)：`tt0p9v25c` / `ffg0p99v125c` 8 场景对比（`tt0p9v25c` 总功耗下降 `87.96%–92.11%`）。
+- [SRAM Black Box 审计](v1.6/lec_cg/sram_blackbox_audit.md)：10× `TS1N28HPCPL2SVTB4096X64M4MWBASO` 引脚与 tie-off 审计 PASS。
+
+## V1.5 28nm ASIC 综合与多 Corner STA (`nutshell_v1.5_asic_syn_sta`)
+
+- [V1.5 综合与 STA 签核报告](v1.5/v1.5_syn_sta_report.md)：三阶段自底向上 DC 综合与 5-Corner 250 MHz PrimeTime STA 签核。
+
 ## V1.4 Soft IP 发布证据 (`nutshell_v1.4_soft_ip_preparation`)
 
 - [V1.4 签核报告](release_v1.4/v1.4_signoff_report.md)：V1.4 10/10 清单闭环总览。

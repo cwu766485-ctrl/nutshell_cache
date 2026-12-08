@@ -1,0 +1,75 @@
+****************************************
+Report : qor
+Design : NutShellCacheIpTop
+Version: V-2023.12-SP2
+Date   : Tue Dec  8 09:51:05 2026
+****************************************
+
+  Timing Path Group '**clock_gating_default**' (max_delay/setup)
+  ---------------------------------------------
+  Levels of Logic:                           33
+  Critical Path Length:                    1.76
+  Critical Path Slack:                     2.08
+  Total Negative Slack:                    0.00
+  No. of Violating Paths:                     0
+  ---------------------------------------------
+
+  Timing Path Group 'clk' (max_delay/setup)
+  ---------------------------------------------
+  Levels of Logic:                           30
+  Critical Path Length:                    1.73
+  Critical Path Slack:                     1.35
+  Total Negative Slack:                    0.00
+  No. of Violating Paths:                     0
+  ---------------------------------------------
+
+  Timing Path Group '**clock_gating_default**' (min_delay/hold)
+  ---------------------------------------------
+  Levels of Logic:                            3
+  Critical Path Length:                    0.07
+  Critical Path Slack:                     0.03
+  Total Negative Slack:                    0.00
+  No. of Violating Paths:                     0
+  ---------------------------------------------
+
+  Timing Path Group 'clk' (min_delay/hold)
+  ---------------------------------------------
+  Levels of Logic:                            3
+  Critical Path Length:                    0.07
+  Critical Path Slack:                    -0.06
+  Total Negative Slack:                  -18.25
+  No. of Violating Paths:                   898
+  ---------------------------------------------
+
+  Area
+  ---------------------------------------------
+  Net Interconnect area:                   0.00
+  Total cell area:                   1246298.62
+  Design Area:                       1246298.62
+  ---------------------------------------------
+
+
+  Cell & Pin Count
+  ---------------------------------------------
+  Pin Count:                            4324887
+  Hierarchical Cell Count:                 6467
+  Hierarchical Port Count:                44788
+  Leaf Cell Count:                       975381
+  ---------------------------------------------
+
+
+  Design Rule Violations
+  ---------------------------------------------
+  Total No. of Pins in Design:          4324887
+  max_capacitance Count:                      9
+  min_capacitance Count:                     35
+  max_fanout Count:                         376
+  max_transition Count:                   34883
+  max_capacitance Cost:                    0.20
+  min_capacitance Cost:                    0.01
+  max_fanout Cost:                    159032.00
+  max_transition Cost:                  2273.18
+  Total DRC Cost:                     161305.39
+  ---------------------------------------------
+
+1
