@@ -75,11 +75,19 @@ class Scheduler:
         self.txn_ids = {0: Counter(), 1: Counter()}
         self.completions = []
         self.l1_commits = []  # (core, line, scheduler cycle)
+        self.l1_state = {}    # line -> [state core0, state core1] (MESI code)
+        self.l1_events = []   # (core, line, new state, is_snoop, cycle)
+        self.swmr_checks = 0
 
     # -- request side -----------------------------------------------------
-    def enqueue(self, core, addr, *, write=False, data=0, mask=0xFF, tag=None):
+    def enqueue(self, core, addr, *, write=False, data=0, mask=0xFF, tag=None,
+                racy=False):
+        """Queue a request. ``racy`` requests race with the other core on the
+        same word: they neither update nor check the model; the scenario
+        resolves them against every legal arbitration order."""
         req = {"core": core, "addr": addr & 0xFFFF_FFFF, "write": int(write),
                "data": data & MASK64, "mask": mask & 0xFF, "tag": tag,
+               "racy": racy, "rdata": None,
                "accepted_at": None, "responded_at": None,
                "resp_axi_cycle": None, "expect": None}
         self.queue[core].append(req)
@@ -139,6 +147,14 @@ class Scheduler:
                 if (commit_valid >> core) & 1 and not (commit_snoop >> core) & 1:
                     line = (commit_addr >> (32 * core)) & 0xFFFF_FFC0
                     self.l1_commits.append((core, line, self.cycle))
+            commit_state = int(d.monitor_l1_commit_state.value)
+            for core in (0, 1):
+                if (commit_valid >> core) & 1:
+                    line = (commit_addr >> (32 * core)) & 0xFFFF_FFC0
+                    new = (commit_state >> (2 * core)) & 3
+                    self.l1_state.setdefault(line, [0, 0])[core] = new
+                    self.l1_events.append((core, line, new,
+                                           (commit_snoop >> core) & 1, self.cycle))
         ready = int(d.cpu_req_ready.value)
         if self.trace:
             print(f"cyc{self.cycle} valid={valid:02b} ready={ready:02b} "
@@ -150,7 +166,9 @@ class Scheduler:
                 continue
             if (ready >> core) & 1:
                 req["accepted_at"] = self.cycle
-                if req["write"]:
+                if req["racy"]:
+                    pass
+                elif req["write"]:
                     self.model.write(req["addr"], req["data"], req["mask"])
                 else:
                     req["expect"] = self.model.read(req["addr"])
@@ -182,7 +200,8 @@ class Scheduler:
                     f"core{core} unexpected response {got:#x} write={rwrite}; outstanding="
                     f"{[(hex(r['addr']), r['write']) for r in self.outstanding[core]]}")
             req = match[0]
-            if not rwrite and rdata != req["expect"]:
+            req["rdata"] = rdata
+            if not rwrite and not req["racy"] and rdata != req["expect"]:
                 raise AssertionError(
                     f"core{core} read {got:#x}: {rdata:#018x} != {req['expect']:#018x} "
                     f"(tag={req['tag']})")
@@ -205,11 +224,23 @@ class Scheduler:
         self.joint[sample] += 1
         for name, value in zip(("cpu0", "cpu1", "mshr", "ctx", "axi_ar"), sample):
             self.peak[name] = max(self.peak[name], value)
+        if sample[3] == 0:
+            self.check_swmr()
         if sample[2] > 4 or sample[3] > 4 or sample[4] > 4:
             raise AssertionError(f"occupancy beyond hardware limits: {sample}")
         if int(d.protocol_error.value) or int(d.fatal_error.value):
             raise AssertionError(f"legal traffic raised an error at cycle {self.cycle}")
         return sample
+
+    def check_swmr(self):
+        """At a stable boundary (no Directory context active) a line held M
+        or E by one core must be invalid in the other."""
+        self.swmr_checks += 1
+        for line, (s0, s1) in self.l1_state.items():
+            if (s0 >= 2 and s1 != 0) or (s1 >= 2 and s0 != 0):
+                raise AssertionError(
+                    f"SWMR violated on {line:#x}: core0={s0} core1={s1} "
+                    f"(I=0 S=1 E=2 M=3) at cycle {self.cycle}")
 
     def l1_commit_after(self, core, line, cycle):
         times = [c for (k, l, c) in self.l1_commits
