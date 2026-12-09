@@ -100,11 +100,15 @@ def main():
     if fsm["status"] != "CLOSED":
         errors.append("FSM gate is not closed")
 
-    runs = json.loads(run("gh", "run", "list", "--repo", REPO, "--commit", commit,
-                          "--json", "databaseId,conclusion,url"))
-    passed = [r for r in runs if r["conclusion"] == "success"]
+    # CI evidence: a successful run on the tested commit, or on a later commit
+    # of the branch whose verified sources are identical (docs-only commits).
+    branch = run("git", "rev-parse", "--abbrev-ref", "@{upstream}").strip().split("/", 1)[1]
+    runs = json.loads(run("gh", "run", "list", "--repo", REPO, "--branch", branch,
+                          "--limit", "50", "--json", "databaseId,conclusion,url,headSha"))
+    passed = [r for r in runs if r["conclusion"] == "success" and subprocess.run(
+        ["git", "diff", "--quiet", commit, r["headSha"], "--", *SOURCES]).returncode == 0]
     if not passed:
-        errors.append(f"no successful CI run for {commit}")
+        errors.append(f"no successful CI run on sources identical to {commit}")
     if errors:
         print("\n".join(errors[:40]))
         sys.exit(f"{VERSION}: OPEN, {len(errors)} findings")
@@ -124,6 +128,7 @@ def main():
         "tested_commit": commit,
         "source_fingerprint": fingerprint,
         "ci_run": passed[0]["url"],
+        "ci_commit": passed[0]["headSha"],
         "coverage": {"line": ratio(lines), "branch": ratio(branches), "toggle": ratio(toggles),
                      "fsm_native": fsm["native_fsm_clean"], "fsm_rtl_derived": fsm["status"]},
         "approvals": {
