@@ -1,0 +1,28 @@
+legal stimulus only (natural + AXI top + legal targeted)
+  line   1138/1278 (89.05%)
+  branch 704/786 (89.57%)
+  toggle 34499/38440 (89.75%)
+subsystem white-box/fault + AXI top
+  line   1273/1278 (99.61%)
+    open: l2/SharedL2DirectoryArray.sv 584
+    open: l2/SharedL2DirectoryArray.sv 585
+    open: l2/SharedL2DirectoryArray.sv 592
+    open: l2/SharedL2DirectoryArray.sv 593
+    open: l2/SharedL2DirectoryArray.sv 594
+  branch 776/786 (98.73%)
+    open: bus/axi/LineMemoryAxi4Adapter.sv 363 10 else
+    open: bus/axi/LineMemoryAxi4Adapter.sv 364 11 if
+    open: bus/axi/LineMemoryAxi4Adapter.sv 368 12 else
+    open: coherence/SharedLineEngine.sv 195 50 cond_else
+    open: l1/MesiL1Array.sv 502 14 else
+    open: l1/MesiL1Array.sv 539 18 if
+    open: l2/SharedL2DirectoryArray.sv 490 55 cond_then
+    open: l2/SharedL2DirectoryArray.sv 702 12 else
+    open: l2/SharedL2DirectoryArray.sv 736 18 if
+    open: l2/SharedL2DirectoryArray.sv 762 9 if
+  toggle 34828/38440 (90.60%)
+all datasets
+  line   1280/1280 (100.00%)
+  branch 793/794 (99.87%)
+    open: bus/axi/LineMemoryAxi4Adapter.sv 368 12 else
+  toggle 41166/43808 (93.97%)

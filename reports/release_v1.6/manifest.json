@@ -1,0 +1,49 @@
+{
+  "release": "v1.6",
+  "status": "PASS",
+  "tested_commit": "2069c204bfccb845bc93a2c205fe7e90726adda2",
+  "source_fingerprint": "2158aec8d452a5973e05d612c457294c3e7770ad303bba4a0d7a3ce8d27cdc60",
+  "ci_run": "https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/48306860580",
+  "ci_commit": "2069c204bfccb845bc93a2c205fe7e90726adda2",
+  "coverage": {
+    "line": {
+      "hit": 1280,
+      "total": 1280
+    },
+    "branch": {
+      "hit": 793,
+      "total": 794
+    },
+    "toggle": {
+      "hit": 41166,
+      "total": 43808
+    },
+    "fsm_native": {
+      "fsm_state": [
+        14,
+        14
+      ],
+      "fsm_arc": [
+        12,
+        12
+      ]
+    },
+    "fsm_rtl_derived": "CLOSED"
+  },
+  "approvals": {
+    "approved_by": "project owner",
+    "date": "2026-12-09",
+    "unreachable_branches": [
+      [
+        "bus/axi/LineMemoryAxi4Adapter.sv",
+        368,
+        "else"
+      ]
+    ],
+    "toggle_list": "docs/toggle_review_v1.6.csv",
+    "toggle_points": {
+      "constant": 2600,
+      "open": 42
+    }
+  }
+}
