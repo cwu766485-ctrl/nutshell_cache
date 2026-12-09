@@ -43,7 +43,7 @@ L1 稳态为 I（无效）、S（共享读）、E（独占干净）、M（独占
 | 边界 | 约定 |
 | --- | --- |
 | 规范 Soft IP Top (V1.4) | [`NutShellCacheIpTop`](../../rtl/top/NutShellCacheIpTop.sv) 为唯一对外扁平化集成顶层；`clk` 单时钟、`rst_n` 同步低有效复位（内部反相为高有效 `reset`），暴露 `fatal_error`、`protocol_error`、`error_status[7:0]`。 |
-| CPU | 双核独立 ready/valid 请求与响应（`cpu0_*` / `cpu1_*`），32 位地址、64 位数据、8 位写掩码。响应包含地址、操作方向和事务 ID。Warm L1 Hit 保持 1 周期 accept-to-resp（含请求沿 2 周期）。 |
+| CPU | 双核独立 ready/valid 请求与响应（`cpu0_*` / `cpu1_*`），32 位地址、64 位数据、8 位写掩码。缓存响应回传完整请求地址、操作方向、事务 ID 和 64 位数据。地址 [31:3] 选择包含该字节的字，低三位随响应回传。写掩码独立指定目标字内的字节通道。读取返回完整字，缓存 Store 返回写前完整字，写入在响应握手时提交。有效响应在 ready 置位前保持全部字段稳定。Warm L1 Hit 保持 1 周期 accept-to-resp（含请求沿 2 周期）。 |
 | Line memory | 整行事务和 ID，成功读返回八拍、拍号和 last；失败读为终止 error/last。写数据八拍加独立状态响应。 |
 | AXI4 | AR/R 与 AW/W/B；地址按 64 B 对齐，LEN=7、SIZE=3、BURST=INCR，`ARCACHE/AWCACHE=4'b0011`，`ARQOS/ARREGION/AWQOS/AWREGION=4'b0000`。Adapter 默认每方向四个槽，读按 ID 路由，写遵守 AW/W 顺序与 B 完成。集成写流另受引擎串行约束。 |
 | MMIO | 地址 0x3000_0000 至 0x7fff_ffff 绕过缓存，保留地址、64 位数据和字节掩码，size=3。共享路由器一次保留一个 MMIO owner。 |

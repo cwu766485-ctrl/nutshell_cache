@@ -32,7 +32,7 @@ run_scope() {
     printf '%s\t%s\t%s\n' "$scope" "$top" "$rc" >> "$out/targeted-run.tsv"
 }
 build coherent_cache_axi_subsystem CoherentCacheAxiSubsystem_tb axi
-for scope in v16_counter_boundary v16_axi_decerr v16_secondary_grant_fault v16_fault_status v16_replacement_fault v16_core1_stale_put v16_checked_addresses v16_secondary_writeback; do
+for scope in v16_response_hold v16_counter_boundary v16_axi_decerr v16_secondary_grant_fault v16_fault_status v16_replacement_fault v16_core1_stale_put v16_checked_addresses v16_secondary_writeback; do
     run_scope CoherentCacheAxiSubsystem_tb axi "$scope" "+$scope"
 done
 for seed in 6699 24301 12648430 195936478 219540062; do

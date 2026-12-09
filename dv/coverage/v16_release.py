@@ -13,12 +13,14 @@ from pathlib import Path
 from dv.coverage import coverage_raw_runs as raw
 from dv.coverage import rtl_coverage_dataset_manifest as inventory
 from dv.coverage import rtl_release_gate as legacy
+from dv.coverage.v16_coverage_views import coverage_views
 
 ROOT = inventory.ROOT
 OUT = ROOT / "reports/v16_dv"
 RUN = OUT / "run"
 AXI_TOP = "CoherentCacheAxiSubsystem_tb"
 PROFILES = {
+    "v16_response_hold": (AXI_TOP, "natural", "pre-store word, source contention, exactly-once retirement, reset, byte address echo and warm latency"),
     "v16_counter_boundary": (AXI_TOP, "whitebox", "CSR readback, real resident-hit increment, no refill"),
     "v16_axi_decerr": (AXI_TOP, "fault", "R/B handshake and drain, fail-stop, CSR and reset recovery"),
     "v16_secondary_grant_fault": (AXI_TOP, "fault", "both cores, real secondary ID, error isolation, CSR and reset recovery"),
@@ -47,7 +49,7 @@ HISTORICAL_PROFILES = {
     "write-id-2": {"v16_secondary_writeback"},
     "symmetric-core1": {"v16_secondary_grant_fault", "v16_replacement_fault", "v16_core1_stale_put", "axi_subsystem"},
     "fault-status": {"v16_secondary_grant_fault", "v16_fault_status", "axi_subsystem"},
-    "word-address": {"v16_checked_addresses", "main_subsystem"},
+    "word-address": {"v16_response_hold", "v16_checked_addresses", "main_subsystem"},
     "grant-address-28": {"main_subsystem", "axi_subsystem", "shared_line_engine"},
 }
 CANDIDATES = {
@@ -224,7 +226,7 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
             emit(stream)
 
 
-def generate() -> dict:
+def generate(out: Path = OUT) -> dict:
     before = fingerprint()
     _, source_hashes = inventory.source_fingerprint()
     targeted, targeted_rows = targeted_inventory(before, source_hashes)
@@ -299,18 +301,18 @@ def generate() -> dict:
               and len(historical) == 126 and not historical_counts["OPEN"]
               and all(row["status"] == "PASS" for row in targeted.values())
               and all(status == "PASS" for status in campaign_status.values()))
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     fields = ["dataset_id", "metric", "point_id", "source", "source_line", "identity", "count", "status",
               "elaborated_top", "source_sha256", "dataset_fingerprint", "raw_coverage_sha256", "line_info_sha256",
               "checked_profile_points"]
     target_inventory = [{**p, "status": "HIT" if p["count"] else "OPEN"} for p in targeted_rows]
-    write_csv(OUT / "coverage_gap_matrix.csv.gz", [*release_rows, *target_inventory], fields)
-    write_csv(OUT / "historical_126.csv", historical, list(historical[0]))
-    write_csv(OUT / "waiver_list.csv", reviewed, fields + [
+    write_csv(out / "coverage_gap_matrix.csv.gz", [*release_rows, *target_inventory], fields)
+    write_csv(out / "historical_126.csv", historical, list(historical[0]))
+    write_csv(out / "waiver_list.csv", reviewed, fields + [
         "rationale", "risk", "evidence_path", "evidence_sha256", "proof_method", "proof_ref",
         "approval_ref", "reviewed_by", "approved_by",
     ])
-    write_csv(OUT / "testpoint_to_checker.csv", [
+    write_csv(out / "testpoint_to_checker.csv", [
         {"testpoint": name, **entry} for name, entry in targeted.items()
     ], ["testpoint", "scope", "status", "checker"])
     functional = {}
@@ -330,13 +332,15 @@ def generate() -> dict:
         verified_file(path, digest) for path, digest in candidate_proof.items()
     ):
         candidate_proof = {}
+    views = coverage_views(release_rows, targeted_rows, targeted)
     manifest = {
+        "diagnostic_coverage_views": views,
         "status": "PASS" if passed and functional_closed else "OPEN", "source_fingerprint": before,
         "targeted": targeted, "campaigns": campaign_status, "campaign_evidence": campaign_records,
         "official_datasets": release_manifest, "metrics": metric_rows,
         "historical": dict(historical_counts), "functional": functional, "candidate_proof": candidate_proof,
     }
-    write_json(OUT / "release_manifest.json", manifest)
+    write_json(out / "release_manifest.json", manifest)
     lines = ["# V1.6 DV Coverage Closure", "", f"Release gate **{manifest['status']}**. Source fingerprint `{before}`.",
              "", "## Historical 126 toggle points", "", "| Group | Hit | Proven | Waived | Open |",
              "| --- | ---: | ---: | ---: | ---: |"]
@@ -351,12 +355,21 @@ def generate() -> dict:
                      f"{row['adjusted_hit']}/{row['adjusted_total']} | {row['open']} |")
     if len(release_manifest.get("datasets", {})) != len(raw.DATASETS):
         lines += ["", "The current fingerprint has no complete, attested eight-dataset audit."]
+    lines += ["", "## Diagnostic source coverage views", "",
+              "| Scope | Metric | Hits | Instrumented | Excluded |",
+              "| --- | --- | ---: | ---: | ---: |"]
+    for scope, metrics in views.items():
+        for metric, counts in metrics.items():
+            lines.append(f"| {scope} | {metric} | {counts['hit']} | {counts['instrumented']} | {counts['excluded']} |")
+    lines += ["", "The legal-only and injection rows describe the separately attested targeted profiles. "
+              "The official point matrix retains the dataset-specific obligations. Native FSM points stay in the official table. "
+              "RTL-derived critical instances are reported by the separate FSM campaign."]
     lines += ["", "Per-profile raw counts and checksums are in the release manifest. A profile's zero counts are "
               "diagnostic; required release point decisions apply to the official datasets and historical obligations.",
               "The independent RTL-derived FSM campaign is reported in the regression summary.",
               "", "[Point matrix](coverage_gap_matrix.csv.gz) · [Historical mapping](historical_126.csv) · "
               "[Waiver list](waiver_list.csv) · [Release manifest](release_manifest.json)"]
-    (OUT / "coverage_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / "coverage_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     regression = ["# V1.6 DV Regression Summary", "", "| Target | Result |", "| --- | --- |",
                   *(f"| `{name}` | {state} |" for name, state in campaign_status.items()),
                   "", "| Targeted profile | Stimulus | Result |", "| --- | --- | --- |",
@@ -364,7 +377,7 @@ def generate() -> dict:
     if functional:
         regression += ["", f"Required functional {functional['required_bins_passed']}/{functional['required_bins_total']}. "
                         f"Required cross {functional['required_cross_bins_passed']}/{functional['required_cross_bins_total']}."]
-    (OUT / "regression_summary.md").write_text("\n".join(regression) + "\n", encoding="utf-8")
+    (out / "regression_summary.md").write_text("\n".join(regression) + "\n", encoding="utf-8")
     return manifest
 
 
@@ -374,6 +387,7 @@ def main() -> int:
     modes.add_argument("--fingerprint", action="store_true")
     modes.add_argument("--attest-targeted", metavar="START_FINGERPRINT")
     modes.add_argument("--check", action="store_true")
+    parser.add_argument("--output", type=Path, default=OUT, help="Directory for generated reports")
     args = parser.parse_args()
     if args.fingerprint:
         print(fingerprint())
@@ -381,7 +395,7 @@ def main() -> int:
     if args.attest_targeted:
         attest_targeted(args.attest_targeted)
         return 0
-    result = generate()
+    result = generate(args.output)
     print(f"V1.6 release gate {result['status']}. Historical points {result['historical']}")
     return int(args.check and result["status"] != "PASS")
 

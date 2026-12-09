@@ -153,7 +153,7 @@ module DualL1MesiCluster #(
     logic array_cpu_data_valid;
     logic array_cpu_data_ready;
     logic [63:0] array_cpu_data;
-    logic normal_read_hit;
+    logic request_reads_word;
     logic snoop_lookup_hit;
     mesi_state_t snoop_lookup_state;
     logic [1:0] allocation_way_q;
@@ -223,6 +223,7 @@ module DualL1MesiCluster #(
     logic [TXN_ID_WIDTH-1:0] early_resp_txn_id_q;
     logic early_capture;
     logic ctrl_resp_visible;
+    logic hit_resp_retire;
     logic hit_under_miss_accept;
     logic refill_valid;
     logic [2:0] refill_beat_idx;
@@ -312,16 +313,18 @@ module DualL1MesiCluster #(
     // snoop_ready does not depend on CPU valid, and the controller's ready
     // may legally depend on its valid.
     logic direct_issue;
-    assign normal_read_hit = lookup_hit && !ctrl_cpu_req_write;
+    // Warm reads and locally writable stores can fetch their response word
+    // on the request edge. An Upgrade or GetM store reads after acquiring M.
+    assign request_reads_word = lookup_hit &&
+      (!ctrl_cpu_req_write || lookup_state == MESI_E || lookup_state == MESI_M);
     assign direct_issue = (replace_state_q == REPLACE_IDLE) && !replay_pending_q &&
                           !snoop_active_q && !sec_busy &&
                           !(snoop_valid[core] && snoop_ready[core]) &&
                           !request_needs_replace && !hit_under_miss_ready &&
-                          (!(lookup_hit && !cpu_req_write[core]) ||
-                           array_cpu_data_rd_ready);
+                          (!request_reads_word || array_cpu_data_rd_ready);
     assign ctrl_cpu_req_valid = (((replace_state_q == REPLACE_REPLAY) ||
                                   replay_pending_q) &&
-                                 (!normal_read_hit || array_cpu_data_rd_ready)) ||
+                                 (!request_reads_word || array_cpu_data_rd_ready)) ||
                                 (cpu_req_valid[core] && direct_issue);
     // While a different *read* miss waits for its Directory grant, permit a
     // resident read hit to bypass the blocking miss FSM. One response slot
@@ -342,7 +345,7 @@ module DualL1MesiCluster #(
       !sec_busy &&
       !snoop_valid[core] && lookup_hit && !cpu_req_write[core] &&
       array_cpu_data_rd_ready &&
-      (!hit_resp_valid_q || cpu_resp_ready[core]);
+      (!hit_resp_valid_q || hit_resp_retire);
     // Secondary miss admission (see declarations).
     assign sec_busy = (sec_state_q != SEC_IDLE) || sec_resp_valid_q;
     assign sec_ready =
@@ -371,7 +374,7 @@ module DualL1MesiCluster #(
       ((replace_state_q == REPLACE_IDLE) && !replay_pending_q && !snoop_active_q &&
        !sec_busy &&
        !(snoop_valid[core] && snoop_ready[core]) && ctrl_cpu_req_ready &&
-       (!(lookup_hit && !cpu_req_write[core]) || array_cpu_data_rd_ready)) ||
+       (!request_reads_word || array_cpu_data_rd_ready)) ||
       hit_under_miss_ready || sec_ready;
     // A read hit needs an existing MESI copy. A write hit is silent only in
     // E/M; an S-state store requires a Directory Upgrade and counts as a miss.
@@ -389,45 +392,59 @@ module DualL1MesiCluster #(
                            refill_valid && array_refill_ready &&
                            (refill_beat_idx == ctrl_resp_addr[5:3]);
     assign ctrl_resp_visible = ctrl_resp_valid && !early_resp_done_q &&
+                               array_cpu_data_valid &&
                                (!ctrl_resp_write || array_store_ready);
-    // Response priority: hit-under-miss bypass, early restart, secondary
-    // miss, then the controller's own response.
-    assign cpu_resp_valid[core] = hit_resp_valid_q || early_resp_valid_q ||
-                                  sec_resp_valid_q || ctrl_resp_visible;
-    assign cpu_resp_addr[core] = hit_resp_valid_q ? hit_resp_addr_q :
-                                 early_resp_valid_q ? early_resp_addr_q :
-                                 sec_resp_valid_q ? sec_addr_q :
-                                                    ctrl_resp_addr;
-    assign cpu_resp_write[core] =
-      (hit_resp_valid_q || early_resp_valid_q || sec_resp_valid_q) ?
-        1'b0 : ctrl_resp_write;
-    assign cpu_resp_txn_id[core] = hit_resp_valid_q ? hit_resp_txn_id_q :
-                                   early_resp_valid_q ? early_resp_txn_id_q :
-                                   sec_resp_valid_q ? sec_txn_q :
-                                                      ctrl_resp_txn_id;
-    assign cpu_resp_rdata[core] = hit_resp_valid_q ? array_cpu_data :
-                                  early_resp_valid_q ? early_resp_data_q :
-                                  sec_resp_valid_q ? sec_resp_data_q :
-                                                     array_cpu_data;
-    // Synchronous L1 SRAM data read launch & consume handshakes
-    assign array_cpu_data_rd_valid =
-      (ctrl_cpu_req_valid && ctrl_cpu_req_ready && normal_read_hit) ||
+
+    localparam int RESP_CTRL = 0, RESP_SECONDARY = 1, RESP_EARLY = 2, RESP_HIT = 3;
+    logic [3:0] response_owner_q, response_owner, response_retire;
+    logic read_controller_word;
+
+    // Bypass the lock while ready is high. Under backpressure hold the
+    // source choice; the SRAM read slot and the two refill buffers already
+    // retain their words until the selected source retires.
+    assign response_owner = (|response_owner_q) ? response_owner_q :
+      hit_resp_valid_q   ? 4'b1000 :
+      early_resp_valid_q ? 4'b0100 :
+      sec_resp_valid_q   ? 4'b0010 : {3'b000, ctrl_resp_visible};
+    assign response_retire = response_owner & {4{cpu_resp_ready[core]}};
+    assign hit_resp_retire = response_retire[RESP_HIT];
+    always_ff @(posedge clock) begin
+      if (reset || cpu_resp_ready[core])
+        response_owner_q <= '0;
+      else
+        response_owner_q <= response_owner;
+    end
+
+    assign cpu_resp_valid[core] = |response_owner;
+    assign cpu_resp_addr[core] = response_owner[RESP_HIT] ? hit_resp_addr_q :
+                                 response_owner[RESP_EARLY] ? early_resp_addr_q :
+                                 response_owner[RESP_SECONDARY] ? sec_addr_q :
+                                                                 ctrl_resp_addr;
+    assign cpu_resp_write[core] = response_owner[RESP_CTRL] && ctrl_resp_write;
+    assign cpu_resp_txn_id[core] = response_owner[RESP_HIT] ? hit_resp_txn_id_q :
+                                   response_owner[RESP_EARLY] ? early_resp_txn_id_q :
+                                   response_owner[RESP_SECONDARY] ? sec_txn_q :
+                                                                   ctrl_resp_txn_id;
+    assign cpu_resp_rdata[core] = response_owner[RESP_EARLY] ? early_resp_data_q :
+                                  response_owner[RESP_SECONDARY] ? sec_resp_data_q :
+                                                                  array_cpu_data;
+
+    // A store returns the pre-store word. When it could not read at request
+    // issue (Upgrade or GetM), read the owned line before exposing the response.
+    assign read_controller_word = ctrl_resp_valid && !early_resp_done_q &&
+                                  !array_cpu_data_valid && !hit_resp_valid_q;
+    assign array_cpu_data_rd_valid = read_controller_word ||
+      (ctrl_cpu_req_valid && ctrl_cpu_req_ready && request_reads_word) ||
       hit_under_miss_accept;
-    assign array_cpu_data_rd_addr =
-      hit_under_miss_accept ? cpu_req_addr[core] : ctrl_cpu_req_addr;
+    assign array_cpu_data_rd_addr = read_controller_word ? ctrl_resp_addr :
+      (hit_under_miss_accept ? cpu_req_addr[core] : ctrl_cpu_req_addr);
     assign array_cpu_data_rd_way = lookup_way;
-    assign array_cpu_data_ready = array_cpu_data_valid && (
-      (hit_resp_valid_q && cpu_resp_ready[core]) ||
-      (!hit_resp_valid_q && !early_resp_valid_q && !sec_resp_valid_q &&
-       ctrl_resp_valid && !ctrl_resp_write && !early_resp_done_q &&
-       cpu_resp_ready[core]));
-    // Once the early response was delivered, retire the controller's response
-    // internally (no CPU handshake) so it returns to idle.
-    assign ctrl_resp_ready = early_resp_done_q ?
-      (ctrl_resp_valid && !early_resp_valid_q) :
-      (!hit_resp_valid_q && !early_resp_valid_q && !sec_resp_valid_q &&
-       cpu_resp_ready[core] &&
-       ctrl_resp_valid && (!ctrl_resp_write || array_store_ready));
+    assign array_cpu_data_ready = hit_resp_retire || response_retire[RESP_CTRL];
+
+    // An early restart is the LSU completion. Drain the hidden controller
+    // response after it without consuming the SRAM word or another LSU response.
+    assign ctrl_resp_ready = response_retire[RESP_CTRL] ||
+      (early_resp_done_q && ctrl_resp_valid && !early_resp_valid_q);
 
     assign arb_req_is_replace = (replace_state_q == REPLACE_SEND_PUT);
     // Request channel priority: replacement Put, controller, secondary miss.
@@ -615,8 +632,7 @@ module DualL1MesiCluster #(
           early_resp_addr_q <= ctrl_resp_addr;
           early_resp_data_q <= refill_data;
           early_resp_txn_id_q <= ctrl_resp_txn_id;
-        end else if (early_resp_valid_q && !hit_resp_valid_q &&
-                     cpu_resp_ready[core]) begin
+        end else if (response_retire[RESP_EARLY]) begin
           early_resp_valid_q <= 1'b0;
         end
         if (early_resp_done_q && ctrl_resp_valid && ctrl_resp_ready)
@@ -630,7 +646,7 @@ module DualL1MesiCluster #(
           hit_resp_txn_id_q <= hit_alloc_txn_id_safe;
           hit_next_txn_id_q <= hit_next_txn_id_safe;
           hit_bypass_started_q <= 1'b1;
-        end else if (hit_resp_valid_q && cpu_resp_ready[core]) begin
+        end else if (hit_resp_retire) begin
           hit_resp_valid_q <= 1'b0;
         end
 
@@ -805,8 +821,7 @@ module DualL1MesiCluster #(
         sec_resp_data_q <= '0;
         sec_protocol_error_q <= 1'b0;
       end else begin
-        if (sec_resp_valid_q && !hit_resp_valid_q && !early_resp_valid_q &&
-            cpu_resp_ready[core])
+        if (response_retire[RESP_SECONDARY])
           sec_resp_valid_q <= 1'b0;
         case (sec_state_q)
           SEC_IDLE: if (sec_accept) begin

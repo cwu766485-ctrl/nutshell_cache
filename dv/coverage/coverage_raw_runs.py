@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 
 from dv.coverage import coherence_gap_review as audit
@@ -11,6 +12,7 @@ from dv.coverage import coherence_gap_review as audit
 ROOT = audit.ROOT
 OUT = ROOT / "reports/coherence/coverage_closure_raw_runs.md"
 PRODUCT = audit.read_manifest()
+canonical_point_path = cache(audit.canonical_path)
 
 DATASETS = {
     "Full coherent subsystem regression": (
@@ -65,7 +67,7 @@ def read_line_info(path: Path) -> dict[str, dict[int, int]]:
     source = ""
     for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
         if raw.startswith("SF:"):
-            source = audit.canonical_path(raw[3:])
+            source = canonical_point_path(raw[3:])
         elif raw.startswith("DA:") and source in PRODUCT:
             line, count = raw[3:].split(",", 2)[:2]
             number, hits = int(line), int(count)
@@ -90,7 +92,7 @@ def read_points(path: Path):
         except (IndexError, ValueError):
             continue
         source, point_type = fields.get("f", ""), fields.get("t", "")
-        source = audit.canonical_path(source) if source else ""
+        source = canonical_point_path(source) if source else ""
         if source not in PRODUCT or point_type not in POINT_TYPES:
             continue
         identity = "|".join(fields.get(key, "") for key in ("l", "n", "o", "page", "S"))

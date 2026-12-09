@@ -51,6 +51,11 @@ module L1CoreSva #(
   input logic [2:0] grant_data_beat_idx,
   input logic grant_data_last,
   // White-box
+  input logic [3:0] response_owner,
+  input logic [3:0] response_available,
+  input logic [3:0] response_retire,
+  input logic sram_word_consumed,
+  input logic store_committed,
   input logic hit_under_miss_accept,
   input logic pending_cpu_write_q,
   input logic [31:0] pending_cpu_addr_q,
@@ -70,6 +75,31 @@ module L1CoreSva #(
       cpu_resp_valid && $stable(cpu_resp_addr) && $stable(cpu_resp_write) &&
       $stable(cpu_resp_rdata) && $stable(cpu_resp_txn_id))
     else $error("SVA core%0d CPU response changed before acceptance", CORE);
+
+  a_response_source_available: assert property (
+    $onehot0(response_owner) && ((response_owner & response_available) == response_owner)
+    && (cpu_resp_valid == (|response_owner)))
+    else $error("SVA core%0d invalid CPU response source", CORE);
+  a_response_source_hold: assert property (
+    cpu_resp_valid && !cpu_resp_ready |=> $stable(response_owner))
+    else $error("SVA core%0d CPU response changed source while stalled", CORE);
+  a_response_retirement: assert property (
+    response_retire == (cpu_resp_ready ? response_owner : 4'b0000))
+    else $error("SVA core%0d selected source did not retire exactly once", CORE);
+  a_response_array_retirement: assert property (
+    (sram_word_consumed == (response_retire[3] || response_retire[0])) &&
+    (store_committed == (cpu_resp_valid && cpu_resp_ready && cpu_resp_write)))
+    else $error("SVA core%0d SRAM consumed a word or committed a store without its response", CORE);
+  a_reset_discards_response: assert property (
+    disable iff (1'b0) reset |=> !cpu_resp_valid && response_owner == '0)
+    else $error("SVA core%0d pre-reset CPU response survived reset", CORE);
+
+  c_controller_stall: cover property (cpu_resp_valid && !cpu_resp_ready && response_owner[0]);
+  c_secondary_stall: cover property (cpu_resp_valid && !cpu_resp_ready && response_owner[1]);
+  c_early_stall: cover property (cpu_resp_valid && !cpu_resp_ready && response_owner[2]);
+  c_bypass_stall: cover property (cpu_resp_valid && !cpu_resp_ready && response_owner[3]);
+  c_contended_stall: cover property (cpu_resp_valid && !cpu_resp_ready && !$onehot0(response_available));
+  c_stall_reset: cover property (disable iff (1'b0) cpu_resp_valid && !cpu_resp_ready ##1 reset);
 
   // Per-core outstanding request accounting: a response requires an
   // accepted request, and at most two requests (one blocking miss plus one

@@ -57,6 +57,14 @@
     @(negedge clock);
     reset = 1'b0;
 
+    if ($test$plusargs("v16_response_hold")) begin
+      for (int core = 0; core < 2; core++) begin
+        check_v16_response_hold(core, 3'b000);
+        check_v16_response_hold(core, 3'b111);
+        check_v16_response_hold(core, 3'b000);
+      end
+      $finish;
+    end
     if ($test$plusargs("v16_counter_boundary")) begin
       check_apb_hit_counter_boundary();
       $finish;

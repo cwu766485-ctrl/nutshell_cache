@@ -25,3 +25,22 @@ def test_zero_count_requires_independently_reviewed_unbounded_evidence(tmp_path,
     log.write_text("changed\n")
     assert release.approved_status(point, decision, "verification") == "OPEN"
     assert release.approved_status({**point, "count": 1}, None, "verification") == "HIT"
+
+
+def test_source_union_cannot_waive_an_open_alias_or_credit_a_raw_hit():
+    from dv.coverage.v16_coverage_views import coverage_views
+
+    point = {"metric": "toggle", "source": "rtl/l1/Array.sv", "count": 0}
+    standalone = {**point, "identity": "2|3|word[0]:0->1|v_toggle/Array|",
+                  "status": "APPROVED_WAIVER"}
+    integrated = {**point, "identity": "2|3|word[0]:0->1|v_toggle/Array__S2|",
+                  "status": "OPEN"}
+    views = coverage_views([standalone, integrated], [], {})
+    assert views["Waiver-adjusted Union"]["toggle"] == {
+        "instrumented": 1, "hit": 0, "open": 1, "excluded": 0,
+    }
+
+    integrated["status"] = "HIT"
+    views = coverage_views([standalone, integrated], [], {})
+    assert views["Source-level Raw Union"]["toggle"]["hit"] == 0
+    assert views["Checked-profile Merged Union"]["toggle"]["hit"] == 1

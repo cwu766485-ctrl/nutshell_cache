@@ -77,6 +77,12 @@ bind DualL1MesiCluster L1CoreSva #(.TXN_ID_WIDTH(TXN_ID_WIDTH), .CORE(C)) \
   .grant_data_ready(grant_data_ready[C]), \
   .grant_data_beat_idx(grant_data_beat_idx[C]), \
   .grant_data_last(grant_data_last[C]), \
+  .response_owner(cores[C].response_owner), \
+  .response_available({cores[C].hit_resp_valid_q, cores[C].early_resp_valid_q, \
+                       cores[C].sec_resp_valid_q, cores[C].ctrl_resp_visible}), \
+  .response_retire(cores[C].response_retire), \
+  .sram_word_consumed(cores[C].array_cpu_data_ready && cores[C].array_cpu_data_valid), \
+  .store_committed(cores[C].ctrl_resp_ready && cores[C].ctrl_resp_write), \
   .hit_under_miss_accept(cores[C].hit_under_miss_accept), \
   .pending_cpu_write_q(cores[C].pending_cpu_write_q), \
   .pending_cpu_addr_q(cores[C].pending_cpu_addr_q), \

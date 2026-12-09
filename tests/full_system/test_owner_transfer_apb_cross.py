@@ -79,10 +79,12 @@ async def test_dirty_owner_transfer_during_refill_with_apb_snoop_count(
             "before the unrelated AXI refill completed"
         )
 
+    # Require real AR backpressure independently of the store prelude timing.
+    env.axi.force_ar_stall(2)
     cpu_pair = asyncio.create_task(env.cpu.access_pair(
         CpuRequest(refill_addr), CpuRequest(owner_addr),
         # Start refill first so the accepted owner Snoop overlaps it.
-        request_delay_cycles={snooper_core: 4},
+        request_delay_cycles={snooper_core: 10},
         response_stall_cycles=2,
     ))
     apb_task = asyncio.create_task(read_snoop_count_while_refill_is_active())
