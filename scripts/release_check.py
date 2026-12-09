@@ -32,7 +32,7 @@ OUT = "reports/release_v1.6"
 REPO = "cwu766485-ctrl/nutshell_cache"
 FSM_DIR = "reports/coherence/rtl_fsm"
 APPROVED_TOGGLES = "docs/toggle_review_v1.6.csv"
-APPROVAL_DATE = None  # set when the project owner approves the V1.6 toggle list
+APPROVAL_DATE = "2026-12-09"  # owner approved the V1.6 toggle groups and the carried-over branch waiver
 APPROVED_BRANCHES = {("bus/axi/LineMemoryAxi4Adapter.sv", 368, "else")}
 SOURCES = ["rtl", "dv", "formal", "tests", "scripts", "Makefile"]
 
