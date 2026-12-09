@@ -7,6 +7,7 @@ interleaving by ID, preserves the AXI4 global W ordering, and holds R/B
 payloads stable until handshake.
 """
 
+import random
 from collections import Counter, deque
 
 from toffee import ClockCycles
@@ -20,7 +21,8 @@ class Axi4BackingMemoryAgent:
                  aw_stall_period=7, w_stall_period=4,
                  r_valid_gap_period=0,
                  read_reorder_window=6,
-                 read_error_addrs=None, write_error_addrs=None):
+                 read_error_addrs=None, write_error_addrs=None,
+                 latency_jitter=0, jitter_seed=0):
         if latency < 0:
             raise ValueError("latency must be non-negative")
         periods = (ar_stall_period, aw_stall_period, w_stall_period)
@@ -30,6 +32,16 @@ class Axi4BackingMemoryAgent:
             raise ValueError("R valid gap period must be zero or at least two")
         if read_reorder_window < 1:
             raise ValueError("read_reorder_window must be positive")
+        if latency_jitter < 0:
+            raise ValueError("latency_jitter must be non-negative")
+        # Seeded per-burst first-beat latency jitter (0 keeps the legacy
+        # deterministic schedule).
+        self.latency_jitter = latency_jitter
+        self._jitter_rng = random.Random(jitter_seed)
+        # Stimulus control: while set, no accepted read returns R beats, so a
+        # test can hold several reads outstanding and observe occupancy.
+        # Protocol checking is unchanged; cleared by reset.
+        self.hold_reads = False
         self.dut = dut
         # Optional passive observation hook.  The agent calls it at the same
         # sampled handshakes it validates, avoiding scheduler-order races when
@@ -213,6 +225,7 @@ class Axi4BackingMemoryAgent:
                 self._forced_reorder_group.clear()
                 self._forced_ar_stall = 0
                 self._forced_aw_stall = 0
+                self.hold_reads = False
                 self._held_master_payload.clear()
                 self._held_slave_payload.clear()
                 d.axi_arready.value = 0
@@ -240,7 +253,8 @@ class Axi4BackingMemoryAgent:
 
             if active_r is None:
                 eligible = [entry for entry in reads.values()
-                            if entry["due"] <= self.cycle]
+                            if entry["due"] <= self.cycle and
+                            not (self.hold_reads and entry["beat"] == 0)]
                 if eligible:
                     ordered = sorted(eligible, key=lambda entry: entry["order"])
                     selected = next((entry for entry in ordered
@@ -303,7 +317,9 @@ class Axi4BackingMemoryAgent:
                 reads[rid] = {"id": rid, "addr": addr, "beat": 0,
                               "order": order,
                               "due": self.cycle + self.latency +
-                                    (3 - order % 4) * self.read_reorder_window}
+                                    (3 - order % 4) * self.read_reorder_window +
+                                    (self._jitter_rng.randrange(self.latency_jitter + 1)
+                                     if self.latency_jitter else 0)}
                 if self._forced_reorder_remaining:
                     # Hold early members until the target batch is complete;
                     # then make the latest accepted ID eligible first.

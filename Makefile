@@ -697,3 +697,17 @@ coherence_v16_block_coverage:
 
 coherence_v16_release_check:
 	@source $(ENV_SCRIPT); python3 scripts/release_check.py
+
+# Concurrency closure (docs/dv/ai_assisted_concurrency_closure_testplan.md).
+# Smoke defaults; override *_SEED_COUNT / *_EPISODES for the full campaign.
+CONCURRENCY_REPORT := reports/full_system/concurrency_closure
+R01_SEED_COUNT ?= 10
+R01_EPISODES ?= 20
+.PHONY: coherence_concurrency_r01
+coherence_concurrency_r01: coherence_full_system_build
+	@source $(ENV_SCRIPT); R01_SEED_COUNT=$(R01_SEED_COUNT) R01_EPISODES=$(R01_EPISODES) \
+	  R01_REPORT_DIR=$(CONCURRENCY_REPORT)/r01 \
+	  FULL_SYSTEM_COVERAGE_OUTPUT=$(CONCURRENCY_REPORT)/r01_full_system_coverage.json \
+	  FULL_SYSTEM_TRACE_OUTPUT=$(CONCURRENCY_REPORT)/r01_trace.jsonl \
+	  PYTHONPATH=.tooling:.:./dv:./tests \
+	  python3 -m pytest -q tests/full_system/test_outstanding_saturation_random.py
