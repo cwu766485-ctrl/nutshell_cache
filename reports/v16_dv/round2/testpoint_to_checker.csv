@@ -1,0 +1,17 @@
+testpoint,scope,status,checker
+v16_response_hold,natural,PASS,"pre-store word, source contention, exactly-once retirement, reset, byte address echo and warm latency"
+v16_counter_boundary,whitebox,PASS,"CSR readback, real resident-hit increment, no refill"
+v16_axi_decerr,fault,PASS,"R/B handshake and drain, fail-stop, CSR and reset recovery"
+v16_secondary_grant_fault,fault,PASS,"both cores, real secondary ID, error isolation, CSR and reset recovery"
+v16_fault_status,fault,PASS,"exact owner-specific status, fail-stop, CSR and reset recovery"
+v16_replacement_fault,fault,PASS,"inconsistent victim metadata, replacement error and recovery"
+v16_core1_stale_put,natural,PASS,"race observed, both requests completed, dirty word preserved"
+v16_checked_addresses,natural,PASS,"cold-word scoreboard on both cores, eight word indices"
+v16_secondary_writeback,natural,PASS,"AW/W/B, line response ID, CPU completions and victim data"
+axi_seed_6699,natural,PASS,AXI memory scoreboard and protocol checks
+axi_seed_24301,natural,PASS,AXI memory scoreboard and protocol checks
+axi_seed_12648430,natural,PASS,AXI memory scoreboard and protocol checks
+axi_seed_195936478,natural,PASS,AXI memory scoreboard and protocol checks
+axi_seed_219540062,natural,PASS,AXI memory scoreboard and protocol checks
+axi_existing_directed,mixed,PASS,legacy directed scenario-specific scoreboards
+shared_line_engine,mixed,PASS,"grant address, payload, backpressure and fault checks"

@@ -1,0 +1,4 @@
+plugin -i slang
+read_slang --keep-hierarchy --top CoherentCacheSubsystem --blackboxed-module MesiL1Array --blackboxed-module SharedL2DirectoryArray -F rtl/Coherence.files.f
+proc
+write_json reports/v16_dv/run/round2/grant-elaboration-direct.json

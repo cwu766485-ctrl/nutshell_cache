@@ -1,0 +1,28 @@
+{
+  "axi_subsystem": {
+    "cluster": "CoherentCacheSubsystem$CoherentCacheAxiSubsystem.cache_core",
+    "engine": "SharedLineEngine$CoherentCacheAxiSubsystem.cache_core.shared_line_engine",
+    "dir_grant_valid": 0,
+    "monitored_register": "grant_addr_q",
+    "monitor_matches_engine_port": true,
+    "parameters": {}
+  },
+  "main_subsystem": {
+    "cluster": "CoherentCacheSubsystem",
+    "engine": "SharedLineEngine$CoherentCacheSubsystem.shared_line_engine",
+    "dir_grant_valid": 0,
+    "monitored_register": "grant_addr_q",
+    "monitor_matches_engine_port": true,
+    "parameters": {}
+  },
+  "proof_inputs": {
+    "rtl/common/CoherenceProtocol.sv": "ea7060d065b843608ab9618383552e573f77639d4154c82541a23a6f7765bfb0",
+    "rtl/top/CoherentCacheSubsystem.sv": "2c07cd623a21900c09d9595719b5567dd35bb184640df41fb3448a5a396c2e67",
+    "rtl/top/CoherentCacheAxiSubsystem.sv": "168d891228bcf169f477f2c15c404026566f575f1918df364fbcb778fb9ebb9d",
+    "rtl/coherence/SharedLineEngine.sv": "ddb5412d119b3c1198d3c3bc61add2a3019f10c1e174977212735e4696e7b3ec",
+    "formal/v16_engine_grant_disabled.sv": "29dc1a79ddd8040d21f82849fd68810f071752b933af2e457a0999056c1c3107",
+    "formal/v16_engine_grant_disabled.ys": "79d8aeacc4c98597d3fba399578b2d66be71c8142e61071a43c1f32e06006f74"
+  },
+  "reset_assumption": "At least one sampled active-high reset edge before the obligation; reset_seen starts clear.",
+  "approval": "PENDING_INDEPENDENT"
+}

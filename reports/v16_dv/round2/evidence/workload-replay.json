@@ -1,0 +1,130 @@
+{
+  "histogram": {
+    "cores": [
+      {
+        "accesses": 3072,
+        "checked_loads": 1024,
+        "finish_cycle": 44701,
+        "instructions": 9218,
+        "ipc": 0.2062,
+        "l1_hit_rate": 0.5846,
+        "mean_access_latency": 7.89,
+        "p95_access_latency": 28
+      },
+      {
+        "accesses": 3072,
+        "checked_loads": 1024,
+        "finish_cycle": 44829,
+        "instructions": 9218,
+        "ipc": 0.2056,
+        "l1_hit_rate": 0.6107,
+        "mean_access_latency": 8.0,
+        "p95_access_latency": 28
+      }
+    ],
+    "dirty_writebacks": 0,
+    "kernel": "histogram",
+    "l2_refill_hit": 0,
+    "l2_refill_miss": 34,
+    "memory_response_delay": 20,
+    "shared_written_lines": 2,
+    "snoops": 2438,
+    "total_cycles": 44829
+  },
+  "matmul": {
+    "cores": [
+      {
+        "accesses": 14116,
+        "checked_loads": 13824,
+        "finish_cycle": 86059,
+        "instructions": 50489,
+        "ipc": 0.5867,
+        "l1_hit_rate": 0.9897,
+        "mean_access_latency": 2.44,
+        "p95_access_latency": 2
+      },
+      {
+        "accesses": 14116,
+        "checked_loads": 13824,
+        "finish_cycle": 86065,
+        "instructions": 50489,
+        "ipc": 0.5866,
+        "l1_hit_rate": 0.9897,
+        "mean_access_latency": 2.48,
+        "p95_access_latency": 2
+      }
+    ],
+    "dirty_writebacks": 0,
+    "kernel": "matmul",
+    "l2_refill_hit": 0,
+    "l2_refill_miss": 218,
+    "memory_response_delay": 20,
+    "shared_written_lines": 0,
+    "snoops": 72,
+    "total_cycles": 86065
+  },
+  "ptrchase": {
+    "cores": [
+      {
+        "accesses": 3073,
+        "checked_loads": 3073,
+        "finish_cycle": 92286,
+        "instructions": 9221,
+        "ipc": 0.0999,
+        "l1_hit_rate": 0.0,
+        "mean_access_latency": 21.58,
+        "p95_access_latency": 48
+      },
+      {
+        "accesses": 3073,
+        "checked_loads": 3073,
+        "finish_cycle": 92541,
+        "instructions": 9221,
+        "ipc": 0.0996,
+        "l1_hit_rate": 0.0,
+        "mean_access_latency": 21.51,
+        "p95_access_latency": 46
+      }
+    ],
+    "dirty_writebacks": 0,
+    "kernel": "ptrchase",
+    "l2_refill_hit": 4096,
+    "l2_refill_miss": 2050,
+    "memory_response_delay": 20,
+    "shared_written_lines": 0,
+    "snoops": 0,
+    "total_cycles": 92541
+  },
+  "stream": {
+    "cores": [
+      {
+        "accesses": 3072,
+        "checked_loads": 2048,
+        "finish_cycle": 28932,
+        "instructions": 10244,
+        "ipc": 0.3541,
+        "l1_hit_rate": 0.9167,
+        "mean_access_latency": 5.92,
+        "p95_access_latency": 38
+      },
+      {
+        "accesses": 3072,
+        "checked_loads": 2048,
+        "finish_cycle": 28977,
+        "instructions": 10244,
+        "ipc": 0.3535,
+        "l1_hit_rate": 0.9167,
+        "mean_access_latency": 5.93,
+        "p95_access_latency": 43
+      }
+    ],
+    "dirty_writebacks": 0,
+    "kernel": "stream",
+    "l2_refill_hit": 0,
+    "l2_refill_miss": 512,
+    "memory_response_delay": 20,
+    "shared_written_lines": 0,
+    "snoops": 0,
+    "total_cycles": 28977
+  }
+}

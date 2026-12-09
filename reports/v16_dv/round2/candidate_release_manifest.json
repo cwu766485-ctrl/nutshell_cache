@@ -1,0 +1,233 @@
+{
+  "benchmark": {
+    "v3_rows": 54,
+    "v4_rows": 24,
+    "warm_native_accept_to_response_cycles": 1
+  },
+  "component_formal_tasks_passed": 7,
+  "critical_fsm": {
+    "gate": "PASS",
+    "native_fsm_clean": {
+      "fsm_arc": [
+        12,
+        12
+      ],
+      "fsm_state": [
+        14,
+        14
+      ]
+    },
+    "rtl_derived_required_by_kind": {
+      "arc": 185,
+      "event": 5,
+      "invalid_recovery": 13,
+      "reset": 98,
+      "state": 111
+    },
+    "rtl_derived_required_closed": 412
+  },
+  "cross_coverage": [
+    35,
+    35
+  ],
+  "functional_campaign": {
+    "explicit_trace_replay_passed": 1,
+    "failed": 0,
+    "passed": 70
+  },
+  "functional_coverage": [
+    53,
+    53
+  ],
+  "github_actions": {
+    "coherence_regression_job": 148085988335,
+    "full_system_evidence_job": 148085988349,
+    "rtl_fsm_job": 148085988129,
+    "run_id": 48240472210
+  },
+  "history_review": {
+    "HIT": 124,
+    "OPEN": 2
+  },
+  "independent_approval": {
+    "approved_count": 0,
+    "axi_attribute_candidate_points": 184,
+    "grant_review": "PENDING_INDEPENDENT"
+  },
+  "mutation": {
+    "killed": 4,
+    "total": 4
+  },
+  "native_coverage": {
+    "datasets": 8,
+    "legal_main_raw": {
+      "branch": {
+        "hit": 615,
+        "miss": 93,
+        "total": 708
+      },
+      "fsm_arc": {
+        "hit": 5,
+        "miss": 7,
+        "total": 12
+      },
+      "fsm_state": {
+        "hit": 12,
+        "miss": 2,
+        "total": 14
+      },
+      "line": {
+        "hit": 1050,
+        "miss": 154,
+        "total": 1204
+      },
+      "toggle": {
+        "hit": 30823,
+        "miss": 3491,
+        "total": 34314
+      }
+    },
+    "per_dataset_open": 10040,
+    "views": {
+      "Checked-profile Merged Union": {
+        "branch": {
+          "excluded": 0,
+          "hit": 781,
+          "instrumented": 788,
+          "open": 7
+        },
+        "line": {
+          "excluded": 0,
+          "hit": 1273,
+          "instrumented": 1280,
+          "open": 7
+        },
+        "toggle": {
+          "excluded": 0,
+          "hit": 37426,
+          "instrumented": 40026,
+          "open": 2600
+        }
+      },
+      "Legal-only checked profiles": {
+        "branch": {
+          "excluded": 0,
+          "hit": 664,
+          "instrumented": 788,
+          "open": 124
+        },
+        "line": {
+          "excluded": 0,
+          "hit": 1095,
+          "instrumented": 1280,
+          "open": 185
+        },
+        "toggle": {
+          "excluded": 0,
+          "hit": 25770,
+          "instrumented": 38440,
+          "open": 12670
+        }
+      },
+      "Source-level Raw Union": {
+        "branch": {
+          "excluded": 0,
+          "hit": 781,
+          "instrumented": 788,
+          "open": 7
+        },
+        "line": {
+          "excluded": 0,
+          "hit": 1273,
+          "instrumented": 1280,
+          "open": 7
+        },
+        "toggle": {
+          "excluded": 0,
+          "hit": 37304,
+          "instrumented": 40026,
+          "open": 2722
+        }
+      },
+      "Waiver-adjusted Union": {
+        "branch": {
+          "excluded": 0,
+          "hit": 781,
+          "instrumented": 788,
+          "open": 7
+        },
+        "line": {
+          "excluded": 0,
+          "hit": 1273,
+          "instrumented": 1280,
+          "open": 7
+        },
+        "toggle": {
+          "excluded": 0,
+          "hit": 37426,
+          "instrumented": 40026,
+          "open": 2600
+        }
+      },
+      "White-box / Fault Injection profiles": {
+        "branch": {
+          "excluded": 0,
+          "hit": 582,
+          "instrumented": 788,
+          "open": 206
+        },
+        "line": {
+          "excluded": 0,
+          "hit": 981,
+          "instrumented": 1280,
+          "open": 299
+        },
+        "toggle": {
+          "excluded": 0,
+          "hit": 15788,
+          "instrumented": 38440,
+          "open": 22652
+        }
+      }
+    }
+  },
+  "product_rtl_tree": "9df3d203eb964c9a198e4109974046f867a4fa50",
+  "rocky_asic": {
+    "DC/PT": "STALE",
+    "Formality LEC": "STALE",
+    "Power": "STALE",
+    "SpyGlass": "STALE",
+    "VCS/SVA": "STALE"
+  },
+  "rtl_fsm_input_fingerprint": "932c89a575ddf95bcfbefe1a86d5af3f1448ef0e09c97bc0a5111c0eb484214c",
+  "schema_version": 1,
+  "stress": {
+    "by_testfile": {
+      "test_full_system_random.py": 100,
+      "test_mixed_agent_random.py": 100,
+      "test_randomized_recovery.py": 60,
+      "test_resource_aware_random.py": 20
+    },
+    "failed": 0,
+    "passed": 280,
+    "skipped": 0
+  },
+  "strict_release_gate": "OPEN",
+  "system_formal": {
+    "axi_adapter_bmc": "OPEN",
+    "axi_adapter_cover": {
+      "status": "PASS",
+      "witness_steps": [
+        6,
+        8,
+        20
+      ]
+    },
+    "diagnostic_is_independent_of_standard_gate": true,
+    "diagnostic_observer_run_status": "OPEN",
+    "standard_swmr_status": "ELABORATION_ERROR"
+  },
+  "targeted_profiles_passed": 16,
+  "verification_fingerprint": "66ca706ff6c0462b3ff34259534bbc9dee6ff9e42e4ce05734c0b9699ef3dca8",
+  "verification_source_sha": "b6c0d666bdc1fb726e5360bbc1425e0a232f71a8"
+}

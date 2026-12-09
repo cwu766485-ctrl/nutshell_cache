@@ -1,0 +1,10 @@
+PASS: Core 0 store payload, response competition, reset and warm read latency
+PASS: Core 0 store payload, response competition, reset and warm read latency
+PASS: Core 0 store payload, response competition, reset and warm read latency
+PASS: Core 1 store payload, response competition, reset and warm read latency
+PASS: Core 1 store payload, response competition, reset and warm read latency
+PASS: Core 1 store payload, response competition, reset and warm read latency
+- ../dv/blocks/coherent_cache_axi_subsystem/tb/include/benchmark_sequence.svh:66: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 32us; walltime 1.610 s; speed 19.601 us/s
+- Verilator: cpu 1.734 s on 1 threads; allocated 47 MB

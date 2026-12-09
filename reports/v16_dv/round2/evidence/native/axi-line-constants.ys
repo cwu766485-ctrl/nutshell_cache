@@ -1,0 +1,4 @@
+plugin -i slang
+read_slang --top LineMemoryAxi4Adapter rtl/common/CoherenceProtocol.sv rtl/bus/axi/LineMemoryAxi4Adapter.sv
+prep -top LineMemoryAxi4Adapter
+write_json reports/v16_dv/run/round2/axi-line-constants.netlist.json

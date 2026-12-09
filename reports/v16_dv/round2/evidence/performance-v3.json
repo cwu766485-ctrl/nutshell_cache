@@ -1,0 +1,3689 @@
+{
+  "schema_version": 4,
+  "benchmark_version": 3,
+  "dut": "CoherentCacheSubsystem via Picker/Verilator",
+  "clock_period_ns": 10,
+  "memory_model": "64-byte writable line model; response delay is a simulation parameter",
+  "metric_definitions": {
+    "l1_hit_miss": "accepted CPU request classified by L1 MESI state; S-store is a miss/upgrade",
+    "l2_refill_hit_miss": "accepted Directory L2 refill lookup; not a count of all metadata probes",
+    "memory_bandwidth": "accepted 64-bit R/W line beats times eight bytes, divided by benchmark cycles",
+    "ops_per_cycle": "completed CPU operations divided by the measured window cycles",
+    "phase_cycles": "observed same-line milestone deltas: L1 miss to Directory acceptance, Directory acceptance to L2 refill lookup, L2 hit to grant or L2 miss to backing-memory request, and accepted memory request to final response beat/write response; L2 metadata lookup itself is combinational",
+    "seeded_mixed_dual_core": "five fixed seeds, dual-core paired and single-lane reads/writes, independent architectural scoreboards, final readback of all target lines"
+  },
+  "results": [
+    {
+      "workload": "warm_l1_reads",
+      "memory_response_latency_cycles": 2,
+      "seed": 0,
+      "initial_cache_state": "Core0 line resident before the 64 measured reads",
+      "ops": 64,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 64,
+      "l1_miss_count": 0,
+      "l1_hit_rate": 1.0,
+      "l1_miss_rate": 0.0,
+      "l1_core0_hit_count": 64,
+      "l1_core0_miss_count": 0,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 6699,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 24301,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 12648430,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 195936478,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 219540062,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 6699,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 24301,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 2,
+      "seed": 12648430,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "serialized_cold_misses",
+      "memory_response_latency_cycles": 2,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
+      "ops": 16,
+      "window_cycles": 448,
+      "mean_req_to_resp_cycles": 20.0,
+      "p95_req_to_resp_cycles": 20,
+      "ops_per_cycle": 0.03571428571428571,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 9.0,
+          "p95_cycles": 9
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 16,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 2.2857142857142856,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 2.2857142857142856,
+      "memory_read_mib_per_second": 217.98270089285714,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 217.98270089285714,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "parallel_dual_l1_cold_misses",
+      "memory_response_latency_cycles": 2,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
+      "ops": 16,
+      "window_cycles": 309,
+      "mean_req_to_resp_cycles": 25.375,
+      "p95_req_to_resp_cycles": 31,
+      "ops_per_cycle": 0.05177993527508091,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 3.375,
+          "p95_cycles": 9
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 10.375,
+          "p95_cycles": 15
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 8,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 3.313915857605178,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 3.313915857605178,
+      "memory_read_mib_per_second": 316.039644012945,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 316.039644012945,
+      "paired_vs_serialized_speedup": 1.4498381877022655
+    },
+    {
+      "workload": "ownership_write_ping_pong",
+      "memory_response_latency_cycles": 2,
+      "seed": 0,
+      "initial_cache_state": "Core0 owns the line in M before alternating core stores",
+      "ops": 16,
+      "window_cycles": 378,
+      "mean_req_to_resp_cycles": 22.625,
+      "p95_req_to_resp_cycles": 24,
+      "ops_per_cycle": 0.042328042328042326,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 15,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 1,
+      "l1_miss_count": 15,
+      "l1_hit_rate": 0.0625,
+      "l1_miss_rate": 0.9375,
+      "l1_core0_hit_count": 1,
+      "l1_core0_miss_count": 7,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 15,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "warm_l1_reads",
+      "memory_response_latency_cycles": 20,
+      "seed": 0,
+      "initial_cache_state": "Core0 line resident before the 64 measured reads",
+      "ops": 64,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 64,
+      "l1_miss_count": 0,
+      "l1_hit_rate": 1.0,
+      "l1_miss_rate": 0.0,
+      "l1_core0_hit_count": 64,
+      "l1_core0_miss_count": 0,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 195936478,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 219540062,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 6699,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 24301,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 12648430,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 195936478,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 219540062,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 20,
+      "seed": 6699,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "serialized_cold_misses",
+      "memory_response_latency_cycles": 20,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
+      "ops": 16,
+      "window_cycles": 739,
+      "mean_req_to_resp_cycles": 38.1875,
+      "p95_req_to_resp_cycles": 41,
+      "ops_per_cycle": 0.02165087956698241,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 1.1875,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 27.0,
+          "p95_cycles": 27
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 16,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 1.3856562922868743,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 1.3856562922868743,
+      "memory_read_mib_per_second": 132.14648173207038,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 132.14648173207038,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "parallel_dual_l1_cold_misses",
+      "memory_response_latency_cycles": 20,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
+      "ops": 16,
+      "window_cycles": 435,
+      "mean_req_to_resp_cycles": 43.8125,
+      "p95_req_to_resp_cycles": 49,
+      "ops_per_cycle": 0.0367816091954023,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 1.1875,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 28.5625,
+          "p95_cycles": 32
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 8,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 2.354022988505747,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 2.354022988505747,
+      "memory_read_mib_per_second": 224.4971264367816,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 224.4971264367816,
+      "paired_vs_serialized_speedup": 1.6988505747126437
+    },
+    {
+      "workload": "ownership_write_ping_pong",
+      "memory_response_latency_cycles": 20,
+      "seed": 0,
+      "initial_cache_state": "Core0 owns the line in M before alternating core stores",
+      "ops": 16,
+      "window_cycles": 378,
+      "mean_req_to_resp_cycles": 22.625,
+      "p95_req_to_resp_cycles": 24,
+      "ops_per_cycle": 0.042328042328042326,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 15,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 1,
+      "l1_miss_count": 15,
+      "l1_hit_rate": 0.0625,
+      "l1_miss_rate": 0.9375,
+      "l1_core0_hit_count": 1,
+      "l1_core0_miss_count": 7,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 15,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "warm_l1_reads",
+      "memory_response_latency_cycles": 50,
+      "seed": 0,
+      "initial_cache_state": "Core0 line resident before the 64 measured reads",
+      "ops": 64,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 64,
+      "l1_miss_count": 0,
+      "l1_hit_rate": 1.0,
+      "l1_miss_rate": 0.0,
+      "l1_core0_hit_count": 64,
+      "l1_core0_miss_count": 0,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 24301,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 12648430,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 195936478,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 219540062,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 6699,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 24301,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 12648430,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 50,
+      "seed": 195936478,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "serialized_cold_misses",
+      "memory_response_latency_cycles": 50,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
+      "ops": 16,
+      "window_cycles": 1240,
+      "mean_req_to_resp_cycles": 69.5,
+      "p95_req_to_resp_cycles": 71,
+      "ops_per_cycle": 0.012903225806451613,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 2.5,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 57.0,
+          "p95_cycles": 57
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 16,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.8258064516129032,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.8258064516129032,
+      "memory_read_mib_per_second": 78.75504032258064,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 78.75504032258064,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "parallel_dual_l1_cold_misses",
+      "memory_response_latency_cycles": 50,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
+      "ops": 16,
+      "window_cycles": 720,
+      "mean_req_to_resp_cycles": 78.75,
+      "p95_req_to_resp_cycles": 85,
+      "ops_per_cycle": 0.022222222222222223,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 3.0,
+          "p95_cycles": 6
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 60.75,
+          "p95_cycles": 63
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 8,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 1.4222222222222223,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 1.4222222222222223,
+      "memory_read_mib_per_second": 135.63368055555557,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 135.63368055555557,
+      "paired_vs_serialized_speedup": 1.7222222222222223
+    },
+    {
+      "workload": "ownership_write_ping_pong",
+      "memory_response_latency_cycles": 50,
+      "seed": 0,
+      "initial_cache_state": "Core0 owns the line in M before alternating core stores",
+      "ops": 16,
+      "window_cycles": 378,
+      "mean_req_to_resp_cycles": 22.625,
+      "p95_req_to_resp_cycles": 24,
+      "ops_per_cycle": 0.042328042328042326,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 15,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 1,
+      "l1_miss_count": 15,
+      "l1_hit_rate": 0.0625,
+      "l1_miss_rate": 0.9375,
+      "l1_core0_hit_count": 1,
+      "l1_core0_miss_count": 7,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 15,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "warm_l1_reads",
+      "memory_response_latency_cycles": 100,
+      "seed": 0,
+      "initial_cache_state": "Core0 line resident before the 64 measured reads",
+      "ops": 64,
+      "window_cycles": 199,
+      "mean_req_to_resp_cycles": 2.0,
+      "p95_req_to_resp_cycles": 2,
+      "ops_per_cycle": 0.32160804020100503,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 64,
+      "l1_miss_count": 0,
+      "l1_hit_rate": 1.0,
+      "l1_miss_rate": 0.0,
+      "l1_core0_hit_count": 64,
+      "l1_core0_miss_count": 0,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 219540062,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 6699,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 24301,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 12648430,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 195936478,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 219540062,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 6699,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "l2_hit_after_l1_replacement",
+      "memory_response_latency_cycles": 100,
+      "seed": 24301,
+      "initial_cache_state": "Target absent from L1 and retained in L2 after four same-index L1 conflicts",
+      "ops": 1,
+      "window_cycles": 19,
+      "mean_req_to_resp_cycles": 11.0,
+      "p95_req_to_resp_cycles": 11,
+      "ops_per_cycle": 0.05263157894736842,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 4.0,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 1,
+          "mean_cycles": 3.0,
+          "p95_cycles": 3
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 1,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": 1.0,
+      "l2_refill_miss_rate": 0.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "serialized_cold_misses",
+      "memory_response_latency_cycles": 100,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2",
+      "ops": 16,
+      "window_cycles": 2040,
+      "mean_req_to_resp_cycles": 119.5,
+      "p95_req_to_resp_cycles": 121,
+      "ops_per_cycle": 0.00784313725490196,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 2.5,
+          "p95_cycles": 4
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 107.0,
+          "p95_cycles": 107
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 16,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.5019607843137255,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.5019607843137255,
+      "memory_read_mib_per_second": 47.87071078431372,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 47.87071078431372,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "parallel_dual_l1_cold_misses",
+      "memory_response_latency_cycles": 100,
+      "seed": 0,
+      "initial_cache_state": "16 distinct lines absent from both L1s and shared L2; paired issue",
+      "ops": 16,
+      "window_cycles": 1120,
+      "mean_req_to_resp_cycles": 128.75,
+      "p95_req_to_resp_cycles": 135,
+      "ops_per_cycle": 0.014285714285714285,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 16,
+          "mean_cycles": 3.0,
+          "p95_cycles": 6
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 16,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 16,
+          "mean_cycles": 110.75,
+          "p95_cycles": 113
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 16,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 8,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 16,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 0,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 16,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 1024,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.9142857142857143,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.9142857142857143,
+      "memory_read_mib_per_second": 87.19308035714286,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 87.19308035714286,
+      "paired_vs_serialized_speedup": 1.8214285714285714
+    },
+    {
+      "workload": "ownership_write_ping_pong",
+      "memory_response_latency_cycles": 100,
+      "seed": 0,
+      "initial_cache_state": "Core0 owns the line in M before alternating core stores",
+      "ops": 16,
+      "window_cycles": 378,
+      "mean_req_to_resp_cycles": 22.625,
+      "p95_req_to_resp_cycles": 24,
+      "ops_per_cycle": 0.042328042328042326,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 15,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 1,
+      "l1_miss_count": 15,
+      "l1_hit_rate": 0.0625,
+      "l1_miss_rate": 0.9375,
+      "l1_core0_hit_count": 1,
+      "l1_core0_miss_count": 7,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 8,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 0,
+      "l2_refill_hit_rate": null,
+      "l2_refill_miss_rate": null,
+      "snoops": 15,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 0,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 0,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.0,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.0,
+      "memory_read_mib_per_second": 0.0,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 0.0,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "dirty_l2_victim_writeback",
+      "memory_response_latency_cycles": 100,
+      "seed": 0,
+      "initial_cache_state": "Eight same-set M lines live across both L1s; ninth line triggers L2 victim writeback",
+      "ops": 1,
+      "window_cycles": 253,
+      "mean_req_to_resp_cycles": 252.0,
+      "p95_req_to_resp_cycles": 252,
+      "ops_per_cycle": 0.003952569169960474,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 1,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 1,
+          "mean_cycles": 126.0,
+          "p95_cycles": 126
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 1,
+          "mean_cycles": 107.0,
+          "p95_cycles": 107
+        },
+        "memory_write_request_to_response": {
+          "transactions": 1,
+          "mean_cycles": 108.0,
+          "p95_cycles": 108
+        }
+      },
+      "l1_hit_count": 0,
+      "l1_miss_count": 1,
+      "l1_hit_rate": 0.0,
+      "l1_miss_rate": 1.0,
+      "l1_core0_hit_count": 0,
+      "l1_core0_miss_count": 1,
+      "l1_core1_hit_count": 0,
+      "l1_core1_miss_count": 0,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 1,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 1,
+      "dirty_writebacks": 1,
+      "memory_read_lines": 1,
+      "memory_write_lines": 1,
+      "memory_read_bytes": 64,
+      "memory_write_bytes": 64,
+      "memory_read_bytes_per_cycle": 0.25296442687747034,
+      "memory_write_bytes_per_cycle": 0.25296442687747034,
+      "memory_total_bytes_per_cycle": 0.5059288537549407,
+      "memory_read_mib_per_second": 24.124567687747035,
+      "memory_write_mib_per_second": 24.124567687747035,
+      "memory_total_mib_per_second": 48.24913537549407,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "seeded_mixed_dual_core",
+      "memory_response_latency_cycles": 20,
+      "seed": 6699,
+      "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
+      "ops": 56,
+      "window_cycles": 828,
+      "mean_req_to_resp_cycles": 12.5,
+      "p95_req_to_resp_cycles": 47,
+      "ops_per_cycle": 0.06763285024154589,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 27,
+          "mean_cycles": 3.5185185185185186,
+          "p95_cycles": 8
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 8,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 8,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 8,
+          "mean_cycles": 28.375,
+          "p95_cycles": 33
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 41,
+      "l1_miss_count": 27,
+      "l1_hit_rate": 0.6029411764705882,
+      "l1_miss_rate": 0.39705882352941174,
+      "l1_core0_hit_count": 24,
+      "l1_core0_miss_count": 14,
+      "l1_core1_hit_count": 17,
+      "l1_core1_miss_count": 13,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 8,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 19,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 8,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 512,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.6183574879227053,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.6183574879227053,
+      "memory_read_mib_per_second": 58.97116545893719,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 58.97116545893719,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "seeded_mixed_dual_core",
+      "memory_response_latency_cycles": 20,
+      "seed": 24301,
+      "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
+      "ops": 56,
+      "window_cycles": 992,
+      "mean_req_to_resp_cycles": 13.764705882352942,
+      "p95_req_to_resp_cycles": 48,
+      "ops_per_cycle": 0.056451612903225805,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 36,
+          "mean_cycles": 2.861111111111111,
+          "p95_cycles": 18
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 8,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 8,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 8,
+          "mean_cycles": 27.625,
+          "p95_cycles": 30
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 32,
+      "l1_miss_count": 36,
+      "l1_hit_rate": 0.47058823529411764,
+      "l1_miss_rate": 0.5294117647058824,
+      "l1_core0_hit_count": 20,
+      "l1_core0_miss_count": 19,
+      "l1_core1_hit_count": 12,
+      "l1_core1_miss_count": 17,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 8,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 28,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 8,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 512,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.5161290322580645,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.5161290322580645,
+      "memory_read_mib_per_second": 49.221900201612904,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 49.221900201612904,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "seeded_mixed_dual_core",
+      "memory_response_latency_cycles": 20,
+      "seed": 12648430,
+      "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
+      "ops": 56,
+      "window_cycles": 903,
+      "mean_req_to_resp_cycles": 13.661764705882353,
+      "p95_req_to_resp_cycles": 41,
+      "ops_per_cycle": 0.06201550387596899,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 35,
+          "mean_cycles": 3.142857142857143,
+          "p95_cycles": 18
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 8,
+          "mean_cycles": 2.75,
+          "p95_cycles": 9
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 8,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 8,
+          "mean_cycles": 27.375,
+          "p95_cycles": 29
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 33,
+      "l1_miss_count": 35,
+      "l1_hit_rate": 0.4852941176470588,
+      "l1_miss_rate": 0.5147058823529411,
+      "l1_core0_hit_count": 23,
+      "l1_core0_miss_count": 19,
+      "l1_core1_hit_count": 10,
+      "l1_core1_miss_count": 16,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 8,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 27,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 8,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 512,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.5669988925802879,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.5669988925802879,
+      "memory_read_mib_per_second": 54.073228128460684,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 54.073228128460684,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "seeded_mixed_dual_core",
+      "memory_response_latency_cycles": 20,
+      "seed": 195936478,
+      "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
+      "ops": 56,
+      "window_cycles": 953,
+      "mean_req_to_resp_cycles": 13.558823529411764,
+      "p95_req_to_resp_cycles": 47,
+      "ops_per_cycle": 0.05876180482686254,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 32,
+          "mean_cycles": 3.0625,
+          "p95_cycles": 18
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 8,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 8,
+          "mean_cycles": 1.0,
+          "p95_cycles": 1
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 8,
+          "mean_cycles": 27.0,
+          "p95_cycles": 27
+        },
+        "memory_write_request_to_response": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        }
+      },
+      "l1_hit_count": 36,
+      "l1_miss_count": 32,
+      "l1_hit_rate": 0.5294117647058824,
+      "l1_miss_rate": 0.47058823529411764,
+      "l1_core0_hit_count": 22,
+      "l1_core0_miss_count": 17,
+      "l1_core1_hit_count": 14,
+      "l1_core1_miss_count": 15,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 8,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 24,
+      "dirty_writebacks": 0,
+      "memory_read_lines": 8,
+      "memory_write_lines": 0,
+      "memory_read_bytes": 512,
+      "memory_write_bytes": 0,
+      "memory_read_bytes_per_cycle": 0.5372507869884575,
+      "memory_write_bytes_per_cycle": 0.0,
+      "memory_total_bytes_per_cycle": 0.5372507869884575,
+      "memory_read_mib_per_second": 51.236227701993705,
+      "memory_write_mib_per_second": 0.0,
+      "memory_total_mib_per_second": 51.236227701993705,
+      "paired_vs_serialized_speedup": null
+    },
+    {
+      "workload": "seeded_mixed_dual_core",
+      "memory_response_latency_cycles": 20,
+      "seed": 219540062,
+      "initial_cache_state": "Eight target lines absent from both L1s and L2; disjoint region per seed",
+      "ops": 56,
+      "window_cycles": 968,
+      "mean_req_to_resp_cycles": 14.941176470588236,
+      "p95_req_to_resp_cycles": 52,
+      "ops_per_cycle": 0.05785123966942149,
+      "phase_cycles": {
+        "l1_miss_to_directory_accept": {
+          "transactions": 34,
+          "mean_cycles": 3.0294117647058822,
+          "p95_cycles": 8
+        },
+        "directory_accept_to_l2_lookup": {
+          "transactions": 8,
+          "mean_cycles": 1.75,
+          "p95_cycles": 7
+        },
+        "l2_hit_lookup_to_grant": {
+          "transactions": 0,
+          "mean_cycles": null,
+          "p95_cycles": null
+        },
+        "l2_miss_lookup_to_memory_request": {
+          "transactions": 8,
+          "mean_cycles": 5.875,
+          "p95_cycles": 40
+        },
+        "memory_read_request_to_last_beat": {
+          "transactions": 8,
+          "mean_cycles": 27.25,
+          "p95_cycles": 28
+        },
+        "memory_write_request_to_response": {
+          "transactions": 1,
+          "mean_cycles": 28.0,
+          "p95_cycles": 28
+        }
+      },
+      "l1_hit_count": 34,
+      "l1_miss_count": 34,
+      "l1_hit_rate": 0.5,
+      "l1_miss_rate": 0.5,
+      "l1_core0_hit_count": 22,
+      "l1_core0_miss_count": 19,
+      "l1_core1_hit_count": 12,
+      "l1_core1_miss_count": 15,
+      "l2_refill_hit_count": 0,
+      "l2_refill_miss_count": 8,
+      "l2_refill_hit_rate": 0.0,
+      "l2_refill_miss_rate": 1.0,
+      "snoops": 28,
+      "dirty_writebacks": 1,
+      "memory_read_lines": 8,
+      "memory_write_lines": 1,
+      "memory_read_bytes": 512,
+      "memory_write_bytes": 64,
+      "memory_read_bytes_per_cycle": 0.5289256198347108,
+      "memory_write_bytes_per_cycle": 0.06611570247933884,
+      "memory_total_bytes_per_cycle": 0.5950413223140496,
+      "memory_read_mib_per_second": 50.44227789256198,
+      "memory_write_mib_per_second": 6.305284736570248,
+      "memory_total_mib_per_second": 56.74756262913223,
+      "paired_vs_serialized_speedup": null
+    }
+  ]
+}

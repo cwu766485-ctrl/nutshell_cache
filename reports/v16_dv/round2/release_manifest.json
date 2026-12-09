@@ -1,0 +1,634 @@
+{
+  "campaign_evidence": {
+    "coherence_formal": {
+      "files": {
+        "reports/v16_dv/run/campaigns/coherence_formal.log": "2a22f03b160222e4b68b8df7474e43fe2b8bafaef98dda7ae2aac04c37f87971"
+      },
+      "returncode": 0,
+      "source_fingerprint": "e70239e6d713078e381083ced20c01f920c51fe3fd33771688924101b60a0374"
+    },
+    "coherence_formal_system": {
+      "files": {
+        "reports/v16_dv/run/campaigns/coherence_formal_system.log": "d4451ee411da5a8322a3be6d389b9d3866ab8033c327ae9e8d7adb44f97e59ef"
+      },
+      "returncode": 2,
+      "source_fingerprint": "e70239e6d713078e381083ced20c01f920c51fe3fd33771688924101b60a0374"
+    },
+    "coherence_v16_block_audit": {
+      "files": {
+        "reports/coherence/block_coverage/bus_blocks.dat": "08631bf68de31fbb81bd5d3d836e27f951e9642d4535f1ef607a3e1a1d2cd3eb",
+        "reports/coherence/block_coverage/bus_blocks_line.info": "2ecb67a8125ca21a898c5e3efb00bb2eaef610093bba89b1ee95be75f9cb054f",
+        "reports/coherence/block_coverage/coherent_cache_axi_subsystem.dat": "dd987cfaf00c9cd473ce8d49645e013f5af94c59243f4a10c5e777861580aa17",
+        "reports/coherence/block_coverage/coherent_cache_axi_subsystem_line.info": "6ef7c8399184bcd3d96cf0cd70964abdda49418a6b0b0ef80c4250c44e72a0fa",
+        "reports/coherence/block_coverage/directory_controller.dat": "68fd5f707b817b6b099757e5888c316559e7f15dc9ab28fc174c510289f417eb",
+        "reports/coherence/block_coverage/directory_controller_line.info": "b7cd05cd4688e173009012f627a5d7abfdc5e7e2e0ef26824b9f088248c2ee98",
+        "reports/coherence/block_coverage/directory_mshr_bank.dat": "ebd080d17d7c6e551240b2974428718632f2f60b7f6adaf0fce91dd1a3f649a6",
+        "reports/coherence/block_coverage/directory_mshr_bank_line.info": "ffdd70e6689125c8ef04aefba7b927c473930a3d85b32906ccc7395d4c570866",
+        "reports/coherence/block_coverage/mesi_l1_controller.dat": "bb9eee3c82f7382a45305b35e2ebcca2c2ef58d1c8ea650c31586de43a974a6c",
+        "reports/coherence/block_coverage/mesi_l1_controller_line.info": "eb2abb49f782ce757515a5cfbb4683657f04d6122d8e16de5668c06e1d552142",
+        "reports/coherence/block_coverage/shared_l2_directory_array.dat": "471975cef43d074993c066a2a966dd0e87dfb344998085d1d05d1c2b4b3bbf2c",
+        "reports/coherence/block_coverage/shared_l2_directory_array_line.info": "e9288d604bd31ec5989919615ebc0e7cec0c2afbd098ad4ac17bd5f4719d7891",
+        "reports/coherence/block_coverage/shared_line_engine.dat": "de29a5ef1c50c16043b1e1c781bfebfb3adc29b31b929c15b39c6bb24f8e057d",
+        "reports/coherence/block_coverage/shared_line_engine_line.info": "eccef2d7704a88ad1bc09f61446ecc51f1bd56250076420dd9cb43c190398e9c",
+        "reports/v16_dv/run/campaigns/coherence_v16_block_audit.log": "b7e7722ef016d2c3e22cfb12ddc0a3e86fce1f5fac40ac3bdfbe362422214912"
+      },
+      "returncode": 0,
+      "source_fingerprint": "e70239e6d713078e381083ced20c01f920c51fe3fd33771688924101b60a0374"
+    },
+    "doctor": {
+      "files": {
+        "reports/v16_dv/run/campaigns/doctor.log": "745e65b19059d695f884697c3b2d73fb82db4a4b3bf15f5b72794bcfbce51953"
+      },
+      "returncode": 0,
+      "source_fingerprint": "66ca706ff6c0462b3ff34259534bbc9dee6ff9e42e4ce05734c0b9699ef3dca8"
+    }
+  },
+  "campaigns": {
+    "coherence_coverage_audit": "OPEN",
+    "coherence_formal": "OPEN",
+    "coherence_formal_system": "OPEN",
+    "coherence_full_system_coverage": "OPEN",
+    "coherence_full_system_cross_closure": "OPEN",
+    "coherence_full_system_evidence_gate": "OPEN",
+    "coherence_full_system_replay_closure": "OPEN",
+    "coherence_full_system_stress": "OPEN",
+    "coherence_hit_under_miss": "OPEN",
+    "coherence_python_litmus": "OPEN",
+    "coherence_python_sva": "OPEN",
+    "coherence_rtl_fsm_gate": "OPEN",
+    "coherence_v16_block_audit": "OPEN",
+    "coherence_verify": "OPEN",
+    "doctor": "PASS"
+  },
+  "candidate_proof": {
+    "reports/v16_dv/run/engine-grant-disabled.log": "15afe5dead0ed9e02101c769e86935bd4d38e42f73426b5134029b7d3dd6d0e4"
+  },
+  "diagnostic_coverage_views": {
+    "Checked-profile Merged Union": {},
+    "Legal-only checked profiles": {
+      "branch": {
+        "excluded": 0,
+        "hit": 664,
+        "instrumented": 788,
+        "open": 124
+      },
+      "line": {
+        "excluded": 0,
+        "hit": 1095,
+        "instrumented": 1280,
+        "open": 185
+      },
+      "toggle": {
+        "excluded": 0,
+        "hit": 25770,
+        "instrumented": 38440,
+        "open": 12670
+      }
+    },
+    "Source-level Raw Union": {},
+    "Waiver-adjusted Union": {},
+    "White-box / Fault Injection profiles": {
+      "branch": {
+        "excluded": 0,
+        "hit": 582,
+        "instrumented": 788,
+        "open": 206
+      },
+      "line": {
+        "excluded": 0,
+        "hit": 981,
+        "instrumented": 1280,
+        "open": 299
+      },
+      "toggle": {
+        "excluded": 0,
+        "hit": 15788,
+        "instrumented": 38440,
+        "open": 22652
+      }
+    }
+  },
+  "functional": {},
+  "historical": {
+    "HIT": 124,
+    "OPEN": 2
+  },
+  "metrics": [],
+  "official_datasets": {},
+  "source_fingerprint": "66ca706ff6c0462b3ff34259534bbc9dee6ff9e42e4ce05734c0b9699ef3dca8",
+  "status": "OPEN",
+  "targeted": {
+    "axi_existing_directed": {
+      "checker": "legacy directed scenario-specific scoreboards",
+      "files": {
+        "reports/v16_dv/run/axi_existing_directed.dat": "711ae34e84cb0556661dbb7fae572d7772f86ffb9d27e881657b1fd0f60bfe26",
+        "reports/v16_dv/run/axi_existing_directed.info": "200e3f1eee62edd1713be650c2d73f3e218dca02f0867cf7cfeeefa43e3356bc",
+        "reports/v16_dv/run/axi_existing_directed.log": "fc318430c94382edd4fb5cb83f58d31f2a138b1391f0416f08dbb91fd02acfcd"
+      },
+      "raw_metrics": {
+        "branch": [
+          690,
+          796
+        ],
+        "fsm_arc": [
+          6,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          1097,
+          1280
+        ],
+        "toggle": [
+          34597,
+          39172
+        ]
+      },
+      "scope": "mixed",
+      "status": "PASS"
+    },
+    "axi_seed_12648430": {
+      "checker": "AXI memory scoreboard and protocol checks",
+      "files": {
+        "reports/v16_dv/run/axi_seed_12648430.dat": "d1d3f3b2ca19cf46c52ff186e77c883e37aa85c94ad977d83d59879631956d24",
+        "reports/v16_dv/run/axi_seed_12648430.info": "87e3e8a6cf80771afff7f63beb850cba30ddd11d59547dea2b6badeea82d1325",
+        "reports/v16_dv/run/axi_seed_12648430.log": "8b425160302f7c6c661324ea1c0e84b710b166286a4dc05cffa47a5a685fb723"
+      },
+      "raw_metrics": {
+        "branch": [
+          626,
+          796
+        ],
+        "fsm_arc": [
+          2,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          1066,
+          1280
+        ],
+        "toggle": [
+          18912,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "axi_seed_195936478": {
+      "checker": "AXI memory scoreboard and protocol checks",
+      "files": {
+        "reports/v16_dv/run/axi_seed_195936478.dat": "94a62c1d06727a81ce810d2e7e43dc5549f27ba8461ade17c67f5f00e2578136",
+        "reports/v16_dv/run/axi_seed_195936478.info": "dca11da2685a63cb5022aa08a9914ee4a9de1685a99e585d9691c955021954cc",
+        "reports/v16_dv/run/axi_seed_195936478.log": "cc5781d2d7eb8be873c4f0013f3bf652af7845267b15537c314b960ba29e1c93"
+      },
+      "raw_metrics": {
+        "branch": [
+          628,
+          796
+        ],
+        "fsm_arc": [
+          2,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          1059,
+          1280
+        ],
+        "toggle": [
+          19157,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "axi_seed_219540062": {
+      "checker": "AXI memory scoreboard and protocol checks",
+      "files": {
+        "reports/v16_dv/run/axi_seed_219540062.dat": "8b708c4e77de15f02419c224f2e718ec2a0f422f37572500537e89e603133d7f",
+        "reports/v16_dv/run/axi_seed_219540062.info": "0116c46038e4067092c4a3f838c3dddf58e9f03a28ed7ef922a73dcb6d7174e7",
+        "reports/v16_dv/run/axi_seed_219540062.log": "ef0c3721e6a12fbeab5c89d3de1bdc0bf7809c94d63133e3494f919752900840"
+      },
+      "raw_metrics": {
+        "branch": [
+          625,
+          796
+        ],
+        "fsm_arc": [
+          2,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          1058,
+          1280
+        ],
+        "toggle": [
+          19293,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "axi_seed_24301": {
+      "checker": "AXI memory scoreboard and protocol checks",
+      "files": {
+        "reports/v16_dv/run/axi_seed_24301.dat": "6a8629f74b9a900436a8a6a6dec904f429eb3f018200ce73e61c4c55a0d46c85",
+        "reports/v16_dv/run/axi_seed_24301.info": "7acf5e6abc1eed4ee392ae8fd1d0fcf633039aed657c417adc53edeb3ce9ea8d",
+        "reports/v16_dv/run/axi_seed_24301.log": "d69d74148007098130f45cf083800eec92e034e16d788a88feedef248a0abf19"
+      },
+      "raw_metrics": {
+        "branch": [
+          626,
+          796
+        ],
+        "fsm_arc": [
+          2,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          1066,
+          1280
+        ],
+        "toggle": [
+          18865,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "axi_seed_6699": {
+      "checker": "AXI memory scoreboard and protocol checks",
+      "files": {
+        "reports/v16_dv/run/axi_seed_6699.dat": "b6cb38fb65166bd1cc46c6203aebe03dc407f49edbb2ae7b96010d65f43acfc8",
+        "reports/v16_dv/run/axi_seed_6699.info": "8666cd59d9f4e3420c1a6182a1f6c5fc55fd7c5b78e82109c495069307bc71e5",
+        "reports/v16_dv/run/axi_seed_6699.log": "efdf407463c2825ed4dccc289ed74712a7c1d19b65fa023e1da46908280c10c8"
+      },
+      "raw_metrics": {
+        "branch": [
+          626,
+          796
+        ],
+        "fsm_arc": [
+          2,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          1066,
+          1280
+        ],
+        "toggle": [
+          18693,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "shared_line_engine": {
+      "checker": "grant address, payload, backpressure and fault checks",
+      "files": {
+        "reports/v16_dv/run/shared_line_engine.dat": "de29a5ef1c50c16043b1e1c781bfebfb3adc29b31b929c15b39c6bb24f8e057d",
+        "reports/v16_dv/run/shared_line_engine.info": "eccef2d7704a88ad1bc09f61446ecc51f1bd56250076420dd9cb43c190398e9c",
+        "reports/v16_dv/run/shared_line_engine.log": "7cb47fd19b35bc94413dc182206e377fe04a6e12e510123fc03f20255f8ff77e"
+      },
+      "raw_metrics": {
+        "branch": [
+          54,
+          54
+        ],
+        "fsm_arc": [
+          0,
+          0
+        ],
+        "fsm_state": [
+          0,
+          0
+        ],
+        "line": [
+          101,
+          104
+        ],
+        "toggle": [
+          323,
+          648
+        ]
+      },
+      "scope": "mixed",
+      "status": "PASS"
+    },
+    "v16_axi_decerr": {
+      "checker": "R/B handshake and drain, fail-stop, CSR and reset recovery",
+      "files": {
+        "reports/v16_dv/run/v16_axi_decerr.dat": "bf87e28ece2ac42ea8e0be345cb7e70f1234c994d8962c695f4d076f8e70942e",
+        "reports/v16_dv/run/v16_axi_decerr.info": "0383f0f17211a75e28185167e35bc94ffbf9e01eb736d4b962f82f6f632ea93a",
+        "reports/v16_dv/run/v16_axi_decerr.log": "39fbb3a6250cec40d3a2e9c2c7c36e7bc7bec570b246b682e23a3cb837f260f4"
+      },
+      "raw_metrics": {
+        "branch": [
+          562,
+          796
+        ],
+        "fsm_arc": [
+          4,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          963,
+          1280
+        ],
+        "toggle": [
+          13895,
+          39172
+        ]
+      },
+      "scope": "fault",
+      "status": "PASS"
+    },
+    "v16_checked_addresses": {
+      "checker": "cold-word scoreboard on both cores, eight word indices",
+      "files": {
+        "reports/v16_dv/run/v16_checked_addresses.dat": "1aad0843c98bf49ffd72768f15c0e70c9966a8dc6202fb897808d40ff1da7fc5",
+        "reports/v16_dv/run/v16_checked_addresses.info": "a451ee63fa1c93519f45e7424b4a107032ec53891fcac6b946a4fa602f6931a2",
+        "reports/v16_dv/run/v16_checked_addresses.log": "bfe156051961fb5a440c9d9c7fd8230ed687011458a783cd5b9af3b6ef8bf94e"
+      },
+      "raw_metrics": {
+        "branch": [
+          425,
+          796
+        ],
+        "fsm_arc": [
+          3,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          759,
+          1280
+        ],
+        "toggle": [
+          7681,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "v16_core1_stale_put": {
+      "checker": "race observed, both requests completed, dirty word preserved",
+      "files": {
+        "reports/v16_dv/run/v16_core1_stale_put.dat": "d611053738e3c4b17dcd8842cefd788686381f074f5fe6bf2b6ce95d95dd80b1",
+        "reports/v16_dv/run/v16_core1_stale_put.info": "be286f75710f7bf027e0057653dad765bbe69983f3de148fbf490246fedf9b49",
+        "reports/v16_dv/run/v16_core1_stale_put.log": "0aede6a63d29d598ed95a8228822e473648bbbd7988580b124a12a5c0991061e"
+      },
+      "raw_metrics": {
+        "branch": [
+          595,
+          796
+        ],
+        "fsm_arc": [
+          3,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          986,
+          1280
+        ],
+        "toggle": [
+          16724,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "v16_counter_boundary": {
+      "checker": "CSR readback, real resident-hit increment, no refill",
+      "files": {
+        "reports/v16_dv/run/v16_counter_boundary.dat": "98ef942fcd767fa9f440eb6e400614105bfcdc6a941e44a6866f995100d98e28",
+        "reports/v16_dv/run/v16_counter_boundary.info": "1147f4b856741a733a53461e9df838872267811dee0eed070eeaefc24ec65db4",
+        "reports/v16_dv/run/v16_counter_boundary.log": "b20859c0778dfa89ff1fa55ff39eb58560807cec6695352330159c2889c7e67b"
+      },
+      "raw_metrics": {
+        "branch": [
+          426,
+          796
+        ],
+        "fsm_arc": [
+          1,
+          12
+        ],
+        "fsm_state": [
+          7,
+          14
+        ],
+        "line": [
+          774,
+          1280
+        ],
+        "toggle": [
+          4255,
+          39172
+        ]
+      },
+      "scope": "whitebox",
+      "status": "PASS"
+    },
+    "v16_fault_status": {
+      "checker": "exact owner-specific status, fail-stop, CSR and reset recovery",
+      "files": {
+        "reports/v16_dv/run/v16_fault_status.dat": "6a633d1b3d68b488fc68949d65d1612881f3f8bf68a750ac2b2571a704ba6409",
+        "reports/v16_dv/run/v16_fault_status.info": "56f2296c58e593dafe010bf8f38ae976d52ef230a52612835bb520a87dda1d13",
+        "reports/v16_dv/run/v16_fault_status.log": "8b9ed5e280e9babd98c25930416cab472d6063e9dceec34dcaf7fb1f44b6a92f"
+      },
+      "raw_metrics": {
+        "branch": [
+          414,
+          796
+        ],
+        "fsm_arc": [
+          3,
+          12
+        ],
+        "fsm_state": [
+          8,
+          14
+        ],
+        "line": [
+          753,
+          1280
+        ],
+        "toggle": [
+          5765,
+          39172
+        ]
+      },
+      "scope": "fault",
+      "status": "PASS"
+    },
+    "v16_replacement_fault": {
+      "checker": "inconsistent victim metadata, replacement error and recovery",
+      "files": {
+        "reports/v16_dv/run/v16_replacement_fault.dat": "01aad399d528332c486ad50bcb08ec36bd268c8115c220483f4293378e289103",
+        "reports/v16_dv/run/v16_replacement_fault.info": "1d7a7fd07f6026f324fdb00f499ed6ae812cb1b8c422d11ac8d997ee6db8e8fd",
+        "reports/v16_dv/run/v16_replacement_fault.log": "4dd4c4a8592caf467222de13bbe13d8a53de22e25653fac7352acf6324fe98fc"
+      },
+      "raw_metrics": {
+        "branch": [
+          429,
+          796
+        ],
+        "fsm_arc": [
+          1,
+          12
+        ],
+        "fsm_state": [
+          10,
+          14
+        ],
+        "line": [
+          764,
+          1280
+        ],
+        "toggle": [
+          6487,
+          39172
+        ]
+      },
+      "scope": "fault",
+      "status": "PASS"
+    },
+    "v16_response_hold": {
+      "checker": "pre-store word, source contention, exactly-once retirement, reset, byte address echo and warm latency",
+      "files": {
+        "reports/v16_dv/run/v16_response_hold.dat": "11364e4dfbbf06fc5f5b2bc0506a90e9adcf0b32cf432c43af4d0da8d5e018d2",
+        "reports/v16_dv/run/v16_response_hold.info": "2f747e3d7c3089331aee261603d1cfe4711e183bdcc56524640a18d3955e7967",
+        "reports/v16_dv/run/v16_response_hold.log": "01e72f9006a20ef973f151bc93806a4790bd1b0c405494e5eacf21e73dc7950f"
+      },
+      "raw_metrics": {
+        "branch": [
+          522,
+          796
+        ],
+        "fsm_arc": [
+          4,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          875,
+          1280
+        ],
+        "toggle": [
+          13932,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    },
+    "v16_secondary_grant_fault": {
+      "checker": "both cores, real secondary ID, error isolation, CSR and reset recovery",
+      "files": {
+        "reports/v16_dv/run/v16_secondary_grant_fault.dat": "b854329842459bb59bdcb49fe18d88373bd7e6ea31d73d107a1a5e0943a19a00",
+        "reports/v16_dv/run/v16_secondary_grant_fault.info": "5453ec56a29ed7413c1cd43430541ff2d44a7f02a70278a21e692ba032902cab",
+        "reports/v16_dv/run/v16_secondary_grant_fault.log": "7083c031096bd31bac55e072de6c09db54886712f5666c7a71ede81ecb2b7948"
+      },
+      "raw_metrics": {
+        "branch": [
+          414,
+          796
+        ],
+        "fsm_arc": [
+          3,
+          12
+        ],
+        "fsm_state": [
+          8,
+          14
+        ],
+        "line": [
+          746,
+          1280
+        ],
+        "toggle": [
+          5665,
+          39172
+        ]
+      },
+      "scope": "fault",
+      "status": "PASS"
+    },
+    "v16_secondary_writeback": {
+      "checker": "AW/W/B, line response ID, CPU completions and victim data",
+      "files": {
+        "reports/v16_dv/run/v16_secondary_writeback.dat": "33087ded7a218c9ee03a5b3ba9c73426f52dedd9d82e8ddb6c76fc9f3269bae0",
+        "reports/v16_dv/run/v16_secondary_writeback.info": "e45a58d491b0d04d27b9ae417386842f528722785d3f70f78aaecc563993fc7d",
+        "reports/v16_dv/run/v16_secondary_writeback.log": "f317f8ed346b433fbfadc6317f5d5facdc9d81c62577f168c6a799f56757631b"
+      },
+      "raw_metrics": {
+        "branch": [
+          588,
+          796
+        ],
+        "fsm_arc": [
+          2,
+          12
+        ],
+        "fsm_state": [
+          12,
+          14
+        ],
+        "line": [
+          968,
+          1280
+        ],
+        "toggle": [
+          12944,
+          39172
+        ]
+      },
+      "scope": "natural",
+      "status": "PASS"
+    }
+  }
+}

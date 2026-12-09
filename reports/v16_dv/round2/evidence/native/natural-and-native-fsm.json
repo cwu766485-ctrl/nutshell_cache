@@ -1,0 +1,44 @@
+{
+  "checksums": {
+    "fsm_clean.dat": "3bd2493c6dc0b0d226bb3ae78fccdb88848257f70dcca35fa013800826e44cfa",
+    "natural.dat": "b1786400d42e46939cd80d4031a60cec2fa509b3eb062365af281d94b96c228b",
+    "natural_line.info": "40bc42ad1e7d8415e087e8a7e93bcda4c5bf8832f698a3d521a44adba883eff4"
+  },
+  "legal_main_raw": {
+    "branch": {
+      "hit": 615,
+      "miss": 93,
+      "total": 708
+    },
+    "fsm_arc": {
+      "hit": 5,
+      "miss": 7,
+      "total": 12
+    },
+    "fsm_state": {
+      "hit": 12,
+      "miss": 2,
+      "total": 14
+    },
+    "line": {
+      "hit": 1050,
+      "miss": 154,
+      "total": 1204
+    },
+    "toggle": {
+      "hit": 30823,
+      "miss": 3491,
+      "total": 34314
+    }
+  },
+  "native_fsm_clean": {
+    "fsm_arc": [
+      12,
+      12
+    ],
+    "fsm_state": [
+      14,
+      14
+    ]
+  }
+}
