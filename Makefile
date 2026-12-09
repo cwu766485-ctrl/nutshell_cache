@@ -711,3 +711,14 @@ coherence_concurrency_r01: coherence_full_system_build
 	  FULL_SYSTEM_TRACE_OUTPUT=$(CONCURRENCY_REPORT)/r01_trace.jsonl \
 	  PYTHONPATH=.tooling:.:./dv:./tests \
 	  python3 -m pytest -q tests/full_system/test_outstanding_saturation_random.py
+
+R02_SEED_COUNT ?= 10
+R02_EPISODES ?= 50
+.PHONY: coherence_concurrency_r02
+coherence_concurrency_r02: coherence_full_system_build
+	@source $(ENV_SCRIPT); R02_SEED_COUNT=$(R02_SEED_COUNT) R02_EPISODES=$(R02_EPISODES) \
+	  R02_REPORT_DIR=$(CONCURRENCY_REPORT)/r02 \
+	  FULL_SYSTEM_COVERAGE_OUTPUT=$(CONCURRENCY_REPORT)/r02_full_system_coverage.json \
+	  FULL_SYSTEM_TRACE_OUTPUT=$(CONCURRENCY_REPORT)/r02_trace.jsonl \
+	  PYTHONPATH=.tooling:.:./dv:./tests \
+	  python3 -m pytest -q tests/full_system/test_nonblocking_mix_random.py

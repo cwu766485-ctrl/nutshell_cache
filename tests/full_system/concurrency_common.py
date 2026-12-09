@@ -1,0 +1,267 @@
+"""Shared stimulus/checking pieces for the concurrency-closure families.
+
+``Scheduler`` is the sole driver of both packed CPU lanes. It keeps a FIFO
+of offers per core (valid and payload held until the handshake), tracks
+accepted-not-responded requests, drives random response backpressure, checks
+every response against an independent word model, and samples the joint
+occupancy of the CPU, refill MSHR, Directory context and AXI layers.
+
+Model rules (kept unambiguous by the scenario generators):
+* a write updates the model when the CPU accepts it (program order per core);
+* a read expects the model value at the time the CPU accepts it;
+* scenarios never let both cores touch the same word concurrently.
+
+Sampling convention (same as DualCoreCpuDriver): pins read after an edge are
+the values that edge sampled. A request offered before an edge is accepted
+if CPU ready reads high after it; a response consumed by driving ready is
+retired after the following edge, and the valid read on that edge still
+belongs to the retired response.
+"""
+
+import os
+from collections import Counter
+
+from toffee import ClockCycles
+
+MASK64 = (1 << 64) - 1
+
+
+def popcount(signal):
+    return bin(int(signal.value)).count("1")
+
+
+def merge(old, data, mask):
+    for byte in range(8):
+        if (mask >> byte) & 1:
+            old = (old & ~(0xFF << (8 * byte))) | (data & (0xFF << (8 * byte)))
+    return old & MASK64
+
+
+class WordModel:
+    def __init__(self):
+        self.words = {}
+
+    def seed(self, env, addr, value):
+        self.words[addr & ~7] = value & MASK64
+        env.seed_word(addr & ~7, value)
+
+    def read(self, addr):
+        return self.words[addr & ~7]
+
+    def write(self, addr, data, mask):
+        word = addr & ~7
+        self.words[word] = merge(self.words[word], data, mask)
+
+
+class Scheduler:
+    def __init__(self, env, rng, model, *, ready_prob=0.6, trace=False):
+        self.env = env
+        self.dut = env.dut
+        self.rng = rng
+        self.model = model
+        self.ready_prob = ready_prob
+        self.trace = trace or bool(os.environ.get("CONCURRENCY_TRACE"))
+        self.queue = {0: [], 1: []}
+        self.offer = {0: None, 1: None}
+        self.outstanding = {0: [], 1: []}
+        self.pending = {}
+        self.held = {}
+        self.accepted = 0
+        self.completed = 0
+        self.cycle = 0
+        self.joint = Counter()
+        self.peak = Counter()
+        self.offer_stall = Counter()
+        self.txn_ids = {0: Counter(), 1: Counter()}
+        self.completions = []
+        self.l1_commits = []  # (core, line, scheduler cycle)
+
+    # -- request side -----------------------------------------------------
+    def enqueue(self, core, addr, *, write=False, data=0, mask=0xFF, tag=None):
+        req = {"core": core, "addr": addr & 0xFFFF_FFFF, "write": int(write),
+               "data": data & MASK64, "mask": mask & 0xFF, "tag": tag,
+               "accepted_at": None, "responded_at": None,
+               "resp_axi_cycle": None, "expect": None}
+        self.queue[core].append(req)
+        return req
+
+    def busy(self, core=None):
+        cores = (0, 1) if core is None else (core,)
+        return any(self.queue[c] or self.offer[c] or self.outstanding[c] or
+                   c in self.pending for c in cores)
+
+    def axi_outstanding(self):
+        axi = self.env.axi
+        return len(axi.read_addresses) - len(axi.read_completions)
+
+    def drained(self):
+        d = self.dut
+        return (not self.busy() and self.axi_outstanding() == 0 and
+                popcount(d.monitor_mem_mshr_valid) == 0 and
+                popcount(d.monitor_directory_active_contexts) == 0)
+
+    async def step(self):
+        d = self.dut
+        valid = write = mask = addr = data = 0
+        for core in (0, 1):
+            if self.offer[core] is None and self.queue[core]:
+                self.offer[core] = self.queue[core].pop(0)
+            req = self.offer[core]
+            if req is not None:
+                valid |= 1 << core
+                write |= req["write"] << core
+                if req["write"]:
+                    mask |= req["mask"] << (8 * core)
+                addr |= req["addr"] << (32 * core)
+                data |= req["data"] << (64 * core)
+        d.cpu_req_valid.value = valid
+        d.cpu_req_write.value = write
+        d.cpu_req_wmask.value = mask
+        d.cpu_req_addr.value = addr
+        d.cpu_req_wdata.value = data
+        await ClockCycles(d, 1)
+        self.cycle += 1
+
+        retired = set(self.pending)
+        for core, req in self.pending.items():
+            self.outstanding[core].remove(req)
+            req["responded_at"] = self.cycle
+            req["resp_axi_cycle"] = self.env.axi.cycle
+            self.completions.append(req)
+            self.completed += 1
+        self.pending = {}
+
+        commit_valid = int(d.monitor_l1_commit_valid.value)
+        if commit_valid:
+            commit_addr = int(d.monitor_l1_commit_addr.value)
+            commit_snoop = int(d.monitor_l1_commit_is_snoop.value)
+            for core in (0, 1):
+                if (commit_valid >> core) & 1 and not (commit_snoop >> core) & 1:
+                    line = (commit_addr >> (32 * core)) & 0xFFFF_FFC0
+                    self.l1_commits.append((core, line, self.cycle))
+        ready = int(d.cpu_req_ready.value)
+        if self.trace:
+            print(f"cyc{self.cycle} valid={valid:02b} ready={ready:02b} "
+                  f"rv={int(d.cpu_resp_valid.value):02b} "
+                  f"out={[[hex(r['addr']) for r in self.outstanding[c]] for c in (0, 1)]}")
+        for core in (0, 1):
+            req = self.offer[core]
+            if req is None:
+                continue
+            if (ready >> core) & 1:
+                req["accepted_at"] = self.cycle
+                if req["write"]:
+                    self.model.write(req["addr"], req["data"], req["mask"])
+                else:
+                    req["expect"] = self.model.read(req["addr"])
+                self.outstanding[core].append(req)
+                self.offer[core] = None
+                self.accepted += 1
+            else:
+                self.offer_stall[core] += 1
+
+        resp_valid = int(d.cpu_resp_valid.value)
+        packed_addr = int(d.cpu_resp_addr.value)
+        packed_data = int(d.cpu_resp_rdata.value)
+        packed_write = int(d.cpu_resp_write.value)
+        packed_txn = int(d.cpu_resp_txn_id.value)
+        resp_ready = 0
+        for core in (0, 1):
+            lane_valid = (resp_valid >> core) & 1
+            if core in self.held and not lane_valid:
+                raise AssertionError(f"core{core} response dropped under backpressure")
+            if core in retired or not lane_valid:
+                continue
+            got = (packed_addr >> (32 * core)) & 0xFFFF_FFFF
+            rdata = (packed_data >> (64 * core)) & MASK64
+            rwrite = (packed_write >> core) & 1
+            match = [r for r in self.outstanding[core]
+                     if r["addr"] == got and r["write"] == rwrite]
+            if not match:
+                raise AssertionError(
+                    f"core{core} unexpected response {got:#x} write={rwrite}; outstanding="
+                    f"{[(hex(r['addr']), r['write']) for r in self.outstanding[core]]}")
+            req = match[0]
+            if not rwrite and rdata != req["expect"]:
+                raise AssertionError(
+                    f"core{core} read {got:#x}: {rdata:#018x} != {req['expect']:#018x} "
+                    f"(tag={req['tag']})")
+            payload = (got, rwrite, rdata)
+            if core in self.held and self.held[core] != payload:
+                raise AssertionError(f"core{core} response changed under backpressure")
+            if self.rng.random() < self.ready_prob:
+                resp_ready |= 1 << core
+                self.pending[core] = req
+                self.held.pop(core, None)
+                self.txn_ids[core][(packed_txn >> (3 * core)) & 0x7] += 1
+            else:
+                self.held[core] = payload
+        d.cpu_resp_ready.value = resp_ready
+
+        sample = (len(self.outstanding[0]), len(self.outstanding[1]),
+                  popcount(d.monitor_mem_mshr_valid),
+                  popcount(d.monitor_directory_active_contexts),
+                  self.axi_outstanding())
+        self.joint[sample] += 1
+        for name, value in zip(("cpu0", "cpu1", "mshr", "ctx", "axi_ar"), sample):
+            self.peak[name] = max(self.peak[name], value)
+        if sample[2] > 4 or sample[3] > 4 or sample[4] > 4:
+            raise AssertionError(f"occupancy beyond hardware limits: {sample}")
+        if int(d.protocol_error.value) or int(d.fatal_error.value):
+            raise AssertionError(f"legal traffic raised an error at cycle {self.cycle}")
+        return sample
+
+    def l1_commit_after(self, core, line, cycle):
+        times = [c for (k, l, c) in self.l1_commits
+                 if k == core and l == line and c >= cycle]
+        return min(times) if times else None
+
+    async def run_until(self, predicate, limit, what):
+        for _ in range(limit):
+            await self.step()
+            if predicate():
+                return
+        raise AssertionError(
+            f"{what} not reached in {limit} cycles: outstanding="
+            f"{[[(hex(r['addr']), r['write']) for r in self.outstanding[c]] for c in (0, 1)]} "
+            f"offers={[hex(o['addr']) if o else None for o in self.offer.values()]} "
+            f"axi={self.axi_outstanding()} "
+            f"mshr={int(self.dut.monitor_mem_mshr_valid.value):04b} "
+            f"ctx={int(self.dut.monitor_directory_active_contexts.value):04b}")
+
+    async def drain(self, limit=4000):
+        await self.run_until(self.drained, limit, "drain")
+        assert self.accepted == self.completed
+
+    def summary(self):
+        return {
+            "accepted": self.accepted, "completed": self.completed,
+            "peak": dict(self.peak), "offer_stall_cycles": dict(self.offer_stall),
+            "txn_ids": {c: dict(v) for c, v in self.txn_ids.items()},
+            "joint_occupancy": {
+                "cpu0,cpu1,mshr,ctx,axi_ar=" + ",".join(map(str, k)): v
+                for k, v in sorted(self.joint.items())},
+        }
+
+
+def pick_lines(rng, used, count, *, base=0x0100_0000, span=1 << 18,
+               distinct_l1_sets=True, avoid_l1_sets=()):
+    """Cold, never-used lines in the cacheable region below the MMIO window."""
+    lines, sets = [], set(avoid_l1_sets)
+    while len(lines) < count:
+        line = (base + rng.randrange(span) * 64) & 0xFFFF_FFC0
+        l1_set = (line >> 6) & 0x7F
+        if line in used or (distinct_l1_sets and l1_set in sets):
+            continue
+        lines.append(line)
+        sets.add(l1_set)
+        used.add(line)
+    return lines
+
+
+def seeds(prefix, default_count, default_base):
+    count = int(os.environ.get(f"{prefix}_SEED_COUNT", str(default_count)))
+    base = int(os.environ.get(f"{prefix}_BASE_SEED", str(default_base)), 0)
+    if not 1 <= count <= 1000:
+        raise ValueError(f"{prefix}_SEED_COUNT must be in [1, 1000]")
+    return [base + index for index in range(count)]
