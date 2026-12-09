@@ -60,6 +60,12 @@ module MesiL1Array_tb;
 
   MesiL1Array #(.SETS(4), .WAYS(2), .TAG_WIDTH(24)) dut (.*);
 
+  // xorshift32: $urandom(seed) re-seeds on every call and returns a constant.
+  function automatic int unsigned rnd(ref int unsigned s);
+    s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+    return s;
+  endfunction
+
   task automatic tick;
     @(posedge clock); #1;
   endtask
@@ -259,6 +265,138 @@ module MesiL1Array_tb;
     end
 
     if (protocol_error) $fatal(1, "unexpected array protocol_error");
+
+    // Randomized line_rd vs cpu_store port contention. A store fires in the
+    // same cycle as line_rd acceptance (request starts without an SRAM grant),
+    // stores steal the port mid-stream, and random backpressure exercises the
+    // hold register with random data. Stores target a different line than the
+    // one being streamed, so the reference model has no ordering ambiguity.
+    begin
+      logic [63:0] model [0:3][0:1][0:7];
+      logic [31:0] laddr [0:3][0:1];
+      int unsigned seed;
+      seed = 32'h16C0_11A1;
+     // Each round refills every line with a fresh random tag, so all tag
+     // bits of every array entry toggle.
+     for (int round = 0; round < 12; round++) begin
+      @(negedge clock); reset = 1; repeat (2) tick();
+      @(negedge clock); reset = 0;
+      for (int st = 0; st < 4; st++) begin
+        for (int w = 0; w < 2; w++) begin
+          logic [31:0] la;
+          do la = {rnd(seed)} & 32'hFFFF_FF00;
+          while (w == 1 && la[31:8] == laddr[st][0][31:8]);
+          la[7:6] = st[1:0];
+          laddr[st][w] = la;
+          for (int b = 0; b < 8; b++) begin
+            model[st][w][b] = {rnd(seed), rnd(seed)};
+          end
+          for (int b = 0; b < 8; b++) begin
+            @(negedge clock);
+            refill_valid = 1; refill_line_addr = la; refill_way = w[0];
+            refill_beat_idx = b[2:0]; refill_data = model[st][w][b];
+            refill_last = (b == 7);
+            #1; if (!refill_ready) $fatal(1, "random refill backpressured");
+            tick();
+          end
+          @(negedge clock); refill_valid = 0; refill_last = 0;
+          cpu_meta_write_valid = 1; cpu_meta_write_line_addr = la;
+          cpu_meta_write_state = MESI_E;
+          tick(); @(negedge clock); cpu_meta_write_valid = 0;
+        end
+      end
+      for (int it = 0; it < 40; it++) begin
+        int ls, lw, ss, sw, got, cyc;
+        logic [2:0] sb;
+        logic [7:0] wm;
+        logic [63:0] wd;
+        ls = rnd(seed) % 4; lw = rnd(seed) % 2;
+        do begin
+          ss = rnd(seed) % 4; sw = rnd(seed) % 2;
+        end while (ss == ls && sw == lw);
+        sb = rnd(seed) % 8;
+        @(negedge clock);
+        line_rd_valid = 1; line_rd_addr = laddr[ls][lw];
+        line_rd_start_beat = sb;
+        // Half the requests collide with a store in the acceptance cycle.
+        cpu_store_valid = (rnd(seed) % 2) == 0;
+        begin
+          logic [2:0] wb;
+          wb = rnd(seed) % 8;
+          wm = rnd(seed); wd = {rnd(seed), rnd(seed)};
+          cpu_store_addr = laddr[ss][sw] + wb * 8;
+          cpu_store_way = sw[0]; cpu_store_wmask = wm; cpu_store_wdata = wd;
+          #1;
+          if (!line_rd_ready || !line_rd_hit) $fatal(1, "random line_rd not accepted");
+          if (cpu_store_valid)
+            for (int k = 0; k < 8; k++)
+              if (wm[k]) model[ss][sw][wb][k*8 +: 8] = wd[k*8 +: 8];
+        end
+        tick();
+        @(negedge clock); line_rd_valid = 0;
+        got = 0; cyc = 0;
+        while (got < 8) begin
+          logic [2:0] wb;
+          logic [2:0] eb;
+          cyc++;
+          if (cyc > 200) $fatal(1, "random line_rd stalled it=%0d got=%0d", it, got);
+          line_data_ready = (rnd(seed) % 3) != 0;
+          for (int lp = 0; lp < 2; lp++) begin
+            logic [31:0] qa;
+            qa = ((rnd(seed) % 2) == 0) ? laddr[rnd(seed) % 4][rnd(seed) % 2]
+                                        : (rnd(seed) & 32'hFFFF_FFC0);
+            if (lp == 0) cpu_lookup_addr = qa; else snoop_lookup_addr = qa;
+          end
+          cpu_store_valid = (rnd(seed) % 3) == 0;
+          wb = rnd(seed) % 8;
+          wm = rnd(seed); wd = {rnd(seed), rnd(seed)};
+          cpu_store_addr = laddr[ss][sw] + wb * 8;
+          cpu_store_way = sw[0]; cpu_store_wmask = wm; cpu_store_wdata = wd;
+          #1;
+          if (cpu_store_valid)
+            for (int k = 0; k < 8; k++)
+              if (wm[k]) model[ss][sw][wb][k*8 +: 8] = wd[k*8 +: 8];
+          begin
+            bit eh0, eh1;
+            eh0 = 0; eh1 = 0;
+            for (int a = 0; a < 4; a++)
+              for (int b = 0; b < 2; b++) begin
+                if (laddr[a][b] == cpu_lookup_addr) eh0 = 1;
+                if (laddr[a][b] == snoop_lookup_addr) eh1 = 1;
+              end
+            if (cpu_lookup_hit !== eh0 || snoop_lookup_hit !== eh1)
+              $fatal(1, "random lookup hit mismatch %08h=%0b %08h=%0b",
+                     cpu_lookup_addr, cpu_lookup_hit, snoop_lookup_addr, snoop_lookup_hit);
+          end
+          if (line_data_valid) begin
+            eb = sb + got[2:0];
+            if (line_data_beat_idx !== eb || line_data !== model[ls][lw][eb] ||
+                line_data_last !== (got == 7))
+              $fatal(1, "random line_rd mismatch it=%0d got=%0d beat=%0d data=%016h exp=%016h",
+                     it, got, line_data_beat_idx, line_data, model[ls][lw][eb]);
+            if (line_data_ready) got++;
+          end
+          tick();
+          @(negedge clock);
+        end
+        cpu_store_valid = 0; line_data_ready = 0;
+      end
+      line_rd_start_beat = 3'd0;
+      if (protocol_error) $fatal(1, "random contention raised protocol_error");
+      // Snoop downgrade of every resident line with this round's tags.
+      for (int st = 0; st < 4; st++)
+        for (int w = 0; w < 2; w++) begin
+          @(negedge clock);
+          snoop_meta_write_valid = 1; snoop_meta_write_line_addr = laddr[st][w];
+          snoop_meta_write_state = MESI_S;
+          #1; if (!snoop_meta_write_ready) $fatal(1, "snoop meta write not ready");
+          tick(); @(negedge clock); snoop_meta_write_valid = 0;
+          snoop_lookup_addr = laddr[st][w]; #1;
+          if (!snoop_lookup_hit || snoop_lookup_state != MESI_S)
+            $fatal(1, "random snoop downgrade mismatch %08h", laddr[st][w]);
+        end
+     end
+    end
 
     // Reset, then violate the refill beat sequence.
     @(negedge clock); reset = 1; repeat (2) tick();

@@ -17,6 +17,9 @@ module SramSpWrapper_tb;
 
   logic [DATA_WIDTH-1:0] rdata_beh;
   logic [DATA_WIDTH-1:0] rdata_fpga;
+  // BYTE_WRITE=0 instances: every write updates the full word, wmask ignored.
+  logic [DATA_WIDTH-1:0] rdata_beh_nbw;
+  logic [DATA_WIDTH-1:0] rdata_fpga_nbw;
 `ifdef TEST_TSMC28
   logic [DATA_WIDTH-1:0] rdata_tsmc28;
 `endif
@@ -49,6 +52,34 @@ module SramSpWrapper_tb;
     .rdata (rdata_fpga)
   );
 
+  SramSpBehavioral #(
+    .DEPTH      (DEPTH),
+    .DATA_WIDTH (DATA_WIDTH),
+    .BYTE_WRITE (0)
+  ) u_beh_nbw (
+    .clk   (clk),
+    .en    (en),
+    .we    (we),
+    .addr  (addr),
+    .wmask (wmask),
+    .wdata (wdata),
+    .rdata (rdata_beh_nbw)
+  );
+
+  SramSpFpgaBram #(
+    .DEPTH      (DEPTH),
+    .DATA_WIDTH (DATA_WIDTH),
+    .BYTE_WRITE (0)
+  ) u_fpga_nbw (
+    .clk   (clk),
+    .en    (en),
+    .we    (we),
+    .addr  (addr),
+    .wmask (wmask),
+    .wdata (wdata),
+    .rdata (rdata_fpga_nbw)
+  );
+
 `ifdef TEST_TSMC28
   SramSpTsmc28 #(
     .DEPTH      (DEPTH),
@@ -67,9 +98,17 @@ module SramSpWrapper_tb;
 
   logic [DATA_WIDTH-1:0] ref_mem [0:DEPTH-1];
   bit                    ref_written [0:DEPTH-1];
+  logic [DATA_WIDTH-1:0] ref_nbw [0:DEPTH-1];
+  logic [DATA_WIDTH-1:0] expected_nbw_q;
   logic [DATA_WIDTH-1:0] expected_q;
   bit                    check_read_q;
   bit                    was_idle_q;
+
+  // xorshift32: $urandom(seed) re-seeds on every call and returns a constant.
+  function automatic int unsigned rnd(ref int unsigned s);
+    s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+    return s;
+  endfunction
 
   task automatic step_cycle(
     input logic                  i_en,
@@ -79,6 +118,7 @@ module SramSpWrapper_tb;
     input logic [DATA_WIDTH-1:0] i_wdata
   );
     logic [DATA_WIDTH-1:0] next_exp;
+    logic [DATA_WIDTH-1:0] next_exp_nbw;
     bit                    next_check;
     bit                    next_idle;
     begin
@@ -90,6 +130,7 @@ module SramSpWrapper_tb;
       wdata = i_wdata;
 
       next_exp   = expected_q;
+      next_exp_nbw = expected_nbw_q;
       next_check = 1'b0;
       next_idle  = 1'b0;
       if (i_en) begin
@@ -100,9 +141,11 @@ module SramSpWrapper_tb;
             end
           end
           ref_written[i_addr] = 1'b1;
+          ref_nbw[i_addr] = i_wdata;
         end else begin
           if (ref_written[i_addr]) begin
             next_exp   = ref_mem[i_addr];
+            next_exp_nbw = ref_nbw[i_addr];
             next_check = 1'b1;
           end
         end
@@ -114,6 +157,7 @@ module SramSpWrapper_tb;
       @(posedge clk);
       #1;
       expected_q   = next_exp;
+      expected_nbw_q = next_exp_nbw;
       check_read_q = next_check;
       was_idle_q   = next_idle;
 
@@ -125,6 +169,14 @@ module SramSpWrapper_tb;
         if (rdata_fpga !== expected_q) begin
           $fatal(1, "FPGA BRAM mismatch: got=%016h exp=%016h (idle=%0b)",
                  rdata_fpga, expected_q, was_idle_q);
+        end
+        if (rdata_beh_nbw !== expected_nbw_q) begin
+          $fatal(1, "Behavioral BYTE_WRITE=0 mismatch: got=%016h exp=%016h",
+                 rdata_beh_nbw, expected_nbw_q);
+        end
+        if (rdata_fpga_nbw !== expected_nbw_q) begin
+          $fatal(1, "FPGA BRAM BYTE_WRITE=0 mismatch: got=%016h exp=%016h",
+                 rdata_fpga_nbw, expected_nbw_q);
         end
 `ifdef TEST_TSMC28
         if (rdata_tsmc28 !== expected_q) begin
@@ -149,12 +201,14 @@ module SramSpWrapper_tb;
     wmask = '0;
     wdata = '0;
     expected_q = '0;
+    expected_nbw_q = '0;
     check_read_q = 1'b0;
     was_idle_q = 1'b0;
 
     for (idx = 0; idx < DEPTH; idx++) begin
       ref_mem[idx] = '0;
       ref_written[idx] = 1'b0;
+      ref_nbw[idx] = '0;
     end
 
     repeat (2) @(posedge clk);
@@ -177,16 +231,16 @@ module SramSpWrapper_tb;
     // 4. Initialize a pool of addresses, then 2000 randomized operations
     for (idx = 0; idx < 64; idx++) begin
       a = idx * 64 + (idx & 7);
-      d = {$urandom(seed), $urandom(seed)};
+      d = {rnd(seed), rnd(seed)};
       step_cycle(1'b1, 1'b1, a, 8'hFF, d);
     end
 
-    for (idx = 0; idx < 2000; idx++) begin
+    for (idx = 0; idx < 4000; idx++) begin
       int op_pick;
-      op_pick = $urandom(seed) % 10;
-      a = (($urandom(seed) % 64) * 64) + ($urandom(seed) % 8);
-      m = $urandom(seed) & 8'hFF;
-      d = {$urandom(seed), $urandom(seed)};
+      op_pick = rnd(seed) % 10;
+      a = ((rnd(seed) % 64) * 64) + (rnd(seed) % 8);
+      m = rnd(seed) & 8'hFF;
+      d = {rnd(seed), rnd(seed)};
       if (op_pick < 2) begin
         step_cycle(1'b0, 1'b0, a, m, d);
       end else if (op_pick < 6) begin
@@ -196,7 +250,7 @@ module SramSpWrapper_tb;
       end
     end
 
-    $display("PASS SramSpWrapper_tb (2000 random ops + directed checks matched)");
+    $display("PASS SramSpWrapper_tb (4000 random ops, BYTE_WRITE 0/1 + directed checks matched)");
     $finish;
   end
 endmodule

@@ -32,10 +32,6 @@ module CachePerformanceCsr (
     count2 = {31'b0, value[0]} + {31'b0, value[1]};
   endfunction
 
-  function automatic logic [31:0] count1(input logic value);
-    count1 = value ? 32'd1 : 32'd0;
-  endfunction
-
 `ifdef SYNTHESIS
   always_ff @(posedge clock) begin
 `else

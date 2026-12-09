@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Check the v1.3.2 release criteria and write reports/release_v1.3.2/.
+"""Check the V1.6 release criteria and write reports/release_v1.6/.
 
-Criteria approved by the project owner on 2026-12-04:
+Criteria (the v1.3.2 criteria, approved by the project owner on 2026-12-04,
+carried over to V1.6):
   * every RTL line is hit by at least one dataset;
   * every branch is hit, except the approved unreachable outcome below;
-  * every unhit toggle point is in the approved list docs/toggle_review_v1.3.2.csv;
+  * every unhit toggle point is in the approved list docs/toggle_review_v1.6.csv;
   * the RTL-derived FSM gate is closed.
 All datasets must come from the committed sources: run `make
-coherence_coverage_audit coherence_rtl_fsm_gate` on a clean checkout first.
+coherence_coverage_audit coherence_v16_targeted_coverage coherence_rtl_fsm_gate`
+and scripts/run_v16_block_coverage.sh on a clean checkout first.
 CI evidence is read from GitHub for the tested commit (needs `gh`).
 """
 import csv
@@ -25,11 +27,12 @@ sys.path.insert(0, os.getcwd())
 import coverage_union as cov  # noqa: E402
 from dv.coverage.rtl_coverage_dataset_manifest import source_fingerprint  # noqa: E402
 
-VERSION = "v1.3.2"
-OUT = "reports/release_v1.3.2"
+VERSION = "v1.6"
+OUT = "reports/release_v1.6"
 REPO = "cwu766485-ctrl/nutshell_cache"
 FSM_DIR = "reports/coherence/rtl_fsm"
-APPROVED_TOGGLES = "docs/toggle_review_v1.3.2.csv"
+APPROVED_TOGGLES = "docs/toggle_review_v1.6.csv"
+APPROVAL_DATE = None  # set when the project owner approves the V1.6 toggle list
 APPROVED_BRANCHES = {("bus/axi/LineMemoryAxi4Adapter.sv", 368, "else")}
 SOURCES = ["rtl", "dv", "formal", "tests", "scripts", "Makefile"]
 
@@ -40,7 +43,7 @@ def run(*command):
 
 def union(load):
     total = {}
-    for path in [cov.WHITEBOX, cov.NATURAL, cov.FSM, cov.AXI] + cov.BLOCKS:
+    for path in cov.ALL:
         for key, count in load(path).items():
             total[key] = total.get(key, 0) + count
     return total
@@ -60,11 +63,13 @@ def sha256(path):
 
 def main():
     errors = []
+    if APPROVAL_DATE is None or not os.path.exists(APPROVED_TOGGLES):
+        errors.append("the V1.6 toggle list has not been approved")
     if run("git", "status", "--porcelain", "--", *SOURCES).strip():
         errors.append("uncommitted changes in the verified sources")
     commit = run("git", "log", "-1", "--format=%H", "--", *SOURCES).strip()
     committed = int(run("git", "log", "-1", "--format=%ct", commit))
-    for path in [cov.WHITEBOX, cov.NATURAL, cov.FSM, cov.AXI] + cov.BLOCKS:
+    for path in cov.ALL:
         if os.path.getmtime(path) < committed:
             errors.append(f"{path} is older than the tested commit")
 
@@ -81,7 +86,8 @@ def main():
         if review.returncode:
             errors.append(review.stderr.strip())
         unhit = toggle_rows(current)
-    errors += [f"toggle not hit or approved: {row}" for row in sorted(unhit - toggle_rows(APPROVED_TOGGLES))]
+    approved = toggle_rows(APPROVED_TOGGLES) if os.path.exists(APPROVED_TOGGLES) else set()
+    errors += [f"toggle not hit or approved: {row}" for row in sorted(unhit - approved)]
 
     fingerprint = source_fingerprint()[0]
     if not os.path.exists(f"{FSM_DIR}/summary.json"):
@@ -121,7 +127,7 @@ def main():
         "coverage": {"line": ratio(lines), "branch": ratio(branches), "toggle": ratio(toggles),
                      "fsm_native": fsm["native_fsm_clean"], "fsm_rtl_derived": fsm["status"]},
         "approvals": {
-            "approved_by": "project owner", "date": "2026-12-04",
+            "approved_by": "project owner", "date": APPROVAL_DATE,
             "unreachable_branches": [list(b) for b in sorted(APPROVED_BRANCHES)],
             "toggle_list": APPROVED_TOGGLES,
             "toggle_points": {kind: sum(row[1] == kind for row in unhit)
@@ -132,7 +138,7 @@ def main():
         json.dump(manifest, stream, indent=2, ensure_ascii=False)
         stream.write("\n")
     files = run("git", "ls-files", "rtl").split()
-    files += ["docs/coverage_v1.3.2.md", "docs/toggle_review_v1.3.2.md", APPROVED_TOGGLES]
+    files += ["docs/toggle_review_v1.6.md", APPROVED_TOGGLES]
     files += [f"{OUT}/{name}" for name in sorted(os.listdir(OUT))]
     with open(f"{OUT}/SHA256SUMS", "w") as stream:
         stream.writelines(f"{sha256(path)}  {path}\n" for path in files)

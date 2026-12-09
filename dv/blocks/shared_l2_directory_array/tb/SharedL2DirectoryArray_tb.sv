@@ -63,6 +63,12 @@ module SharedL2DirectoryArray_tb;
 
   SharedL2DirectoryArray #(.SETS(4), .WAYS(2), .TAG_WIDTH(24)) dut (.*);
 
+  // xorshift32: $urandom(seed) re-seeds on every call and returns a constant.
+  function automatic int unsigned rnd(ref int unsigned s);
+    s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+    return s;
+  endfunction
+
   task automatic tick;
     @(posedge clock); #1;
   endtask
@@ -426,6 +432,137 @@ module SharedL2DirectoryArray_tb;
     $display("PASS: random L2 array traffic, %0d operations, %0d evictions", operations, evictions);
   endtask
 
+
+  // Randomized per-way bank contention: the line read port and both grant
+  // ports stream random lines concurrently with random backpressure, while
+  // full-line rewrites steal banks. Covers every round-robin pointer value
+  // against every requester, requests accepted without a bank grant, and
+  // beats consumed while the bank is lent to another stream.
+  task automatic test_random_port_contention(input int cycles);
+    logic [63:0] model [0:3][0:1][0:7];
+    logic [31:0] laddr [0:3][0:1];
+    bit active [0:2];
+    int ps [0:2], pw [0:2], got [0:2], wait_c [0:2];
+    logic [2:0] pst [0:2];
+    bit wr_active;
+    int wr_s, wr_w, wr_beat, done_streams, done_writes;
+    logic [63:0] wr_base;
+    int unsigned seed;
+    seed = 32'h16C0_12A2;
+    reset_l2_case();
+    for (int st = 0; st < 4; st++)
+      for (int w = 0; w < 2; w++) begin
+        logic [63:0] b0;
+        laddr[st][w] = 32'h0000_8000 + w * 32'h100 + st * 32'h40;
+        b0 = {rnd(seed), rnd(seed)};
+        write_directory(laddr[st][w], DIR_U, 2'b00, 1'b0);
+        write_line(laddr[st][w], 1'b0, b0);
+        for (int b = 0; b < 8; b++) model[st][w][b] = b0 + 64'(b);
+      end
+    lookup_addr = laddr[0][0]; #1;
+    for (int st = 0; st < 4; st++)
+      for (int w = 0; w < 2; w++) begin
+        lookup_addr = laddr[st][w]; #1;
+        if (!lookup_hit) $fatal(1, "contention: line %08x not resident", laddr[st][w]);
+      end
+    active = '{default: 1'b0}; got = '{default: 0}; wait_c = '{default: 0};
+    wr_active = 0; done_streams = 0; done_writes = 0;
+    for (int c = 0; c < cycles; c++) begin
+      @(negedge clock);
+      // Write port: rewrite a line that no read stream is using.
+      if (!wr_active && (rnd(seed) % 6) == 0) begin
+        int ts, tw;
+        bit busy;
+        ts = rnd(seed) % 4; tw = rnd(seed) % 2; busy = 0;
+        for (int p = 0; p < 3; p++) if (active[p] && ps[p] == ts && pw[p] == tw) busy = 1;
+        if (!busy) begin
+          wr_active = 1; wr_s = ts; wr_w = tw; wr_beat = 0;
+          wr_base = {rnd(seed), rnd(seed)};
+        end
+      end
+      line_wr_valid = wr_active;
+      if (wr_active) begin
+        line_wr_addr = laddr[wr_s][wr_w]; line_wr_dirty = 1'b1;
+        line_wr_beat_idx = 3'(wr_beat); line_wr_data = wr_base ^ {8{8'(wr_beat)}};
+        line_wr_last = (wr_beat == 7);
+      end else begin
+        line_wr_last = 1'b0;
+      end
+      // Read ports: start new requests or drive random backpressure.
+      for (int p = 0; p < 3; p++) begin
+        bit req;
+        req = 0;
+        if (!active[p] && (rnd(seed) % 2) == 0) begin
+          ps[p] = rnd(seed) % 4; pw[p] = rnd(seed) % 2;
+          if (!(wr_active && ps[p] == wr_s && pw[p] == wr_w)) req = 1;
+          pst[p] = 3'(rnd(seed));
+        end
+        if (p == 0) begin
+          line_rd_valid = req; line_rd_addr = laddr[ps[p]][pw[p]];
+          line_rd_start_beat = pst[p];
+          line_data_ready = active[p] && ((rnd(seed) % 3) != 0);
+        end else begin
+          gnt_rd_valid[p-1] = req; gnt_rd_addr[p-1] = laddr[ps[p]][pw[p]];
+          gnt_rd_start_beat[p-1] = pst[p];
+          gnt_data_ready[p-1] = active[p] && ((rnd(seed) % 3) != 0);
+        end
+      end
+      #1;
+      if (wr_active) begin
+        if (!line_wr_ready) $fatal(1, "contention: rewrite backpressured");
+        model[wr_s][wr_w][wr_beat] = line_wr_data;
+        wr_beat++;
+        if (wr_beat == 8) begin wr_active = 0; done_writes++; end
+      end
+      for (int p = 0; p < 3; p++) begin
+        bit v, r, h, rv, rh, lst;
+        logic [2:0] bi;
+        logic [63:0] d;
+        if (p == 0) begin
+          v = line_data_valid; r = line_data_ready; bi = line_data_beat_idx;
+          d = line_data; lst = line_data_last;
+          rv = line_rd_valid; h = line_rd_ready; rh = line_rd_hit;
+        end else begin
+          v = gnt_data_valid[p-1]; r = gnt_data_ready[p-1]; bi = gnt_data_beat_idx[p-1];
+          d = gnt_data[p-1]; lst = gnt_data_last[p-1];
+          rv = gnt_rd_valid[p-1]; h = gnt_rd_ready[p-1]; rh = gnt_rd_hit[p-1];
+        end
+        if (active[p]) begin
+          if (v) begin
+            logic [2:0] eb;
+            eb = pst[p] + 3'(got[p]);
+            if (bi !== eb || d !== model[ps[p]][pw[p]][eb] || lst !== (got[p] == 7))
+              $fatal(1, "contention: port %0d beat %0d got %0d/%016h exp %0d/%016h",
+                     p, got[p], bi, d, eb, model[ps[p]][pw[p]][eb]);
+            if (r) begin
+              got[p]++; wait_c[p] = 0;
+              if (got[p] == 8) begin active[p] = 0; done_streams++; end
+            end
+          end
+          if (active[p] && (++wait_c[p] > 100))
+            $fatal(1, "contention: port %0d starved", p);
+        end else if (rv) begin
+          if (!h || !rh) $fatal(1, "contention: port %0d request ready=%b hit=%b", p, h, rh);
+          active[p] = 1; got[p] = 0; wait_c[p] = 0;
+        end
+      end
+      tick();
+    end
+    // Drain open streams.
+    @(negedge clock);
+    line_wr_valid = 0; line_wr_last = 0; line_rd_valid = 0;
+    gnt_rd_valid = '{default: 1'b0};
+    line_data_ready = 1; gnt_data_ready = '{default: 1'b1};
+    repeat (24) tick();
+    @(negedge clock);
+    line_data_ready = 0; gnt_data_ready = '{default: 1'b0}; line_rd_start_beat = 3'd0;
+    gnt_rd_start_beat = '{default: 3'd0};
+    #1;
+    if (protocol_error || line_data_valid || gnt_data_valid[0] || gnt_data_valid[1])
+      $fatal(1, "contention: protocol_error=%b or stream left open", protocol_error);
+    $display("PASS: random L2 port contention, %0d streams, %0d rewrites", done_streams, done_writes);
+  endtask
+
   initial begin
     lookup_addr = 0; dir_write_valid = 0; dir_write_line_addr = 0;
     dir_write_state = DIR_I; dir_write_sharers = 0; dir_write_owner_id = 0;
@@ -509,6 +646,7 @@ module SharedL2DirectoryArray_tb;
     test_same_way_sram_arbitration();
     test_random_array(2000);
     test_rejected_l2_operations();
+    test_random_port_contention(20000);
 
     // Reset, then send a skipped write beat and require a sticky protocol
     // fault instead of accepting an incomplete cache line as complete.

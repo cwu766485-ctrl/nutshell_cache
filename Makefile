@@ -688,3 +688,12 @@ coherence_v16_release_regression:
 .PHONY: coherence_v16_block_audit
 coherence_v16_block_audit:
 	@bash scripts/run_coherence_coverage_audit.sh $(COHERENCE_JOBS)
+
+# V1.6 block coverage (Soft IP top, SRAM wrapper, L1/L2 arrays) and the
+# release check using the v1.3.2 criteria. Memory-safe: one testbench at a time.
+.PHONY: coherence_v16_block_coverage coherence_v16_release_check
+coherence_v16_block_coverage:
+	@bash scripts/run_v16_block_coverage.sh $(COHERENCE_JOBS)
+
+coherence_v16_release_check:
+	@source $(ENV_SCRIPT); python3 scripts/release_check.py

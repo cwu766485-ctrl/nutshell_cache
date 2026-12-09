@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Group every unhit toggle point of v1.3.2 under a reviewed reason.
+"""Group every unhit toggle point of V1.6 under a reviewed reason.
 
 Run after `make coherence_coverage_audit`. Fails if a point matches no rule,
 so a new gap cannot be absorbed silently.
@@ -65,12 +65,22 @@ RULES = [
      "协议错误状态线，合法流量不会置位。错误源已在主子系统的故障注入中命中，AXI 顶层没有重复注入。"),
     ("grant-address-28", "open", "", r"grant_addr_q", lambda b: b == 28,
      "测试使用的可缓存地址没有让该寄存器的 bit 28 翻转，相邻地址位均已命中。"),
+    # V1.6 Soft IP top: port aliases of the groups above.
+    ("ip-top-tied-constant", "constant", "NutShellCacheIpTop",
+     r"m_axi_a[rw](len|size|burst|lock|cache|prot|qos|region)|m_axi_wstrb", lambda b: True,
+     "IP 顶层 AXI 端口：突发属性固定为 8 拍 64 位 INCR（同 tied-constant），qos/region 在 NutShellCacheIpTop 中直接接 0。"),
+    ("ip-top-read-id", "constant", "NutShellCacheIpTop", r"m_axi_arid|m_axi_rid", lambda b: b in (2, 3),
+     "IP 顶层读 ID：4 项 refill MSHR 只用 2 位（同 memory-read-id）；流水读测试已用到全部 4 个 ID。"),
+    ("ip-top-write-id-3", "constant", "NutShellCacheIpTop", r"m_axi_awid|m_axi_bid", lambda b: b == 3,
+     "IP 顶层写 ID bit 3：写回不会由替换 Put 发起（同 memory-write-id-3）。"),
+    ("ip-top-apb-counter-high", "open", "NutShellCacheIpTop", r"s_apb_prdata", lambda b: b >= 12,
+     "IP 顶层 APB 读数据高位：仿真中计数值到不了 4096；CachePerformanceCsr 的 32 位读数据已在模块级逐位覆盖（同 apb-counter-high）。"),
 ]
 
 
 def main():
     total = {}
-    for path in [cov.WHITEBOX, cov.NATURAL, cov.FSM, cov.AXI] + cov.BLOCKS:
+    for path in cov.ALL:
         for key, count in cov.points(path, "v_toggle").items():
             total[key] = total.get(key, 0) + count
     groups = {rule[0]: [] for rule in RULES}
