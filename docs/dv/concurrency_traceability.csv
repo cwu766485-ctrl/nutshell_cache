@@ -1,0 +1,130 @@
+id,title,classification,status,evidence,notes
+R01.01,每核 Primary cold Load,NEW,COVERED,test_r01_outstanding_saturation,每个 episode 4 条 cold primary Load
+R01.02,每核 Secondary cold Load,NEW,COVERED,test_r01_outstanding_saturation,每核第二笔 cold Load 在第一笔未完成时被接受
+R01.03,双核各两笔读 Miss,NEW,COVERED,test_r01_outstanding_saturation,"joint occupancy (2,2,*,*,*)"
+R01.04,Directory Occupancy 4,NEW,COVERED,test_r01_outstanding_saturation,joint ctx=4，每个 episode 都要求达到
+R01.05,Refill MSHR Occupancy 4,NEW,COVERED,test_r01_outstanding_saturation,joint mshr=4
+R01.06,AXI AR Outstanding 4,NEW,COVERED,test_r01_outstanding_saturation,joint axi_ar=4
+R01.07,MSHR full 后新 alloc 请求,EXTEND,PARTIAL,test_r01_outstanding_saturation,第三笔请求在饱和期间始终不被接受（严格断言）；挡住它的是 L1 每核 2-miss 上限，MSHR 层准入反压没有单独观测
+R01.08,Context full 后新 req,EXTEND,PARTIAL,test_r01_outstanding_saturation,同 R01.07：Context 满时新请求在 CPU 端被阻塞；Directory 层准入没有单独观测
+R01.09,Context release + reuse,NEW,COVERED,test_r01_outstanding_saturation,每 seed 20 次 饱和→释放→再饱和，资源归零后复用
+R01.10,MSHR release + reuse,NEW,COVERED,test_r01_outstanding_saturation,同 R01.09
+R01.11,不同 RID 交错 R beats,EXTEND,PARTIAL,test_r01_outstanding_saturation,force_next_reads_out_of_order 只做 burst 级乱序；beat 级 RID 交错没有断言
+R01.12,后发 read 先完成,NEW,COVERED,test_r01_outstanding_saturation,强制后发先回，数据逐字检查
+R01.13,多 ready MSHR 竞争单 Writer,EXTEND,PARTIAL,test_r01_outstanding_saturation,饱和释放时多个 MSHR 同时 ready 的情形会出现，但没有对单 Writer 仲裁的观测点
+R01.14,Writer 已选 line 但下一 beat 未到,EXTEND,PARTIAL,test_r01_outstanding_saturation; test_r06_error_reset_recovery,r_valid_gap 制造了 beat 间空泡，Writer 状态没有单独观测
+R01.15,长 AR/R/CPU stall 后释放,NEW,COVERED,test_r01_outstanding_saturation,hold_reads 长时间保持 R 后释放
+R01.16,连续饱和→释放→再饱和,NEW,COVERED,test_r01_outstanding_saturation,每 seed 20 个 episode
+R02.01,连续 resident Hits,NEW,EXERCISED,test_r02_nonblocking_mix,每核 12 条常驻 line 的连续 Hit
+R02.02,Hit 后紧接 Miss,NEW,EXERCISED,test_r02_nonblocking_mix,模板混合；所有响应都经过检查
+R02.03,Primary Read Miss + 独立 Hit,NEW,COVERED,test_r02_nonblocking_mix,hit_answered_under_miss
+R02.04,同一 Miss 期间连续 3/多次 Hit,NEW,EXERCISED,test_r02_nonblocking_mix,模板 A 在一次 Miss 期间连续发多笔 Hit；没有按 Miss 计数
+R02.05,HUM response stall,EXISTING_CHECKED,EXISTING,test_r02_nonblocking_mix; test_axi_top_hit_under_miss_response_id_wrap_and_stall,随机 resp_ready 反压 + 已有定向用例
+R02.06,HUM 同周期消费旧响应+接受新 Hit,EXTEND,PARTIAL,test_r02_nonblocking_mix,同周期消费旧响应并接受新 Hit 没有专门观测
+R02.07,Primary Read Miss + Secondary Read Miss,NEW,COVERED,test_r02_nonblocking_mix,secondary_accepted_before_primary_done
+R02.08,同核两笔 Miss + 第三 Miss offer,NEW,COVERED,test_r02_nonblocking_mix,third_offered（第三 Miss 被挡住）
+R02.09,Secondary busy + 新 resident Hit,NEW,EXERCISED,test_r02_nonblocking_mix,模板 B 期间穿插常驻 Hit
+R02.10,Pending Write Miss + Read Hit,NEW,EXERCISED,test_r02_nonblocking_mix,write_miss_primary；之后的 Read Hit 没有单独计数
+R02.11,Pending Upgrade + 后续 Load,EXTEND,PARTIAL,test_r03_coherence_contention,S/S Upgrade 之后的 Load 只在 R03 readback 中间接出现
+R02.12,Store A 后 Load A（含 mask）,NEW,EXERCISED,test_r02_nonblocking_mix,模板 A 先 Store 再 Load 同一 Word（随机 mask）
+R02.13,不同 Line、相同 L1 Set 的 HUM,NEW,EXERCISED,test_r02_nonblocking_mix,模板 A 同 Set Hit
+R02.14,与 Primary 同 Line 的后续请求,NEW,COVERED,test_r02_nonblocking_mix,模板 C
+R02.15,Secondary Miss 同 L1 Set,EXTEND,PARTIAL,test_r02_nonblocking_mix,Secondary 同 Set 没有专门构造
+R02.16,Secondary 目标 Set 满,NEW,GAP,,Secondary 目标 Set 满没有专门构造
+R02.17,HUM 与新/活动 Snoop 竞争,EXISTING_CHECKED,EXISTING,test_axi_top_snoop_completes_during_other_line_pending_miss; CR07; test_r02_nonblocking_mix,R02 另一核背景流量会产生 Snoop
+R02.18,长 Miss 期间多次 Hit 使 Txn ID 回绕,NEW,COVERED,test_r02_nonblocking_mix; test_axi_top_hit_under_miss_response_id_wrap_and_stall,两核 txn_id 0–7 都出现
+R02.19,Primary Early Restart（W0–W7）,NEW,COVERED,test_r02_nonblocking_mix,early_restart_by_word：W0–W7 都有
+R02.20,Secondary Early Restart（W0–W7）,EXTEND,PARTIAL,test_r02_nonblocking_mix,Early Restart 计数没有区分 Primary 和 Secondary
+R02.21,Early Response 后继续剩余 Refill,NEW,EXERCISED,test_r02_nonblocking_mix,Early Response 之后剩余 beat 的数据经后续读取检查
+R02.22,Early Response 后新请求,NEW,EXERCISED,test_r02_nonblocking_mix,
+R02.23,CPU 已响应但 Grant Commit 未完成,NEW,COVERED,test_r02_nonblocking_mix,responded_at < L1 commit
+R03.01,I/I 双核同时 Load 同 Line,NEW,COVERED,test_r03_coherence_contention,state_II + pair_same_word_RR
+R03.02,双核同时 Store 同 Line,NEW,COVERED,test_r03_coherence_contention,pair_*_WW
+R03.03,S/S 双核同时 Upgrade,NEW,COVERED,test_r03_coherence_contention,state_SS + WW
+R03.04,E→M Silent Store × remote GetS,NEW,COVERED,test_r03_coherence_contention,state_EI/IE + WR/RW
+R03.05,E→M Silent Store × remote GetM,NEW,COVERED,test_r03_coherence_contention,state_EI/IE + WW
+R03.06,M owner × remote GetS,NEW,COVERED,test_r03_coherence_contention,state_MI/IM + 读
+R03.07,M owner × remote GetM,NEW,COVERED,test_r03_coherence_contention,state_MI/IM + 写
+R03.08,Owner Transfer 后反向 Transfer,NEW,COVERED,test_r03_coherence_contention,template_pingpong
+R03.09,多次 ownership ping-pong,NEW,COVERED,test_r03_coherence_contention,pingpong_episodes
+R03.10,单 Sharer Upgrade,EXTEND,PARTIAL,test_r03_coherence_contention,单 Sharer Upgrade 没有专门构造
+R03.11,双 Sharer 权限竞争,NEW,COVERED,test_r03_coherence_contention,state_SS 双写
+R03.12,PutS × GetS,EXTEND,PARTIAL,test_r03_coherence_contention,只观测到串行的 PutS_then_GetS；PutS 与 GetS 真正重叠为 0（缺口）
+R03.13,PutE × GetM,NEW,COVERED,test_r03_coherence_contention,PutE_x_GetM 重叠（计数少）
+R03.14,PutM × GetS,NEW,COVERED,test_r03_coherence_contention,PutM_x_GetS 重叠
+R03.15,PutM × GetM,NEW,COVERED,test_r03_coherence_contention,PutM_x_GetM 重叠
+R03.16,PutM 与 Owner-data Snoop 历史死锁,EXISTING_CHECKED,EXISTING,test_l1_replacement_putm_races_remote_snoop; test_r03_coherence_contention,另有 R03 的 PutM×GetM 随机重叠
+R03.17,同 Line 的活动 Context 冲突,NEW,COVERED,test_r03_coherence_contention,pair 模板：同 line 并发
+R03.18,不同 Line、同 L2 Set 竞争,EXISTING_CHECKED,EXISTING,test_same_set_directory_conflict_overlaps_axi_ar_stall; test_seeded_same_and_distinct_l2_set_snoop_refill; test_r04_replacement_refill,
+R03.19,Clean Put + L2 Hit 准入例外,EXTEND,PARTIAL,test_r03_coherence_contention,Clean Put 路径会出现，L2 Hit 准入例外没有观测点
+R03.20,Different-set Snoop × Refill,EXISTING_CHECKED,EXISTING,test_owner_snoop_overlaps_independent_memory_refill,
+R03.21,False Sharing：同 Line 不同 Word,NEW,COVERED,test_r03_coherence_contention,pair_other_word_*
+R03.22,同 Word 不同 Byte Mask 写,NEW,COVERED,test_r03_coherence_contention,pair_same_word_WW，用两种仲裁顺序判定
+R03.23,Grant Commit Stall × 新权限请求,EXTEND,PARTIAL,test_r03_coherence_contention,Grant commit stall 与新权限请求的重叠没有专门观测
+R03.24,Snoop Miss / owner missing / replay,EXISTING_CHECKED,EXISTING,SV check_owner_retry (coverage_directed.svh),
+R04.01,L1 存在 invalid way,NEW,EXERCISED,test_r04_replacement_refill,每个 episode 都用新 Set
+R04.02,L1 RR pointer 多轮分配,NEW,EXERCISED,test_r04_replacement_refill,每 Set 10–14 条 line，80–160 次操作
+R04.03,L2 RR pointer 多轮分配,EXTEND,PARTIAL,test_r04_replacement_refill,观察到 32 条 flush 后仍有约 30% 的 line 驻留在 L2，替换顺序不是简单轮转；需要设计确认，未断言 RR 序列
+R04.04,不同 Set replacement,NEW,EXERCISED,test_r04_replacement_refill,episode 0 的跨页 line 落在另一 Set
+R04.05,L1 S victim,NEW,COVERED,test_r04_replacement_refill,l1_victim_S
+R04.06,L1 E victim,NEW,COVERED,test_r04_replacement_refill,l1_victim_E
+R04.07,L1 M victim,NEW,COVERED,test_r04_replacement_refill,l1_victim_M
+R04.08,Clean L2 victim 无 live owner,EXTEND,PARTIAL,test_r04_replacement_refill,flush 时会产生，但 victim 没有按 clean/no-owner 分类计数
+R04.09,Dirty L2 victim,NEW,COVERED,test_r04_replacement_refill,axi_writebacks（值成员 + 单调检查）
+R04.10,DIR_S victim,NEW,COVERED,test_r04_replacement_refill,snoop_invalidate_S
+R04.11,DIR_U victim,EXTEND,PARTIAL,test_r04_replacement_refill,DIR_U victim 没有单独分类
+R04.12,L2 dirty=0 + L1 owner M,EXTEND,PARTIAL,test_r04_replacement_refill; test_dirty_l2_victim_snoops_live_modified_owner,snoop_invalidate_M 没有区分 L2 dirty 位
+R04.13,L2 dirty=1 + L1 owner E,EXTEND,PARTIAL,test_r04_replacement_refill,snoop_invalidate_E 没有区分 L2 dirty 位
+R04.14,L1/L2 replacement overlap,NEW,EXERCISED,test_r04_replacement_refill,
+R04.15,Dirty L1 PutM × memory refill,EXISTING_CHECKED,EXISTING,test_dirty_l1_victim_overlaps_axi_writeback_stall; test_r04_replacement_refill,
+R04.16,L2 writeback × other AXI read,EXTEND,PARTIAL,test_r04_replacement_refill; test_r05_cross_agent_chaos,Writeback 与 Refill 同时在途会出现，但没有联合计数
+R04.17,Fill Writer × PutM port conflict,EXTEND,PARTIAL,test_r04_replacement_refill,没有端口冲突观测点
+R04.18,Owner-data stream × grant stream,EXISTING_CHECKED,EXISTING,test_dirty_owner_transfer_during_refill_with_apb_snoop_count,
+R04.19,同 Set 长时间压力,NEW,COVERED,test_r04_replacement_refill,同 L2 Set 长压力
+R04.20,Replacement × same-line Snoop replay,EXISTING_CHECKED,EXISTING,test_l1_replacement_putm_races_remote_snoop; test_r03_coherence_contention,R03 put 模板
+R04.21,AW/W/B 分阶段反压,EXISTING_CHECKED,EXISTING,test_reset_during_axi_aw/w_backpressure; SV check_writeback_stalls_and_cancellation; test_r04_replacement_refill,R04 随机 AW/W stall
+R04.22,多次修改→L1 PutM→L2 eviction,NEW,COVERED,test_r04_replacement_refill,writeback_of_cpu_written_line
+R04.23,4 KiB 边界附近 INCR,NEW,COVERED,test_r04_replacement_refill,episode 0：0x8FC0 / 0x9000 跨 4 KiB
+R04.24,Refill 后全 Word/Byte readback,NEW,COVERED,test_r04_replacement_refill,memory_words_checked + lines_resident_after_flush readback
+R05.01,4 active Context × APB,NEW,COVERED,test_r05_cross_agent_chaos,apb_x_ctx4
+R05.02,4 MSHR × MMIO pending,NEW,BLOCKED_BUG,test_r05_cross_agent_chaos,BUG-R05-001：随机激励只在该核 Cache 侧空闲时发 MMIO，规避约束下没有观察到 4 MSHR × MMIO；不是不可达结论
+R05.03,Secondary Miss × remote Snoop × AXI stall,EXTEND,PARTIAL,test_r05_cross_agent_chaos,共享 line + stall 下会出现，但没有联合计数
+R05.04,HUM × CPU response stall × remote owner transfer,EXTEND,PARTIAL,test_r05_cross_agent_chaos,没有联合计数
+R05.05,Dirty victim × AXI interleave × APB,NEW,COVERED,test_r05_cross_agent_chaos,apb_x_writeback
+R05.06,Owner transfer × refill × MMIO,EXTEND,PARTIAL,test_r05_cross_agent_chaos,cycles_mmio_x_snoop；与 Refill 的三方联合没有计数
+R05.07,Same-set interlock × Context reuse,EXTEND,PARTIAL,test_r05_cross_agent_chaos,没有观测点
+R05.08,Early Restart × APB × CPU response stall,EXTEND,PARTIAL,test_r05_cross_agent_chaos,没有联合计数
+R05.09,Txn ID reuse × AXI response reorder,NEW,EXERCISED,test_r05_cross_agent_chaos,txn_ids 0–7 + read_reorder_window
+R05.10,Writeback × Refill × Snoop × APB,EXTEND,PARTIAL,test_r05_cross_agent_chaos,两两重叠都有（apb_x_writeback 47831、apb_x_refill 150964、apb_x_snoop 5603），但 100 seed 中 Writeback×Refill×Snoop 同时落在一次 APB 窗口内的次数为 0
+R06.01,1 Miss 活动时 Reset,NEW,COVERED,test_r06_error_reset_recovery,reset_with_mshr_1
+R06.02,2 Miss 活动时 Reset,NEW,COVERED,test_r06_error_reset_recovery,reset_with_mshr_2
+R06.03,3/4 Miss 活动时 Reset,NEW,COVERED,test_r06_error_reset_recovery,reset_with_mshr_3 / reset_with_mshr_4
+R06.04,部分 R beats received 时 Reset,NEW,COVERED,test_r06_error_reset_recovery; test_reset_during_axi_r_valid_gap,phase_partial_r（rvalid&&rready&&!rlast 后复位）
+R06.05,Fill Writer busy 时 Reset,EXTEND,PARTIAL,test_r06_error_reset_recovery,partial_r 相位通常 Writer 忙，没有单独观测
+R06.06,Secondary FSM active 时 Reset,NEW,EXERCISED,test_r06_error_reset_recovery,mshr3/4 相位 core0 有 Secondary Miss 在途
+R06.07,HUM response stalled 时 Reset,NEW,EXERCISED,test_r06_error_reset_recovery; test_axi_top_reset_cancels_pending_hit_under_miss_request,phase_resp_held
+R06.08,Early Response 已完成、commit pending 时 Reset,NEW,GAP,,Early Response 已完成、commit 未完成时复位：没有构造
+R06.09,Snoop pending 时 Reset,NEW,COVERED,test_r06_error_reset_recovery; test_seeded_reset_during_directory_snoop_pending,phase_snoop
+R06.10,PutM / writeback 中 Reset,NEW,COVERED,test_r06_error_reset_recovery; test_reset_cancels_integrated_axi_writeback_before_b,phase_writeback + phase_put；随机相位在 AW/W 阶段复位（axi_cancelled_writes 200），B 等待阶段复位由已有定向用例覆盖
+R06.11,MMIO/APB active 时 Reset,EXTEND,PARTIAL,test_r06_error_reset_recovery; test_reset_cancels_pending_mmio_response,MMIO 在途复位已覆盖；APB 访问中途复位没有覆盖
+R06.12,RRESP Error 在 beat 0–7,NEW,COVERED,test_r06_error_reset_recovery; test_seeded_axi_read_error_beat_and_recovery,随机 beat 的 RRESP=SLVERR
+R06.13,多 read outstanding，其中一笔错误,EXTEND,PARTIAL,test_r06_error_reset_recovery,r_error 相位有背景读在途，但没有计数
+R06.14,BRESP Error,NEW,COVERED,test_r06_error_reset_recovery; test_axi_bresp_error_fails_stop_on_dirty_victim_writeback,phase_b_error
+R06.15,Early RLAST（非法）,EXISTING_CHECKED,EXISTING,SV check_malformed_axi_reads (external_port_cases.svh),Early RLAST
+R06.16,Missing/late RLAST（非法）,NEW,GAP,,Missing/late RLAST 没有找到对应用例
+R06.17,Unknown/illegal RID/BID（非法）,EXTEND,PARTIAL,SV check_malformed_axi_reads,错误 RID 已覆盖；非法 BID 没有找到对应用例
+R06.18,Fatal 后新事务 offer,EXTEND,PARTIAL,test_r06_error_reset_recovery,fail-stop 期间背景 offer 仍保持，没有断言 ready=0
+R06.19,Fatal 时其他在途 AXI,EXTEND,PARTIAL,test_r06_error_reset_recovery,fail-stop 时其他 AXI 在途，没有计数
+R06.20,Reset 后原 Txn ID 复用,NEW,COVERED,test_r06_error_reset_recovery; test_reset_cancels_outstanding_axi_read_and_reuses_id,复位后复用
+R06.21,Reset 后 MSHR slot 复用,NEW,COVERED,test_r06_error_reset_recovery,mshr4 复位后继续流量
+R06.22,Reset 后正常读写/MESI 回归,NEW,COVERED,test_r06_error_reset_recovery,epochs_recovered = episodes，包括 readback
+CR01,Owner transfer × refill × APB,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR02,Shared upgrade × MMIO pending,EXISTING_CHECKED,EXISTING,test_shared_upgrade_overlaps_pending_mmio,MMIO 在另一核；同核场景见 BUG-R05-001
+CR03,Dirty L1 victim × AXI writeback stall,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR04,Dirty L2 victim × Snoop × APB,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR05,Same-set Directory conflict × AXI stall,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR06,Dual cold miss × OoO AXI R × APB,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR07,HUM × remote snoop,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR08,Reset × Directory/Snoop pending,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR09,AXI error × fail-stop × reset,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
+CR10,Ownership ping-pong × MMIO/APB,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化

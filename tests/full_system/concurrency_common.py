@@ -40,17 +40,21 @@ def merge(old, data, mask):
 class WordModel:
     def __init__(self):
         self.words = {}
+        self.history = {}  # word -> [(axi cycle of acceptance, value)]
 
     def seed(self, env, addr, value):
         self.words[addr & ~7] = value & MASK64
+        self.history[addr & ~7] = [(-1, value & MASK64)]
         env.seed_word(addr & ~7, value)
 
     def read(self, addr):
         return self.words[addr & ~7]
 
-    def write(self, addr, data, mask):
+    def write(self, addr, data, mask, cycle=None):
         word = addr & ~7
         self.words[word] = merge(self.words[word], data, mask)
+        if cycle is not None:
+            self.history.setdefault(word, []).append((cycle, self.words[word]))
 
 
 class Scheduler:
@@ -78,16 +82,23 @@ class Scheduler:
         self.l1_state = {}    # line -> [state core0, state core1] (MESI code)
         self.l1_events = []   # (core, line, new state, is_snoop, cycle)
         self.swmr_checks = 0
+        self.victim_trace = []  # (axi cycle, L2 victim address) on change
+        self.timeline = {}      # axi cycle -> resource flags (when enabled)
+        self.record_timeline = False
+        self.allow_fatal = False  # error-injection scenarios expect fail-stop
+        self.cancelled = 0        # accepted requests cancelled by a DUT reset
+        self._lost = {"rd": 0, "wr": 0, "mmio": 0}  # bus transfers reset cancelled
 
     # -- request side -----------------------------------------------------
     def enqueue(self, core, addr, *, write=False, data=0, mask=0xFF, tag=None,
-                racy=False):
+                racy=False, mmio_expect=None):
         """Queue a request. ``racy`` requests race with the other core on the
         same word: they neither update nor check the model; the scenario
         resolves them against every legal arbitration order."""
         req = {"core": core, "addr": addr & 0xFFFF_FFFF, "write": int(write),
                "data": data & MASK64, "mask": mask & 0xFF, "tag": tag,
-               "racy": racy, "rdata": None,
+               "racy": racy, "rdata": None, "mmio": mmio_expect is not None,
+               "mmio_expect": mmio_expect,
                "accepted_at": None, "responded_at": None,
                "resp_axi_cycle": None, "expect": None}
         self.queue[core].append(req)
@@ -100,7 +111,13 @@ class Scheduler:
 
     def axi_outstanding(self):
         axi = self.env.axi
-        return len(axi.read_addresses) - len(axi.read_completions)
+        return len(axi.read_addresses) - len(axi.read_completions) - self._lost["rd"]
+
+    def _sync_lost(self):
+        axi, mmio = self.env.axi, self.env.mmio
+        self._lost = {"rd": len(axi.read_addresses) - len(axi.read_completions),
+                      "wr": len(axi.write_addresses) - len(axi.write_completions),
+                      "mmio": len(mmio.requests) - len(mmio.completions)}
 
     def drained(self):
         d = self.dut
@@ -155,6 +172,9 @@ class Scheduler:
                     self.l1_state.setdefault(line, [0, 0])[core] = new
                     self.l1_events.append((core, line, new,
                                            (commit_snoop >> core) & 1, self.cycle))
+        victim = int(d.monitor_victim_addr.value) & 0xFFFF_FFC0
+        if not self.victim_trace or self.victim_trace[-1][1] != victim:
+            self.victim_trace.append((self.env.axi.cycle, victim))
         ready = int(d.cpu_req_ready.value)
         if self.trace:
             print(f"cyc{self.cycle} valid={valid:02b} ready={ready:02b} "
@@ -166,10 +186,14 @@ class Scheduler:
                 continue
             if (ready >> core) & 1:
                 req["accepted_at"] = self.cycle
-                if req["racy"]:
+                req["acc_axi_cycle"] = self.env.axi.cycle
+                if req["mmio"]:
+                    req["expect"] = req["mmio_expect"]
+                elif req["racy"]:
                     pass
                 elif req["write"]:
-                    self.model.write(req["addr"], req["data"], req["mask"])
+                    self.model.write(req["addr"], req["data"], req["mask"],
+                                     self.env.axi.cycle)
                 else:
                     req["expect"] = self.model.read(req["addr"])
                 self.outstanding[core].append(req)
@@ -178,6 +202,18 @@ class Scheduler:
             else:
                 self.offer_stall[core] += 1
 
+        fatal = int(d.fatal_error.value)
+        if fatal and self.allow_fatal:
+            # Fail-stop: the DUT withholds every response until reset.
+            # The wrapper's aggregate protocol_error ORs in fatal_error and
+            # memory_adapter_error; only a real protocol sub-error is a bug.
+            real = {k: v for k, v in self.error_sources().items()
+                    if k not in ("protocol_error", "fatal_error")}
+            if real:
+                raise AssertionError(f"protocol error beside fail-stop at {self.cycle}: {real}")
+            self.held = {}
+            d.cpu_resp_ready.value = 0
+            return None
         resp_valid = int(d.cpu_resp_valid.value)
         packed_addr = int(d.cpu_resp_addr.value)
         packed_data = int(d.cpu_resp_rdata.value)
@@ -224,13 +260,33 @@ class Scheduler:
         self.joint[sample] += 1
         for name, value in zip(("cpu0", "cpu1", "mshr", "ctx", "axi_ar"), sample):
             self.peak[name] = max(self.peak[name], value)
+        if self.record_timeline:
+            axi = self.env.axi
+            self.timeline[axi.cycle] = {
+                "mshr": sample[2], "ctx": sample[3], "axi_rd": sample[4],
+                "axi_wr": (len(axi.write_addresses) - len(axi.write_completions)
+                           - self._lost["wr"]),
+                "mmio": (len(self.env.mmio.requests) - len(self.env.mmio.completions)
+                         - self._lost["mmio"]),
+                "snoop": int(d.monitor_dir_snoop_valid.value),
+                "cpu": sample[0] + sample[1],
+            }
         if sample[3] == 0:
             self.check_swmr()
         if sample[2] > 4 or sample[3] > 4 or sample[4] > 4:
             raise AssertionError(f"occupancy beyond hardware limits: {sample}")
         if int(d.protocol_error.value) or int(d.fatal_error.value):
-            raise AssertionError(f"legal traffic raised an error at cycle {self.cycle}")
+            raise AssertionError(f"legal traffic raised an error at cycle {self.cycle}: "
+                                 f"{self.error_sources()}")
         return sample
+
+    def error_sources(self):
+        names = ("protocol_error", "fatal_error", "l1_controller_protocol_error",
+                 "l1_array_protocol_error", "directory_protocol_error",
+                 "l2_protocol_error", "memory_adapter_protocol_error",
+                 "axi_adapter_protocol_error", "mmio_protocol_error")
+        return {n: int(getattr(self.dut, n).value) for n in names
+                if hasattr(self.dut, n) and int(getattr(self.dut, n).value)}
 
     def check_swmr(self):
         """At a stable boundary (no Directory context active) a line held M
@@ -241,6 +297,12 @@ class Scheduler:
                 raise AssertionError(
                     f"SWMR violated on {line:#x}: core0={s0} core1={s1} "
                     f"(I=0 S=1 E=2 M=3) at cycle {self.cycle}")
+
+    def victim_start(self, line, before):
+        """Last AXI cycle <= ``before`` at which the engine's L2 victim
+        address became ``line`` (start of that eviction)."""
+        starts = [c for c, a in self.victim_trace if a == line and c <= before]
+        return max(starts) if starts else None
 
     def l1_commit_after(self, core, line, cycle):
         times = [c for (k, l, c) in self.l1_commits
@@ -262,7 +324,22 @@ class Scheduler:
 
     async def drain(self, limit=4000):
         await self.run_until(self.drained, limit, "drain")
-        assert self.accepted == self.completed
+        assert self.accepted == self.completed + self.cancelled
+
+    def abort(self):
+        """Forget all in-flight CPU requests after the DUT was reset (reset
+        cancels them; none may complete afterwards). Returns the requests
+        that had been accepted and not answered."""
+        lost = [r for c in (0, 1) for r in self.outstanding[c]]
+        self.cancelled += len(lost)
+        self.queue = {0: [], 1: []}
+        self.offer = {0: None, 1: None}
+        self.outstanding = {0: [], 1: []}
+        self.pending = {}
+        self.held = {}
+        self.l1_state = {}
+        self._sync_lost()
+        return lost
 
     def summary(self):
         return {
