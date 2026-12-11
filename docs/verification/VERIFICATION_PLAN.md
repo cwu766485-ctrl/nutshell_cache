@@ -153,7 +153,7 @@ paths are recorded as closed for their stated bounded scenarios in
 Uncovered RTL branches remain visible in the source-linked LCOV review and are
 not recast as functional coverage closure.
 Three representative RTL defect investigations and their passing regressions
-are documented in [`docs/bug_case_studies.md`](../bug_case_studies.md).
+are documented in [`docs/case_studies/BUG_CASE_STUDIES.md`](../case_studies/BUG_CASE_STUDIES.md).
 
 `coherence_verify` runs the component, formal, RTL, Python/Toffee, AXI, the
 standard 4,000-operation stress sweep, and the dense same-set 4,000-operation
@@ -245,7 +245,7 @@ provided; run `make coherence_full_system_replay_trace` separately to exercise
 that path.
 
 The complete evidence snapshot and unresolved scope are in
-[`full_system_verification_results.md`](../dv/full_system_verification_results.md)
+[`full_system_verification_results.md`](../archive/consolidation/dv/full_system_verification_results.md)
 and `reports/full_system/`.
 
 ## 接口事务检查
@@ -286,7 +286,7 @@ cross bin requires observed monitor events and an independent checker pass.
 Evidence baseline: source SHA `92d6373cf1bb25e3efe8a82bba9c6dde162de5e9`,
 local regression snapshot 2026-11-08. The report-only candidate commit and its
 GitHub Actions status are recorded separately in
-[`final_verification_report.md`](../dv/final_verification_report.md).
+[`final_verification_report.md`](../archive/consolidation/dv/final_verification_report.md).
 
 ### CR01–CR10 checked scenario instances
 
@@ -370,3 +370,7 @@ make COHERENCE_JOBS=2 coherence_full_system_replay_closure
 | `IPTOP-01` | 唯一对外顶层 `NutShellCacheIpTop` 端口、低有效复位 `rst_n`、AXI4/APB3/MMIO 与 3 种 SRAM 后端全系统互操作 | `dv/blocks/nutshell_cache_ip_top/`（VCS + SVA，Behavioral / FPGA BRAM / TSMC28） | 3/3 PASS，0 SVA 违例 | [vcs_regression_summary.csv](../../reports/v1.4/dv/vcs_regression_summary.csv) |
 | `VCF-01` | 仲裁器、APB3 CSR、AXI4 Adapter 与同步 SRAM 子系统（SWMR / Inclusion / No Fatal Error）形式化性质 | `bash scripts/run_v14_vc_formal.sh`（VC Formal V-2023.12-SP2） | 29 条断言 0 Falsified | [vc_formal_summary.md](../../reports/v1.4/formal/vc_formal_summary.md) |
 | `LINT-01` | Soft IP 顶层与 SRAM 包装器 RTL 质量、单时钟/单同步复位完整性 | `bash scripts/run_v14_spyglass.sh`（SpyGlass V-2023.12-SP1 `rtl_handoff`） | 6/6 目标 0 Fatal, 0 Error | [spyglass_audit_summary.md](../../reports/v1.4/spyglass/spyglass_audit_summary.md) |
+
+## V1.6 之后的并发收敛义务
+
+并发组合（多 Miss、Directory Context、MSHR、Snoop、替换、MMIO/APB、错误与复位）的验证义务由 [并发收敛 Testplan](../dv/ai_assisted_concurrency_closure_testplan.md) 定义，共 R01–R06 六族 119 个测试点。逐点状态、证据计数器和缺口见 [追溯矩阵](../dv/concurrency_traceability.csv)，执行命令为 `make coherence_concurrency_all`。

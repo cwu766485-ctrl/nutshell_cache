@@ -4,6 +4,13 @@
 
 v1.3.2 由 `main` 与 Tag `v1.3.2_dv_release` 的发布快照承载。测试提交是 `35ab4963eb2e8b7ee5198028f94b2a5c76cc623c`，证据提交是 `0fae89a1d7f99d9eeaae5930292281291b023543`。 [发布 Manifest](release_v1.3.2/manifest.json) · [测试提交 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
+## V1.6 DV 发布（Tag `v1.6`）
+
+- [发布 Manifest](release_v1.6/manifest.json)：`release_check.py` PASS，测试提交 `2069c20`，Line 1280/1280、Branch 793/794、Toggle Raw 41166/43808（审批后 100%）、FSM CLOSED。
+- [FSM 摘要](release_v1.6/fsm_summary.md) · [覆盖汇总](release_v1.6/coverage_summary.txt) · 校验：`sha256sum -c reports/release_v1.6/SHA256SUMS`。
+- [v16_dv](v16_dv/README.md) 下的 Round 1/2 记录是发布前的过程证据，其中的 OPEN 结论已被本发布包取代。
+- 后续并发收敛（未发布）：[结案报告](../docs/dv/concurrency_closure_report.md)。
+
 ## V1.6 Formality LEC & PrimeTime PX 功耗签核 (`nutshell_v1.6_asic_lec_power`)
 
 - [V1.6 LEC 与功耗签核报告](v1.6/v1.6_lec_power_report.md)：V1.6 Gate 1–9 闭环报告（Formality LEC、8 场景 GLS SAIF PrimeTime PX、3×3 模块分解、安全时钟门控优化与 5-Corner STA/VCS 复签）。

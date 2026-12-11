@@ -103,7 +103,7 @@ The remote Actions run currently confirmed is the base commit run on `9b281f3`, 
 ## Required evidence and remaining risk
 
 - Latest full-system artifacts: [`full_system_coverage_closure.md`](../../../../reports/full_system/full_system_coverage_closure.md), [`full_system_coverage_closure.json`](../../../../reports/full_system/full_system_coverage_closure.json), `functional_coverage.json`, and `cross_coverage.json`; all carry source SHA `14542f5…`.
-- Scenario/testpoint map: [`full_system_scenario_testplan.md`](../../../dv/full_system_scenario_testplan.md). Required Bin IDs remain unchanged.
+- Scenario/testpoint map: [`full_system_scenario_testplan.md`](../../../verification/VERIFICATION_PLAN.md). Required Bin IDs remain unchanged.
 - RTL raw point inventory and sign-off status: [`coverage_closure_matrix.csv`](../../../../reports/final/coverage_closure_matrix.csv) and [`rtl_coverage_signoff.md`](../../../../reports/final/rtl_coverage_signoff.md).
 - No approved waiver was added. No gap was promoted based on source keywords or another top's hit.
 - Unsupported integrated behaviors remain unsupported: four simultaneous CPU misses, integrated RREADY/BREADY backpressure, APB wait-state insertion, arbitrary CPU response reordering, and MMIO error response.

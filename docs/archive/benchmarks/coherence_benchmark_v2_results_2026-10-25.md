@@ -1,8 +1,8 @@
 # Coherence Benchmark v2 Results (2026-10-25)
 
 > **Historical snapshot.** Benchmark v3 is the current result. See the
-> [method and reproduction guide](../../coherence_benchmark.md) and
-> [v3 results](../../coherence_benchmark_v3_results_2026-10-25.md).
+> [method and reproduction guide](../../performance/BENCHMARK.md) and
+> [v3 results](../consolidation/coherence_benchmark_v3_results_2026-10-25.md).
 
 Run with `make coherence_python_verify` against the Picker/Verilator
 `CoherentCacheSubsystem` wrapper. The five main workloads ran with memory

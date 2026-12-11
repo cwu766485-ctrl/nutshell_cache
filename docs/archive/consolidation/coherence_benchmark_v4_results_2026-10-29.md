@@ -103,7 +103,7 @@ read/write, and per-core metrics are in the machine-readable output.
 - [`coherence_benchmark_v4.csv`](../../../benchmarks/results/coherence_benchmark_v4.csv)
 - Run log: `reports/coherence/benchmark_v4.log` (local generated artifact)
 - JUnit: `reports/coherence/benchmark_v4.junit.xml` (local generated artifact)
-- Method and metric definitions: [`coherence_benchmark_v4_plan.md`](../../coherence_benchmark_v4_plan.md)
+- Method and metric definitions: [`coherence_benchmark_v4_plan.md`](../../performance/BENCHMARK.md)
 
 Workloads use fixed seeds, explicit initial Cache states, and the writable
 64-byte backing-memory model. Python transactions are checked against the

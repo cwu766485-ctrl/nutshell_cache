@@ -10,7 +10,7 @@ does not constitute complete RTL sign-off.
 CR01–CR10 each have at least one evidence-backed checked instance in the
 full-system checked coverage artifact. The scenario table and remaining
 variation are in
-[`docs/dv/verification_traceability_matrix.md`](../../docs/dv/verification_traceability_matrix.md).
+[`docs/dv/verification_traceability_matrix.md`](../../docs/verification/VERIFICATION_PLAN.md).
 Those checked instances do not exhaust core direction, address/set, stall,
 response order, error beat and reset-phase combinations. The untested breadth
 remains open; no scenario family is removed from the plan.
@@ -55,7 +55,7 @@ LCOV or native branch/FSM data. See
 - `coherence_verify`, full-system verification, Hit-under-Miss, cross closure,
   280-environment stress, seven-top coverage audit, evidence gate and replay
   closure passed locally at source SHA `92d6373...`; exact commands and counts
-  are in [`docs/dv/final_verification_report.md`](../../docs/dv/final_verification_report.md)
+  are in [`docs/dv/final_verification_report.md`](../../docs/archive/consolidation/dv/final_verification_report.md)
   and [`verification_run_manifest.json`](../final/verification_run_manifest.json).
 - Full-system pytest: 70 passed, one skipped. The skip is a saved-trace replay
   test with no saved DUT failure trace; a separate controlled checker-failure

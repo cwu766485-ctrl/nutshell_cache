@@ -109,7 +109,7 @@ IRIW: T0: W x=1   T1: W y=1   T2: R x, R y   T3: R y, R x
 
 300 次 × 20 组全部通过（`reports/litmus/litmus_summary.md`）。每组都观察到 3～4 种合法结果，说明随机化确实探索到了不同的交织顺序。
 
-开发这个框架的过程中抓到了 **2 个真实 RTL bug**，详见 `docs/bug_case_studies.md` 的案例 4 和 5：
+开发这个框架的过程中抓到了 **2 个真实 RTL bug**，详见 [缺陷案例](case_studies/BUG_CASE_STUDIES.md) 的案例 4 和 5：
 
 1. **hit-under-miss 旁路越过了在途的 store**（pipelined 模式下的 CoWR/SB/R）。同一 line 上会读到自己 store 之前的旧值，接着 array 报 protocol error，store 响应永远不返回。这是前一轮性能优化引入的回归问题。
 2. **stale Upgrade 在满 set 中 refill 时死锁**（blocking 模式下的 S 测试，大约第 190 次迭代才出现）。这个 bug 在 v1.0.1 中就已经存在，只在"set 已满 + 两个 Upgrade 竞争"时触发。

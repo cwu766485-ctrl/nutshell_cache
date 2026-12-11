@@ -68,7 +68,7 @@ The rerun completed successfully with exit status 0 on the frozen baseline SHA a
 
 The additive integrated Python/Toffee slice was implemented at `9b1d89e`.
 Its exact regression results and remaining scope are recorded in
-[`full_system_verification_results.md`](../../../dv/full_system_verification_results.md).
+[`full_system_verification_results.md`](full_system_verification_results.md).
 
 ## Planned additive files / changes
 

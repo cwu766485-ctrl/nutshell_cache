@@ -2,6 +2,19 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
+## [Unreleased] — `dv/v1.6-concurrency-closure`
+
+- Added the concurrency-closure testplan and six random families R01–R06 (`tests/full_system/test_*_random.py`, `make coherence_concurrency_all`): outstanding saturation, non-blocking mix, MESI/Directory contention, replacement/refill, cross-agent chaos (CPU/MMIO/APB/AXI) and error/reset/recovery; 100 seeds each pass. Traceability of 119 R IDs + CR01–CR10 in `docs/dv/concurrency_traceability.csv`.
+- Removed the original single-L1 NutShell cache and everything that only served it: `rtl/legacy_l1/` and `rtl/Cache.files.f`, `tests/l1/` and `tests/base_test.py`, the SimpleBus agents/protocol/transactions, the single-L1 reference model, scoreboard, protocol checkers, functional coverage collector and waivers, `dv/testbench/`, the single-L1 formal harnesses and Stage3 mutation runner, the DCache/CPU-microbench/CoreMark benchmark and results, and the unused `src/` copy. `make test/benchmark/report/gen_dut/wave` are gone; `make formal` now aliases `coherence_formal`. Checker fault injection keeps its 6 subsystem/generic cases (was 9). Everything removed is available at tag `v1.6`.
+- Cleaned up documentation: removed 32 redirect stubs, the duplicated course material and the 12-06 audit snapshots; updated README/CHANGELOG/verification reports for the V1.6 release.
+- Fixed BUG-R05-001 in `rtl/interconnect/CpuMmioRouter.sv`: with a same-core MMIO pending, a cache response was presented with the MMIO address/txn ID (wrong data, duplicate response). The router now hides same-core cluster responses while MMIO is pending and admits MMIO only when no cluster response is visible. RTL changed after v1.6: coverage and ASIC sign-off must be re-run.
+- Split the 700-line `Makefile` into `mk/{formal,sv,python,full_system,coverage,concurrency}.mk` (included from the root `Makefile`; `make -n` output of all 82 targets unchanged); `mk/` is part of the release/evidence source fingerprints.
+- R01 now uses the shared `concurrency_common.Scheduler`/`WordModel` (adds SWMR and per-source error reporting); R05 adds the directed template `test_r05_mmio_under_four_busy_mshrs` for R05.02, which shows MMIO is not admitted while the issuing core has two refills in flight (peak 3 MSHRs with MMIO pending) — the R05.02 status awaits an owner decision.
+
+## [v1.6 DV release] — 2026-12-09 (Tag `v1.6`, package `509f040`)
+
+- Closed V1.6 coverage under the v1.3.2 policy: Line 1280/1280, Branch 793/794 (one owner-approved unreachable branch, `LineMemoryAxi4Adapter.sv:368`), Toggle raw 41166/43808 with 2600 constant and 42 owner-approved points (`docs/toggle_review_v1.6.md`), RTL-derived FSM CLOSED. `scripts/release_check.py` PASS on `2069c20`; package in `reports/release_v1.6/`.
+
 ## [v1.6] — 2026-12-08 (`nutshell_v1.6_asic_lec_power`, Formality LEC & PrimeTime PX Power Signoff)
 
 - Added 3-stage compositional Synopsys Formality LEC flow (`scripts/asic/fm_lec_{l2_meta_way,l1_array,top}.tcl`, `scripts/run_v16_fm_lec.sh`) and 10× `TS1N28HPCPL2SVTB4096X64M4MWBASO` black-box pin/tie-off auditor (`scripts/audit_sram_blackbox.py`), passing both V1.5 Baseline and V1.6 Clock-Gated netlists (`0` failing, `0` aborted).

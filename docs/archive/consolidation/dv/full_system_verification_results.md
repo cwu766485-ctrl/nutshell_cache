@@ -1,6 +1,6 @@
 # Python/Toffee Full-System Verification Results
 
-**Current execution record:** [`closure_phase2_execution_2026-11-06.md`](../../../dv/closure_phase2_execution_2026-11-06.md). This report is the canonical source for the current SHA, six local regression results, coverage scope, CR01–CR10 status, and final OPEN decision.
+**Current execution record:** [`closure_phase2_execution_2026-11-06.md`](closure_phase2_execution_2026-11-06.md). This report is the canonical source for the current SHA, six local regression results, coverage scope, CR01–CR10 status, and final OPEN decision.
 
 ## Current snapshot
 

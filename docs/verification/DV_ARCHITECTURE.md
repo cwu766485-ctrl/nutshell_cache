@@ -25,10 +25,6 @@ make coherence_rtl_fsm_gate
 
 [独立块目录](../../dv/blocks/README.md) · [要求追溯](VERIFICATION_PLAN.md) · [发布结果与测量范围](VERIFICATION_REPORT.md)
 
-## Legacy 单 L1 与兼容入口
-
-单 L1 保留 SimpleBus agent。协议契约单测无需 DUT，验证非法 CPU 命令、未配对或重复返回及 reset 后过期响应。RTL timing 测试在背端和 CPU 响应端施加反压，检查 valid 和 payload 稳定性。长随机用例由 `make test_slow` 和 `make mega_random` 进入。双核 Python 旧导入入口保留，实际场景按功能分文件。 [协议契约单测](../../tests/unit/test_protocol_contract.py) · [RTL 时序测试](../../tests/l1/test_timing.py) · [兼容入口](../../tests/coherence/test_subsystem_python.py)
-
 ## Gray-box 可观察性与替代方案
 
 All probes below are read-only wrapper connections to existing

@@ -15,8 +15,8 @@ The measurements use two LSU agents; no real CPU retires instructions. Thus
 Benchmark v4 does not report IPC, CPI, MPKI, CoreMark, or application
 performance. Bytes/cycle comes from the simulated backing-memory interface and
 is not physical DRAM bandwidth or PPA. See the [v4 metric contract and
-workload plan](../../coherence_benchmark_v4_plan.md) and [measured v4
-results](../../coherence_benchmark_v4_results_2026-10-29.md).
+workload plan](../../performance/BENCHMARK.md) and [measured v4
+results](coherence_benchmark_v4_results_2026-10-29.md).
 
 Reproduce the suite with:
 
@@ -93,6 +93,6 @@ simultaneous read bursts because each L1 controller is blocking.
   bandwidth, peak outstanding reads, and AR/AW/W/R/B stall counts.
 
 The detailed v3 results, A/B method, and interpretation are in
-[`coherence_benchmark_v3_results_2026-10-25.md`](../../coherence_benchmark_v3_results_2026-10-25.md).
+[`coherence_benchmark_v3_results_2026-10-25.md`](coherence_benchmark_v3_results_2026-10-25.md).
 The historical v2 snapshot remains available in
 [`archive/benchmarks/coherence_benchmark_v2_results_2026-10-25.md`](../benchmarks/coherence_benchmark_v2_results_2026-10-25.md).

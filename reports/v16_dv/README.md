@@ -1,5 +1,7 @@
 # V1.6 开源 DV 覆盖率
 
+> **已取代**：本目录是 V1.6 发布前 Round 1/2 的过程证据，其中的 OPEN/待审结论已由 [V1.6 发布包](../release_v1.6/manifest.json)（Tag `v1.6`，release_check PASS）关闭。内容保留原样作为历史记录。
+
 开发分支基于 `nutshell_v1.6_asic_lec_power` 的 `aefb461f447a6546a8683b9dc672872ca9223528`。Verilator 使用产品 filelist 中的同步 `SramSpBehavioral` 后端。v1.3.2 的冻结证据见 [发布清单](../release_v1.3.2/manifest.json)。
 
 | 证据 | 内容 |

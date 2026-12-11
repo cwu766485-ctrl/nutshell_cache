@@ -34,8 +34,8 @@ The full generated random trace is ignored local output and is not committed.
   results, scope and reproduction steps.
 - [`unresolved_gaps.md`](unresolved_gaps.md): remaining integrated-system,
   RTL coverage and CI evidence gaps.
-- [`../../docs/dv/full_system_verification_results.md`](../../docs/dv/full_system_verification_results.md)
-  and [`../../docs/dv/full_system_scenario_testplan.md`](../../docs/dv/full_system_scenario_testplan.md):
+- [`../../docs/dv/full_system_verification_results.md`](../../docs/archive/consolidation/dv/full_system_verification_results.md)
+  and [`../../docs/dv/full_system_scenario_testplan.md`](../../docs/verification/VERIFICATION_PLAN.md):
   design-facing scenario status and limitations.
 - `rtl_coverage_summary.md`: separately measured raw RTL coverage. Python
   functional coverage is not added to RTL code coverage.

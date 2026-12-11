@@ -47,7 +47,7 @@ Formal 由 SymbiYosys/Yosys SAT 的组件级 bounded checks 组成，覆盖仲�
 | refill 请求到响应 | 36 cycles | 36 cycles | 不变 |
 | 返回数据/Directory 检查 | PASS | PASS | — |
 
-此优化只针对 clean invalidation 与 refill 数据流的资源重叠，不宣称提升物理频率、面积、SRAM 推断质量或 DRAM 带宽。原 Benchmark v3 的隔离 L2 hit 优化数据仍保留：32 个样本平均响应由 23 降至 22 cycles，详见 [`coherence_benchmark_v3_results_2026-10-25.md`](../../docs/coherence_benchmark_v3_results_2026-10-25.md)。
+此优化只针对 clean invalidation 与 refill 数据流的资源重叠，不宣称提升物理频率、面积、SRAM 推断质量或 DRAM 带宽。原 Benchmark v3 的隔离 L2 hit 优化数据仍保留：32 个样本平均响应由 23 降至 22 cycles，详见 [`coherence_benchmark_v3_results_2026-10-25.md`](../../docs/archive/consolidation/coherence_benchmark_v3_results_2026-10-25.md)。
 
 **同组并发死锁闭环：** 更激进的 9 行同 L2 set 双核压力曾在 20 seeds 中有 14 个失败。回放定位为 replacement PutM 等待 L2 写入，而 L1 又因同一 Directory owner-data Snoop 尚未被接受而无法继续，形成握手等待环。顶层现允许 PutM 仅在该 Snoop 尚未握手、且当前没有 snoop 数据传输时先提交；已接受的 owner-data Snoop 仍保持 L2 写口互斥。Directory 对无数据 ACK 从权威 L2 数据恢复。修复后同一压力配置 20/20 seeds × 200 operations 通过，逐事务检查数据、MESI/Directory 状态和响应结束。
 
@@ -85,7 +85,7 @@ make COHERENCE_JOBS=2 coherence_benchmark_v3
 主要产物：
 
 - [`原单 L1 DCache 验证基线（归档）`](../../docs/archive/legacy/cache_spec_and_verification_plan.md)
-- [`Benchmark v3 测量与定义`](../../docs/coherence_benchmark_v3_results_2026-10-25.md)
+- [`Benchmark v3 测量与定义`](../../docs/archive/consolidation/coherence_benchmark_v3_results_2026-10-25.md)
 - [`最终性能签核摘要`](performance_signoff.md)
 - [`clean Snoop/refill A/B 原始结果`](../../benchmarks/results/p2_clean_snoop_fill_ab.json)
 - [`更新日志`](../../docs/archive/update_log.md)

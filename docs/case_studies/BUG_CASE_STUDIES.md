@@ -3,7 +3,7 @@
 Cases BUG-01 through BUG-05 preserve the original verified defects. BUG-06 and BUG-07 document distinct v1.3.2 eviction races. Each
 case follows the same chain: observable failure, root cause, RTL change, and a
 regression that checks the behavior independently. Test names and coverage
-mapping are in the [Testplan-to-Coverage Matrix](../testplan_to_coverage_matrix.md).
+mapping are in the [Testplan-to-Coverage Matrix](../verification/VERIFICATION_PLAN.md).
 
 ## BUG-01 · Shared Directory lookup race
 

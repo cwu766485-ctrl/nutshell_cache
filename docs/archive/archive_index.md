@@ -1,6 +1,6 @@
 # 历史索引
 
-历史记录保留当时的测试提交、判定和适用范围。旧路径由脚本、哈希或者读者使用时继续提供入口。 [当前发布](../../reports/README.md) · [迁移清单](../maintenance/document_migration_map.csv)
+历史记录保留当时的测试提交、判定和适用范围。旧路径由脚本、哈希或者读者使用时继续提供入口。 [当前发布](../../reports/README.md)
 
 | 类别 | 路径与版本 |
 | --- | --- |
@@ -13,4 +13,4 @@
 | 设计提案 | [原 MSHR 提案](consolidation/l1_2entry_mshr_v2_proposal.md) · [原升级规划](consolidation/upgrade_plan.md) |
 | Legacy L1 | [历史规格和接口](legacy/) · [被冻结的 Legacy RTL 导航](../../rtl/legacy_l1/README.md) |
 | 更新与环境 | [后期原始更新日志](consolidation/update_log.md) · [早期更新日志](update_log.md) · [旧 WSL 笔记](consolidation/learning_wsl.md) |
-| 课程与来源 | [独立学习仓库](https://github.com/cwu766485-ctrl/open_verif_learning/tree/main/docs/letures) 与本仓库 [课程快照](../letures/)的 tree SHA 同为 de553fedb0e97072482bf233266ee69bd9a2b063。 [项目来源](../../NOTICE.md) · [许可证](../../LICENSE) |
+| 课程与来源 | [独立学习仓库](https://github.com/cwu766485-ctrl/open_verif_learning/tree/main/docs/letures) （本仓库原课程快照 tree SHA 同为 de553fedb0e97072482bf233266ee69bd9a2b063，已于 2026-12-10 移除，以学习仓库为准）。 [项目来源](../../NOTICE.md) · [许可证](../../LICENSE) |

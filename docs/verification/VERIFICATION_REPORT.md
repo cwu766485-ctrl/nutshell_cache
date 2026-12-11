@@ -45,3 +45,24 @@ python3 scripts/release_check.py
 | VC Formal FPV | VC Static `V-2023.12-SP2`（5 个目标共 29 条断言） | **20 Proven, 9 Bounded (15–32), 0 Falsified** | [vc_formal_summary.md](../../reports/v1.4/formal/vc_formal_summary.md) |
 | SpyGlass Lint / CDC / RDC | SpyGlass `V-2023.12-SP1` `rtl_handoff`（6 个目标） | **6/6 PASS (0 Fatal, 0 Error)** | [spyglass_audit_summary.md](../../reports/v1.4/spyglass/spyglass_audit_summary.md) |
 | V1.4 综合签核报告 | 10/10 Checklist 闭环 | **PASSED / SIGNED OFF** | [v1.4_signoff_report.md](../../reports/release_v1.4/v1.4_signoff_report.md) |
+
+---
+
+## V1.6 DV 发布（Tag `v1.6`）
+
+`scripts/release_check.py` 在测试提交 `2069c20` 上判定 **PASS**，发布包提交 `509f040`。[Manifest](../../reports/release_v1.6/manifest.json)
+
+| 指标 | V1.6 结果 |
+| --- | ---: |
+| Line | 1280/1280 |
+| Branch | 793/794（`LineMemoryAxi4Adapter.sv:368` else 分支，所有者批准为不可达） |
+| Toggle Raw | 41166/43808（2600 个恒定位 + 42 个未激励点，所有者 2026-12-09 批准） |
+| Native FSM State / Arc | 14/14、12/12 |
+| RTL-derived FSM | CLOSED |
+
+[Toggle 审查](../toggle_review_v1.6.md) · [FSM 摘要](../../reports/release_v1.6/fsm_summary.md)
+
+## V1.6 之后：并发收敛（分支 `dv/v1.6-concurrency-closure`，未发布）
+
+- R01–R06 六族随机并发测试，各 100 seed 全部通过。119 个 R 编号与 CR01–CR10 的追溯见 [追溯矩阵](../dv/concurrency_traceability.csv)，汇总见 [结案报告](../dv/concurrency_closure_report.md)。
+- 发现并修复 [BUG-R05-001](../dv/bugs/BUG-R05-001_mmio_response_alias.md)（`CpuMmioRouter.sv`）。产品 RTL 已改动，上表的 V1.6 覆盖率以及 ASIC LEC/STA/功耗签核都需要对新 RTL 重新出具。

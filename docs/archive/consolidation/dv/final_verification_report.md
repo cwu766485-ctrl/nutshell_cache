@@ -46,7 +46,7 @@ Formal runs in `coherence_verify` are component-level and bounded/inductive proo
 
 ## Cross-agent scenarios
 
-CR01–CR10 each have at least one checked representative instance with observed events, a same-window or transaction-correlation check, and an independent checker. The exact seeds, cycles and remaining variation are in [`verification_traceability_matrix.md`](../../../dv/verification_traceability_matrix.md).
+CR01–CR10 each have at least one checked representative instance with observed events, a same-window or transaction-correlation check, and an independent checker. The exact seeds, cycles and remaining variation are in [`verification_traceability_matrix.md`](../../../verification/VERIFICATION_PLAN.md).
 
 | ID | Scenario | Current evidence |
 | --- | --- | --- |

@@ -1,5 +1,7 @@
 # NutShell V1.6 Round 2 DV
 
+> **已取代**：Round 2 的 OPEN 结论已由 [V1.6 发布包](../../release_v1.6/manifest.json) 关闭，本页保留为历史记录。
+
 - Product and test commit `b6c0d666bdc1fb726e5360bbc1425e0a232f71a8`
 - RTL tree `9df3d203eb964c9a198e4109974046f867a4fa50`
 - Verification input fingerprint `66ca706ff6c0462b3ff34259534bbc9dee6ff9e42e4ce05734c0b9699ef3dca8`
