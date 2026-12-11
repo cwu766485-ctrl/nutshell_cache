@@ -87,7 +87,7 @@ R04.22,多次修改→L1 PutM→L2 eviction,NEW,COVERED,test_r04_replacement_ref
 R04.23,4 KiB 边界附近 INCR,NEW,COVERED,test_r04_replacement_refill,episode 0：0x8FC0 / 0x9000 跨 4 KiB
 R04.24,Refill 后全 Word/Byte readback,NEW,COVERED,test_r04_replacement_refill,memory_words_checked + lines_resident_after_flush readback
 R05.01,4 active Context × APB,NEW,COVERED,test_r05_cross_agent_chaos,apb_x_ctx4
-R05.02,4 MSHR × MMIO pending,NEW,BLOCKED_BUG,test_r05_cross_agent_chaos,BUG-R05-001：随机激励只在该核 Cache 侧空闲时发 MMIO，规避约束下没有观察到 4 MSHR × MMIO；不是不可达结论
+R05.02,4 MSHR × MMIO pending,NEW,PENDING_DECISION,test_r05_cross_agent_chaos; test_r05_mmio_under_four_busy_mshrs,"BUG-R05-001 已修复，随机激励不再规避同核 MMIO；定向模板 12 例（3 种顺序 × 2 核 × 读/写）cycles_mmio_x_mshr4 均为 0：CpuMmioRouter 接纳 MMIO 需要 cluster_cpu_req_ready，本核有 2 笔 refill 在途时不接纳；MMIO 在途时本核 Cache 通路被阻塞，实测 MMIO 在途期间 MSHR 峰值为 3。是否按结构不可达处理需 owner 决定，未自行豁免"
 R05.03,Secondary Miss × remote Snoop × AXI stall,EXTEND,PARTIAL,test_r05_cross_agent_chaos,共享 line + stall 下会出现，但没有联合计数
 R05.04,HUM × CPU response stall × remote owner transfer,EXTEND,PARTIAL,test_r05_cross_agent_chaos,没有联合计数
 R05.05,Dirty victim × AXI interleave × APB,NEW,COVERED,test_r05_cross_agent_chaos,apb_x_writeback
@@ -119,7 +119,7 @@ R06.20,Reset 后原 Txn ID 复用,NEW,COVERED,test_r06_error_reset_recovery; tes
 R06.21,Reset 后 MSHR slot 复用,NEW,COVERED,test_r06_error_reset_recovery,mshr4 复位后继续流量
 R06.22,Reset 后正常读写/MESI 回归,NEW,COVERED,test_r06_error_reset_recovery,epochs_recovered = episodes，包括 readback
 CR01,Owner transfer × refill × APB,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
-CR02,Shared upgrade × MMIO pending,EXISTING_CHECKED,EXISTING,test_shared_upgrade_overlaps_pending_mmio,MMIO 在另一核；同核场景见 BUG-R05-001
+CR02,Shared upgrade × MMIO pending,EXISTING_CHECKED,EXISTING,test_shared_upgrade_overlaps_pending_mmio,MMIO 在另一核；同核场景见 BUG-R05-001 回归用例 test_r05_mmio_behind_same_core_*
 CR03,Dirty L1 victim × AXI writeback stall,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
 CR04,Dirty L2 victim × Snoop × APB,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化
 CR05,Same-set Directory conflict × AXI stall,EXISTING_CHECKED,EXISTING,见 docs/verification/VERIFICATION_PLAN.md CR 表,已验证实例；R05/R06 随机扩展了时序变化

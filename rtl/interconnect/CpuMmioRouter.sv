@@ -74,6 +74,9 @@ module CpuMmioRouter #(
                               cpu_req_is_mmio[core] &&
                               !reset && !fatal_error &&
                               cluster_cpu_req_ready[core] &&
+                              // BUG-R05-001: never switch the response lane
+                              // to MMIO under a visible cluster response.
+                              !cluster_cpu_resp_valid[core] &&
                               !(mmio_owner_pending &&
                                 (mmio_owner_q == 1'(core)));
     end
@@ -93,8 +96,13 @@ module CpuMmioRouter #(
       mmio_resp_to_core[core] = (mmio_state_q == MMIO_WAIT_RESP) &&
                                 mmio_resp_valid &&
                                 (mmio_owner_q == 1'(core));
+      // BUG-R05-001: while this core owns the MMIO path the response lane
+      // carries MMIO address/txn/data, so a same-core cluster response must
+      // stay hidden (its ready is already gated) until the MMIO completes.
       cpu_resp_valid[core] = !reset && !fatal_error &&
-                             (cluster_cpu_resp_valid[core] ||
+                             ((cluster_cpu_resp_valid[core] &&
+                               !(mmio_owner_pending &&
+                                 (mmio_owner_q == 1'(core)))) ||
                               mmio_resp_to_core[core]);
       cpu_resp_addr[core] = (mmio_owner_pending &&
                              (mmio_owner_q == 1'(core))) ?

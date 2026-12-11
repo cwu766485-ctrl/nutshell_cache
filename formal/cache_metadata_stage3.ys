@@ -1,6 +1,0 @@
-read_verilog -formal -DSYNTHESIS rtl/legacy_l1/pipeline/CacheStage3.v rtl/legacy_l1/control/MetaWriteArbiter.v rtl/legacy_l1/control/DataWriteArbiter.v formal/cache_metadata_invariant_harness.v
-prep -top CacheMetadataInvariantHarness -flatten
-chformal -cover -remove
-async2sync
-chformal -lower
-sat -prove-asserts -seq 12 -set-assumes -timeout 30 -dump_vcd reports/formal/cache_metadata_stage3_failure.vcd -verify

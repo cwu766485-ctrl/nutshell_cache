@@ -18,9 +18,9 @@ four active Directory contexts, four refill MSHRs, a writeback in flight or
 an active snoop; an MMIO request outstanding while four MSHRs are busy.
 Every CPU and MMIO response is checked (Scheduler, SWMR at stable cycles).
 
-Known RTL defect BUG-R05-001 (MMIO response aliases a pending same-core cache
-response) is reproduced by test_r05_bug_mmio_aliases_same_core_cache_response
-(strict xfail); the random stimulus avoids that hazard until it is fixed.
+MMIO is issued regardless of same-core cache traffic in flight; the
+BUG-R05-001 regression (MMIO response aliasing a same-core cache response,
+fixed in CpuMmioRouter) is covered by the two directed tests at the end.
 """
 
 import asyncio
@@ -34,7 +34,7 @@ import pytest
 from toffee import ClockCycles
 from toffee_test import case
 
-from concurrency_common import Scheduler, WordModel, pick_lines, seeds
+from concurrency_common import Scheduler, WordModel, pick_lines, popcount, seeds
 
 REPORT = Path(os.environ.get(
     "R05_REPORT_DIR", "reports/full_system/concurrency_closure/r05"))
@@ -116,17 +116,9 @@ async def test_r05_cross_agent_chaos(full_system_env, seed):
             sched.enqueue(core, line + 8 * word)
 
     async def mmio_op(core):
-        # BUG-R05-001: CpuMmioRouter exposes a same-core cluster response as
-        # the MMIO response while MMIO is pending.  Until that is resolved
-        # only issue MMIO on a core with no cache request in flight.
-        waited = 0
-        while (sched.queue[core] or sched.offer[core] is not None
-               or sched.outstanding[core]):
-            await sched.step()
-            waited += 1
-            if waited > 64:
-                env.axi.hold_reads = False
         stats["mmio_ops"] += 1
+        if sched.outstanding[core] or sched.queue[core] or sched.offer[core]:
+            stats["mmio_behind_same_core_cache"] += 1
         addr = rng.choice(mmio_words[core])
         if rng.random() < 0.5:
             data, mask = rng.getrandbits(64), rng.getrandbits(8) | 1
@@ -227,28 +219,137 @@ async def test_r05_cross_agent_chaos(full_system_env, seed):
     }, indent=2) + "\n")
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason="BUG-R05-001: CpuMmioRouter drives cpu_resp_valid from the "
-                          "cluster while a same-core MMIO is pending, so a cache "
-                          "response is delivered with the MMIO address")
-@case
-async def test_r05_bug_mmio_aliases_same_core_cache_response(full_system_env):
-    """Directed repro: cache read miss pending on core 1, then MMIO read on core 1."""
-    env = await full_system_env(seed=0x5A05B001, axi_options={"latency": 4},
+async def _same_core_mmio_case(full_system_env, seed, hold_response):
+    """BUG-R05-001 regression: a same-core cache read miss is in flight
+    (optionally with its response held by CPU backpressure) when an MMIO read
+    is offered on the same core. Both responses must carry their own data,
+    each exactly once, and a visible response must never change or drop."""
+    env = await full_system_env(seed=seed, axi_options={"latency": 4},
                                 mmio_options={"request_stall_period": 1000,
                                               "response_delay": 60,
                                               "response_stall_period": 1000})
     model = WordModel()
-    rng = random.Random(1)
-    sched = Scheduler(env, rng, model, ready_prob=1.0)
+    sched = Scheduler(env, random.Random(seed), model, ready_prob=1.0)
     line = 0x0123_4000
     for word in range(8):
         model.seed(env, line + 8 * word, 0xCAC0_0000_0000_0000 | word)
     env.mmio.words[0x3000_1100] = 0x4D4D_494F_0000_0001
-    env.axi.hold_reads = True
+    env.axi.hold_reads = not hold_response
+    if hold_response:
+        sched.ready_prob = 0.0
     cache = sched.enqueue(1, line + 8)
     await sched.run_until(lambda: cache["accepted_at"] is not None, 100, "cache accept")
+    if hold_response:
+        await sched.run_until(lambda: 1 in sched.held, 500, "cache response held")
     mmio = sched.enqueue(1, 0x3000_1100, mmio_expect=0x4D4D_494F_0000_0001, tag="mmio")
-    await sched.run_until(lambda: mmio["accepted_at"] is not None, 100, "mmio accept")
+    for _ in range(40):
+        await sched.step()
+    if hold_response:
+        # MMIO must wait behind the visible cache response.
+        assert mmio["accepted_at"] is None, "MMIO accepted under a held cache response"
+        sched.ready_prob = 1.0
+    else:
+        assert mmio["accepted_at"] is not None
     env.axi.hold_reads = False
     await sched.drain(limit=2000)
+    await ClockCycles(env.dut, 2)  # let the MMIO agent record the last handshake
+    assert int(env.dut.cpu_resp_valid.value) == 0, "extra response after drain"
+    assert cache["rdata"] == 0xCAC0_0000_0000_0001
+    assert mmio["rdata"] == 0x4D4D_494F_0000_0001
+    assert len(env.mmio.completions) == 1
+    assert sched.completed == 2
+
+
+@case
+async def test_r05_mmio_behind_same_core_pending_miss(full_system_env):
+    await _same_core_mmio_case(full_system_env, 0x5A05B001, hold_response=False)
+
+
+@case
+async def test_r05_mmio_behind_same_core_held_response(full_system_env):
+    await _same_core_mmio_case(full_system_env, 0x5A05B002, hold_response=True)
+
+
+async def _mmio_under_mshr4_case(full_system_env, seed, mmio_core, mmio_write, order):
+    """R05.02 directed template: build four busy refill MSHRs (two held cold
+    reads per core) around an MMIO request and record the cycles on which
+    the MMIO request is outstanding while all four MSHRs are busy.
+
+    ``order="mmio_last"``: all four misses first, then the MMIO offer.
+    ``order="mmio_between"``: the MMIO core's two misses, then the MMIO
+    offer, then (once it is accepted) the peer core's two misses.
+    ``order="mmio_after_one"``: as above with one miss on the MMIO core.
+    Every response is still checked and the system must drain cleanly."""
+    rng = random.Random(seed)
+    env = await full_system_env(seed=seed, axi_options={"latency": 4},
+                                mmio_options={"response_delay": 120})
+    model = WordModel()
+    sched = Scheduler(env, rng, model, ready_prob=1.0)
+    sched.record_timeline = True
+    await sched.drain()
+    env.axi.hold_reads = True
+    used = set()
+
+    def cold(core, count=2):
+        for line in pick_lines(rng, used, count, base=0x0A00_0000 + core * 0x0200_0000):
+            for word in range(8):
+                model.seed(env, line + 8 * word, rng.getrandbits(64))
+            sched.enqueue(core, line + 8 * rng.randrange(8), tag="cold")
+
+    def offer_mmio():
+        addr = 0x3000_1000 + 0x100 * mmio_core + 8 * rng.randrange(4)
+        env.mmio.words[addr] = value = rng.getrandbits(64)
+        if mmio_write:
+            return sched.enqueue(mmio_core, addr, write=True, data=rng.getrandbits(64),
+                                 mask=0xFF, mmio_expect=0, tag="mmio")
+        return sched.enqueue(mmio_core, addr, mmio_expect=value, tag="mmio")
+
+    peer = 1 - mmio_core
+    if order == "mmio_last":
+        cold(mmio_core)
+        cold(peer)
+        await sched.run_until(
+            lambda: popcount(env.dut.monitor_mem_mshr_valid) == 4, 600, "four refill MSHRs")
+        mmio = offer_mmio()
+    else:
+        own = 2 if order == "mmio_between" else 1
+        cold(mmio_core, own)
+        await sched.run_until(
+            lambda: popcount(env.dut.monitor_mem_mshr_valid) == own, 600, "own refill MSHRs")
+        mmio = offer_mmio()
+        for _ in range(40):
+            await sched.step()
+            if mmio["accepted_at"] is not None:
+                break
+        cold(peer)
+    for _ in range(80):
+        await sched.step()
+    accepted = mmio["accepted_at"] is not None
+    peak_mshr = max(t["mshr"] for t in sched.timeline.values())
+    peak_mshr_with_mmio = max([t["mshr"] for t in sched.timeline.values() if t["mmio"] > 0],
+                              default=None)
+    env.axi.hold_reads = False
+    await sched.drain(limit=4000)
+    await ClockCycles(env.dut, 2)
+    cross = sum(1 for t in sched.timeline.values() if t["mmio"] > 0 and t["mshr"] == 4)
+    assert mmio["responded_at"] is not None and len(env.mmio.completions) == 1
+    assert sched.completed == len(sched.completions) and int(env.dut.cpu_resp_valid.value) == 0
+    result = {"scenario": "R05.02 directed", "seed": seed, "order": order,
+              "mmio_core": mmio_core, "mmio_write": mmio_write,
+              "mmio_accepted_before_release": accepted, "peak_mshr": peak_mshr,
+              "peak_mshr_while_mmio_outstanding": peak_mshr_with_mmio,
+              "cycles_mmio_x_mshr4": cross}
+    REPORT.mkdir(parents=True, exist_ok=True)
+    (REPORT / f"directed_mshr4_{order}_core{mmio_core}_{'wr' if mmio_write else 'rd'}.json"
+     ).write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+@pytest.mark.parametrize("order", ["mmio_last", "mmio_between", "mmio_after_one"])
+@pytest.mark.parametrize("mmio_core,mmio_write", [(0, False), (1, False), (0, True), (1, True)])
+@case
+async def test_r05_mmio_under_four_busy_mshrs(full_system_env, order, mmio_core, mmio_write):
+    seed = (0x5A05C000 + 4 * ("mmio_last", "mmio_between", "mmio_after_one").index(order)
+            + 2 * mmio_core + int(mmio_write))
+    result = await _mmio_under_mshr4_case(full_system_env, seed, mmio_core, mmio_write, order)
+    print("R05.02", result)
