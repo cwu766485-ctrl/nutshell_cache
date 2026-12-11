@@ -1,1 +1,1 @@
-"""Role-oriented agents built from reusable SimpleBus protocol components."""
+"""Bus and CPU agents for the coherent cache subsystem (CPU, AXI, MMIO, APB)."""

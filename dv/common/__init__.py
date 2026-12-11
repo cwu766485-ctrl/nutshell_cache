@@ -1,1 +1,1 @@
-"""Shared DV configuration, transactions and utilities."""
+"""Shared DV configuration."""

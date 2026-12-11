@@ -13,7 +13,7 @@ Upgrade into a DataM grant and the L1 tried to refill into the replacement
 way. In a full set that way still held a live line, so refill_ready stayed
 low forever.
 
-See docs/bug_case_studies.md (cases 4 and 5).
+See docs/case_studies/BUG_CASE_STUDIES.md (cases 4 and 5).
 """
 
 from toffee import ClockCycles

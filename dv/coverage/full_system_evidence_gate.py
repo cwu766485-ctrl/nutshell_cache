@@ -17,6 +17,7 @@ SOURCE_PATHS = (
     "dv",
     "tests",
     "Makefile",
+    "mk",
     "scripts",
     "pytest.ini",
     "requirements-dv.txt",

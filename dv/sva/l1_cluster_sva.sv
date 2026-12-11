@@ -8,7 +8,7 @@
 // DirectoryChannelSva.
 //
 // White-box rules protect the hit-under-miss bypass and the store commit:
-// the two bugs found by the litmus suite (docs/bug_case_studies.md 4 and 5).
+// the two bugs found by the litmus suite (docs/case_studies/BUG_CASE_STUDIES.md, cases 4 and 5).
 module L1CoreSva #(
   parameter int TXN_ID_WIDTH = 3,
   parameter int CORE = 0

@@ -26,6 +26,6 @@ Round-robin fairness; one-hot ready; output stability while stalled; lane/payloa
 
 ## Coverage ownership and gaps
 
-- Coverage Bin IDs are unchanged. This directory move does not add bins, mark uncovered behavior covered, or claim new closure. The maintained integrated map is `dv/coverage/coherence_map.json`; Legacy L1 coverage remains separately owned by its existing Python tests/map.
+- Coverage Bin IDs are unchanged. This directory move does not add bins, mark uncovered behavior covered, or claim new closure. The maintained integrated map is `dv/coverage/coherence_map.json`.
 - Shared agents, reference models, scoreboard/checkers and coverage collectors are not duplicated.
 - Related integrated bins are sampled only by the integrated subsystem regression; they are not credited to this block bench. Missing scenarios remain gaps, and this directory refactor does not claim new coverage closure.

@@ -6,9 +6,10 @@
 !*.md
 !*.pdf
 !Makefile
+!mk/
+!mk/*.mk
 !Readme.md
 !.gitignore
-!.gtkwaverc
 !pytest.ini
 !requirements-dv.txt
 !.github/
@@ -53,9 +54,6 @@
 !formal/**/*.sv
 !formal/**/*.py
 
-!src/
-!src/**/
-!src/**/*.py
 !docs/
 !docs/**/
 !docs/**/*.md
@@ -86,13 +84,11 @@
 !tools/*.json
 
 # Generated Python/simulator state remains ignored even under the exceptions.
-src/**/__pycache__/
+**/__pycache__/
 *.py[cod]
 *.fst
 *.dat
 reports/
-Cache/
-Cache_modular/
 picker_out/
 
 # Keep the final report source and its reproducible build script in Git while

@@ -206,6 +206,7 @@ def _source_input_paths() -> list[Path]:
                 continue
             files.add(path)
     files.update({ROOT / "Makefile", ROOT / "docs/cache.md", ROOT / "requirements-dv.txt"})
+    files.update((ROOT / "mk").glob("*.mk"))
     files.update((ROOT / "dv/blocks").glob("**/README.md"))
     files.update((ROOT / "dv/blocks").glob("**/testplan.md"))
     return sorted(path for path in files if path.is_file())

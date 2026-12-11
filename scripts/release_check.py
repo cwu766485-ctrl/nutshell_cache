@@ -34,7 +34,7 @@ FSM_DIR = "reports/coherence/rtl_fsm"
 APPROVED_TOGGLES = "docs/toggle_review_v1.6.csv"
 APPROVAL_DATE = "2026-12-09"  # owner approved the V1.6 toggle groups and the carried-over branch waiver
 APPROVED_BRANCHES = {("bus/axi/LineMemoryAxi4Adapter.sv", 368, "else")}
-SOURCES = ["rtl", "dv", "formal", "tests", "scripts", "Makefile"]
+SOURCES = ["rtl", "dv", "formal", "tests", "scripts", "Makefile", "mk"]
 
 
 def run(*command):

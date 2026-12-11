@@ -27,7 +27,7 @@ AXI burst fields; outstanding IDs and response routing; beat sequencing; indepen
 
 ## Coverage ownership and gaps
 
-- Coverage Bin IDs are unchanged. This directory move does not add bins, mark uncovered behavior covered, or claim new closure. The maintained integrated map is `dv/coverage/coherence_map.json`; Legacy L1 coverage remains separately owned by its existing Python tests/map.
+- Coverage Bin IDs are unchanged. This directory move does not add bins, mark uncovered behavior covered, or claim new closure. The maintained integrated map is `dv/coverage/coherence_map.json`.
 - Shared agents, reference models, scoreboard/checkers and coverage collectors are not duplicated.
 - Related integrated bins are sampled only by the integrated subsystem regression; they are not credited to this block bench. Missing scenarios remain gaps, and this directory refactor does not claim new coverage closure.
 - APB wrap is a block-level boundary test of the same `CachePerformanceCsr` RTL used by the product. Internal counter seeding avoids a 2^32-event simulation; the test does not claim an integrated traffic-to-wrap scenario. `PREADY` is combinationally asserted during APB Access, so APB ready backpressure is not part of this RTL contract.

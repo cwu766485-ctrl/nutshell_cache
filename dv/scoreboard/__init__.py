@@ -1,3 +1,1 @@
-from .cache_scoreboard import CacheScoreboard
-
-__all__ = ["CacheScoreboard"]
+"""Scoreboards for the coherent cache subsystem."""
