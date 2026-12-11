@@ -9,7 +9,7 @@ All notable changes to the NutShell MESI Cache Subsystem are documented in this 
 - Cleaned up documentation: removed 32 redirect stubs, the duplicated course material and the 12-06 audit snapshots; updated README/CHANGELOG/verification reports for the V1.6 release.
 - Fixed BUG-R05-001 in `rtl/interconnect/CpuMmioRouter.sv`: with a same-core MMIO pending, a cache response was presented with the MMIO address/txn ID (wrong data, duplicate response). The router now hides same-core cluster responses while MMIO is pending and admits MMIO only when no cluster response is visible. RTL changed after v1.6: coverage and ASIC sign-off must be re-run.
 - Split the 700-line `Makefile` into `mk/{formal,sv,python,full_system,coverage,concurrency}.mk` (included from the root `Makefile`; `make -n` output of all 82 targets unchanged); `mk/` is part of the release/evidence source fingerprints.
-- R01 now uses the shared `concurrency_common.Scheduler`/`WordModel` (adds SWMR and per-source error reporting); R05 adds the directed template `test_r05_mmio_under_four_busy_mshrs` for R05.02, which shows MMIO is not admitted while the issuing core has two refills in flight (peak 3 MSHRs with MMIO pending) — the R05.02 status awaits an owner decision.
+- R01 now uses the shared `concurrency_common.Scheduler`/`WordModel` (adds SWMR and per-source error reporting); R05 adds the directed template `test_r05_mmio_under_four_busy_mshrs` for R05.02, which shows MMIO is not admitted while the issuing core has two refills in flight (peak 3 MSHRs with MMIO pending) — R05.02 is recorded as structurally unreachable under the current RTL (owner-approved 2026-12-11).
 
 ## [v1.6 DV release] — 2026-12-09 (Tag `v1.6`, package `509f040`)
 

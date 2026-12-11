@@ -1,6 +1,6 @@
 # Full-System Functional Coverage Closure
 
-- Tested source SHA: `cb66e44454b25acc1e188a8c0c6894ea4e35f927`
+- Tested source SHA: `c372358a3e80d75e4770ce6ddd2d83c48a870a85`
 - DUT: `CoherentCacheAxiSubsystem`
 - Scope: implemented Required bins in the integrated-top sign-off slice
 - Required bins: 53/53

@@ -87,7 +87,7 @@ R04.22,多次修改→L1 PutM→L2 eviction,NEW,COVERED,test_r04_replacement_ref
 R04.23,4 KiB 边界附近 INCR,NEW,COVERED,test_r04_replacement_refill,episode 0：0x8FC0 / 0x9000 跨 4 KiB
 R04.24,Refill 后全 Word/Byte readback,NEW,COVERED,test_r04_replacement_refill,memory_words_checked + lines_resident_after_flush readback
 R05.01,4 active Context × APB,NEW,COVERED,test_r05_cross_agent_chaos,apb_x_ctx4
-R05.02,4 MSHR × MMIO pending,NEW,PENDING_DECISION,test_r05_cross_agent_chaos; test_r05_mmio_under_four_busy_mshrs,"BUG-R05-001 已修复，随机激励不再规避同核 MMIO；定向模板 12 例（3 种顺序 × 2 核 × 读/写）cycles_mmio_x_mshr4 均为 0：CpuMmioRouter 接纳 MMIO 需要 cluster_cpu_req_ready，本核有 2 笔 refill 在途时不接纳；MMIO 在途时本核 Cache 通路被阻塞，实测 MMIO 在途期间 MSHR 峰值为 3。是否按结构不可达处理需 owner 决定，未自行豁免"
+R05.02,4 MSHR × MMIO pending,NEW,UNREACHABLE_APPROVED,test_r05_cross_agent_chaos; test_r05_mmio_under_four_busy_mshrs,"BUG-R05-001 已修复，随机激励不再规避同核 MMIO；定向模板 12 例（3 种顺序 × 2 核 × 读/写）cycles_mmio_x_mshr4 均为 0：CpuMmioRouter 接纳 MMIO 需要 cluster_cpu_req_ready，本核有 2 笔 refill 在途时不接纳；MMIO 在途时本核 Cache 通路被阻塞，实测 MMIO 在途期间 MSHR 峰值为 3。owner 于 2026-12-11 批准按当前设计结构不可达处理"
 R05.03,Secondary Miss × remote Snoop × AXI stall,EXTEND,PARTIAL,test_r05_cross_agent_chaos,共享 line + stall 下会出现，但没有联合计数
 R05.04,HUM × CPU response stall × remote owner transfer,EXTEND,PARTIAL,test_r05_cross_agent_chaos,没有联合计数
 R05.05,Dirty victim × AXI interleave × APB,NEW,COVERED,test_r05_cross_agent_chaos,apb_x_writeback
@@ -95,7 +95,7 @@ R05.06,Owner transfer × refill × MMIO,EXTEND,PARTIAL,test_r05_cross_agent_chao
 R05.07,Same-set interlock × Context reuse,EXTEND,PARTIAL,test_r05_cross_agent_chaos,没有观测点
 R05.08,Early Restart × APB × CPU response stall,EXTEND,PARTIAL,test_r05_cross_agent_chaos,没有联合计数
 R05.09,Txn ID reuse × AXI response reorder,NEW,EXERCISED,test_r05_cross_agent_chaos,txn_ids 0–7 + read_reorder_window
-R05.10,Writeback × Refill × Snoop × APB,EXTEND,PARTIAL,test_r05_cross_agent_chaos,两两重叠都有（apb_x_writeback 47831、apb_x_refill 150964、apb_x_snoop 5603），但 100 seed 中 Writeback×Refill×Snoop 同时落在一次 APB 窗口内的次数为 0
+R05.10,Writeback × Refill × Snoop × APB,EXTEND,PARTIAL,test_r05_cross_agent_chaos,两两重叠都有（apb_x_writeback 47776、apb_x_refill 138785、apb_x_snoop 5689），但 100 seed 中 Writeback×Refill×Snoop 同时落在一次 APB 窗口内的次数为 0
 R06.01,1 Miss 活动时 Reset,NEW,COVERED,test_r06_error_reset_recovery,reset_with_mshr_1
 R06.02,2 Miss 活动时 Reset,NEW,COVERED,test_r06_error_reset_recovery,reset_with_mshr_2
 R06.03,3/4 Miss 活动时 Reset,NEW,COVERED,test_r06_error_reset_recovery,reset_with_mshr_3 / reset_with_mshr_4
