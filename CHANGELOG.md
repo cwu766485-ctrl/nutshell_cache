@@ -2,7 +2,9 @@
 
 All notable changes to the NutShell MESI Cache Subsystem are documented in this file.
 
-## [Unreleased] — `dv/v1.6-concurrency-closure`
+## [v1.6.1 DV release] — 2026-12-12 (Tag `v1.6.1`, branch `dv/v1.6-concurrency-closure`)
+
+- `release_check.py` PASS on tested commit `3392936` (CI run 48917275111): Line 1280/1280, Branch 793/794 (approved `LineMemoryAxi4Adapter.sv:368 else`), Toggle Raw 41166/43808 with the unhit set equal to `docs/toggle_review_v1.6.csv`, RTL-derived FSM CLOSED. Package: `reports/release_v1.6.1/`. The V1.6 package and tag are unchanged. ASIC LEC/STA/power sign-off has not been re-run on the V1.6.1 RTL.
 
 - Added the concurrency-closure testplan and six random families R01–R06 (`tests/full_system/test_*_random.py`, `make coherence_concurrency_all`): outstanding saturation, non-blocking mix, MESI/Directory contention, replacement/refill, cross-agent chaos (CPU/MMIO/APB/AXI) and error/reset/recovery; 100 seeds each pass. Traceability of 119 R IDs + CR01–CR10 in `docs/dv/concurrency_traceability.csv`.
 - Removed the original single-L1 NutShell cache and everything that only served it: `rtl/legacy_l1/` and `rtl/Cache.files.f`, `tests/l1/` and `tests/base_test.py`, the SimpleBus agents/protocol/transactions, the single-L1 reference model, scoreboard, protocol checkers, functional coverage collector and waivers, `dv/testbench/`, the single-L1 formal harnesses and Stage3 mutation runner, the DCache/CPU-microbench/CoreMark benchmark and results, and the unused `src/` copy. `make test/benchmark/report/gen_dut/wave` are gone; `make formal` now aliases `coherence_formal`. Checker fault injection keeps its 6 subsystem/generic cases (was 9). Everything removed is available at tag `v1.6`.

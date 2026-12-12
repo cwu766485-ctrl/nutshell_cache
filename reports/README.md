@@ -4,6 +4,13 @@
 
 v1.3.2 由 `main` 与 Tag `v1.3.2_dv_release` 的发布快照承载。测试提交是 `35ab4963eb2e8b7ee5198028f94b2a5c76cc623c`，证据提交是 `0fae89a1d7f99d9eeaae5930292281291b023543`。 [发布 Manifest](release_v1.3.2/manifest.json) · [测试提交 CI](https://github.com/cwu766485-ctrl/nutshell_cache/actions/runs/47303763377)
 
+## V1.6.1 DV 发布（Tag `v1.6.1`）
+
+- [发布 Manifest](release_v1.6.1/manifest.json)：`release_check.py` PASS，测试提交 `3392936`（V1.6 + BUG-R05-001 修复、单 L1 代码删除、Makefile 拆分），CI run 48917275111；Line 1280/1280、Branch 793/794（1 个已批准不可达分支）、Toggle Raw 41166/43808（未命中点与 `docs/toggle_review_v1.6.csv` 一致）、FSM CLOSED。
+- [FSM 摘要](release_v1.6.1/fsm_summary.md) · [覆盖汇总](release_v1.6.1/coverage_summary.txt) · 校验：`sha256sum -c reports/release_v1.6.1/SHA256SUMS`。
+- 并发收敛证据：[结案报告](../docs/dv/concurrency_closure_report.md) · [追溯矩阵](../docs/dv/concurrency_traceability.csv)。
+- ASIC 签核未对 V1.6.1 RTL 重做（下方 V1.6 LEC/功耗报告对应 Tag `v1.6`）。
+
 ## V1.6 DV 发布（Tag `v1.6`）
 
 - [发布 Manifest](release_v1.6/manifest.json)：`release_check.py` PASS，测试提交 `2069c20`，Line 1280/1280、Branch 793/794、Toggle Raw 41166/43808（审批后 100%）、FSM CLOSED。

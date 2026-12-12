@@ -6,7 +6,7 @@
 
 **V1.6 DV 发布 PASS**（Tag `v1.6`，发布包提交 `509f040`，测试提交 `2069c20`）：Line `1280/1280`、Branch `793/794`（1 个已批准不可达分支）、Toggle Raw `41166/43808`（2600 个恒定位与 42 个已批准未激励点经所有者 2026-12-09 批准），RTL-derived FSM `CLOSED`。[V1.6 发布 Manifest](reports/release_v1.6/manifest.json) · [V1.6 Toggle 审查](docs/toggle_review_v1.6.md)
 
-**进行中（分支 `dv/v1.6-concurrency-closure`）**：按 [并发收敛 Testplan](docs/dv/ai_assisted_concurrency_closure_testplan.md) 新增 R01–R06 六族随机并发测试（各 100 seed 全部通过），发现并修复 [BUG-R05-001](docs/dv/bugs/BUG-R05-001_mmio_response_alias.md)（同核 MMIO 在途时 Cache 响应被冒充为 MMIO 响应，修复位于 `CpuMmioRouter.sv`）。该修复改动了产品 RTL，V1.6 的覆盖率与 ASIC（LEC/STA/功耗）签核需对新 RTL 复签。[并发收敛报告](docs/dv/concurrency_closure_report.md) · [追溯矩阵](docs/dv/concurrency_traceability.csv)
+**V1.6.1 DV 发布 PASS**（Tag `v1.6.1`，分支 `dv/v1.6-concurrency-closure`，测试提交 `3392936`）：V1.6 + [BUG-R05-001](docs/dv/bugs/BUG-R05-001_mmio_response_alias.md) 修复（同核 MMIO 在途时 Cache 响应被冒充为 MMIO 响应，修复位于 `CpuMmioRouter.sv`）。按 [并发收敛 Testplan](docs/dv/ai_assisted_concurrency_closure_testplan.md) 新增 R01–R06 六族随机并发测试（各 100 seed 全部通过）。新 RTL 上覆盖率与 V1.6 相同口径闭合：Line `1280/1280`、Branch `793/794`、Toggle 未命中点与已批准清单一致、FSM `CLOSED`。[V1.6.1 发布 Manifest](reports/release_v1.6.1/manifest.json)。ASIC（LEC/STA/功耗）签核仍基于 V1.6 RTL，需在 Synopsys 环境对新 RTL 复签。[并发收敛报告](docs/dv/concurrency_closure_report.md) · [追溯矩阵](docs/dv/concurrency_traceability.csv)
 
 ## 架构
 

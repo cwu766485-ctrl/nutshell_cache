@@ -1,6 +1,6 @@
 # NutShell Cache 文档索引
 
-当前稳定基线为 v1.3.2（`main`）；最新发布为 **V1.6**（Tag `v1.6`：DV 覆盖率 100% 发布 + ASIC LEC/功耗签核）。分支 `dv/v1.6-concurrency-closure` 正在进行并发收敛（R01–R06），并含 BUG-R05-001 的 RTL 修复。
+当前稳定基线为 v1.3.2（`main`）；最新 DV 发布为 **V1.6.1**（Tag `v1.6.1`：V1.6 + BUG-R05-001 RTL 修复 + R01–R06 并发收敛，覆盖率按 V1.6 口径闭合）；ASIC LEC/功耗签核为 **V1.6**（Tag `v1.6`），尚未对 V1.6.1 RTL 复签。
 
 | 主题 | 维护入口 |
 | --- | --- |
@@ -10,6 +10,6 @@
 | 性能 | [Benchmark](performance/BENCHMARK.md) · [优化演进](performance/PERFORMANCE_OPTIMIZATION.md) |
 | 缺陷复盘 | [Bug case studies](case_studies/BUG_CASE_STUDIES.md) |
 | 项目展示 | [项目一页纸](project/PROJECT_SUMMARY.md) · [面试深挖](project/INTERVIEW_DEEP_DIVE.md) |
-| 发布与历史 | [发布证据](../reports/README.md) · [V1.6 DV 发布 Manifest](../reports/release_v1.6/manifest.json) · [V1.6 LEC/功耗签核](../reports/v1.6/v1.6_lec_power_report.md) · [V1.4 签核报告](../reports/release_v1.4/v1.4_signoff_report.md) · [历史索引](archive/archive_index.md) · [变更记录](../CHANGELOG.md) |
+| 发布与历史 | [发布证据](../reports/README.md) · [V1.6.1 DV 发布 Manifest](../reports/release_v1.6.1/manifest.json) · [V1.6 DV 发布 Manifest](../reports/release_v1.6/manifest.json) · [V1.6 LEC/功耗签核](../reports/v1.6/v1.6_lec_power_report.md) · [V1.4 签核报告](../reports/release_v1.4/v1.4_signoff_report.md) · [历史索引](archive/archive_index.md) · [变更记录](../CHANGELOG.md) |
 | 后续实现 | [ASIC 综合与 STA 入口](asic/README.md) |
 | 文档维护 | [目录与职责](maintenance/final_documentation_structure.md) |
