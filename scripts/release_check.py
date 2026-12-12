@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check the V1.6 release criteria and write reports/release_v1.6/.
+"""Check the V1.6.1 release criteria and write reports/release_v1.6.1/.
+
+V1.6.1 is V1.6 plus the BUG-R05-001 fix in CpuMmioRouter.sv; the frozen
+V1.6 package (tag v1.6, reports/release_v1.6/) is left untouched.
 
 Criteria (the v1.3.2 criteria, approved by the project owner on 2026-12-04,
 carried over to V1.6):
@@ -27,8 +30,8 @@ sys.path.insert(0, os.getcwd())
 import coverage_union as cov  # noqa: E402
 from dv.coverage.rtl_coverage_dataset_manifest import source_fingerprint  # noqa: E402
 
-VERSION = "v1.6"
-OUT = "reports/release_v1.6"
+VERSION = "v1.6.1"
+OUT = "reports/release_v1.6.1"
 REPO = "cwu766485-ctrl/nutshell_cache"
 FSM_DIR = "reports/coherence/rtl_fsm"
 APPROVED_TOGGLES = "docs/toggle_review_v1.6.csv"
